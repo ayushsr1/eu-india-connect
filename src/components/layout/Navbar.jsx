@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
+import logo from "../../assets/images/Logo.png";
 
 const NavItem = ({ label, menuId, openMenu, setOpenMenu, lockedMenu, setLockedMenu, children }) => {
   const isOpen = openMenu === menuId;
@@ -68,7 +69,7 @@ export default function Navbar({
         {/* Logo */}
         <Link to="/" className="flex items-center">
           <img
-            src="/src/assets/images/Logo.png"
+            src={logo}
             alt="EU–India Hub"
             className={`h-11 md:h-14 w-auto transition-all duration-300 ${scrolled ? "scale-95" : ""}`}
           />
