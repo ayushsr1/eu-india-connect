@@ -5,7 +5,8 @@ export default function BackToTop() {
 
   useEffect(() => {
     const toggleVisible = () => {
-      if (window.pageYOffset > 300) setVisible(true);
+      // Use window.scrollY (it's the modern standard over pageYOffset)
+      if (window.scrollY > 400) setVisible(true);
       else setVisible(false);
     };
     window.addEventListener('scroll', toggleVisible);
@@ -19,12 +20,22 @@ export default function BackToTop() {
   return (
     <button
       onClick={scrollToTop}
-      className={`fixed bottom-8 right-8 z-[999] bg-orange-600 text-white p-4 rounded-full shadow-2xl hover:bg-orange-700 transition-all duration-300 hover:scale-110 ${
-        visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10 pointer-events-none'
+      aria-label="Back to top"
+      className={`fixed bottom-6 right-6 z-[999] p-3.5 rounded-full shadow-2xl transition-all duration-500 hover:scale-110 active:scale-95 ${
+        // Using 'bg-accent' keeps it tied to your central brand config
+        visible 
+          ? 'opacity-100 translate-y-0 bg-accent text-white' 
+          : 'opacity-0 translate-y-12 pointer-events-none'
       }`}
     >
-      <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 10l7-7m0 0l7 7m-7-7v18" />
+      <svg 
+        className="w-5 h-5" 
+        fill="none" 
+        stroke="currentColor" 
+        viewBox="0 0 24 24" 
+        strokeWidth={2.5}
+      >
+        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
       </svg>
     </button>
   );

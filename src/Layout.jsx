@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { Outlet, useLocation } from "react-router-dom";
-import Header from "./components/layout/Header";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import BackToTop from "./components/common/BackToTop";
@@ -30,9 +29,8 @@ export default function Layout() {
   }, [location.pathname]);
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-surface font-sans">
       <BackToTop />
-      <Header />
       <div className="sticky top-0 z-[999] w-full" ref={navRef}>
         <Navbar
           openMenu={openMenu}
@@ -42,7 +40,7 @@ export default function Layout() {
         />
         <ScrollProgress />
       </div>
-      <main className="flex-1">
+      <main className="flex-1 container mx-auto px-4 md:px-8 py-section">
         <Outlet />
       </main>
       <Footer />

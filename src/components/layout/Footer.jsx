@@ -1,127 +1,135 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
 
+// This data can eventually move to its own file (e.g., src/data/navigation.js)
+const FOOTER_SECTIONS = [
+  {
+    title: "Explore",
+    links: [
+      { name: "EU–India Partnership", path: "/trade-and-economy/eu-india-trade" },
+      { name: "Areas of Cooperation", path: "/trade-and-economy/investment-flows" },
+      { name: "Media & Resources", path: "/chambers" },
+      { name: "Opportunities", path: "/talent-and-innovation/global-mobility" },
+    ],
+  },
+  {
+    title: "Resources",
+    links: [
+      { name: "Policy Explained", path: "/framework-and-policy/policy-briefs" },
+      { name: "Briefs & Readings", path: "/framework-and-policy/strategic-agenda" },
+      { name: "Contact", path: "/Contact-Us" },
+    ],
+  },
+];
+
 export default function Footer() {
   const [email, setEmail] = useState("");
-  const [status, setStatus] = useState("idle"); // idle, loading, success, error
+  const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
 
   const handleSubscribe = async (e) => {
     e.preventDefault();
-    
     if (!email) {
       setStatus("error");
       setMessage("Please enter your email");
       setTimeout(() => setStatus("idle"), 3000);
       return;
     }
-
     setStatus("loading");
-    setMessage("");
-
     try {
       const response = await fetch("/api/subscribe", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, name: "Newsletter Subscriber" }),
+        body: JSON.stringify({ email }),
       });
-
-      const data = await response.json();
-
       if (response.ok) {
         setStatus("success");
         setMessage("Subscribed successfully!");
         setEmail("");
-        setTimeout(() => setStatus("idle"), 3000);
       } else {
-        throw new Error(data.error || "Subscription failed");
+        throw new Error("Subscription failed");
       }
     } catch (error) {
       setStatus("error");
-      setMessage(error.message || "Something went wrong");
-      setTimeout(() => setStatus("idle"), 3000);
+      setMessage(error.message);
     }
+    setTimeout(() => setStatus("idle"), 3000);
   };
 
   return (
-    <footer className="bg-slate-900 text-gray-300">
-      <div className="max-w-7xl mx-auto px-6 py-12 grid md:grid-cols-4 gap-10">
-
-        {/* Column 1 — About */}
-        <div>
-          <h3 className="text-white text-lg font-semibold mb-4">
+    <footer className="bg-secondary text-gray-300 border-t border-white/5">
+      <div className="container mx-auto py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+        
+        {/* Column 1: About */}
+        <div className="space-y-4">
+          <h3 className="text-white text-lg font-bold tracking-tight">
             EU–India Connect
           </h3>
-          <p className="text-sm leading-relaxed">
+          <p className="text-sm leading-relaxed text-gray-400">
             A policy-focused platform analysing trade, digital cooperation,
-            mobility, and strategic relations between the European Union and India.
+            mobility, and strategic relations between the EU and India.
           </p>
         </div>
 
-        {/* Column 2 — Explore */}
-        <div>
-          <h4 className="text-white font-medium mb-4">Explore</h4>
-          <ul className="space-y-2 text-sm">
-            <li><Link to="/trade-and-economy/eu-india-trade" className="hover:text-white">EU–India Partnership</Link></li>
-            <li><Link to="/trade-and-economy/investment-flows" className="hover:text-white">Areas of Cooperation</Link></li>
-            <li><Link to="/chambers" className="hover:text-white">Media & Resources</Link></li>
-            <li><Link to="/opportunities/education" className="hover:text-white">Opportunities</Link></li>
-          </ul>
-        </div>
+        {/* Columns 2 & 3: Dynamic Links */}
+        {FOOTER_SECTIONS.map((section) => (
+          <div key={section.title}>
+            <h4 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">
+              {section.title}
+            </h4>
+            <ul className="space-y-3 text-sm">
+              {section.links.map((link) => (
+                <li key={link.path}>
+                  <Link to={link.path} className="hover:text-accent transition-colors">
+                    {link.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
 
-        {/* Column 3 — Resources */}
-        <div>
-          <h4 className="text-white font-medium mb-4">Resources</h4>
-          <ul className="space-y-2 text-sm">
-            <li><Link to="/framework-and-policy/policy-briefs" className="hover:text-white">Policy Explained</Link></li>
-            <li><Link to="/framework-and-policy/strategic-agenda" className="hover:text-white">Briefs & Readings</Link></li>
-            <li><Link to="/Contact-Us" className="hover:text-white">Contact</Link></li>
-          </ul>
-        </div>
-
-        {/* Column 4 — Newsletter */}
-        <div>
-          <h4 className="text-white font-medium mb-4">Stay Updated</h4>
-          <p className="text-sm mb-4">
-            Subscribe for insights on EU–India cooperation.
-          </p>
-
-          <form onSubmit={handleSubscribe} className="flex flex-col gap-3">
-            <div className="flex border border-gray-600 rounded-md overflow-hidden">
+        {/* Column 4: Newsletter (Your Logic + My Styling) */}
+        <div className="space-y-4">
+          <h4 className="text-white font-semibold text-sm uppercase tracking-wider">Stay Updated</h4>
+          <p className="text-sm text-gray-400">Subscribe for insights on EU–India cooperation.</p>
+          
+          <form onSubmit={handleSubscribe} className="space-y-3">
+            <div className="flex rounded-gov overflow-hidden border border-white/10 focus-within:border-accent transition-colors">
               <input
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                placeholder="Your email"
-                className="bg-slate-800 px-3 py-2 text-sm outline-none flex-1"
+                placeholder="Policy updates..."
+                className="bg-white/5 px-4 py-2 text-sm outline-none flex-1 text-white"
                 disabled={status === "loading"}
               />
               <button 
                 type="submit"
                 disabled={status === "loading"}
-                className="bg-blue-600 px-4 text-sm hover:bg-blue-700 transition disabled:bg-blue-400"
+                className="bg-accent px-4 py-2 text-sm font-bold text-white hover:brightness-110 transition disabled:opacity-50"
               >
-                {status === "loading" ? "..." : "Subscribe"}
+                {status === "loading" ? "..." : "Join"}
               </button>
             </div>
-            
             {message && (
-              <p className={`text-xs ${status === "success" ? "text-green-400" : "text-red-400"}`}>
+              <p className={`text-[10px] font-medium uppercase tracking-tighter ${
+                status === "success" ? "text-green-400" : "text-red-400"
+              }`}>
                 {message}
               </p>
             )}
           </form>
         </div>
-
       </div>
 
-      {/* Bottom Strip */}
-      <div className="border-t border-gray-700">
-        <div className="max-w-6xl mx-auto px-6 py-4 text-sm flex flex-col md:flex-row justify-between items-center">
-          <p>© {new Date().getFullYear()} EU–India Connect. All rights reserved.</p>
-          <div className="flex gap-6 mt-2 md:mt-0">
-            <Link to="/About-Us" className="hover:text-white">About</Link>
-            <Link to="/Contact-Us" className="hover:text-white">Contact</Link>
+      {/* Bottom Bar: Scalable Date */}
+      <div className="border-t border-white/5 bg-black/20">
+        <div className="container mx-auto py-6 text-[12px] flex flex-col md:flex-row justify-between items-center opacity-60">
+          <p>© {new Date().getFullYear()} EU–India Connect. Institutional Repository.</p>
+          <div className="flex gap-8 mt-4 md:mt-0 uppercase tracking-widest font-bold">
+            <Link to="/About-Us" className="hover:text-accent">About</Link>
+            <Link to="/Contact-Us" className="hover:text-accent">Contact</Link>
           </div>
         </div>
       </div>
