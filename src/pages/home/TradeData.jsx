@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { 
-  TrendingUp, 
-  TrendingDown, 
-  BarChart3, 
-  PieChart, 
-  Globe2, 
-  Building2, 
-  Users, 
+import {
+  TrendingUp,
+  TrendingDown,
+  BarChart3,
+  PieChart,
+  Globe2,
+  Building2,
+  Users,
   Euro,
   DollarSign,
   ArrowRight,
@@ -213,10 +213,10 @@ export default function TradeDataInsights() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="bg-gradient-to-b from-gray-50 to-white rounded-2xl overflow-hidden">
       {/* Hero Section */}
-      <div className="bg-gradient-to-r from-blue-900 to-blue-800 text-white">
-        <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="bg-gradient-to-r from-blue-900 to-blue-800 rounded-2xl text-white">
+        <div className="section section-container">
           <div className="text-center max-w-3xl mx-auto">
             <div className="inline-flex items-center gap-2 bg-blue-700/50 rounded-full px-4 py-1.5 mb-6 backdrop-blur-sm">
               <BarChart3 className="w-4 h-4" />
@@ -243,7 +243,7 @@ export default function TradeDataInsights() {
       </div>
 
       {/* Stats Grid - 3x2 */}
-      <div className="max-w-7xl mx-auto px-6 -mt-8">
+      <div className="section-container -mt-8">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {keyStats.map((stat) => (
             <div
@@ -282,7 +282,7 @@ export default function TradeDataInsights() {
       </div>
 
       {/* Interactive Carousel Section */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="section section-container">
         <div className="text-center mb-10">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Deep Dive into the Survey
@@ -362,9 +362,8 @@ export default function TradeDataInsights() {
                       setIsAutoPlaying(false);
                       setActiveCarouselIndex(idx);
                     }}
-                    className={`h-2 rounded-full transition-all ${
-                      activeCarouselIndex === idx ? "w-8 bg-blue-600" : "w-2 bg-gray-400"
-                    }`}
+                    className={`h-2 rounded-full transition-all ${activeCarouselIndex === idx ? "w-8 bg-blue-600" : "w-2 bg-gray-400"
+                      }`}
                   />
                 ))}
               </div>
@@ -374,7 +373,7 @@ export default function TradeDataInsights() {
       </div>
 
       {/* Investment Drivers & Sector Presence - Two Column */}
-      <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="section-container">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Investment Drivers */}
           <div className="bg-white rounded-2xl shadow-xl p-8">
@@ -389,7 +388,7 @@ export default function TradeDataInsights() {
                 <div key={idx}>
                   <div className="flex justify-between mb-2">
                     <span className="font-medium text-gray-700">{driver.label}</span>
-                    <span className="text-blue-600 font-bold">{driver.percentage}%</span>
+                    <span className="text-primary font-bold">{driver.percentage}%</span>
                   </div>
                   <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
                     <div
@@ -423,7 +422,7 @@ export default function TradeDataInsights() {
                       style={{ width: `${sector.percentage}%` }}
                     />
                   </div>
-                  <div className="w-12 text-right font-bold text-gray-900">{sector.percentage}%</div>
+                  <div className="w-12 text-right font-bold text-primary">{sector.percentage}%</div>
                 </div>
               ))}
             </div>
@@ -440,10 +439,10 @@ export default function TradeDataInsights() {
       </div>
 
       {/* FTA Impact Section */}
-      <div className="bg-gradient-to-r from-indigo-900 to-blue-900 text-white">
-        <div className="max-w-7xl mx-auto px-6 py-16">
+      <div className="section section-container">
+        <div className="bg-gradient-to-r from-indigo-900 to-blue-900 text-white rounded-2xl section">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-            <div>
+            <div className="ml-7">
               <div className="inline-flex items-center gap-2 bg-white/20 rounded-full px-4 py-1.5 mb-6">
                 <Shield className="w-4 h-4" />
                 <span className="text-sm font-medium">EU-India Free Trade Agreement</span>
@@ -451,7 +450,7 @@ export default function TradeDataInsights() {
               <h2 className="text-4xl md:text-5xl font-bold mb-6">
                 The "Mother of All Deals"
               </h2>
-              <p className="text-xl text-indigo-200 mb-8">
+              <p className="text-xl text-indigo-100 mb-8">
                 One of the most consequential trade agreements in the world, covering a combined market of 2 billion people.
               </p>
               <div className="grid grid-cols-2 gap-6 mb-8">
@@ -477,7 +476,7 @@ export default function TradeDataInsights() {
                 <ExternalLink className="w-4 h-4" />
               </button>
             </div>
-            <div className="relative">
+            <div className="relative mr-7">
               <div className="absolute inset-0 bg-gradient-to-r from-indigo-500 to-blue-500 rounded-3xl blur-2xl opacity-30"></div>
               <div className="relative bg-white/10 backdrop-blur-sm rounded-3xl p-8 border border-white/20">
                 <div className="text-7xl mb-4 text-center">🇪🇺🤝🇮🇳</div>
@@ -507,7 +506,7 @@ export default function TradeDataInsights() {
       </div>
 
       {/* Call to Action */}
-      <div className="max-w-7xl mx-auto px-6 py-16 text-center">
+      <div className="section-container mb-7 text-center">
         <div className="bg-gradient-to-r from-gray-100 to-gray-200 rounded-3xl p-12">
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mb-4">
             Join FEBI's Network

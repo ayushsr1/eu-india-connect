@@ -135,7 +135,7 @@ export default function ResearchInnovation() {
   }, []);
 
   return (
-    <section className="bg-white py-20">
+    <section className="bg-white py-16">
       <div className="max-w-6xl mx-auto px-4">
 
         {/* ── Header ── */}

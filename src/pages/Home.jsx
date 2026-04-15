@@ -2,33 +2,51 @@ import HeroCarousel from "../pages/home/home-hero/HomeHeroCarousel";
 import AudienceSelector from "../pages/home/AudienceSelector";
 import ImpactSnapshot from "../pages/home/ImpactSnapshot";
 import InteractiveDashboard from "../pages/home/InteractiveDashboard";
+import TradeDataInsights from "../pages/home/TradeData";
+import { Helmet } from "react-helmet-async";
 
 export default function Home() {
   return (
-    // 1. Remove all padding from this main wrapper
-    <div className="flex flex-col w-full">
-      
-      {/* 2. Hero Section: MUST be outside the container */}
-      <section className="w-full border-none p-0 m-0">
+    <>
+      <Helmet>
+        <title>EU-India Dashboard | Trade & FTA Insights</title>
+        <meta
+          name="description"
+          content="Explore EU-India trade, FTA impact, investment drivers, and economic insights."
+        />
+        <link rel="canonical" href="https://euindiaconnect.com/" />
+      </Helmet>
+
+      <section>
         <HeroCarousel />
       </section>
 
-      {/* 3. Content Sections: This is where the container starts */}
-      <div className="container mx-auto px-4 md:px-6 lg:px-8 mt-16 md:mt-24 space-y-24 mb-24">
-        <section id="audience">
-          <AudienceSelector />
-        </section>
-        
-        <section id="dashboard">
-          <InteractiveDashboard />
+      <div className="flex flex-col">
+        <section id="audience" className="section bg-surface">
+          <div className="section-container">
+            <AudienceSelector />
+          </div>
         </section>
 
-        <section id="impact">
-          <ImpactSnapshot />
+        <section id="dashboard" className="section bg-surface">
+          <div className="section-container">
+            <InteractiveDashboard />
+          </div>
         </section>
 
-        {/* ... rest of your sections */}
+        <section id="impact" className="section bg-surface">
+          <div className="section-container">
+            <ImpactSnapshot />
+          </div>
+        </section>
+
+        <section id="trade-data" className="section bg-surface">
+          <div className="section-container">
+            <TradeDataInsights />
+          </div>
+        </section>
+
       </div>
-    </div>
+    </>
   );
 }

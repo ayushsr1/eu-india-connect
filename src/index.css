@@ -1,3 +1,67 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+body {
+  @apply font-sans;
+}
+
+@layer components {
+
+  /* 🔘 BUTTONS */
+  .btn {
+    @apply px-4 py-2 rounded-gov font-medium transition-all duration-300 inline-flex items-center justify-center;
+  }
+
+  .btn-primary {
+    @apply bg-primary text-white hover:bg-blue-700;
+  }
+
+  .btn-outline {
+    @apply border border-primary text-primary hover:bg-primary hover:text-white;
+  }
+
+
+  /* 🔗 NAVBAR */
+  .nav-link {
+    @apply relative text-sm font-medium py-4 px-2 transition-colors;
+  }
+
+  .nav-underline {
+    @apply absolute left-0 bottom-1.5 h-0.5 w-0 bg-white transition-all duration-300 group-hover:w-full z-10;
+  }
+
+
+  /* 📦 DROPDOWN */
+  .dropdown-menu {
+    @apply absolute left-0 top-full w-64 bg-white border border-border shadow-xl rounded-2xl py-3 text-slate-900 z-[1000];
+  }
+
+  .dropdown-item {
+    @apply block px-6 py-2.5 hover:bg-surface hover:text-primary transition-colors text-sm font-medium;
+  }
+
+
+  /* 🧱 CARD */
+  .card {
+    @apply bg-white rounded-2xl shadow-md border border-border overflow-hidden;
+  }
+
+.card-body {
+  @apply p-6;
+}
+
+  /* 📐 SECTION */
+  .section {
+    @apply py-section;
+  }
+
+  .section-container {
+  @apply max-w-7xl mx-auto px-4 sm:px-6;;
+}
+
+
+  /* 🔍 SEARCH BAR */
+  .search-container {
+    @apply flex items-center h-11 rounded-lg overflow-hidden border transition-all duration-300;
+  }
+}

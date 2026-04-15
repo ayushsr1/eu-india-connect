@@ -40,7 +40,7 @@ export default function Layout() {
         />
         <ScrollProgress />
       </div>
-      <main className="flex-1 container mx-auto px-4 md:px-8 py-section">
+      <main id="main-content" className="flex-1 w-full">
         <Outlet />
       </main>
       <Footer />

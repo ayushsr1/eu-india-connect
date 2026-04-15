@@ -57,82 +57,82 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-secondary text-gray-300 border-t border-white/5">
-      <div className="container mx-auto py-12 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-        
-        {/* Column 1: About */}
-        <div className="space-y-4">
-          <h3 className="text-white text-lg font-bold tracking-tight">
-            EU–India Connect
-          </h3>
-          <p className="text-sm leading-relaxed text-gray-400">
-            A policy-focused platform analysing trade, digital cooperation,
-            mobility, and strategic relations between the EU and India.
-          </p>
-        </div>
-
-        {/* Columns 2 & 3: Dynamic Links */}
-        {FOOTER_SECTIONS.map((section) => (
-          <div key={section.title}>
-            <h4 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">
-              {section.title}
-            </h4>
-            <ul className="space-y-3 text-sm">
-              {section.links.map((link) => (
-                <li key={link.path}>
-                  <Link to={link.path} className="hover:text-accent transition-colors">
-                    {link.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
+    <footer className="bg-slate-900 text-gray-300 border-t border-border">
+      <section className="section">
+        <div className="section-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
+          {/* Column 1: About */}
+          <div className="space-y-4">
+            <h3 className="text-white text-lg font-bold tracking-tight">
+              EU–India Connect
+            </h3>
+            <p className="text-sm leading-relaxed text-gray-400">
+              A policy-focused platform analysing trade, digital cooperation,
+              mobility, and strategic relations between the EU and India.
+            </p>
           </div>
-        ))}
 
-        {/* Column 4: Newsletter (Your Logic + My Styling) */}
-        <div className="space-y-4">
-          <h4 className="text-white font-semibold text-sm uppercase tracking-wider">Stay Updated</h4>
-          <p className="text-sm text-gray-400">Subscribe for insights on EU–India cooperation.</p>
-          
-          <form onSubmit={handleSubscribe} className="space-y-3">
-            <div className="flex rounded-gov overflow-hidden border border-white/10 focus-within:border-accent transition-colors">
-              <input
-                type="email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                placeholder="Policy updates..."
-                className="bg-white/5 px-4 py-2 text-sm outline-none flex-1 text-white"
-                disabled={status === "loading"}
-              />
-              <button 
-                type="submit"
-                disabled={status === "loading"}
-                className="bg-accent px-4 py-2 text-sm font-bold text-white hover:brightness-110 transition disabled:opacity-50"
-              >
-                {status === "loading" ? "..." : "Join"}
-              </button>
+          {/* Columns 2 & 3: Dynamic Links */}
+          {FOOTER_SECTIONS.map((section) => (
+            <div key={section.title}>
+              <h4 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">
+                {section.title}
+              </h4>
+              <ul className="space-y-3 text-sm">
+                {section.links.map((link) => (
+                  <li key={link.path}>
+                    <Link to={link.path} className="hover:text-primary transition-colors">
+                      {link.name}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
             </div>
-            {message && (
-              <p className={`text-[10px] font-medium uppercase tracking-tighter ${
-                status === "success" ? "text-green-400" : "text-red-400"
-              }`}>
-                {message}
-              </p>
-            )}
-          </form>
-        </div>
-      </div>
+          ))}
 
-      {/* Bottom Bar: Scalable Date */}
-      <div className="border-t border-white/5 bg-black/20">
-        <div className="container mx-auto py-6 text-[12px] flex flex-col md:flex-row justify-between items-center opacity-60">
-          <p>© {new Date().getFullYear()} EU–India Connect. Institutional Repository.</p>
-          <div className="flex gap-8 mt-4 md:mt-0 uppercase tracking-widest font-bold">
-            <Link to="/About-Us" className="hover:text-accent">About</Link>
-            <Link to="/Contact-Us" className="hover:text-accent">Contact</Link>
+          {/* Column 4: Newsletter (Your Logic + My Styling) */}
+          <div className="space-y-4">
+            <h4 className="text-white font-semibold text-sm uppercase tracking-wider">Stay Updated</h4>
+            <p className="text-sm text-gray-400">Subscribe for insights on EU–India cooperation.</p>
+
+            <form onSubmit={handleSubscribe} className="space-y-3">
+              <div className="flex rounded-gov overflow-hidden border border-border focus-within:border-accent transition-colors">
+                <input
+                  type="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="Policy updates..."
+                  className="bg-white/5 px-4 py-2 text-sm outline-none flex-1 text-white"
+                  disabled={status === "loading"}
+                />
+                <button
+                  type="submit"
+                  disabled={status === "loading"}
+                  className="btn btn-primary text-sm px-4 py-2 text-sm font-bold text-white hover:brightness-110 transition disabled:opacity-50"
+                >
+                  {status === "loading" ? "..." : "Join"}
+                </button>
+              </div>
+              {message && (
+                <p className={`text-[10px] font-medium uppercase tracking-tighter ${status === "success" ? "text-green-400" : "text-red-400"
+                  }`}>
+                  {message}
+                </p>
+              )}
+            </form>
           </div>
         </div>
-      </div>
+
+        {/* Bottom Bar: Scalable Date */}
+        <div className="border-border bg-slate-800/50">
+          <div className="container mx-auto py-6 text-[12px] flex flex-col md:flex-row justify-between items-center opacity-60">
+            <p>© {new Date().getFullYear()} EU–India Connect. Institutional Repository.</p>
+            <div className="flex gap-8 mt-4 md:mt-0 uppercase tracking-widest font-bold">
+              <Link to="/About-Us" className="hover:text-primary">About</Link>
+              <Link to="/Contact-Us" className="hover:text-primary">Contact</Link>
+            </div>
+          </div>
+        </div>
+      </section>
     </footer>
   );
 }

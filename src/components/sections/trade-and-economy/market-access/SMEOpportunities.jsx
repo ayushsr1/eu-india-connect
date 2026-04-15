@@ -1,6 +1,8 @@
 "use client";
 import { smeData } from "../../../../content/trade-and-economy/market-access/smeOpportunities";
 import { TrendingUp, Briefcase, Users, ArrowUpRight, CheckCircle2 } from "lucide-react";
+import { Grid } from "../../../ui/Grid";
+import { Card, CardBody } from "../../../ui/Card";
 
 export default function SMEOpportunities() {
   const { headline, stats, opportunities } = smeData;
@@ -8,7 +10,7 @@ export default function SMEOpportunities() {
   const statIcons = [TrendingUp, Briefcase, Users];
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20 bg-white">
+    <section className="max-w-6xl mx-auto px-4 py-16 bg-white">
       
       {/* Header with Orange Accent */}
       <div className="text-center mb-12">
@@ -24,25 +26,27 @@ export default function SMEOpportunities() {
       </div>
 
       {/* Stats Row */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 mb-16">
+      <Grid cols={1} sm={3} gap={5} className="mb-16">
         {stats.map((s, i) => {
           const Icon = statIcons[i];
           return (
-            <div 
+            <Card 
               key={i} 
-              className="text-center p-6 bg-gray-50 rounded-xl hover:bg-orange-50 hover:border-orange-200 transition-all duration-300 border border-transparent hover:border cursor-pointer group"
+              className="text-center group bg-gray-50 border-transparent hover:border-orange-200 hover:bg-orange-50 transition-all duration-300 cursor-pointer"
             >
-              {Icon && <Icon className="w-6 h-6 text-orange-500 mx-auto mb-3" />}
-              <div className="text-3xl font-bold text-blue-700 group-hover:text-orange-600 transition-colors mb-1">
-                {s.value}
-              </div>
-              <div className="text-xs text-gray-500 font-medium">
-                {s.label}
-              </div>
-            </div>
+              <CardBody className="p-6">
+                {Icon && <Icon className="w-6 h-6 text-orange-500 mx-auto mb-3" />}
+                <div className="text-3xl font-bold text-blue-700 group-hover:text-orange-600 transition-colors mb-1">
+                  {s.value}
+                </div>
+                <div className="text-xs text-gray-500 font-medium">
+                  {s.label}
+                </div>
+              </CardBody>
+            </Card>
           );
         })}
-      </div>
+      </Grid>
 
       {/* Opportunity Cards */}
       <div>
@@ -52,14 +56,14 @@ export default function SMEOpportunities() {
             Key Opportunities
           </span>
         </div>
-        <div className="grid md:grid-cols-2 gap-4">
+        <Grid cols={1} md={2} gap={4}>
           {opportunities.map((o, i) => (
-            <div 
+            <Card 
               key={i} 
-              className="group bg-gray-50 rounded-xl p-5 border border-gray-100 hover:border-orange-200 hover:bg-orange-50/30 transition-all duration-300 cursor-pointer"
+              className="group bg-gray-50 border-gray-100 hover:border-orange-200 hover:bg-orange-50/30 transition-all duration-300 cursor-pointer"
             >
-              <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm group-hover:bg-orange-200 transition-colors">
+              <CardBody className="p-5 flex items-start gap-4">
+                <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm group-hover:bg-orange-200 transition-colors shrink-0">
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <div className="flex-1">
@@ -75,15 +79,15 @@ export default function SMEOpportunities() {
                     </span>
                   </div>
                 </div>
-              </div>
-            </div>
+              </CardBody>
+            </Card>
           ))}
-        </div>
+        </Grid>
       </div>
 
       {/* Additional SME Support Note */}
-      <div className="mt-12 p-5 bg-gradient-to-r from-gray-50 to-orange-50 rounded-xl border border-gray-100">
-        <div className="flex items-start gap-3">
+      <Card className="mt-12 bg-gradient-to-r from-gray-50 to-orange-50 border-gray-100">
+        <CardBody className="p-5 flex items-start gap-3">
           <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
           <div>
             <h4 className="text-sm font-semibold text-gray-800 mb-1">MSME Support Under FTA</h4>
@@ -91,8 +95,8 @@ export default function SMEOpportunities() {
               Simplified rules of origin, self-certification, and dedicated MSME chapters to help small businesses integrate into EU-India value chains.
             </p>
           </div>
-        </div>
-      </div>
+        </CardBody>
+      </Card>
 
       {/* Footer */}
       <div className="mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100">

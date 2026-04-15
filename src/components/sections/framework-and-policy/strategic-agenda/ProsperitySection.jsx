@@ -3,7 +3,7 @@ import { ArrowRight, TrendingUp, Shield, AlertCircle, CheckCircle2 } from "lucid
 
 export default function ProsperitySection() {
   return (
-    <section className="py-20 bg-white">
+    <section className="py-16 bg-white">
       <div className="max-w-6xl mx-auto px-4">
         
         {/* SECTION 1: THE FTA DASHBOARD */}

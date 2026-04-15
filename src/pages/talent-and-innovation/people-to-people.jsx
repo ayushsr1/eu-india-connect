@@ -45,7 +45,7 @@ function DimensionBand({ dim, index }) {
   return (
     <div
       ref={ref}
-      className="relative py-20 border-b border-gray-100"
+      className="relative py-16 border-b border-gray-100"
       style={{
         opacity: inView ? 1 : 0,
         transition: "opacity 1s ease",

@@ -9,7 +9,7 @@ export default function FDI() {
   const [hoveredBar, setHoveredBar] = useState(null);
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20">
+    <section className="max-w-6xl mx-auto px-4 py-16">
       
       {/* 1. Header & KPI Grid */}
       <div className="text-center mb-12">

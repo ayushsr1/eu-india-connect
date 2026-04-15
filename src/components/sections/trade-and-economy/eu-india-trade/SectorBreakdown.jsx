@@ -2,7 +2,7 @@ import { tradeSectors } from "../../../../content/trade-and-economy/eu-india-tra
 
 export default function SectorBreakdown() {
   return (
-    <section className="py-2 md:py-2 bg-white">
+    <section className="py-2 md:py-16 bg-white">
       <div className="max-w-6xl mx-auto px-4">
         
         {/* Header */}

@@ -5,36 +5,43 @@ export default {
     extend: {
       colors: {
         // 1. Branding
-        primary: "#1E3A8A",    // Deep Navy (EU)
-        accent: "#F97316",     // Saffron (India)
-        secondary: "#0F172A",  // Slate for text
-        surface: "#F8FAFC",    // Light grayish-blue bg
+        primary: "#2563EB",   // blue (main action color)
+        surface: "#F8FAFC",   // background
         border: "#E2E8F0",
+        text: "#0F172A"
       },
       fontFamily: {
         // 2. Typography (Standard Professional Stack)
-        sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+        sans: ['Inter', 'sans-serif'],
       },
       container: {
         // 3. Mobile Responsiveness (The Fix)
         center: true,
         padding: {
-          DEFAULT: '1rem',
-          sm: '2rem',
-          lg: '4rem',
+          DEFAULT: '0.50rem',
+          sm: '1rem',
+          lg: '1.5rem',
+          xl: '1.5rem',
         },
       },
       spacing: {
         // 4. Consistent Section Padding
-        'section': '5rem', 
+        'section': '4rem', 
       },
       borderRadius: {
         // 5. Professional Curves
         'gov': '0.5rem',
       },
-      keyframes: { 
-        ticker: { from: { transform: "translateX(0)" }, to: { transform: "translateX(-50%)" } } 
-      },
+      keyframes: {
+        ticker: {
+          from: { transform: "translateX(0)" },
+          to: { transform: "translateX(-50%)" },
+        },
+        fadeIn: {
+          from: { opacity: 0 },
+          to: { opacity: 1 },
+        },
+      },    
       animation: { 
         // 6. Smoothness
         ticker: "ticker 25s linear infinite",

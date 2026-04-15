@@ -1,4 +1,4 @@
-import React from 'react';
+// import React from 'react';
 import { Link } from 'react-router-dom';
 
 const outcomes = [
@@ -14,28 +14,27 @@ const outcomes = [
 
 export default function ImpactSnapshot() {
   return (
-    <section className="py-8 md:py-12 bg-gradient-to-b">
-      <div className="max-w-7xl mx-auto px-6">
-        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12 text-gray-900">
+      <div className="section-container bg-indigo-200 rounded-xl shadow-lg p-8 md:p-12">
+        <h2 className="text-3xl md:text-4xl font-bold text-center mb-12">
           FTA 2026: Areas of Cooperation
         </h2>
-
+ 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-6 md:gap-8">
           {outcomes.map((item, i) => (
             <Link
               key={i}
               to={item.link}
-              className="group relative bg-white rounded-2xl border border-gray-200 p-6 md:p-8 transition-all duration-300 hover:shadow-2xl hover:border-orange-400 hover:-translate-y-2 hover:scale-[1.02] flex flex-col justify-between min-h-[180px]"
+              className="group relative bg-white rounded-xl border border-gray-200 p-5 md:p-6 transition-all duration-300 hover:shadow-xl hover:border-blue-300 hover:-translate-y-1 hover:scale-[1.02] flex flex-col h-full"
               aria-label={`Learn more about ${item.title}`}
             >
               {/* Subtle background gradient on hover */}
-              <div className="absolute inset-0 bg-gradient-to-br from-orange-50/0 to-orange-50/0 group-hover:from-orange-50/40 group-hover:to-transparent rounded-2xl transition-opacity duration-500 opacity-0 group-hover:opacity-100" />
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/10 group-hover:from-primary group-hover:to-transparent rounded-2xl transition-opacity duration-500 opacity-0 group-hover:opacity-100" />
 
               <div>
-                <div className="text-3xl md:text-4xl font-extrabold text-orange-600 mb-3 group-hover:text-orange-700 transition-colors">
+                <div className="text-3xl md:text-4xl font-extrabold text-primary mb-3 group-hover:text-primary transition-colors">
                   {item.stat}
                 </div>
-                <h3 className="font-bold text-gray-900 text-lg md:text-xl mb-2 group-hover:text-orange-700 transition-colors">
+                <h3 className="font-bold   text-lg md:text-xl mb-2 group-hover:text-primary transition-colors">
                   {item.title}
                 </h3>
                 <p className="text-sm md:text-base text-gray-600 line-clamp-2">
@@ -43,7 +42,7 @@ export default function ImpactSnapshot() {
                 </p>
               </div>
 
-              <div className="mt-4 text-sm font-medium text-blue-600 group-hover:text-orange-600 flex items-center gap-2 transition-colors">
+              <div className="mt-4 text-sm font-medium text-blue-600 group-hover:text-primary flex items-center gap-2 transition-colors">
                 Learn more
                 <span className="group-hover:translate-x-1 transition-transform">→</span>
               </div>
@@ -51,6 +50,5 @@ export default function ImpactSnapshot() {
           ))}
         </div>
       </div>
-    </section>
   );
 }

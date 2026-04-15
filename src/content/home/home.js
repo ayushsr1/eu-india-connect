@@ -71,40 +71,40 @@ export const featuredAnalysis = {
 export const heroSlides = [
   {
     image: carousel1,
-    // Slide 1 — The FTA moment, dual audience
     title: "The Mother of all Deals",
     fact: "EU–India FTA concluded January 27, 2026 : The largest trade deal ever signed by either side",
     ctaText: "Read the deal",
     link: "/fta-2026",
+    // Slide 1 — The FTA moment, dual audience
     // EU angle: €4 Bn saved in duties yearly, double exports by 2032
     // India angle: 99.5% of trade value gets EU preferential access
   },
   {
     image: carousel2,
-    // Slide 2 — The trade reality, India-side framing
     title: "Bilateral trade doubled over last decade",
     fact: "$136 billion in bilateral trade for 2024–25 : EU is India's largest trading partner",
     ctaText: "Explore trade data",
     link: "/tradeData",
+    // Slide 2 — The trade reality, India-side framing
     // India trade data: services $43.9 Bn Jan 2026, up 26% YoY
     // Engineering goods up 10.37%, Marine up 13.29%
   },
   {
     image: carousel3,
-    // Slide 3 — The scale, both audiences
     title: "Rules Based Partnership",
     fact: "25% of global population and GDP : with $24 trillion combined market and 2 billion people",
     ctaText: "The strategic agenda",
     link: "/framework-and-policy/strategic-agenda",
+    // Slide 3 — The scale, both audiences
     // $24 trillion combined market, 2 billion people, 4th + 2nd largest economies
   },
   {
     image: carousel4,
-    // Slide 4 — The people story, talent/people audience
     title: "25% of Global Population",
     fact: "1 million Schengen visas in 2024 · Highest number of EU Blue Cards issued to Indians· 6000+ beneficiaries from erasmus+",
     ctaText: "People-to-people ties",
-    link: "/people-to-people",
+    link: "/",
+    // Slide 4 — The people story, talent/people audience
     // People angle: Blue Cards, Legal Gateway Office, Jean Monnet Network
   },
 ];

@@ -74,7 +74,7 @@ export default function InvestmentSources() {
   const [metric, setMetric] = useState('stock');
   
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20 font-['Overpass'] bg-white dark:bg-transparent">
+    <section className="max-w-6xl mx-auto px-4 py-16 font-['Overpass'] bg-white dark:bg-transparent">
       
       <header className="grid md:grid-cols-2 gap-12 mb-12 items-start">
         <div>

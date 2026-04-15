@@ -168,7 +168,7 @@ export default function MarketAccess() {
   const [expandedId, setExpandedId] = useState(null);
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20 bg-white">
+    <section className="max-w-6xl mx-auto px-4 py-16 bg-white">
       
       {/* Header with Orange Accent */}
       <div className="text-center mb-12">

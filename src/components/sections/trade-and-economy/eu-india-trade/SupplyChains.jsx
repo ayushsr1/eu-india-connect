@@ -1,6 +1,9 @@
 // SupplyChains.jsx
 import { supplyChains } from "../../../../content/trade-and-economy/eu-india-trade/supplyChains";
 import { useState } from "react";
+import { Accordion } from "../../../ui/Accordion";
+import { Grid } from "../../../ui/Grid";
+import { Card, CardBody } from "../../../ui/Card";
 
 const TAG_STYLE = {
   semicon:  "bg-blue-50 text-blue-700 border-blue-100",
@@ -16,8 +19,33 @@ const TICKER = ["Semiconductor fabs","Pharmaceutical APIs","Solar components","S
 export default function SupplyChains() {
   const [open, setOpen] = useState(null);
 
+  const accordionItems = supplyChains.map((item, i) => ({
+    number: i + 1,
+    title: item.title,
+    subtitle: item.sub,
+    badge: item.tagLabel,
+    badgeStyle: TAG_STYLE[item.sector],
+    content: (
+      <div className="flex flex-col sm:flex-row gap-6">
+        <div className="hidden sm:flex justify-center w-12 shrink-0">
+          <div className="w-px bg-orange-200 min-h-[80px]" />
+        </div>
+        <div className="flex-1 py-2">
+          <p className="text-sm leading-relaxed text-gray-600 mb-4">{item.description}</p>
+          <div className="flex gap-2 flex-wrap">
+            {item.actions?.map(a => (
+              <button key={a} className="font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 border border-gray-200 rounded-full hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all text-gray-500">
+                {a} ↗
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+    )
+  }));
+
   return (
-    <section className="py-20 bg-white">
+    <section className="py-16 bg-white">
       <div className="max-w-6xl mx-auto px-4">
         
         {/* Header with orange accent */}
@@ -47,32 +75,34 @@ export default function SupplyChains() {
         </div>
 
         {/* Hero Section - Blue/Orange theme */}
-        <div className="grid grid-cols-1 md:grid-cols-2 border border-gray-100 rounded-xl overflow-hidden bg-white shadow-sm">
-          <div className="p-8 border-b md:border-b-0 md:border-r border-gray-100 bg-gradient-to-br from-gray-50 to-white">
-            <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-orange-500 mb-6">
-              EU — India · Strategic Cooperation
-            </p>
-            <h2 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900">
-              Supply<br />
-              <span className="text-orange-500">Chain</span><br />
-              Resilience
-            </h2>
-          </div>
-          <div className="p-8 flex flex-col justify-between">
-            <p className="text-sm leading-relaxed text-gray-500">
-              The EU and India are deepening cooperation to build resilient supply chains 
-              in critical industries and reduce strategic dependencies.
-            </p>
-            <div className="flex gap-8 mt-6">
-              {[["6","Priority Sectors"],["2","Strategic Blocs"],["∞","Opportunities"]].map(([n,l]) => (
-                <div key={l}>
-                  <div className="text-2xl font-bold text-blue-600">{n}</div>
-                  <div className="font-mono text-[9px] tracking-widest uppercase text-gray-400 mt-0.5">{l}</div>
-                </div>
-              ))}
+        <Card className="!rounded-xl border-gray-100 !shadow-sm max-w-none">
+          <Grid cols={1} md={2} gap={0}>
+            <div className="p-8 border-b md:border-b-0 md:border-r border-gray-100 bg-gradient-to-br from-gray-50 to-white">
+              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-orange-500 mb-6">
+                EU — India · Strategic Cooperation
+              </p>
+              <h2 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900">
+                Supply<br />
+                <span className="text-orange-500">Chain</span><br />
+                Resilience
+              </h2>
             </div>
-          </div>
-        </div>
+            <div className="p-8 flex flex-col justify-between">
+              <p className="text-sm leading-relaxed text-gray-500">
+                The EU and India are deepening cooperation to build resilient supply chains 
+                in critical industries and reduce strategic dependencies.
+              </p>
+              <div className="flex gap-8 mt-6">
+                {[["6","Priority Sectors"],["2","Strategic Blocs"],["∞","Opportunities"]].map(([n,l]) => (
+                  <div key={l}>
+                    <div className="text-2xl font-bold text-blue-600">{n}</div>
+                    <div className="font-mono text-[9px] tracking-widest uppercase text-gray-400 mt-0.5">{l}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Grid>
+        </Card>
 
         {/* Progress Bar - Orange */}
         <div className="h-1 bg-gray-100 rounded-full mt-4">
@@ -83,51 +113,13 @@ export default function SupplyChains() {
         </div>
 
         {/* Accordion */}
-        <div className="flex flex-col border border-gray-100 rounded-xl overflow-hidden bg-white mt-4">
-          {supplyChains.map((item, i) => (
-            <div key={i} className="border-b last:border-b-0 border-gray-100">
-              <div
-                onClick={() => setOpen(open === i ? null : i)}
-                className={`grid cursor-pointer transition-all duration-200 ${open === i ? "bg-orange-50" : "hover:bg-gray-50"}`}
-                style={{ gridTemplateColumns: "48px 1fr auto", minHeight: 68 }}
-              >
-                <div className={`font-mono text-[11px] flex items-center justify-center border-r border-gray-100 transition-all ${open === i ? "text-orange-600 font-semibold" : "text-gray-400"}`}>
-                  {String(i+1).padStart(2,"0")}
-                </div>
-                <div className="px-6 py-4 flex flex-col gap-1 justify-center">
-                  <span className={`text-base font-semibold tracking-tight transition-colors ${open === i ? "text-orange-600" : "text-gray-900"}`}>
-                    {item.title}
-                  </span>
-                  <span className="font-mono text-[10px] tracking-widest uppercase text-gray-400">{item.sub}</span>
-                </div>
-                <div className="flex items-center gap-3 px-5 border-l border-gray-100">
-                  <span className={`font-mono text-[9px] tracking-widest uppercase px-2.5 py-1 rounded-full border ${TAG_STYLE[item.sector]}`}>
-                    {item.tagLabel}
-                  </span>
-                  <span className={`text-gray-400 transition-transform duration-300 ${open === i ? "rotate-90 text-orange-500" : ""}`}>›</span>
-                </div>
-              </div>
-
-              {/* Expanded Content */}
-              <div className={`overflow-hidden transition-all duration-300 bg-gray-50 ${open === i ? "max-h-80" : "max-h-0"}`}>
-                <div className="grid border-t border-gray-100" style={{ gridTemplateColumns: "48px 1fr" }}>
-                  <div className="flex justify-center pt-5">
-                    <div className="w-px bg-orange-200 min-h-[80px]" />
-                  </div>
-                  <div className="py-5 pr-6">
-                    <p className="text-sm leading-relaxed text-gray-600 mb-4">{item.description}</p>
-                    <div className="flex gap-2 flex-wrap">
-                      {item.actions?.map(a => (
-                        <button key={a} className="font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 border border-gray-200 rounded-full hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all text-gray-500">
-                          {a} ↗
-                        </button>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          ))}
+        <div className="mt-4 border border-gray-100 rounded-xl overflow-hidden bg-white">
+          <Accordion 
+            items={accordionItems} 
+            openIndex={open} 
+            onChange={setOpen} 
+            className="border-none" 
+          />
         </div>
 
         {/* Footer */}

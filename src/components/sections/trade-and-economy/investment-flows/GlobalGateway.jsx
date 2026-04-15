@@ -36,7 +36,7 @@ export default function GlobalGateway() {
   const active = globalGateway.corridors[activeTab];
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-20">
+    <section className="max-w-6xl mx-auto px-4 py-16">
       
       {/* 1. Header with Orange Accent */}
       <div className="text-center mb-12">

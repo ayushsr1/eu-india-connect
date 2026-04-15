@@ -20,7 +20,7 @@ export default function SustainableTrade() {
   const [hoveredIndex, setHoveredIndex] = useState(null);
 
   return (
-    <section className="py-20 bg-gray-50">
+    <section className="py-16 bg-gray-50">
       <div className="max-w-6xl mx-auto px-6">
 
         {/* Header - Centered with orange accent */}

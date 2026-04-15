@@ -22,7 +22,7 @@ export default function TechInnovation() {
   };
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-16 bg-white">
       <div className="max-w-6xl mx-auto px-4">
         
         {/* Header with Orange Accent */}
