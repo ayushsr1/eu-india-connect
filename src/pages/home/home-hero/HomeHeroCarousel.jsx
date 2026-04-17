@@ -19,8 +19,8 @@ export default function HomeHeroCarousel() {
 
   const benefits = [
     { stat: "€4BN", title: "Duties saved yearly", desc: "Annual cost savings for EU exports" },
-    { stat: "99.5%", title: "Trade value covered", desc: "Preferential EU market access" },
-    { stat: "€15BN", title: "Global Gateway", desc: "Team Europe investment in India" },
+    { stat: "107.6%", title: "Estimated increase in EU annual goods", desc: " exports to India by 2032" },
+    { stat: "800K", title: "European Jobs Supported", desc: "By EU exports to India" },
   ];
 
   return (
@@ -52,12 +52,12 @@ export default function HomeHeroCarousel() {
               <h1 className="text-4xl md:text-7xl font-bold text-white leading-[1.1] drop-shadow-lg">
                 {heroSlides[current]?.title}
               </h1>
-              <p className="text-lg md:text-xl text-gray-200 max-w-xl leading-relaxed border-l-4 border-primary pl-6">
+              <p className="text-lg md:text-xl text-gray-200 max-w-xl leading-relaxed border-l-4 border-orange-500 pl-6">
                 {heroSlides[current]?.fact}
               </p>
               <Link
                 to={heroSlides[current]?.link || "/"}
-                className="inline-flex items-center gap-3 bg-primary hover:bg-blue-700 text-white text-lg font-bold px-10 py-4 rounded-gov transition-all shadow-xl"
+                className="inline-flex items-center gap-3 bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 text-white text-lg font-bold px-10 py-4 rounded-gov transition-all shadow-xl"
               >
                 {heroSlides[current]?.ctaText || "Explore Analysis"} →
               </Link>
@@ -66,11 +66,11 @@ export default function HomeHeroCarousel() {
             {/* Right Panel */}
             <div className="hidden lg:block lg:col-span-4 lg:col-start-7">
               <div className="bg-black/40 backdrop-blur-md border border-white/20 rounded-lg p-6 shadow-xl text-white">
-                <div className="text-primary text-xs font-bold tracking-[0.2em] mb-12 uppercase">2026 Strategic Impact</div>
+                <div className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 text-xs font-bold tracking-[0.2em] mb-12 uppercase">2026 Strategic Impact</div>
                 <div className="space-y-1">
                   {benefits.map((b, i) => (
-                    <div key={i} onClick={() => setCurrent(i)} className={`flex gap-5 items-center p-6 rounded-gov cursor-pointer transition-all ${current === i ? "bg-white/10 ring-3 ring-white/20" : "hover:bg-white/5"}`}>
-                      <div className={`text-3xl font-black ${current === i ? "text-primary" : "text-gray-400"}`}>{b.stat}</div>
+                    <div key={i} onClick={() => setCurrent(i)} className={`flex gap-5 items-center p-6 rounded-gov cursor-pointer transition-all ${current === i ? "bg-white/10 ring-2 ring-orange-500/30" : "hover:bg-white/5"}`}>
+                      <div className={`text-3xl font-black ${current === i ? "text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-orange-400" : "text-gray-400"}`}>{b.stat}</div>
                       <div>
                         <div className="font-bold text-md">{b.title}</div>
                         <div className="text-lg text-gray-400 mt-0.5">{b.desc}</div>
@@ -88,13 +88,13 @@ export default function HomeHeroCarousel() {
       <div className="absolute inset-y-0 left-0 right-0 z-20 flex justify-between items-center px-4 pointer-events-none">
         <button 
           onClick={prev} 
-          className="pointer-events-auto w-12 h-12 rounded-full bg-white/10 hover:bg-primary text-white backdrop-blur-md transition-all flex items-center justify-center border border-white/20 group"
+          className="pointer-events-auto w-12 h-12 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-primary hover:to-orange-500 hover:border-transparent text-white backdrop-blur-md transition-all flex items-center justify-center border border-white/20 group"
         >
           <span className="group-hover:-translate-x-1 transition-transform text-xl">←</span>
         </button>
         <button 
           onClick={next} 
-          className="pointer-events-auto w-12 h-12 rounded-full bg-white/10 hover:bg-primary text-white backdrop-blur-md transition-all flex items-center justify-center border border-white/20 group"
+          className="pointer-events-auto w-12 h-12 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-primary hover:to-orange-500 hover:border-transparent text-white backdrop-blur-md transition-all flex items-center justify-center border border-white/20 group"
         >
           <span className="group-hover:translate-x-1 transition-transform text-xl">→</span>
         </button>
@@ -107,7 +107,7 @@ export default function HomeHeroCarousel() {
             <button
               key={i}
               onClick={() => setCurrent(i)}
-              className={`h-1.5 rounded-full transition-all duration-500 ${i === current ? "w-12 bg-primary" : "w-4 bg-white/30"}`}
+              className={`h-1.5 rounded-full transition-all duration-500 ${i === current ? "w-12 bg-gradient-to-r from-primary to-orange-500" : "w-4 bg-white/30"}`}
             />
           ))}
         </div>

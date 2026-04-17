@@ -57,12 +57,12 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-slate-900 text-gray-300 border-t border-border">
+    <footer className="bg-slate-900 text-gray-300 border-t-4 border-orange-500">
       <section className="section">
         <div className="section-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           {/* Column 1: About */}
           <div className="space-y-4">
-            <h3 className="text-white text-lg font-bold tracking-tight">
+            <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 text-lg font-bold tracking-tight">
               EU–India Connect
             </h3>
             <p className="text-sm leading-relaxed text-gray-400">
@@ -80,7 +80,7 @@ export default function Footer() {
               <ul className="space-y-3 text-sm">
                 {section.links.map((link) => (
                   <li key={link.path}>
-                    <Link to={link.path} className="hover:text-primary transition-colors">
+                    <Link to={link.path} className="hover:text-orange-400 hover:translate-x-1 inline-block transition-all duration-300">
                       {link.name}
                     </Link>
                   </li>
@@ -95,7 +95,7 @@ export default function Footer() {
             <p className="text-sm text-gray-400">Subscribe for insights on EU–India cooperation.</p>
 
             <form onSubmit={handleSubscribe} className="space-y-3">
-              <div className="flex rounded-gov overflow-hidden border border-border focus-within:border-accent transition-colors">
+              <div className="flex rounded-gov overflow-hidden border border-border focus-within:border-orange-500 focus-within:ring-1 focus-within:ring-orange-500/50 transition-all">
                 <input
                   type="email"
                   value={email}
@@ -107,7 +107,7 @@ export default function Footer() {
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className="btn btn-primary text-sm px-4 py-2 text-sm font-bold text-white hover:brightness-110 transition disabled:opacity-50"
+                  className="btn bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 px-4 py-2 text-sm font-bold text-white transition disabled:opacity-50"
                 >
                   {status === "loading" ? "..." : "Join"}
                 </button>
@@ -123,12 +123,12 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar: Scalable Date */}
-        <div className="border-border bg-slate-800/50">
-          <div className="container mx-auto py-6 text-[12px] flex flex-col md:flex-row justify-between items-center opacity-60">
+        <div className="border-t border-white/10 bg-slate-800/50">
+          <div className="container mx-auto py-6 text-[12px] flex flex-col md:flex-row justify-between items-center opacity-70">
             <p>© {new Date().getFullYear()} EU–India Connect. Institutional Repository.</p>
             <div className="flex gap-8 mt-4 md:mt-0 uppercase tracking-widest font-bold">
-              <Link to="/About-Us" className="hover:text-primary">About</Link>
-              <Link to="/Contact-Us" className="hover:text-primary">Contact</Link>
+              <Link to="/About-Us" className="hover:text-orange-400 transition-colors">About</Link>
+              <Link to="/Contact-Us" className="hover:text-orange-400 transition-colors">Contact</Link>
             </div>
           </div>
         </div>

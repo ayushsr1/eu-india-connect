@@ -73,7 +73,7 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
   }, []);
 
   return (
-    <div className={`sticky top-0 z-[999] w-full transition-all duration-500 ${scrolled ? "bg-white backdrop-blur-md shadow-md py-2 border-b border-border" : "bg-primary py-4 shadow-lg"
+    <div className={`sticky top-0 z-[999] w-full transition-all duration-500 ${scrolled ? "bg-white backdrop-blur-md shadow-md py-2 border-b-4 border-orange-500" : "bg-gradient-to-r from-primary to-orange-500 py-4 shadow-lg"
       }`}>
 
       {/* DESKTOP NAV WRAPPER */}
@@ -128,7 +128,7 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
                 }`}
             />
 
-            <button className="h-full w-11 flex items-center justify-center bg-primary hover:bg-blue-700 text-white transition-colors">
+            <button className="h-full w-11 flex items-center justify-center bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 text-white transition-all">
               <svg
                 className="w-5 h-5"
                 fill="none"
@@ -157,13 +157,13 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
       {mobileOpen && (
         <div className="md:hidden bg-white border-t border-border py-6 px-6 shadow-2xl animate-fade-in overflow-y-auto max-h-[80vh]">
           <div className="flex flex-col gap-6">
-            <Link to="/" onClick={() => setMobileOpen(false)} className="text-lg font-bold text-primary hover:text-primary">Home</Link>
+            <Link to="/" onClick={() => setMobileOpen(false)} className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 hover:opacity-80">Home</Link>
             {NAV_LINKS.map((category) => (
               <div key={category.title} className="border-t border-border pt-4">
-                <p className="text-[10px] font-bold tracking-widest text-primary mb-3 uppercase">{category.title}</p>
+                <p className="text-[10px] font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 mb-3 uppercase">{category.title}</p>
                 <div className="flex flex-col gap-3 pl-2">
                   {category.links.map((link) => (
-                    <Link key={link.path} to={link.path} onClick={() => setMobileOpen(false)} className="text-slate-900 hover:text-primary border-l-2 border-transparent hover:border-primary pl-3 transition-all">
+                    <Link key={link.path} to={link.path} onClick={() => setMobileOpen(false)} className="text-slate-900 hover:text-orange-600 border-l-2 border-transparent hover:border-orange-500 pl-3 transition-all">
                       {link.name}
                     </Link>
                   ))}

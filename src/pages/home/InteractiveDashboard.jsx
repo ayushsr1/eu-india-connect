@@ -83,14 +83,14 @@ export default function InteractiveDashboard() {
   const febiStats = [
     {
       id: 1,
-      value: "2032",
-      label: "Total Trade is expected to double",
-      subtitle: "Goods + Services (2024-25)",
-      change: "+100%",
+      value: "€15B",
+      label: "Europe Global Gateway",
+      subtitle: "Renewables, Digital & Transport",
+      change: "of €300B Global",
       changeType: "positive",
       icon: <Globe2 className="w-6 h-6" />,
-      color: "from-blue-500 to-indigo-600",  // ✅ Blue
-      detail: "EU is India's largest trading partner"
+      color: "from-blue-600 to-orange-500",  // ✅ Blue
+      detail: "Supporting India's green and digital transition"
     },
     {
       id: 2,
@@ -100,19 +100,19 @@ export default function InteractiveDashboard() {
       change: "+100%",
       changeType: "positive",
       icon: <Euro className="w-6 h-6" />,
-      color: "from-blue-500 to-indigo-600",  // ✅ Blue (was emerald)
+      color: "from-blue-600 to-orange-500",  // ✅ Blue (was emerald)
       detail: "Over 100% surge in last decade"
     },
     {
       id: 3,
-      value: "3.7 Mn",
-      label: "Direct Employment",
-      subtitle: "By European companies",
-      change: "Millions more",
+      value: "€50M",
+      label: "35% of EU companies ",
+      subtitle: "intend to invest in India",
+      change: "in next 5 years",
       changeType: "positive",
       icon: <Users className="w-6 h-6" />,
-      color: "from-blue-500 to-indigo-600",  // ✅ Blue (was purple)
-      detail: "Supports millions more indirectly"
+      color: "from-blue-600 to-orange-500",  // ✅ Blue (was purple)
+      detail: "Broad-based investment surge"
     },
     {
       id: 4,
@@ -122,19 +122,19 @@ export default function InteractiveDashboard() {
       change: "Active presence",
       changeType: "neutral",
       icon: <Building2 className="w-6 h-6" />,
-      color: "from-blue-500 to-indigo-600",  // ✅ Keep Orange (accent card)
+      color: "from-blue-600 to-orange-500",  // ✅ Keep Orange (accent card)
       detail: "Long-term commitment across all sectors"
     },
     {
       id: 5,
-      value: "95%",
-      label: "Plan to Expand",
-      subtitle: "Next 5 years",
-      change: "Overwhelming confidence",
+      value: "60+",
+      label: "Years of Diplomacy",
+      subtitle: "Established 1962",
+      change: "Strategic Priority",
       changeType: "positive",
       icon: <TrendingUp className="w-6 h-6" />,
-      color: "from-blue-500 to-indigo-600",  // ✅ Blue (was rose)
-      detail: "Domestic demand is primary driver"
+      color: "from-blue-600 to-orange-500",  // ✅ Blue (was rose)
+      detail: "20 years of Strategic Partnership"
     },
     {
       id: 6,
@@ -144,7 +144,7 @@ export default function InteractiveDashboard() {
       change: "Historic confidence",
       changeType: "positive",
       icon: <Shield className="w-6 h-6" />,
-      color: "from-blue-500 to-indigo-600",  // ✅ Blue (was indigo)
+      color: "from-blue-600 to-orange-500",  // ✅ Blue (was indigo)
       detail: "90% EU businesses project positive FTA Impact"
     }
   ];
@@ -179,62 +179,62 @@ export default function InteractiveDashboard() {
     { name: "Pharmaceuticals", before: 11, after: 0, euMarketSize: "€2T", employment: "High" }
   ];
 
-  // Investment Drivers from FEBI Survey (ALL Orange bars)
+  // Investment Drivers from FEBI Survey
   const investmentDrivers = [
-    { label: "Domestic Demand", percentage: 70, icon: "📈", color: "bg-blue-500" },
+    { label: "Domestic Demand", percentage: 70, icon: "📈", color: "bg-orange-500" },
     { label: "Cost Competitiveness", percentage: 70, icon: "💰", color: "bg-blue-600" },
-    { label: "Political Stability", percentage: 64, icon: "🏛️", color: "bg-blue-500" },
-    { label: "Ease of Doing Business", percentage: 57, icon: "✅", color: "bg-blue-600" },
-    { label: "Government Policy", percentage: 56, icon: "📜", color: "bg-blue-500" },
-    { label: "Skilled Manpower", percentage: 54, icon: "🎓", color: "bg-blue-600" }
+    { label: "Political Stability", percentage: 64, icon: "🏛️", color: "bg-orange-400" },
+    { label: "Ease of Doing Business", percentage: 57, icon: "✅", color: "bg-blue-500" },
+    { label: "Government Policy", percentage: 56, icon: "📜", color: "bg-orange-400" },
+    { label: "Skilled Manpower", percentage: 54, icon: "🎓", color: "bg-blue-400" }
   ];
 
-  // Future Collaboration Areas (Orange colors only)
+  // Future Collaboration Areas
   const collaborationAreas = [
-    { name: "Manufacturing & Supply Chain", percentage: 75, color: "#2563eb" },  // Orange
-    { name: "Sustainability & Green Transition", percentage: 51, color: "#0ea5e9" }, // Light Orange
-    { name: "R&D & Talent Development", percentage: 45, color: "#2563eb" },  // Orange
-    { name: "Technology & Digital Innovation", percentage: 42, color: "#0ea5e9" }, // Light Orange
-    { name: "Market Expansion and trade", percentage: 38, color: "#2563eb" }  // Orange
+    { name: "Manufacturing & Supply Chain", percentage: 75, color: "#f97316" },
+    { name: "Sustainability & Green Transition", percentage: 51, color: "#2563eb" },
+    { name: "R&D & Talent Development", percentage: 45, color: "#fb923c" },
+    { name: "Technology & Digital Innovation", percentage: 42, color: "#3b82f6" },
+    { name: "Market Expansion and trade", percentage: 38, color: "#fdba74" }
   ];
 
-  // EU Exports to India (Blue + Orange only)
+  // EU Exports to India
   const euExportsComposition = {
     labels: ["Machinery & electrical equipment", "Aircraft", "medical equipment", "Plastics", "Precious stones & metals", "Chemicals"],
     values: [21.7, 8.5, 4.5, 4.5, 2.9, 2.8],
-    colors: ["#2563eb", "#0ea5e9", "#3b82f6", "#2563eb", "#1e40af", "#60a5fa"]  // Blues
+    colors: ["#1e40af", "#f97316", "#2563eb", "#fb923c", "#3b82f6", "#fdba74"]
   };
 
-  // India Exports to EU (Blue + Orange only)
+  // India Exports to EU
   const indiaExportsComposition = {
     labels: ["Mineral Fuels", "Electrical Machinery", "Boilers & Mechanical appliance", "Organic Chemicals", "Iron & Steel", "Pearls & Stones"],
     values: [24, 20.4, 10.9, 10.3, 9.7, 5.6],
-    colors: ["#2563eb", "#0ea5e9", "#3b82f6", "#2563eb", "#1e40af", "#60a5fa"]  // Blues
+    colors: ["#ea580c", "#1d4ed8", "#f97316", "#2563eb", "#fb923c", "#3b82f6"]
   };
 
-  // Investment Plans (Orange shades only)
+  // Investment Plans
   const investmentPlans = [
-    { range: "€100M+", percentage: 26, color: "bg-indigo-700", description: "Large-scale expansion" },
+    { range: "€100M+", percentage: 26, color: "bg-orange-600", description: "Large-scale expansion" },
     { range: "€50-100M", percentage: 24, color: "bg-blue-600", description: "Major investments" },
-    { range: "€20-50M", percentage: 28, color: "bg-blue-500", description: "Mid-tier expansion" },
-    { range: "€10-20M", percentage: 22, color: "bg-sky-500", description: "Steady growth" }
+    { range: "€20-50M", percentage: 28, color: "bg-orange-500", description: "Mid-tier expansion" },
+    { range: "€10-20M", percentage: 22, color: "bg-blue-500", description: "Steady growth" }
   ];
 
-  // Employment Impact (Blue shades only)
+  // Employment Impact
   const employmentImpact = [
     { range: "1,000+ jobs", percentage: 21, color: "bg-blue-800" },
-    { range: "500-1,000 jobs", percentage: 28, color: "bg-blue-700" },
+    { range: "500-1,000 jobs", percentage: 28, color: "bg-orange-600" },
     { range: "100-500 jobs", percentage: 35, color: "bg-blue-600" },
-    { range: "Under 100 jobs", percentage: 16, color: "bg-blue-500" }
+    { range: "Under 100 jobs", percentage: 16, color: "bg-orange-500" }
   ];
 
-  // Strategic Agenda Pillars (Blue + Orange only)
+  // Strategic Agenda Pillars
   const strategicPillars = [
-    { name: "Prosperity & Sustainability", icon: <Leaf className="w-5 h-5" />, color: "sky" },
+    { name: "Prosperity & Sustainability", icon: <Leaf className="w-5 h-5" />, color: "orange" },
     { name: "Technology & Innovation", icon: <Rocket className="w-5 h-5" />, color: "blue" },
-    { name: "Security & Defence", icon: <Shield className="w-5 h-5" />, color: "blue" },
-    { name: "Connectivity", icon: <Globe2 className="w-5 h-5" />, color: "sky" },
-    { name: "People-to-People Ties", icon: <Users className="w-5 h-5" />, color: "sky" }
+    { name: "Security & Defence", icon: <Shield className="w-5 h-5" />, color: "orange" },
+    { name: "Connectivity", icon: <Globe2 className="w-5 h-5" />, color: "blue" },
+    { name: "People-to-People Ties", icon: <Users className="w-5 h-5" />, color: "orange" }
   ];
 
   // Chart Options
@@ -265,7 +265,7 @@ export default function InteractiveDashboard() {
     <>
 
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-r from-blue-900 via-indigo-500 to-blue-200 text-white overflow-hidden rounded-2xl">
+      <div className="relative bg-gradient-to-r from-blue-900 via-blue-700 to-orange-600 text-white overflow-hidden rounded-2xl">
         {/* </div> */}
         <div className="section-container relative z-10 px-16 py-16">
           <div className="flex items-center gap-3 mb-6">
@@ -273,13 +273,13 @@ export default function InteractiveDashboard() {
               <Flame className="w-4 h-4" />
               FEBI Business Sentiment Survey 2026
             </span>
-            <span className="bg-blue-500/30 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium">
+            <span className="bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium border border-white/10">
               EU–India: Partnership of the World’s Largest Democracies
             </span>
           </div>
           <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
             EU-India Trade &<br />
-            <span className="bg-gradient-to-r from-sky-300 to-blue-200 bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
               FTA Impact Dashboard
             </span>
           </h1>
@@ -287,7 +287,7 @@ export default function InteractiveDashboard() {
             A defining partnership in global trade, innovation, and economic security
           </p>
           <div className="flex flex-wrap gap-4">
-            <Button className="bg-blue-900 text-white border border-white hover:text-white shadow-md gap-2" size="lg">
+            <Button className="bg-white/20 text-white border border-white/20 hover:bg-white hover:text-orange-600 shadow-md gap-2" size="lg">
               <Download className="w-5 h-5" />
               Download Full Report
             </Button>
@@ -334,7 +334,7 @@ export default function InteractiveDashboard() {
                   )}
                 </div>
                 <p className="text-gray-600 text-sm">{stat.detail}</p>
-                <div className={`mt-4 text-blue-600 text-sm font-medium opacity-0 group-hover:opacity-100`}>
+                <div className={`mt-4 text-orange-500 text-sm font-medium opacity-0 group-hover:opacity-100`}>
                   Learn more <ChevronRight className="w-3 h-3" />
                 </div>
               </CardBody>
@@ -361,7 +361,7 @@ export default function InteractiveDashboard() {
                 setTimeout(() => setIsAnimating(false), 500);
               }}
               className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeTab === tab.id
-                  ? 'bg-blue-600 text-white shadow-lg scale-105'
+                  ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white shadow-lg scale-105 border-0'
                   : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600 shadow-md'
                 }`}
             >
@@ -490,8 +490,8 @@ export default function InteractiveDashboard() {
                     data={{
                       labels: sectorTariffs.map(s => s.name),
                       datasets: [
-                        { label: 'Current Tariff (%)', data: sectorTariffs.map(s => s.before), backgroundColor: '#2735F5', borderRadius: 8 },
-                        { label: 'Post-FTA Tariff (%)', data: sectorTariffs.map(s => s.after), backgroundColor: '#279CF5', borderRadius: 8 }
+                        { label: 'Current Tariff (%)', data: sectorTariffs.map(s => s.before), backgroundColor: '#ea580c', borderRadius: 8 },
+                        { label: 'Post-FTA Tariff (%)', data: sectorTariffs.map(s => s.after), backgroundColor: '#2563eb', borderRadius: 8 }
                       ]
                     }}
                     options={barOptions}
@@ -502,45 +502,45 @@ export default function InteractiveDashboard() {
 
             {/* Tariff Breakdown Cards */}
             <Grid cols={1} md={3} gap={6}>
-              <div className="bg-gradient-to-br from-sky-50 to-sky-100 rounded-2xl p-6 border border-sky-200">
+              <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
                 <div className="text-4xl mb-3">⚡</div>
-                <div className="text-3xl font-bold text-sky-700">{tariffEliminationData.immediate.percentage}%</div>
-                <div className="font-semibold text-sky-800 mt-1">Immediate Zero Duty</div>
-                <div className="text-sm text-sky-700 mt-2">{tariffEliminationData.immediate.value}</div>
+                <div className="text-3xl font-bold text-blue-700">{tariffEliminationData.immediate.percentage}%</div>
+                <div className="font-semibold text-blue-800 mt-1">Immediate Zero Duty</div>
+                <div className="text-sm text-blue-700 mt-2">{tariffEliminationData.immediate.value}</div>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {tariffEliminationData.immediate.sectors.slice(0, 5).map((s, i) => (
-                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-sky-800">#{s}</span>
+                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-blue-800">#{s}</span>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-indigo-50 to-indigo-100 rounded-2xl p-6 border border-indigo-200">
+              <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200">
                 <div className="text-4xl mb-3">⏳</div>
-                <div className="text-3xl font-bold text-indigo-700">{tariffEliminationData.phased3_5years.percentage}%</div>
-                <div className="font-semibold text-indigo-800 mt-1">Phased over 3-5 Years</div>
-                <div className="text-sm text-indigo-700 mt-2">{tariffEliminationData.phased3_5years.value}</div>
+                <div className="text-3xl font-bold text-orange-700">{tariffEliminationData.phased3_5years.percentage}%</div>
+                <div className="font-semibold text-orange-800 mt-1">Phased over 3-5 Years</div>
+                <div className="text-sm text-orange-700 mt-2">{tariffEliminationData.phased3_5years.value}</div>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {tariffEliminationData.phased3_5years.sectors.map((s, i) => (
-                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-indigo-800">#{s}</span>
+                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-orange-800">#{s}</span>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
+              <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 border border-slate-200">
                 <div className="text-4xl mb-3">🎯</div>
-                <div className="text-3xl font-bold text-blue-700">{tariffEliminationData.preferential.percentage}%</div>
-                <div className="font-semibold text-blue-800 mt-1">Preferential Access</div>
-                <div className="text-sm text-blue-700 mt-2">{tariffEliminationData.preferential.value}</div>
+                <div className="text-3xl font-bold text-slate-700">{tariffEliminationData.preferential.percentage}%</div>
+                <div className="font-semibold text-slate-800 mt-1">Preferential Access</div>
+                <div className="text-sm text-slate-700 mt-2">{tariffEliminationData.preferential.value}</div>
                 <div className="mt-3 flex flex-wrap gap-1">
                   {tariffEliminationData.preferential.sectors.map((s, i) => (
-                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-blue-800">#{s}</span>
+                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-slate-800">#{s}</span>
                   ))}
                 </div>
               </div>
             </Grid>
 
             {/* EU Market Size Opportunity */}
-            <div className="bg-gradient-to-r from-blue-900 to-blue-700 rounded-2xl p-8 text-white">
+            <div className="bg-gradient-to-r from-blue-900 to-orange-700 rounded-2xl p-8 text-white">
               <h3 className="text-xl font-bold mb-4">🚀 Massive Market Opportunity</h3>
               <Grid cols={2} md={4} gap={4}>
                 <div className="text-center">
@@ -645,7 +645,7 @@ export default function InteractiveDashboard() {
                         labels: employmentImpact.map(e => e.range),
                         datasets: [{
                           data: employmentImpact.map(e => e.percentage),
-                          backgroundColor: ['#a855f7', '#6366f1', '#3b82f6', '#06b6d4'],
+                          backgroundColor: ['#1e40af', '#ea580c', '#3b82f6', '#f97316'],
                           borderWidth: 0
                         }]
                       }}
@@ -681,7 +681,7 @@ export default function InteractiveDashboard() {
                         {sector.name === "Machinery" && "⚙️"}
                       </div>
                       <div className="text-right">
-                        <div className="text-2xl font-bold text-blue-600">{sector.before}% → {sector.after}%</div>
+                        <div className="text-2xl font-bold text-orange-600">{sector.before}% → {sector.after}%</div>
                         <div className="text-xs text-gray-500">Tariff reduction</div>
                       </div>
                     </div>
@@ -697,11 +697,11 @@ export default function InteractiveDashboard() {
             </Grid>
 
             {/* India Export Growth Projection */}
-            <div className="bg-gradient-to-r from-blue-50 to-sky-50 rounded-2xl p-8 border border-blue-200">
+            <div className="bg-gradient-to-r from-orange-50 to-blue-50 rounded-2xl p-8 border border-orange-200">
               <h3 className="text-2xl font-bold text-gray-900 mb-4">📈 Projected Export Growth by 2030</h3>
               <Grid cols={2} md={4} gap={6}>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">+35%</div>
+                  <div className="text-3xl font-bold text-orange-600">+35%</div>
                   <div className="text-sm text-gray-600">Textiles & Apparel</div>
                 </div>
                 <div className="text-center">
@@ -709,7 +709,7 @@ export default function InteractiveDashboard() {
                   <div className="text-sm text-gray-600">Leather & Footwear</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">+50%</div>
+                  <div className="text-3xl font-bold text-orange-600">+50%</div>
                   <div className="text-sm text-gray-600">Marine Products</div>
                 </div>
                 <div className="text-center">
@@ -743,30 +743,30 @@ export default function InteractiveDashboard() {
 
             {/* FTA Impact Stats */}
             <Grid cols={1} md={3} gap={6}>
-              <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white text-center">
+              <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-6 text-white text-center">
                 <div className="text-5xl font-bold mb-2">90%</div>
                 <div className="font-semibold">Expect Positive FTA Impact</div>
-                <div className="text-sm text-blue-100 mt-2">Overwhelming business confidence</div>
+                <div className="text-sm text-blue-200 mt-2">Overwhelming business confidence</div>
               </div>
-              <div className="bg-gradient-to-br from-sky-500 to-sky-600 rounded-2xl p-6 text-white text-center">
+              <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white text-center">
                 <div className="text-5xl font-bold mb-2">78%</div>
                 <div className="font-semibold">Expect Employment Growth</div>
-                <div className="text-sm text-green-100 mt-2">Jobs across sectors</div>
+                <div className="text-sm text-orange-200 mt-2">Jobs across sectors</div>
               </div>
-              <div className="bg-gradient-to-br from-indigo-500 to-indigo-600 rounded-2xl p-6 text-white text-center">
+              <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white text-center">
                 <div className="text-5xl font-bold mb-2">75%</div>
                 <div className="font-semibold">Will Increase Investments</div>
-                <div className="text-sm text-indigo-100 mt-2">Post-FTA commitment</div>
+                <div className="text-sm text-blue-200 mt-2">Post-FTA commitment</div>
               </div>
             </Grid>
 
             {/* Call to Action */}
-            <div className="bg-gradient-to-r from-cyan-900 to-sky-500 rounded-2xl p-8 text-white text-center">
+            <div className="bg-gradient-to-r from-blue-900 to-orange-600 rounded-2xl p-8 text-white text-center">
               <h3 className="text-2xl font-bold mb-4">🇪🇺🤝🇮🇳 Join FEBI's Network</h3>
-              <p className="text-gray-300 mb-6 max-w-2xl mx-auto">
+              <p className="text-orange-100 mb-6 max-w-2xl mx-auto">
                 Be part of the definitive voice of European businesses in India. 6,000+ companies already shaping the future of EU-India trade.
               </p>
-              <Button className="bg-blue-600 hover:bg-indigo-700 text-white shadow-lg items-center gap-2" size="lg">
+              <Button className="bg-white/20 border border-white/30 hover:bg-white hover:text-orange-600 text-white shadow-lg items-center gap-2" size="lg">
                 Become a Member <ArrowRight className="w-4 h-4" />
               </Button>
             </div>
