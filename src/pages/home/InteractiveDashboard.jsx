@@ -343,8 +343,8 @@ export default function InteractiveDashboard() {
         </Grid>
       </div>
 
-      {/* Navigation Tabs */}
-      <div className="section-container mt-12">
+      {/* Navigation Tabs - Desktop (Hidden on Mobile) */}
+      <div className="hidden md:block section-container mt-12">
         <div className="flex flex-wrap justify-center gap-3 mb-4 px-4 sm:px-6">
           {[
             { id: 'overview', label: '📊 Overview', icon: <BarChart3 className="w-4 h-4" /> },
@@ -374,6 +374,13 @@ export default function InteractiveDashboard() {
 
       {/* Dynamic Content Area */}
       <div className={`section-container py-6 transition-all duration-500 ${isAnimating ? 'opacity-50 scale-95' : 'opacity-100 scale-100'}`}>
+
+        {/* MOBILE TAB: OVERVIEW */}
+        <div className="md:hidden mb-4">
+          <button onClick={() => { setIsAnimating(true); setActiveTab('overview'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'overview' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+            <span className="flex items-center gap-3"><BarChart3 className="w-5 h-5" /> 📊 Overview</span>
+          </button>
+        </div>
 
         {/* OVERVIEW TAB */}
         {activeTab === 'overview' && (
@@ -470,6 +477,13 @@ export default function InteractiveDashboard() {
           </div>
         )}
 
+        {/* MOBILE TAB: TARIFFS */}
+        <div className="md:hidden mt-2 mb-4">
+          <button onClick={() => { setIsAnimating(true); setActiveTab('tariffs'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'tariffs' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+            <span className="flex items-center gap-3"><Target className="w-5 h-5" /> 🎯 Tariff Elimination</span>
+          </button>
+        </div>
+
         {/* TARIFF ELIMINATION TAB */}
         {activeTab === 'tariffs' && (
           <div className="space-y-8">
@@ -563,6 +577,13 @@ export default function InteractiveDashboard() {
             </div>
           </div>
         )}
+
+        {/* MOBILE TAB: INVESTMENT */}
+        <div className="md:hidden mt-2 mb-4">
+          <button onClick={() => { setIsAnimating(true); setActiveTab('investment'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'investment' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+            <span className="flex items-center gap-3"><TrendingUp className="w-5 h-5" /> 💼 Investment Outlook</span>
+          </button>
+        </div>
 
         {/* INVESTMENT OUTLOOK TAB */}
         {activeTab === 'investment' && (
@@ -662,6 +683,13 @@ export default function InteractiveDashboard() {
           </div>
         )}
 
+        {/* MOBILE TAB: SECTORS */}
+        <div className="md:hidden mt-2 mb-4">
+          <button onClick={() => { setIsAnimating(true); setActiveTab('sectors'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'sectors' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+            <span className="flex items-center gap-3"><Factory className="w-5 h-5" /> 🏭 Sector Wins</span>
+          </button>
+        </div>
+
         {/* SECTOR WINS TAB */}
         {activeTab === 'sectors' && (
           <div className="space-y-8">
@@ -720,6 +748,13 @@ export default function InteractiveDashboard() {
             </div>
           </div>
         )}
+
+        {/* MOBILE TAB: STRATEGY */}
+        <div className="md:hidden mt-2 mb-4">
+          <button onClick={() => { setIsAnimating(true); setActiveTab('strategy'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'strategy' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+            <span className="flex items-center gap-3"><Shield className="w-5 h-5" /> 🎯 Strategic Agenda</span>
+          </button>
+        </div>
 
         {/* STRATEGIC AGENDA TAB */}
         {activeTab === 'strategy' && (
