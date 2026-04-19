@@ -73,7 +73,9 @@ ChartJS.register(
 );
 
 export default function InteractiveDashboard() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useState(
+    typeof window !== 'undefined' && window.innerWidth >= 768 ? 'overview' : null
+  );
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
 
@@ -269,11 +271,11 @@ export default function InteractiveDashboard() {
         {/* </div> */}
         <div className="section-container relative z-10 px-16 py-16">
           <div className="flex items-center gap-3 mb-6">
-            <span className="bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium flex items-center gap-2">
+            <span className="bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-3xl text-sm font-medium flex items-center gap-2">
               <Flame className="w-4 h-4" />
               FEBI Business Sentiment Survey 2026
             </span>
-            <span className="bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-full text-sm font-medium border border-white/10">
+            <span className="bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-3xl text-sm font-medium border border-white/10">
               EU–India: Partnership of the World’s Largest Democracies
             </span>
           </div>
@@ -361,8 +363,8 @@ export default function InteractiveDashboard() {
                 setTimeout(() => setIsAnimating(false), 500);
               }}
               className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeTab === tab.id
-                  ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white shadow-lg scale-105 border-0'
-                  : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600 shadow-md'
+                ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white shadow-lg scale-105 border-0'
+                : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600 shadow-md'
                 }`}
             >
               {tab.icon}
@@ -376,8 +378,13 @@ export default function InteractiveDashboard() {
       <div className={`section-container py-6 transition-all duration-500 ${isAnimating ? 'opacity-50 scale-95' : 'opacity-100 scale-100'}`}>
 
         {/* MOBILE TAB: OVERVIEW */}
-        <div className="md:hidden mb-4">
-          <button onClick={() => { setIsAnimating(true); setActiveTab('overview'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'overview' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+        <div className="md:hidden mb-4 scroll-mt-24" id="mobile-tab-overview">
+          <button onClick={() => {
+            const isClosing = activeTab === 'overview';
+            setIsAnimating(true);
+            setActiveTab(isClosing ? null : 'overview');
+            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-overview')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'overview' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
             <span className="flex items-center gap-3"><BarChart3 className="w-5 h-5" /> 📊 Overview</span>
           </button>
         </div>
@@ -478,8 +485,13 @@ export default function InteractiveDashboard() {
         )}
 
         {/* MOBILE TAB: TARIFFS */}
-        <div className="md:hidden mt-2 mb-4">
-          <button onClick={() => { setIsAnimating(true); setActiveTab('tariffs'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'tariffs' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-tariffs">
+          <button onClick={() => {
+            const isClosing = activeTab === 'tariffs';
+            setIsAnimating(true);
+            setActiveTab(isClosing ? null : 'tariffs');
+            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-tariffs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'tariffs' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
             <span className="flex items-center gap-3"><Target className="w-5 h-5" /> 🎯 Tariff Elimination</span>
           </button>
         </div>
@@ -562,7 +574,7 @@ export default function InteractiveDashboard() {
                   <div className="text-xs text-black-400">India's Growth Rate predited by IMF</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-sky-500">USD 7.3 trillion</div>
+                  <div className="text-2xl font-bold text-sky-500">$ 7.3 T</div>
                   <div className="text-xs text-black-400">India to become 3rd Largest economy by 2030</div>
                 </div>
                 <div className="text-center">
@@ -579,8 +591,13 @@ export default function InteractiveDashboard() {
         )}
 
         {/* MOBILE TAB: INVESTMENT */}
-        <div className="md:hidden mt-2 mb-4">
-          <button onClick={() => { setIsAnimating(true); setActiveTab('investment'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'investment' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-investment">
+          <button onClick={() => {
+            const isClosing = activeTab === 'investment';
+            setIsAnimating(true);
+            setActiveTab(isClosing ? null : 'investment');
+            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-investment')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'investment' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
             <span className="flex items-center gap-3"><TrendingUp className="w-5 h-5" /> 💼 Investment Outlook</span>
           </button>
         </div>
@@ -684,8 +701,13 @@ export default function InteractiveDashboard() {
         )}
 
         {/* MOBILE TAB: SECTORS */}
-        <div className="md:hidden mt-2 mb-4">
-          <button onClick={() => { setIsAnimating(true); setActiveTab('sectors'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'sectors' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-sectors">
+          <button onClick={() => {
+            const isClosing = activeTab === 'sectors';
+            setIsAnimating(true);
+            setActiveTab(isClosing ? null : 'sectors');
+            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-sectors')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'sectors' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
             <span className="flex items-center gap-3"><Factory className="w-5 h-5" /> 🏭 Sector Wins</span>
           </button>
         </div>
@@ -750,8 +772,13 @@ export default function InteractiveDashboard() {
         )}
 
         {/* MOBILE TAB: STRATEGY */}
-        <div className="md:hidden mt-2 mb-4">
-          <button onClick={() => { setIsAnimating(true); setActiveTab('strategy'); setTimeout(() => setIsAnimating(false), 500); }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'strategy' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
+        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-strategy">
+          <button onClick={() => {
+            const isClosing = activeTab === 'strategy';
+            setIsAnimating(true);
+            setActiveTab(isClosing ? null : 'strategy');
+            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-strategy')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
+          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'strategy' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
             <span className="flex items-center gap-3"><Shield className="w-5 h-5" /> 🎯 Strategic Agenda</span>
           </button>
         </div>

@@ -3,6 +3,7 @@
 @tailwind utilities;
 body {
   @apply font-sans;
+  overflow-x: hidden;
 }
 
 @layer components {

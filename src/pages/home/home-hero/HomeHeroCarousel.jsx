@@ -21,12 +21,13 @@ export default function HomeHeroCarousel() {
     { stat: "€4BN", title: "Duties saved yearly", desc: "Annual cost savings for EU exports" },
     { stat: "107.6%", title: "Estimated increase in EU annual goods", desc: " exports to India by 2032" },
     { stat: "800K", title: "European Jobs Supported", desc: "By EU exports to India" },
+    { stat: "6000+", title: "Beneficiaries", desc: "Indian students and professionals supported through Erasmus+ programs" },
   ];
 
   return (
     /* REMOVED -mt-1 and added w-full to ensure it sticks to Navbar */
     <div
-      className="relative h-[70vh] lg:h-[70vh] min-h-[500px] w-full overflow-hidden bg-surface"
+      className="relative h-[75vh] lg:h-[70vh] min-h-[550px] lg:min-h-[500px] w-full overflow-hidden bg-surface"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
@@ -61,19 +62,28 @@ export default function HomeHeroCarousel() {
               >
                 {heroSlides[current]?.ctaText || "Explore Analysis"} →
               </Link>
+              
+              {/* Mobile-only Contextual Stat Highlight */}
+              <div className="lg:hidden mt-6 flex items-center gap-4 bg-black/40 backdrop-blur-md border border-white/20 p-4 rounded-2xl w-full max-w-sm shadow-2xl transition-all duration-500">
+                <div className="text-3xl font-black text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-orange-400">{benefits[current]?.stat}</div>
+                <div>
+                  <div className="font-bold text-sm text-white">{benefits[current]?.title}</div>
+                  <div className="text-xs text-gray-300 line-clamp-1">{benefits[current]?.desc}</div>
+                </div>
+              </div>
             </div>
 
-            {/* Right Panel */}
+            {/* Right Panel (Desktop Only) */}
             <div className="hidden lg:block lg:col-span-4 lg:col-start-7">
-              <div className="bg-black/40 backdrop-blur-md border border-white/20 rounded-lg p-6 shadow-xl text-white">
-                <div className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 text-xs font-bold tracking-[0.2em] mb-12 uppercase">2026 Strategic Impact</div>
-                <div className="space-y-1">
+              <div className="bg-black/40 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-xl text-white">
+                <div className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 text-xs font-bold tracking-[0.2em] mb-8 uppercase">2026 Strategic Impact</div>
+                <div className="space-y-4">
                   {benefits.map((b, i) => (
-                    <div key={i} onClick={() => setCurrent(i)} className={`flex gap-5 items-center p-6 rounded-gov cursor-pointer transition-all ${current === i ? "bg-white/10 ring-2 ring-orange-500/30" : "hover:bg-white/5"}`}>
+                    <div key={i} onClick={() => setCurrent(i)} className={`flex gap-5 items-center p-4 rounded-xl cursor-pointer transition-all ${current === i ? "bg-white/10 ring-2 ring-orange-500/30" : "hover:bg-white/5"}`}>
                       <div className={`text-3xl font-black ${current === i ? "text-transparent bg-clip-text bg-gradient-to-br from-blue-400 to-orange-400" : "text-gray-400"}`}>{b.stat}</div>
                       <div>
                         <div className="font-bold text-md">{b.title}</div>
-                        <div className="text-lg text-gray-400 mt-0.5">{b.desc}</div>
+                        <div className="text-sm text-gray-400 mt-0.5">{b.desc}</div>
                       </div>
                     </div>
                   ))}

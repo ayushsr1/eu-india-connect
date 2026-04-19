@@ -146,8 +146,8 @@ export default function AudienceSelector() {
       </div>
 
       {/* Tabs - With hover effects that change content */}
-      <div className="flex justify-center mb-12">
-        <div className="inline-flex bg-gray-100 rounded-3xl p-0.5 shadow-inner">
+      <div className="flex justify-center mb-12 w-full px-2">
+        <div className="flex flex-col sm:flex-row bg-gray-200 rounded-3xl shadow-inner w-full sm:w-auto gap-1.5 sm:gap-0">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -155,9 +155,9 @@ export default function AudienceSelector() {
               onMouseEnter={() => setHoverTab(tab.id)}
               onMouseLeave={() => setHoverTab(null)}
               className={`
-                  px-6 sm:px-8 py-3 rounded-3xl font-bold transition-all duration-300
+                  flex-1 sm:flex-none px-4 sm:px-8 py-3 rounded-3xl font-bold transition-all duration-300
                   ${displayTab === tab.id
-                  ? 'bg-gradient-to-r from-primary to-orange-500 text-white shadow-lg scale-105'
+                  ? 'bg-gradient-to-r from-primary to-orange-500 text-white shadow-lg sm:scale-105'
                   : 'text-gray-600 hover:bg-gray-200'
                 }
                 `}

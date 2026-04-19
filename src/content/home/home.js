@@ -30,7 +30,7 @@ export const heroSlides = [
   {
     image: carousel4,
     title: "25% of Global Population",
-    fact: "1 million Schengen visas in 2024 · Highest number of EU Blue Cards issued to Indians· 6000+ beneficiaries from erasmus+",
+    fact: "1 million Schengen visas in 2024 · Highest number of EU Blue Cards issued to Indians",
     ctaText: "People-to-people ties",
     link: "/",
   },

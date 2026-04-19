@@ -21,7 +21,7 @@ export default function Home() {
         <HeroCarousel />
       </section>
 
-      <div className="flex flex-col">
+      <div className="flex flex-col w-full overflow-hidden">
         <section id="audience" className="section bg-surface">
           <div className="section-container">
             <AudienceSelector />
