@@ -66,9 +66,10 @@ export default function StrategicNexus() {
                 <button
                   onMouseEnter={() => { if (typeof window !== 'undefined' && window.innerWidth >= 1024) setActive(item); }}
                   onClick={(e) => { 
-                    const isClosing = active?.id === item.id;
+                    const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
+                    const isClosing = isMobile && active?.id === item.id;
                     setActive(isClosing ? null : item); 
-                    if (!isClosing && typeof window !== 'undefined' && window.innerWidth < 1024) {
+                    if (!isClosing && isMobile) {
                       setTimeout(() => document.getElementById(`mobile-snapshot-${item.id}`)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 200);
                     }
                   }}
