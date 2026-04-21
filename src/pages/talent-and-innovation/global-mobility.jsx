@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { globalMobility } from "../../content/talent-and-innovation/global-mobility/globalMobility";
 import { ChevronDown, Users, Briefcase, GraduationCap, Globe2, ArrowRight } from "lucide-react";
 
@@ -269,6 +270,21 @@ export default function GlobalMobility() {
 
   return (
     <section className="py-16 bg-white">
+      <Helmet>
+        <title>Global Mobility & Talent Corridors | EU-India Connect</title>
+        <meta
+          name="description"
+          content="Explore the EU-India talent corridors, migration partnerships, and professional mobility frameworks facilitating the flow of skilled talent between the two regions."
+        />
+        <meta property="og:title" content="EU-India Global Mobility & Talent" />
+        <meta
+          property="og:description"
+          content="Navigating professional mobility and migration frameworks between the EU and India."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://euindiaconnect.com/talent-and-innovation/global-mobility" />
+        <link rel="canonical" href="https://euindiaconnect.com/talent-and-innovation/global-mobility" />
+      </Helmet>
       <div className="max-w-6xl mx-auto px-4">
         
         {/* Header */}

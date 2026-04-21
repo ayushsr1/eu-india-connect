@@ -1,5 +1,5 @@
-"use client";
 import { useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import {
   riMeta,
   riHeadlineStats,
@@ -136,6 +136,21 @@ export default function ResearchInnovation() {
 
   return (
     <section className="bg-white py-16">
+      <Helmet>
+        <title>Research & Innovation Cooperation | EU-India Connect</title>
+        <meta
+          name="description"
+          content="Analysis of EU-India collaboration in science, technology, and innovation, featuring MSCA, Horizon Europe, and joint research initiatives."
+        />
+        <meta property="og:title" content="EU-India Research & Innovation" />
+        <meta
+          property="og:description"
+          content="Cooperative frameworks in science and technology between the EU and India."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://euindiaconnect.com/talent-and-innovation/research-and-innovation" />
+        <link rel="canonical" href="https://euindiaconnect.com/talent-and-innovation/research-and-innovation" />
+      </Helmet>
       <div className="max-w-6xl mx-auto px-4">
 
         {/* ── Header ── */}

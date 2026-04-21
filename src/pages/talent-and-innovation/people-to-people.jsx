@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef } from "react";
+import { Helmet } from "react-helmet-async";
 import { peopleToPeople } from "../../content/talent-and-innovation/people-to-people/PeopleToPeople";
 import { ChevronDown, Users, GraduationCap, Heart, Globe2, ArrowRight } from "lucide-react";
 
@@ -218,6 +219,21 @@ export default function PeopleToPeople() {
 
   return (
     <div ref={sectionRef} className="relative bg-white">
+      <Helmet>
+        <title>People-to-People Ties | EU-India Connect</title>
+        <meta
+          name="description"
+          content="Discover the cultural, educational, and social connections bridging Europe and India, from student exchanges to professional networks."
+        />
+        <meta property="og:title" content="EU-India People-to-People Relations" />
+        <meta
+          property="og:description"
+          content="Strengthening the human bridge between Europe and India through cultural and educational exchange."
+        />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content="https://euindiaconnect.com/talent-and-innovation/people-to-people" />
+        <link rel="canonical" href="https://euindiaconnect.com/talent-and-innovation/people-to-people" />
+      </Helmet>
       {/* Scroll progress bar */}
       <div className="fixed top-0 left-0 w-full h-[2px] z-50">
         <div
