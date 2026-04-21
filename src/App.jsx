@@ -40,9 +40,9 @@ export default function App() {
           <Route path="/trade-and-economy/market-access" element={<MarketAccess />} />
 
           {/* framework-and-policy */}
-          <Route path="/framework-and-policy/partnership-timeline" element={<PartnershipTimeline />} />
-          <Route path="/framework-and-policy/policy-briefs" element={<PolicyBriefs />} />
           <Route path="/framework-and-policy/strategic-agenda" element={<StrategicAgenda />} />
+          <Route path="/framework-and-policy/policy-briefs" element={<PolicyBriefs />} />
+          <Route path="/framework-and-policy/partnership-timeline" element={<PartnershipTimeline />} />
 
           {/* Talent Mobility */}
           <Route path="/talent-and-innovation/global-mobility" element={<GlobalMobility />} />
