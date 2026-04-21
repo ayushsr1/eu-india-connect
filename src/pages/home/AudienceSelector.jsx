@@ -41,7 +41,7 @@ export default function AudienceSelector() {
           title: 'Supply Chain Resilience',
           desc: 'Regulatory cooperation and faster clearance for secure, efficient global chains.',
           highlight: 'Faster Clearance',
-          stats: '6,000+ Companies'
+          stats: 'Cutting the Red Tape'
         },
         {
           icon: '📈',
@@ -56,36 +56,36 @@ export default function AudienceSelector() {
       stats: [
         { value: '2030', label: 'Strategic Roadmap', description: 'Comprehensive 5-pillar agenda' },
         { value: '24', label: 'FTA Chapters', description: 'Comprehensive trade coverage' },
-        { value: '5', label: 'Pillars', description: 'Prosperity, Security, Tech, Connectivity, People' },
+        { value: '3.7M', label: 'Jobs Supported', description: 'by 6000+ EU companies in India' },
       ],
       cards: [
         {
-          icon: '📘',
-          title: 'Strategic Agenda',
-          desc: '2030 roadmap focusing on prosperity, security, sustainability, and global alignment.',
-          highlight: 'Long-term Vision',
-          stats: '5 Key Pillars'
+          icon: '👩‍💼',
+          title: 'Women Economic Empowerment',
+          desc: 'Binding commitments on gender equality and labour rights promoting women’s participation in global trade',
+          highlight: 'Inclusive Growth',
+          stats: 'ILO-backed Standards'
         },
         {
-          icon: '📑',
-          title: 'Policy Briefs',
-          desc: 'Concise analysis of FTA chapters, institutions, and implementation roadmap.',
-          highlight: 'Downloadable',
-          stats: '24 Chapters'
+          icon: '🌱',
+          title: 'Climate & Carbon Transition',
+          desc: 'Jointly advancing carbon markets, green hydrogen, and industrial decarbonisation to meet net-zero targets economies',
+          highlight: 'Net Zero Alignment',
+          stats: 'Carbon Markets + Hydrogen'
         },
         {
-          icon: '🗓️',
-          title: 'Partnership Timeline',
-          desc: 'From 2004 foundations to 2026 launch and future milestones.',
-          highlight: 'Interactive',
-          stats: '22 Years Strong'
+          icon: '🧠',
+          title: 'Digital Governance & Disinformation',
+          desc: 'Promoting secure digital ecosystems and ensuring fair, transparent and human-centric digital platforms',
+          highlight: 'Trusted Digital Space',
+          stats: 'AI + Data Governance'
         },
         {
-          icon: '⚖️',
-          title: 'Regulatory Framework',
-          desc: 'Harmonized standards, mutual recognition, and simplified compliance procedures.',
-          highlight: 'Compliance Support',
-          stats: '57% Cite Ease of Business'
+          icon: '🛡️',
+          title: 'Security & Hybrid Threats',
+          desc: 'Strengthening cooperation to counter cyber threats and hybrid risks, ensuring stability in a complex geopolitical environment',
+          highlight: 'Strategic Security',
+          stats: 'Cyber + Defence'
         },
       ],
     },

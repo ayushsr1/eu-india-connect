@@ -18,7 +18,7 @@ export default function MarketAccess() {
 
         <link
           rel="canonical"
-          href="https://euindiaconnect.com/market-access"
+          href="https://euindiaconnect.com/trade-and-economy/market-access"
         />
 
         {/* Optional */}

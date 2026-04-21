@@ -17,7 +17,7 @@ export default function StrategicAgenda() {
 
         <link
           rel="canonical"
-          href="https://euindiaconnect.com/strategic-agenda"
+          href="https://euindiaconnect.com/framework-and-policy/strategic-agenda"
         />
 
         {/* Optional */}

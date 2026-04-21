@@ -18,7 +18,7 @@ export default function EUIndiaTrade() {
 
         <link
           rel="canonical"
-          href="https://euindiaconnect.com/trade-and-economy"
+          href="https://euindiaconnect.com/trade-and-economy/eu-india-trade"
         />
 
         <meta property="og:title" content="EU–India Trade Relations" />

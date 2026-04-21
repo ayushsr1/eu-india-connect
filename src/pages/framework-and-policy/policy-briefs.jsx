@@ -17,7 +17,7 @@ export default function PolicyBriefs() {
 
         <link
           rel="canonical"
-          href="https://euindiaconnect.com/policy-briefs"
+          href="https://euindiaconnect.com/framework-and-policy/policy-briefs"
         />
 
         {/* Optional */}

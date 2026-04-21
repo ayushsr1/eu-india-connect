@@ -18,7 +18,7 @@ export default function InvestmentFlows() {
 
         <link
           rel="canonical"
-          href="https://euindiaconnect.com/investment-flows"
+          href="https://euindiaconnect.com/trade-and-economy/investment-flows"
         />
 
         {/* Optional (recommended) */}

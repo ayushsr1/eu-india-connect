@@ -4,45 +4,46 @@ import { Shield, Cpu, Leaf, Landmark, Smartphone, Anchor, Tractor, Scale, ArrowR
 const outcomes = [
   {
     id: "01",
-    stat: "Trade & GI",
-    title: "FTA Milestone",
-    desc: "Implementing the historic Free Trade Agreement and concluding a dedicated Agreement on Geographical Indications to protect iconic products.",
+    stat: "FTA & Investment",
+    title: "Trade Expansion",
+    desc: "Implementing the EU–India Free Trade Agreement, Investment Protection Agreement, and GI framework to unlock trade, protect investors, and boost market access.",
     icon: <Scale className="w-8 h-8" />,
     color: "bg-blue-500"
   },
   {
     id: "02",
-    stat: "Chips & AI",
-    title: "Critical Tech",
-    desc: "Operationalizing the Semiconductor MoU and establishing EU-India Innovation Hubs for AI, Quantum, and Biotech projects.",
+    stat: "AI & Semiconductors",
+    title: "Critical Technologies",
+    desc: "Advancing cooperation in AI, quantum, and semiconductors through Innovation Hubs, joint R&D, and resilient supply chain development.",
     icon: <Cpu className="w-8 h-8" />,
     color: "bg-orange-500"
   },
   {
     id: "03",
-    stat: "Green H2",
-    title: "Clean Transition",
-    desc: "Activating the Green Hydrogen Task Force and Wind Business Summit to accelerate the decarbonization of heavy industries.",
+    stat: "Climate & Carbon",
+    title: "Green Transition",
+    desc: "Strengthening cooperation on green hydrogen, carbon markets (ETS & CCTS), and industrial decarbonisation to accelerate net-zero goals.",
     icon: <Leaf className="w-8 h-8" />,
     color: "bg-blue-400"
   },
   {
     id: "04",
-    stat: "Connectivity",
-    title: "IMEC & Corridors",
-    desc: "Diversifying trade routes through the India-Middle East-Europe Economic Corridor and the Blue Raman submarine cable system.",
+    stat: "IMEC & Digital Corridors",
+    title: "Global Connectivity",
+    desc: "Expanding connectivity through IMEC, green shipping corridors, and secure digital infrastructure like the Blue Raman cable system.",
     icon: <Anchor className="w-8 h-8" />,
     color: "bg-orange-400"
   },
   {
     id: "05",
-    stat: "Talent",
-    title: "Skills Mobility",
-    desc: "Launching the first European Legal Gateway Office in India to support the movement of ICT workers and academics.",
+    stat: "Mobility & Skills",
+    title: "Talent Exchange",
+    desc: "Facilitating movement of students, researchers, and professionals through EU Talent Pool, Erasmus+, and the Legal Gateway Office in India.",
     icon: <Smartphone className="w-8 h-8" />,
     color: "bg-blue-600"
   },
 ];
+
 export default function StrategicNexus() {
   const [active, setActive] = useState(
     typeof window !== 'undefined' && window.innerWidth >= 1024 ? outcomes[0] : null

@@ -64,7 +64,7 @@ export default function ContactUs() {
 
         <link
           rel="canonical"
-          href="https://euindiaconnect.com/contact"
+          href="https://euindiaconnect.com/Contact-Us"
         />
 
         {/* Optional but good */}
