@@ -51,7 +51,7 @@ const factsData = [
     icon: <Shield className="w-8 h-8" />,
     color: "from-blue-800 to-[rgba(10,25,47,1)] border-orange-500",
     front: "ESIWA+",
-    back: "A formal Security and Defence Partnership is expanding cooperation in maritime security, cyber threats, and defence industry collaboration—reflecting rising geopolitical alignment"
+    back: "A formal Security and Defence Partnership is expanding cooperation in maritime security, cyber threats, and defence industry collaboration reflecting rising geopolitical alignment"
   },
 
   {
@@ -60,8 +60,8 @@ const factsData = [
   category: "Trade",
   icon: <Scale className="w-8 h-8" />,
   color: "from-orange-400 to-orange-700 border-blue-600",
-  front: "IP & GI",
-  back: "EU–India negotiations aim to establish a high-standard IP regime covering trademarks, designs, copyrights, trade secrets, and geographical indications. The framework also strengthens enforcement through robust legal procedures, ensuring protection of iconic products and innovation-driven industries."
+  front: "IP & GI", 
+  back: "The agreement provides a high level of protection and enforcement of Intellectual Property Rights, and a Geographical Indications deal to protect iconic products"
 },
 
   {
@@ -81,7 +81,7 @@ const factsData = [
     icon: <GraduationCap className="w-8 h-8" />,
     color: "from-blue-600 to-blue-900 border-orange-500",
     front: "CBAM",
-    back: "The EU–India Green Hydrogen Task Force is accelerating collaboration in clean fuel technologies to decarbonise heavy industries and lead the global energy transition"
+    back: "EU offering technical support to help Indian industry decarbonize, through a €500 million financial package"
   }
 ];
 

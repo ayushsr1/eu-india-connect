@@ -93,36 +93,36 @@ export default function AudienceSelector() {
       stats: [
         { value: '825K+', label: 'Indian Citizens in the EU', description: 'In 2023' },
         { value: '2,700+', label: 'Marie Curie Researchers', description: 'Since 2014' },
-        { value: '1M+', label: 'Schengen Visas', description: 'Issued in 2024' },
+        { value: '€1 billion', label: 'funding opportunities', description: 'Under the Choose Europe initiative' },
       ],
       cards: [
         {
           icon: '✈️',
           title: 'Global Mobility',
-          desc: 'Simplified visas, Blue Card pathways, and qualification recognition.',
-          highlight: 'Fast-track Visas',
-          stats: 'Highest Blue Card Issuance'
+          desc: 'A one-stop hub in India to streamline worker movement',
+          highlight: 'European Legal Gateway Office',
+          stats: 'Digital Talent Bridge'
         },
         {
           icon: '🤝',
-          title: 'People-to-People Ties',
-          desc: 'Educational exchanges, cultural programs, and diaspora networks.',
-          highlight: 'Cultural Bridge',
-          stats: '1.7M+ Indian Diaspora'
+          title: 'Research & Career Growth',
+          desc: 'Supporting doctoral training and staff exchanges via the EU-CSIR co-funding mechanism',
+          highlight: 'Scientific Excellence',
+          stats: '2,800+ Indian MSCA Fellows'
         },
         {
           icon: '🔬',
           title: 'Research & Innovation',
-          desc: 'Joint projects under Horizon Europe and collaborative tech initiatives.',
+          desc: 'Deepening ties through Erasmus Mundus Joint Masters and Jean Monnet networks.',
           highlight: 'Horizon Europe',
-          stats: '€80B Horizon Europe Budget'
+          stats: '5,000+ Indian Erasmus Students' 
         },
         {
           icon: '🎓',
           title: 'Education & Skills',
-          desc: 'Student exchanges, professional training, and qualification frameworks.',
+          desc: '70% of Indian students studying abroad pursue STEM fields',
           highlight: 'Talent Development',
-          stats: '50K+ Indian Students'
+          stats: '1.7M+ Indian Diaspora'
         },
       ],
     },
