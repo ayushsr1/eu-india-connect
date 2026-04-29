@@ -17,7 +17,7 @@ const FOOTER_SECTIONS = [
     links: [
       { name: "Policy Explained", path: "/framework-and-policy/policy-briefs" },
       { name: "Briefs & Readings", path: "/framework-and-policy/strategic-agenda" },
-      { name: "Contact", path: "/Contact-Us" },
+      { name: "Contact", path: "/contact-us" },
     ],
   },
 ];
@@ -127,8 +127,8 @@ export default function Footer() {
           <div className="container mx-auto py-6 text-[12px] flex flex-col md:flex-row justify-between items-center opacity-70">
             <p>© {new Date().getFullYear()} EU–India Connect. Institutional Repository.</p>
             <div className="flex gap-8 mt-4 md:mt-0 uppercase tracking-widest font-bold">
-              <Link to="/About-Us" className="hover:text-orange-400 transition-colors">About</Link>
-              <Link to="/Contact-Us" className="hover:text-orange-400 transition-colors">Contact</Link>
+              <Link to="/about-us" className="hover:text-orange-400 transition-colors">About</Link>
+              <Link to="/contact-us" className="hover:text-orange-400 transition-colors">Contact</Link>
             </div>
           </div>
         </div>

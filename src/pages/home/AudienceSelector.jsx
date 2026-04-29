@@ -55,7 +55,7 @@ export default function AudienceSelector() {
     policy: {
       stats: [
         { value: '2030', label: 'Strategic Roadmap', description: 'Comprehensive 5-pillar agenda' },
-        { value: '24', label: 'FTA Chapters', description: 'Comprehensive trade coverage' },
+        { value: '20', label: 'FTA Chapters', description: 'Comprehensive trade coverage' },
         { value: '3.7M', label: 'Jobs Supported', description: 'by 6000+ EU companies in India' },
       ],
       cards: [

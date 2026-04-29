@@ -106,10 +106,10 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
             </NavItem>
           ))}
 
-          <Link to="/About-Us" className="nav-link group"> About Us
+          <Link to="/about-us" className="nav-link group"> About Us
             <span className="nav-underline" />
           </Link>
-          <Link to="/Contact-Us" className="nav-link group"> Contact Us
+          <Link to="/contact-us" className="nav-link group"> Contact Us
             <span className="nav-underline" />
           </Link>
         </div>

@@ -14,8 +14,8 @@ export default function AboutUs() {
         <meta property="og:title" content="About EU–India Connect" />
         <meta property="og:description" content="Policy platform analysing EU–India relations" />
         <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://euindiaconnect.com/About-Us" />
-        <link rel="canonical" href="https://euindiaconnect.com/About-Us" />
+        <meta property="og:url" content="https://euindiaconnect.com/about-us" />
+        <link rel="canonical" href="https://euindiaconnect.com/about-us" />
       </Helmet>
 
       <div className="bg-white">

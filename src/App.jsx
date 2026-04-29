@@ -1,8 +1,8 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
 import Home from "./pages/Home";
-import AboutUs from "./pages/AboutUs";
-import ContactUs from "./pages/ContactUs";
+import AboutUs from "./pages/about-us";
+import ContactUs from "./pages/contact-us";
 import FTA2026 from "./pages/home/Fta-2026";
 import PartnershipsTimeline from "./pages/home/PartnershipTimeline";
 import TradeDataInsights from "./pages/home/TradeData";
@@ -50,9 +50,9 @@ export default function App() {
           <Route path="/talent-and-innovation/people-to-people" element={<PeopleToPeople />} />
 
           {/* About Us */}
-          <Route path="/about-Us" element={<AboutUs />} />
+          <Route path="/about-us" element={<AboutUs />} />
           {/* Contact */}
-          <Route path="/contact-Us" element={<ContactUs />} />
+          <Route path="/contact-us" element={<ContactUs />} />
         </Route>
       </Routes>
     </BrowserRouter>
