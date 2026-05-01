@@ -35,7 +35,7 @@ export default function HomeHeroCarousel() {
       {heroSlides.map((slide, idx) => (
         <div
           key={idx}
-          className={`absolute inset-0 bg-cover bg-center transition-all duration-1000 ${
+          className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-all duration-1000 ${
             idx === current ? "opacity-100 scale-105" : "opacity-0 scale-100"
           }`}
           style={{ backgroundImage: `url(${slide.image})` }}       >

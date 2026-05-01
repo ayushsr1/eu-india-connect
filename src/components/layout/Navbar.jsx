@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect } from "react";
-import logo from "../../assets/images/Logo.png";
+import logo from "../../assets/images/Logo.webp";
 
 // 1. DATA: Move this to the very top, OUTSIDE all components
 const NAV_LINKS = [
