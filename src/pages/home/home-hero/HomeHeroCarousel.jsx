@@ -35,10 +35,22 @@ export default function HomeHeroCarousel() {
       {heroSlides.map((slide, idx) => (
         <div
           key={idx}
-          className={`absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat transition-all duration-1000 ${
+          className={`absolute inset-0 w-full h-full transition-all duration-1000 ${
             idx === current ? "opacity-100 scale-105" : "opacity-0 scale-100"
           }`}
-          style={{ backgroundImage: `url(${slide.image})` }}       >
+        >
+          {/* Blurred Background Layer (fills empty spaces gracefully if image has transparency or varying aspect ratio) */}
+          <div 
+            className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat blur-xl opacity-60 scale-110"
+            style={{ backgroundImage: `url(${slide.image})` }} 
+          />
+          
+          {/* Main Image Layer (preserves image properly) */}
+          <div 
+            className="absolute inset-0 w-full h-full bg-contain lg:bg-cover bg-center bg-no-repeat"
+            style={{ backgroundImage: `url(${slide.image})` }} 
+          />
+          
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/40 to-transparent" />
         </div>
       ))}

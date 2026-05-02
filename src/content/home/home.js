@@ -1,7 +1,7 @@
-import carousel1 from "../../assets/images/carousel1.webp";
-import carousel2 from "../../assets/images/carousel2.webp";
-import carousel3 from "../../assets/images/carousel3.webp";
-import carousel4 from "../../assets/images/carousel4.webp";
+import carousel1 from "../../assets/images/carousel_1.webp";
+import carousel2 from "../../assets/images/carousel_2.webp";
+import carousel3 from "../../assets/images/carousel_3.webp";
+import carousel4 from "../../assets/images/carousel_4.webp";
 
 /* HERO */
 
