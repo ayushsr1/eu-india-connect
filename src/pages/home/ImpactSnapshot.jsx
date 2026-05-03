@@ -50,18 +50,18 @@ export default function StrategicNexus() {
   );
 
   return (
-    <div className="section section-container bg-gradient-to-r from-blue-900 to-orange-800 text-white">
+    <section className="section section-container bg-gradient-to-r from-blue-900 to-orange-800 text-white">
 
       {/* Header Section */}
-      <div className="mb-16 border-l-4 border-orange-500 px-6">
+      <header className="mb-16 border-l-4 border-orange-500 px-6">
         <h2 className="text-sm uppercase tracking-[0.3em] text-orange-200 font-bold mb-2">FTA 2026 Strategy</h2>
         <p className="text-4xl md:text-6xl font-black tracking-tight text-white">The Pillars of <span className="text-orange-300 italic">Alignment</span></p>
-      </div>
+      </header>
 
       <div className="grid lg:grid-cols-12 gap-12 items-start">
 
           {/* Left: The Navigation Stack (List Item / Menu) */}
-          <div className="lg:col-span-5 space-y-4">
+          <nav aria-label="Impact Outcomes" className="lg:col-span-5 space-y-4">
             {outcomes.map((item) => (
               <div key={item.id} id={`mobile-snapshot-${item.id}`} className="scroll-mt-24">
                 <button
@@ -111,7 +111,7 @@ export default function StrategicNexus() {
                 )}
               </div>
             ))}
-          </div>
+          </nav>
 
           {/* Right: The Feature Hero (Dynamic Display - Desktop Only) */}
           <div className="hidden lg:block lg:col-span-7 sticky top-12">
@@ -120,7 +120,7 @@ export default function StrategicNexus() {
                 {/* Decorative Glow */}
                 <div className={`absolute -inset-1 rounded-[2.5rem] blur-2xl opacity-20 transition-colors duration-700 ${active.color}`} />
 
-            <div className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] p-8 md:p-12 overflow-hidden min-h-[450px] flex flex-col justify-between text-white shadow-2xl">
+            <article className="relative bg-white/10 backdrop-blur-xl border border-white/20 rounded-[2rem] p-8 md:p-12 overflow-hidden min-h-[450px] flex flex-col justify-between text-white shadow-2xl">
 
               {/* Large Background Icon Decor */}
               <div className="absolute -right-12 -bottom-12 opacity-[0.03] scale-[4] rotate-12">
@@ -156,11 +156,11 @@ export default function StrategicNexus() {
                 </button>
               </div>
 
-            </div>
+            </article>
             </div>
             )}
           </div>
         </div>
-      </div>
+      </section>
   );
 }

@@ -131,9 +131,9 @@ export default function AudienceSelector() {
   const activeContent = content[displayTab];
 
   return (
-    <div>
+    <section>
       {/* Header */}
-      <div className="text-center mb-6">
+      <header className="text-center mb-6">
         <span className="text-sm font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500 uppercase tracking-wider">
           Empowering Global Growth
         </span>
@@ -143,10 +143,10 @@ export default function AudienceSelector() {
         <p className="text-lg text-gray-600 max-w-3xl mx-auto">
           Tailored insights and opportunities for every stakeholder in the partnership
         </p>
-      </div>
+      </header>
 
       {/* Tabs - With hover effects that change content */}
-      <div className="flex justify-center mb-12 w-full px-2">
+      <nav aria-label="Audience Segments" className="flex justify-center mb-12 w-full px-2">
         <div className="flex flex-col sm:flex-row bg-gray-200 rounded-3xl shadow-inner w-full sm:w-auto gap-1.5 sm:gap-0">
           {tabs.map((tab) => (
             <button
@@ -169,55 +169,58 @@ export default function AudienceSelector() {
             </button>
           ))}
         </div>
-      </div>
+      </nav>
 
       {/* Stats Row - With animation on change */}
-      <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
         {activeContent.stats.map((stat, idx) => (
           <div
             key={idx}
-            className="bg-white rounded-2xl border border-gray-200 p-5 text-center hover:shadow-md transition-all"
+            className="bg-white rounded-2xl border border-gray-200 p-5 text-center hover:shadow-md transition-all flex flex-col"
             style={{ animationDelay: `${idx * 100}ms` }}
           >
-            <div className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-blue-600 to-orange-500 mb-1">{stat.value}</div>
-            <div className="text-sm font-semibold text-gray-700">{stat.label}</div>
-            {stat.description && (
-              <div className="text-xs text-gray-500 mt-1">{stat.description}</div>
-            )}
+            <dt className="order-1 text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-blue-600 to-orange-500 mb-1">{stat.value}</dt>
+            <dd className="order-2">
+              <div className="text-sm font-semibold text-gray-700">{stat.label}</div>
+              {stat.description && (
+                <div className="text-xs text-gray-500 mt-1">{stat.description}</div>
+              )}
+            </dd>
           </div>
         ))}
-      </div>
+      </dl>
 
       {/* Main Content Grid - Equal height with flex */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
         {/* Main Cards Section - 4 cards */}
         <div className="lg:col-span-7">
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 h-full">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 h-full">
             {activeContent.cards.map((item, idx) => (
-              <div
-                key={idx}
-                className="group bg-white rounded-xl border border-gray-200 p-5 sm:p-6 transition-all duration-300 hover:shadow-xl hover:border-orange-400 hover:-translate-y-1 flex flex-col h-full"
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="text-4xl">{item.icon}</div>
-                  <span className="text-xs font-semibold bg-orange-50 text-orange-600 border border-orange-100 px-2 py-1 rounded-full">
-                    {item.highlight}
-                  </span>
-                </div>
-                <h4 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-orange-500 transition-colors">
-                  {item.title}
-                </h4>
-                <p className="text-gray-600 text-sm leading-relaxed flex-grow">
-                  {item.desc}
-                </p>
-                {item.stats && <div className="mt-auto pt-4 border-t text-xs text-gray-400">{item.stats}</div>}
-              </div>
+              <li key={idx}>
+                <article
+                  className="group bg-white rounded-xl border border-gray-200 p-5 sm:p-6 transition-all duration-300 hover:shadow-xl hover:border-orange-400 hover:-translate-y-1 flex flex-col h-full"
+                >
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="text-4xl">{item.icon}</div>
+                    <span className="text-xs font-semibold bg-orange-50 text-orange-600 border border-orange-100 px-2 py-1 rounded-full">
+                      {item.highlight}
+                    </span>
+                  </div>
+                  <h4 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-orange-500 transition-colors">
+                    {item.title}
+                  </h4>
+                  <p className="text-gray-600 text-sm leading-relaxed flex-grow">
+                    {item.desc}
+                  </p>
+                  {item.stats && <div className="mt-auto pt-4 border-t text-xs text-gray-400">{item.stats}</div>}
+                </article>
+              </li>
             ))}
-          </div>
+          </ul>
         </div>
 
         {/* Community Hub - Equal height with flex column */}
-        <div className="lg:col-span-5">
+        <aside className="lg:col-span-5">
           <div className="bg-white rounded-2xl border border-gray-200 shadow-xl h-full flex flex-col overflow-hidden">
             <div className="bg-gradient-to-r from-primary to-orange-500 px-5 sm:px-6 py-4 rounded-t-2xl">
               <h3 className="text-lg sm:text-xl font-bold text-white">Community & Resources Hub</h3>
@@ -240,32 +243,42 @@ export default function AudienceSelector() {
               </Link>
 
               {/* Quick Links Grid */}
-              <div className="grid grid-cols-2 gap-2 sm:gap-3 mb-4">
-                <div className="p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                  <div className="text-xl sm:text-2xl mb-1">🌐</div>
-                  <div className="text-xs font-semibold">Global People Ties</div>
-                  <div className="text-xs text-gray-600 hidden sm:block">Exchanges & culture</div>
-                </div>
-                <div className="p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                  <div className="text-xl sm:text-2xl mb-1">🔬</div>
-                  <div className="text-xs font-semibold">R&I Collaboration</div>
-                  <div className="text-xs text-gray-600 hidden sm:block">Horizon Europe</div>
-                </div>
-                <div className="p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                  <div className="text-xl sm:text-2xl mb-1">✈️</div>
-                  <div className="text-xs font-semibold">Mobility Programs</div>
-                  <div className="text-xs text-gray-600 hidden sm:block">Easier visas</div>
-                </div>
-                <div className="p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                  <div className="text-xl sm:text-2xl mb-1">📅</div>
-                  <div className="text-xs font-semibold">Events & Briefings</div>
-                  <div className="text-xs text-gray-600 hidden sm:block">Webinars & summits</div>
-                </div>
-              </div>
+              <nav aria-label="Community Quick Links" className="mb-4">
+                <ul className="grid grid-cols-2 gap-2 sm:gap-3">
+                  <li>
+                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
+                      <div className="text-xl sm:text-2xl mb-1">🌐</div>
+                      <div className="text-xs font-semibold text-gray-900">Global People Ties</div>
+                      <div className="text-xs text-gray-600 hidden sm:block">Exchanges & culture</div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
+                      <div className="text-xl sm:text-2xl mb-1">🔬</div>
+                      <div className="text-xs font-semibold text-gray-900">R&I Collaboration</div>
+                      <div className="text-xs text-gray-600 hidden sm:block">Horizon Europe</div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
+                      <div className="text-xl sm:text-2xl mb-1">✈️</div>
+                      <div className="text-xs font-semibold text-gray-900">Mobility Programs</div>
+                      <div className="text-xs text-gray-600 hidden sm:block">Easier visas</div>
+                    </a>
+                  </li>
+                  <li>
+                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
+                      <div className="text-xl sm:text-2xl mb-1">📅</div>
+                      <div className="text-xs font-semibold text-gray-900">Events & Briefings</div>
+                      <div className="text-xs text-gray-600 hidden sm:block">Webinars & summits</div>
+                    </a>
+                  </li>
+                </ul>
+              </nav>
 
               {/* Live Dashboards */}
-              <div className="border-t border-gray-200 pt-4 mb-4">
-                <div className="flex items-center justify-between p-2 sm:p-3 hover:bg-gray-50 rounded-lg transition-all cursor-pointer group">
+              <section aria-label="Live Dashboards" className="border-t border-gray-200 pt-4 mb-4">
+                <a href="#" className="flex items-center justify-between p-2 sm:p-3 hover:bg-gray-50 rounded-lg transition-all cursor-pointer group">
                   <div className="flex items-center gap-2 sm:gap-3">
                     <div className="text-xl sm:text-2xl">📊</div>
                     <div>
@@ -274,8 +287,8 @@ export default function AudienceSelector() {
                     </div>
                   </div>
                   <span className="text-orange-500 text-sm group-hover:translate-x-1 transition-transform">Access →</span>
-                </div>
-              </div>
+                </a>
+              </section>
 
               {/* CTA Button */}
               <Link
@@ -290,7 +303,7 @@ export default function AudienceSelector() {
               </div>
             </div>
           </div>
-        </div>
+        </aside>
       </div>
 
       {/* Add animation styles */}
@@ -311,6 +324,6 @@ export default function AudienceSelector() {
           opacity: 0;
         }
       `}</style>
-    </div>
+    </section>
   );
 }

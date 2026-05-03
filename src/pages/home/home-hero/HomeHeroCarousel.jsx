@@ -26,16 +26,16 @@ export default function HomeHeroCarousel() {
 
   return (
     /* REMOVED -mt-1 and added w-full to ensure it sticks to Navbar */
-    <div
+    <header
       className="relative h-[75vh] lg:h-[70vh] min-h-[550px] lg:min-h-[500px] w-full overflow-hidden bg-surface"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
     >
       {/* Slides - Full Width Background */}
       {heroSlides.map((slide, idx) => (
-        <div
+        <figure
           key={idx}
-          className={`absolute inset-0 w-full h-full transition-all duration-1000 ${
+          className={`absolute inset-0 w-full h-full m-0 transition-all duration-1000 ${
             idx === current ? "opacity-100 scale-105" : "opacity-0 scale-100"
           }`}
         >
@@ -52,7 +52,7 @@ export default function HomeHeroCarousel() {
           />
           
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900/90 via-slate-900/40 to-transparent" />
-        </div>
+        </figure>
       ))}
 
       {/* Content Layer - Centered inside the full-width bar */}
@@ -86,7 +86,7 @@ export default function HomeHeroCarousel() {
             </div>
 
             {/* Right Panel (Desktop Only) */}
-            <div className="hidden lg:block lg:col-span-4 lg:col-start-7">
+            <aside className="hidden lg:block lg:col-span-4 lg:col-start-7">
               <div className="bg-black/40 backdrop-blur-md border border-white/20 rounded-2xl p-6 shadow-xl text-white">
                 <div className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 text-xs font-bold tracking-[0.2em] mb-8 uppercase">2026 Strategic Impact</div>
                 <div className="space-y-4">
@@ -101,13 +101,13 @@ export default function HomeHeroCarousel() {
                   ))}
                 </div>
               </div>
-            </div>
+            </aside>
           </div>
         </div>
       </div>
 
       {/* NAVIGATION BUTTONS (The "Arrows") */}
-      <div className="absolute inset-y-0 left-0 right-0 z-20 flex justify-between items-center px-4 pointer-events-none">
+      <nav aria-label="Carousel Navigation Arrows" className="absolute inset-y-0 left-0 right-0 z-20 flex justify-between items-center px-4 pointer-events-none">
         <button 
           onClick={prev} 
           className="pointer-events-auto w-12 h-12 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-primary hover:to-orange-500 hover:border-transparent text-white backdrop-blur-md transition-all flex items-center justify-center border border-white/20 group"
@@ -120,10 +120,10 @@ export default function HomeHeroCarousel() {
         >
           <span className="group-hover:translate-x-1 transition-transform text-xl">→</span>
         </button>
-      </div>
+      </nav>
 
       {/* Modern Indicators */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4">
+      <nav aria-label="Carousel Slide Indicators" className="absolute bottom-10 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-4">
          <div className="flex gap-3">
           {heroSlides.map((_, i) => (
             <button
@@ -133,7 +133,7 @@ export default function HomeHeroCarousel() {
             />
           ))}
         </div>
-      </div>
-    </div>
+      </nav>
+    </header>
   );
 }

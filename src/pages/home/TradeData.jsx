@@ -86,30 +86,30 @@ const factsData = [
 ];
 
   return (
-    <div className="section section-container bg-gradient-to-br from-gray-900 to-[#111827] rounded-[3rem] overflow-hidden py-24 mb-10 relative">
+    <section aria-labelledby="trade-facts-title" className="section section-container bg-gradient-to-br from-gray-900 to-[#111827] rounded-[3rem] overflow-hidden py-24 mb-10 relative">
       {/* Abstract Background Orbs */}
       <div className="absolute top-0 left-0 w-96 h-96 bg-blue-600/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 opacity-50" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 opacity-60" />
       
       <div className="relative z-10">
-        <div className="text-center mb-16 px-4">
+        <header className="text-center mb-16 px-4">
           <div className="inline-flex items-center gap-2 bg-white/10 text-orange-400 px-4 py-2 rounded-full font-bold uppercase tracking-widest text-xs mb-6 border border-white/5 backdrop-blur-md">
             <Lightbulb className="w-4 h-4" />
             Did You Know?
           </div>
-          <h2 className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 mb-6 drop-shadow-sm">
+          <h2 id="trade-facts-title" className="text-5xl md:text-7xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 mb-6 drop-shadow-sm">
             Awesome Facts & Stories
           </h2>
           <p className="text-xl text-gray-400 max-w-3xl mx-auto font-medium">
             Discover the game-changing components, institutions, and business successes driving the historic EU-India strategic partnership.
           </p>
-        </div>
+        </header>
 
         {/* FACT GRID - CSS 3D FLIP */}
         {/* Switched to a rigid grid to permanently eliminate layout flickering */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 px-6 lg:px-12">
           {factsData.map((fact) => (
-            <div 
+            <article 
               key={fact.id} 
               className="w-full h-80 group [perspective:1000px] cursor-pointer"
             >
@@ -156,10 +156,10 @@ const factsData = [
                 </div>
 
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 }

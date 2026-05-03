@@ -267,7 +267,7 @@ export default function InteractiveDashboard() {
     <>
 
       {/* Hero Section */}
-      <div className="relative bg-gradient-to-r from-blue-900 via-blue-700 to-orange-600 text-white overflow-hidden rounded-2xl">
+      <header className="relative bg-gradient-to-r from-blue-900 via-blue-700 to-orange-600 text-white overflow-hidden rounded-2xl">
         {/* </div> */}
         <div className="section-container relative z-10 px-16 py-16">
           <div className="flex items-center gap-3 mb-6">
@@ -299,7 +299,7 @@ export default function InteractiveDashboard() {
             </Button>
           </div>
         </div>
-      </div>
+      </header>
 
       {/* Stats Grid - 6 Cards */}
       <div className="section-container -mt-8">
@@ -346,7 +346,7 @@ export default function InteractiveDashboard() {
       </div>
 
       {/* Navigation Tabs - Desktop (Hidden on Mobile) */}
-      <div className="hidden md:block section-container mt-12">
+      <nav aria-label="Dashboard Tabs" className="hidden md:block section-container mt-12">
         <div className="flex flex-wrap justify-center gap-3 mb-4 px-4 sm:px-6">
           {[
             { id: 'overview', label: '📊 Overview', icon: <BarChart3 className="w-4 h-4" /> },
@@ -372,10 +372,10 @@ export default function InteractiveDashboard() {
             </button>
           ))}
         </div>
-      </div>
+      </nav>
 
       {/* Dynamic Content Area */}
-      <div className={`section-container py-6 transition-all duration-500 ${isAnimating ? 'opacity-50 scale-95' : 'opacity-100 scale-100'}`}>
+      <section aria-label="Dashboard Interactive Content" className={`section-container py-6 transition-all duration-500 ${isAnimating ? 'opacity-50 scale-95' : 'opacity-100 scale-100'}`}>
 
         {/* MOBILE TAB: OVERVIEW */}
         <div className="md:hidden mb-4 scroll-mt-24" id="mobile-tab-overview">
@@ -834,7 +834,7 @@ export default function InteractiveDashboard() {
             </div>
           </div>
         )}
-      </div>
+      </section>
     </>
   );
 }
