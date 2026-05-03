@@ -328,7 +328,7 @@ export default function InteractiveDashboard() {
                 <div className="text-sm text-gray-500 mb-3">{stat.subtitle}</div>
                 <div className="flex items-center gap-2 mb-3">
                   {stat.changeType === "positive" ? (
-                    <span className="inline-flex items-center gap-1 text-sky-600 text-sm font-medium bg-sky-50 px-2 py-1 rounded-full">
+                    <span className="inline-flex items-center gap-1 text-sky-800 text-sm font-medium bg-sky-50 px-2 py-1 rounded-full">
                       <TrendingUp className="w-3 h-3" /> ↑ {stat.change}
                     </span>
                   ) : (
@@ -505,7 +505,7 @@ export default function InteractiveDashboard() {
                 <div className="flex items-center justify-between mb-6">
                   <div className="flex items-center gap-3">
                     <div className="p-2 bg-sky-100 rounded-xl">
-                      <Target className="w-6 h-6 text-sky-600" />
+                      <Target className="w-6 h-6 text-sky-800" />
                     </div>
                     <h3 className="text-2xl font-bold text-gray-900">Tariff Elimination by Sector</h3>
                   </div>
@@ -530,7 +530,7 @@ export default function InteractiveDashboard() {
             <Grid cols={1} md={3} gap={6}>
               <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
                 <div className="text-4xl mb-3">⚡</div>
-                <div className="text-3xl font-bold text-blue-700">{tariffEliminationData.immediate.percentage}%</div>
+                <div className="text-3xl font-bold text-blue-800">{tariffEliminationData.immediate.percentage}%</div>
                 <div className="font-semibold text-blue-800 mt-1">Immediate Zero Duty</div>
                 <div className="text-sm text-blue-700 mt-2">{tariffEliminationData.immediate.value}</div>
                 <div className="mt-3 flex flex-wrap gap-1">
@@ -542,7 +542,7 @@ export default function InteractiveDashboard() {
 
               <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200">
                 <div className="text-4xl mb-3">⏳</div>
-                <div className="text-3xl font-bold text-orange-700">{tariffEliminationData.phased3_5years.percentage}%</div>
+                <div className="text-3xl font-bold text-orange-800">{tariffEliminationData.phased3_5years.percentage}%</div>
                 <div className="font-semibold text-orange-800 mt-1">Phased over 3-5 Years</div>
                 <div className="text-sm text-orange-700 mt-2">{tariffEliminationData.phased3_5years.value}</div>
                 <div className="mt-3 flex flex-wrap gap-1">
@@ -554,7 +554,7 @@ export default function InteractiveDashboard() {
 
               <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 border border-slate-200">
                 <div className="text-4xl mb-3">🎯</div>
-                <div className="text-3xl font-bold text-slate-700">{tariffEliminationData.preferential.percentage}%</div>
+                <div className="text-3xl font-bold text-slate-800">{tariffEliminationData.preferential.percentage}%</div>
                 <div className="font-semibold text-slate-800 mt-1">Preferential Access</div>
                 <div className="text-sm text-slate-700 mt-2">{tariffEliminationData.preferential.value}</div>
                 <div className="mt-3 flex flex-wrap gap-1">
@@ -610,7 +610,7 @@ export default function InteractiveDashboard() {
               <CardBody className="p-8">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="p-2 bg-sky-100 rounded-xl">
-                    <TrendingUp className="w-6 h-6 text-sky-600" />
+                    <TrendingUp className="w-6 h-6 text-sky-800" />
                   </div>
                   <h3 className="text-2xl font-bold text-gray-900">What Drives Investment?</h3>
                   <span className="text-sm text-gray-400 ml-auto">FEBI Survey 2026</span>
@@ -731,7 +731,7 @@ export default function InteractiveDashboard() {
                         {sector.name === "Machinery" && "⚙️"}
                       </div>
                       <div className="text-right">
-                        <div className="text-2xl font-bold text-orange-600">{sector.before}% → {sector.after}%</div>
+                        <div className="text-2xl font-bold text-orange-800">{sector.before}% → {sector.after}%</div>
                         <div className="text-xs text-gray-500">Tariff reduction</div>
                       </div>
                     </div>
@@ -751,19 +751,19 @@ export default function InteractiveDashboard() {
               <h3 className="text-2xl font-bold text-gray-900 mb-4">📈 Projected Export Growth by 2030</h3>
               <Grid cols={2} md={4} gap={6}>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-600">+35%</div>
+                  <div className="text-3xl font-bold text-orange-800">+35%</div>
                   <div className="text-sm text-gray-600">Textiles & Apparel</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">+40%</div>
+                  <div className="text-3xl font-bold text-blue-800">+40%</div>
                   <div className="text-sm text-gray-600">Leather & Footwear</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-600">+50%</div>
+                  <div className="text-3xl font-bold text-orange-800">+50%</div>
                   <div className="text-sm text-gray-600">Marine Products</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-600">+25%</div>
+                  <div className="text-3xl font-bold text-blue-800">+25%</div>
                   <div className="text-sm text-gray-600">Chemicals</div>
                 </div>
               </Grid>
