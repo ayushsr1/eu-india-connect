@@ -61,7 +61,7 @@ function ExpandableCard({ card, isExpanded, onToggle }) {
   const colorMap = {
     emerald: "bg-green-50 text-green-700 border-green-100",
     amber: "bg-amber-50 text-amber-700 border-amber-100",
-    sky: "bg-sky-50 text-sky-700 border-sky-100",
+    sky: "bg-sky-50 text-sky-800 border-sky-100",
     gray: "bg-gray-50 text-gray-700 border-gray-100",
   };
 

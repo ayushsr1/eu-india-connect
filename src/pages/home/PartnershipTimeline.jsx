@@ -96,7 +96,7 @@ export default function PartnershipsTimeline() {
 
                 <div className="bg-white rounded-2xl shadow-xl p-8 max-w-lg">
                   <div className="text-4xl mb-4">{event.flag}</div>
-                  <h3 className="text-2xl font-bold text-gray-900 mb-3">{event.title}</h3>
+                  <h2 className="text-2xl font-bold text-gray-900 mb-3">{event.title}</h2>
                   <p className="text-gray-700 leading-relaxed">{event.desc}</p>
                 </div>
               </div>

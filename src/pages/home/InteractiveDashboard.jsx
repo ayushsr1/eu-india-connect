@@ -400,7 +400,7 @@ export default function InteractiveDashboard() {
                     <div className="p-2 bg-blue-200 rounded-xl">
                       <Package className="w-6 h-6 text-blue-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">EU Exports to India</h3>
+                    <h2 className="text-2xl font-bold text-gray-900">EU Exports to India</h2>
                   </div>
                   <div className="h-64">
                     <Pie
@@ -425,7 +425,7 @@ export default function InteractiveDashboard() {
                     <div className="p-2 bg-blue-200 rounded-xl">
                       <Package className="w-6 h-6 text-blue-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">India Exports to EU</h3>
+                    <h2 className="text-2xl font-bold text-gray-900">India Exports to EU</h2>
                   </div>
                   <div className="h-64">
                     <Pie
@@ -452,7 +452,7 @@ export default function InteractiveDashboard() {
                   <div className="p-2 bg-indigo-100 rounded-xl">
                     <Sparkles className="w-6 h-6 text-indigo-600" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900">Future Collaboration Areas</h3>
+                  <h2 className="text-2xl font-bold text-gray-900">Future Collaboration Areas</h2>
                   <span className="text-sm text-gray-400 ml-auto">FEBI Survey 2026</span>
                 </div>
                 <div className="space-y-6">
@@ -507,7 +507,7 @@ export default function InteractiveDashboard() {
                     <div className="p-2 bg-sky-100 rounded-xl">
                       <Target className="w-6 h-6 text-sky-800" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">Tariff Elimination by Sector</h3>
+                    <h2 className="text-2xl font-bold text-gray-900">Tariff Elimination by Sector</h2>
                   </div>
                   <div className="text-sm text-gray-500">Before vs After FTA</div>
                 </div>
@@ -567,7 +567,7 @@ export default function InteractiveDashboard() {
 
             {/* EU Market Size Opportunity */}
             <div className="bg-gradient-to-r from-blue-900 to-orange-700 rounded-2xl p-8 text-white">
-              <h3 className="text-xl font-bold mb-4">🚀 Massive Market Opportunity</h3>
+              <h2 className="text-xl font-bold mb-4">🚀 Massive Market Opportunity</h2>
               <Grid cols={2} md={4} gap={4}>
                 <div className="text-center">
                   <div className="text-2xl font-bold text-sky-500">7.3% GDP</div>
@@ -612,7 +612,7 @@ export default function InteractiveDashboard() {
                   <div className="p-2 bg-sky-100 rounded-xl">
                     <TrendingUp className="w-6 h-6 text-sky-800" />
                   </div>
-                  <h3 className="text-2xl font-bold text-gray-900">What Drives Investment?</h3>
+                  <h2 className="text-2xl font-bold text-gray-900">What Drives Investment?</h2>
                   <span className="text-sm text-gray-400 ml-auto">FEBI Survey 2026</span>
                 </div>
                 <Grid cols={1} md={2} gap={6}>
@@ -644,7 +644,7 @@ export default function InteractiveDashboard() {
                     <div className="p-2 bg-indigo-100 rounded-xl">
                       <Euro className="w-6 h-6 text-indigo-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">Planned Investment Scale</h3>
+                    <h2 className="text-2xl font-bold text-gray-900">Planned Investment Scale</h2>
                   </div>
                   <div className="space-y-4">
                     {investmentPlans.map((plan, idx) => (
@@ -675,7 +675,7 @@ export default function InteractiveDashboard() {
                     <div className="p-2 bg-blue-100 rounded-xl">
                       <Users className="w-6 h-6 text-blue-600" />
                     </div>
-                    <h3 className="text-2xl font-bold text-gray-900">Employment Impact</h3>
+                    <h2 className="text-2xl font-bold text-gray-900">Employment Impact</h2>
                   </div>
                   <div className="h-64">
                     <Doughnut
@@ -748,7 +748,7 @@ export default function InteractiveDashboard() {
 
             {/* India Export Growth Projection */}
             <div className="bg-gradient-to-r from-orange-50 to-blue-50 rounded-2xl p-8 border border-orange-200">
-              <h3 className="text-2xl font-bold text-gray-900 mb-4">📈 Projected Export Growth by 2030</h3>
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">📈 Projected Export Growth by 2030</h2>
               <Grid cols={2} md={4} gap={6}>
                 <div className="text-center">
                   <div className="text-3xl font-bold text-orange-800">+35%</div>
@@ -789,7 +789,7 @@ export default function InteractiveDashboard() {
             {/* Strategic Pillars */}
             <Card className="shadow-xl border-gray-100 !rounded-2xl">
               <CardBody className="p-8">
-                <h3 className="text-2xl font-bold text-gray-900 mb-6">EU-India Strategic Agenda 2030</h3>
+                <h2 className="text-2xl font-bold text-gray-900 mb-6">EU-India Strategic Agenda 2030</h2>
                 <Grid cols={1} md={2} lg={5} gap={4}>
                   {strategicPillars.map((pillar, idx) => (
                     <div key={idx} className="text-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-all">

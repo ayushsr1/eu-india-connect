@@ -128,7 +128,7 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
                 }`}
             />
 
-            <button className="h-full w-11 flex items-center justify-center bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 text-white transition-all">
+            <button aria-label="Search" className="h-full w-11 flex items-center justify-center bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 text-white transition-all">
               <svg
                 className="w-5 h-5"
                 fill="none"
@@ -148,7 +148,7 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
         </div>
 
         {/* Hamburger Toggle */}
-        <button onClick={() => setMobileOpen(!mobileOpen)} className={`lg:hidden ml-auto text-3xl ${scrolled ? "text-slate-900" : "text-white"}`}>
+        <button aria-label="Toggle Navigation" onClick={() => setMobileOpen(!mobileOpen)} className={`lg:hidden ml-auto text-3xl ${scrolled ? "text-slate-900" : "text-white"}`}>
           {mobileOpen ? "✕" : "☰"}
         </button>
       </nav>
