@@ -163,7 +163,7 @@ export default function AudienceSelector() {
                 `}
             >
               <div className="text-sm sm:text-base">{tab.label}</div>
-              <div className={`text-xs ${displayTab === tab.id ? 'text-blue-100' : 'text-gray-500'}`}>
+              <div className={`text-xs ${displayTab === tab.id ? 'text-blue-100' : 'text-gray-700'}`}>
                 {tab.badge}
               </div>
             </button>
@@ -183,7 +183,7 @@ export default function AudienceSelector() {
             <dd className="order-2">
               <div className="text-sm font-semibold text-gray-700">{stat.label}</div>
               {stat.description && (
-                <div className="text-xs text-gray-500 mt-1">{stat.description}</div>
+                <div className="text-xs text-gray-700 mt-1">{stat.description}</div>
               )}
             </dd>
           </div>
@@ -202,17 +202,17 @@ export default function AudienceSelector() {
                 >
                   <div className="flex items-start justify-between mb-4">
                     <div className="text-4xl">{item.icon}</div>
-                    <span className="text-xs font-semibold bg-orange-50 text-orange-600 border border-orange-100 px-2 py-1 rounded-full">
+                    <span className="text-xs font-semibold bg-orange-50 text-orange-800 border border-orange-100 px-2 py-1 rounded-full">
                       {item.highlight}
                     </span>
                   </div>
-                  <h4 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-orange-500 transition-colors">
+                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-orange-500 transition-colors">
                     {item.title}
-                  </h4>
-                  <p className="text-gray-600 text-sm leading-relaxed flex-grow">
+                  </h3>
+                  <p className="text-gray-700 text-sm leading-relaxed flex-grow">
                     {item.desc}
                   </p>
-                  {item.stats && <div className="mt-auto pt-4 border-t text-xs text-gray-400">{item.stats}</div>}
+                  {item.stats && <div className="mt-auto pt-4 border-t text-xs text-gray-600">{item.stats}</div>}
                 </article>
               </li>
             ))}
@@ -235,8 +235,8 @@ export default function AudienceSelector() {
                 <div className="flex items-center gap-3 sm:gap-4">
                   <div className="text-2xl sm:text-3xl">🏢</div>
                   <div>
-                    <h5 className="font-bold text-gray-900 text-sm sm:text-base">Business Chambers Network</h5>
-                    <p className="text-xs text-gray-600">Connect with EU & Indian trade associations</p>
+                    <h4 className="font-bold text-gray-900 text-sm sm:text-base">Business Chambers Network</h4>
+                    <p className="text-xs text-gray-700">Connect with EU & Indian trade associations</p>
                   </div>
                   <span className="text-orange-500 font-medium text-sm group-hover:translate-x-1 transition-transform">Explore →</span>
                 </div>
@@ -249,28 +249,28 @@ export default function AudienceSelector() {
                     <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
                       <div className="text-xl sm:text-2xl mb-1">🌐</div>
                       <div className="text-xs font-semibold text-gray-900">Global People Ties</div>
-                      <div className="text-xs text-gray-600 hidden sm:block">Exchanges & culture</div>
+                      <div className="text-xs text-gray-700 hidden sm:block">Exchanges & culture</div>
                     </a>
                   </li>
                   <li>
                     <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
                       <div className="text-xl sm:text-2xl mb-1">🔬</div>
                       <div className="text-xs font-semibold text-gray-900">R&I Collaboration</div>
-                      <div className="text-xs text-gray-600 hidden sm:block">Horizon Europe</div>
+                      <div className="text-xs text-gray-700 hidden sm:block">Horizon Europe</div>
                     </a>
                   </li>
                   <li>
                     <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
                       <div className="text-xl sm:text-2xl mb-1">✈️</div>
                       <div className="text-xs font-semibold text-gray-900">Mobility Programs</div>
-                      <div className="text-xs text-gray-600 hidden sm:block">Easier visas</div>
+                      <div className="text-xs text-gray-700 hidden sm:block">Easier visas</div>
                     </a>
                   </li>
                   <li>
                     <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
                       <div className="text-xl sm:text-2xl mb-1">📅</div>
                       <div className="text-xs font-semibold text-gray-900">Events & Briefings</div>
-                      <div className="text-xs text-gray-600 hidden sm:block">Webinars & summits</div>
+                      <div className="text-xs text-gray-700 hidden sm:block">Webinars & summits</div>
                     </a>
                   </li>
                 </ul>
@@ -283,7 +283,7 @@ export default function AudienceSelector() {
                     <div className="text-xl sm:text-2xl">📊</div>
                     <div>
                       <div className="font-semibold text-gray-900 text-sm sm:text-base">Live Trade Dashboards</div>
-                      <div className="text-xs text-gray-500">Real-time tariffs, FDI & exports</div>
+                      <div className="text-xs text-gray-700">Real-time tariffs, FDI & exports</div>
                     </div>
                   </div>
                   <span className="text-orange-500 text-sm group-hover:translate-x-1 transition-transform">Access →</span>

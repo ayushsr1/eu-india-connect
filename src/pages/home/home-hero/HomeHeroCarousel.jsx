@@ -110,12 +110,14 @@ export default function HomeHeroCarousel() {
       <nav aria-label="Carousel Navigation Arrows" className="absolute inset-y-0 left-0 right-0 z-20 flex justify-between items-center px-4 pointer-events-none">
         <button 
           onClick={prev} 
+          aria-label="Previous slide"
           className="pointer-events-auto w-12 h-12 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-primary hover:to-orange-500 hover:border-transparent text-white backdrop-blur-md transition-all flex items-center justify-center border border-white/20 group"
         >
           <span className="group-hover:-translate-x-1 transition-transform text-xl">←</span>
         </button>
         <button 
           onClick={next} 
+          aria-label="Next slide"
           className="pointer-events-auto w-12 h-12 rounded-full bg-white/10 hover:bg-gradient-to-r hover:from-primary hover:to-orange-500 hover:border-transparent text-white backdrop-blur-md transition-all flex items-center justify-center border border-white/20 group"
         >
           <span className="group-hover:translate-x-1 transition-transform text-xl">→</span>
@@ -129,6 +131,7 @@ export default function HomeHeroCarousel() {
             <button
               key={i}
               onClick={() => setCurrent(i)}
+              aria-label={`Go to slide ${i + 1}`}
               className={`h-1.5 rounded-full transition-all duration-500 ${i === current ? "w-12 bg-gradient-to-r from-primary to-orange-500" : "w-4 bg-white/30"}`}
             />
           ))}

@@ -338,19 +338,19 @@ export default function BusinessChambersNetwork() {
           <dl className="grid grid-cols-2 md:grid-cols-4 gap-6">
             <div className="text-center">
               <dt className="text-3xl font-bold text-blue-600">30+</dt>
-              <dd className="text-sm text-gray-500">Bilateral Chambers</dd>
+              <dd className="text-sm text-gray-700">Bilateral Chambers</dd>
             </div>
             <div className="text-center">
               <dt className="text-3xl font-bold text-blue-600">6,000+</dt>
-              <dd className="text-sm text-gray-500">EU Companies</dd>
+              <dd className="text-sm text-gray-700">EU Companies</dd>
             </div>
             <div className="text-center">
               <dt className="text-3xl font-bold text-blue-600">27</dt>
-              <dd className="text-sm text-gray-500">EU Member States</dd>
+              <dd className="text-sm text-gray-700">EU Member States</dd>
             </div>
             <div className="text-center">
               <dt className="text-3xl font-bold text-blue-600">50+</dt>
-              <dd className="text-sm text-gray-500">Events Yearly</dd>
+              <dd className="text-sm text-gray-700">Events Yearly</dd>
             </div>
           </dl>
         </div>
@@ -361,7 +361,7 @@ export default function BusinessChambersNetwork() {
         {/* Search & Filter Bar */}
         <section aria-label="Search and Filter" className="flex flex-col md:flex-row gap-4 mb-12">
           <search className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
+            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-700 w-5 h-5" />
             <input
               type="search"
               placeholder="Search by chamber name, country, or industry..."
@@ -378,7 +378,7 @@ export default function BusinessChambersNetwork() {
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-medium transition-all whitespace-nowrap ${
                   activeCategory === cat.id
                     ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-white text-gray-600 hover:bg-gray-100 border border-gray-200'
+                    : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
                 }`}
               >
                 {cat.icon}
@@ -390,7 +390,7 @@ export default function BusinessChambersNetwork() {
 
         {/* Results Count */}
         <div className="mb-6">
-          <p className="text-sm text-gray-500">
+          <p className="text-sm text-gray-700">
             Found <span className="font-semibold text-blue-600">{filteredChambers.length}</span> chambers
           </p>
         </div>
@@ -412,24 +412,24 @@ export default function BusinessChambersNetwork() {
                 <h3 className="text-xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
                   {chamber.name}
                 </h3>
-                <p className="text-sm text-gray-500 mb-2">{chamber.country}</p>
-                <p className="text-gray-600 text-sm leading-relaxed mb-4 line-clamp-3 flex-grow">
+                <p className="text-sm text-gray-700 mb-2">{chamber.country}</p>
+                <p className="text-gray-700 text-sm leading-relaxed mb-4 line-clamp-3 flex-grow">
                   {chamber.description}
                 </p>
                 <div className="flex flex-wrap gap-2 mb-4">
                   {chamber.services.slice(0, 2).map((service, i) => (
-                    <span key={i} className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                    <span key={i} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
                       {service}
                     </span>
                   ))}
                   {chamber.services.length > 2 && (
-                    <span className="text-xs bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                    <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
                       +{chamber.services.length - 2} more
                     </span>
                   )}
                 </div>
                 <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-                  <div className="text-xs text-gray-400">
+                  <div className="text-xs text-gray-700">
                     {chamber.members} members
                   </div>
                   <button className="text-blue-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
@@ -461,9 +461,9 @@ export default function BusinessChambersNetwork() {
                     <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
                       {resource.title}
                     </h3>
-                    <p className="text-xs text-gray-500 mt-1">{resource.description}</p>
+                    <p className="text-xs text-gray-700 mt-1">{resource.description}</p>
                   </div>
-                  <ChevronRight className="w-4 h-4 text-gray-400 ml-auto flex-shrink-0" />
+                  <ChevronRight className="w-4 h-4 text-gray-700 ml-auto flex-shrink-0" />
                 </a>
               </li>
             ))}
@@ -476,7 +476,7 @@ export default function BusinessChambersNetwork() {
             <Flag className="w-6 h-6 text-blue-600" />
             <h2 id="embassies-title" className="text-2xl font-bold text-gray-900">EU Member States Embassies in New Delhi</h2>
           </div>
-          <p className="text-gray-600 mb-6">
+          <p className="text-gray-700 mb-6">
             Member States embassies offer a wide range of services to their national operators, including market research, 
             local contacts, trade fairs, and business opportunities.
           </p>
@@ -504,10 +504,10 @@ export default function BusinessChambersNetwork() {
                 <div className="text-4xl">{selectedChamber.flag}</div>
                 <div>
                   <h3 className="text-2xl font-bold text-gray-900">{selectedChamber.name}</h3>
-                  <p className="text-gray-500 text-sm">{selectedChamber.country}</p>
+                  <p className="text-gray-700 text-sm">{selectedChamber.country}</p>
                 </div>
               </div>
-              <button onClick={() => setSelectedChamber(null)} className="text-gray-400 hover:text-gray-600 text-2xl">
+              <button onClick={() => setSelectedChamber(null)} className="text-gray-700 hover:text-gray-700 text-2xl">
                 ✕
               </button>
             </div>
@@ -527,21 +527,21 @@ export default function BusinessChambersNetwork() {
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide">Founded</p>
+                  <p className="text-xs text-gray-700 uppercase tracking-wide">Founded</p>
                   <p className="font-medium text-gray-900">{selectedChamber.founded}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide">Members</p>
+                  <p className="text-xs text-gray-700 uppercase tracking-wide">Members</p>
                   <p className="font-medium text-gray-900">{selectedChamber.members}</p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide">Location</p>
+                  <p className="text-xs text-gray-700 uppercase tracking-wide">Location</p>
                   <p className="font-medium text-gray-900 flex items-center gap-1">
                     <MapPin className="w-3 h-3" /> {selectedChamber.location}
                   </p>
                 </div>
                 <div>
-                  <p className="text-xs text-gray-400 uppercase tracking-wide">Contact</p>
+                  <p className="text-xs text-gray-700 uppercase tracking-wide">Contact</p>
                   <p className="font-medium text-gray-900 text-sm">{selectedChamber.email}</p>
                 </div>
               </div>
@@ -551,10 +551,10 @@ export default function BusinessChambersNetwork() {
                   Visit Website <ExternalLink className="w-4 h-4" />
                 </a>
                 <button className="px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-                  <Mail className="w-5 h-5 text-gray-600" />
+                  <Mail className="w-5 h-5 text-gray-700" />
                 </button>
                 <button className="px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-                  <Linkedin className="w-5 h-5 text-gray-600" />
+                  <Linkedin className="w-5 h-5 text-gray-700" />
                 </button>
               </div>
             </div>
