@@ -1,18 +1,18 @@
 export const tradeOverview = [
   {
-    label: "EU–India Trade",
-    value: "€136B+",
-    note: "Annual bilateral trade in goods",
+    label: "India on course to become 3rd largest economy by 2030",
+    value: "7.3 Trillion $",
+    note: "7.8% in Q1 of FY 2025–26",
   },
   {
-    label: "EU Companies in India",
-    value: "6000+",
-    note: "Operating across sectors",
+    label: "India is the 3rd largest tech start-up ecosystem",
+    value: "111 unicorns",
+    note: "valued at over USD 350 billion",
   },
   {
-    label: "EU FDI Stock",
-    value: "€140B",
-    note: "Total investment in India",
+    label: "1.5 % inflation rate",
+    value: "8 year low",
+    note: "CPI headline inflation for September 2025",
   },
   {
     label: "Jobs Supported",
