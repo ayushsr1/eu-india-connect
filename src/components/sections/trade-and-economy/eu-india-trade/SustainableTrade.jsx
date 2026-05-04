@@ -1,144 +1,166 @@
 import { sustainableTrade } from "../../../../content/trade-and-economy/eu-india-trade/sustainableTrade";
 import { useState } from "react";
+import { Globe, Leaf, Zap, RefreshCw, Cpu, ShieldCheck } from "lucide-react";
 
-const TAG = {
-  climate: "bg-green-50 text-green-700 border-green-100",
-  trade: "bg-blue-50 text-blue-700 border-blue-100",
-  tech: "bg-violet-50 text-violet-700 border-violet-100",
-  finance: "bg-yellow-50 text-yellow-700 border-yellow-100",
-  carbon: "bg-orange-50 text-orange-700 border-orange-100",
-  infra: "bg-purple-50 text-purple-700 border-purple-100",
+const ICON_MAP = {
+  trade: ShieldCheck,
+  supply: RefreshCw,
+  climate: Zap,
+  circular: Leaf,
+  tech: Cpu,
+  global: Globe,
 };
 
 const DOT = {
-  high: "bg-green-500",
-  medium: "bg-amber-500",
+  high: "bg-emerald-500",
   growing: "bg-blue-500",
 };
 
 export default function SustainableTrade() {
-  const [hoveredIndex, setHoveredIndex] = useState(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+
+  const activeItem = sustainableTrade[activeIndex];
+  const ActiveIcon = ICON_MAP[activeItem.tag] || Leaf;
+
+  // Circle progress calculation
+  const radius = 60;
+  const circumference = 2 * Math.PI * radius;
+  const strokeDashoffset = circumference - (activeItem.heat / 100) * circumference;
 
   return (
-    <section className="py-16 bg-gray-50">
-      <div className="max-w-6xl mx-auto px-6">
-
-        {/* Header - Centered with orange accent */}
-        <div className="text-center mb-12">
-          <span className="text-xs font-mono uppercase tracking-wider text-orange-500">
+    <div className="w-full h-full">
+      <div className="w-full">
+        
+        {/* Header */}
+        <div className="text-center mb-16">
+          <span className="text-xs font-bold font-mono uppercase tracking-widest text-emerald-600 bg-emerald-100/80 px-4 py-1.5 rounded-full shadow-sm">
             Green Transition
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-            Sustainable Trade & Green Transition
+          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-6 mb-6">
+            Sustainable Trade & Climate Action
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            EU–India economic cooperation increasingly focuses on sustainability,
-            climate action and clean industrial technologies to support long-term
-            economic growth.
+          <p className="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+            Sustainability is the core driver of EU-India economic cooperation, linking trade liberalisation with clean industrial technologies to build resilient, low-carbon growth.
           </p>
         </div>
 
-        {/* Heat Visualization - Orange gradient */}
-        <div className="mb-8">
-          <div className="flex items-end gap-1 h-32">
-            {sustainableTrade.map((item, i) => (
-              <div
-                key={i}
-                className="flex-1 rounded-t-lg transition-all duration-300 cursor-pointer hover:opacity-80"
-                style={{
-                  height: `${Math.round(item.heat * 0.9)}px`,
-                  background: `linear-gradient(to top, #f97316, #f59e0b)`,
-                  opacity: hoveredIndex === i ? 1 : 0.7,
-                }}
-                onMouseEnter={() => setHoveredIndex(i)}
-                onMouseLeave={() => setHoveredIndex(null)}
-                title={item.title}
-              />
-            ))}
+        {/* Split View Interactive Layout */}
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 items-center">
+          
+          {/* Left: Tab List */}
+          <div className="w-full lg:w-5/12 flex flex-col gap-3">
+            {sustainableTrade.map((item, i) => {
+              const isActive = activeIndex === i;
+              const Icon = ICON_MAP[item.tag] || Leaf;
+              return (
+                <button
+                  key={i}
+                  onClick={() => setActiveIndex(i)}
+                  className={`flex items-center gap-5 p-4 rounded-[1.25rem] transition-all duration-300 border text-left group ${
+                    isActive 
+                      ? "bg-white border-emerald-200 shadow-lg ring-1 ring-emerald-100 transform scale-[1.02] z-10" 
+                      : "bg-transparent border-transparent hover:bg-white/60 text-gray-500 hover:text-gray-900"
+                  }`}
+                >
+                  <div className={`p-3 rounded-xl transition-all duration-300 shadow-sm ${isActive ? "bg-emerald-500 text-white shadow-emerald-200" : "bg-white text-gray-400 group-hover:text-emerald-500 border border-gray-100"}`}>
+                    <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
+                  </div>
+                  <div>
+                    <h3 className={`font-bold text-lg md:text-xl transition-colors ${isActive ? "text-gray-900" : ""}`}>
+                      {item.title}
+                    </h3>
+                    <p className={`text-[10px] md:text-xs font-mono font-bold uppercase tracking-widest mt-1 transition-colors ${isActive ? "text-emerald-600" : "text-gray-400"}`}>
+                      {item.tagLabel}
+                    </p>
+                  </div>
+                </button>
+              );
+            })}
           </div>
 
-          <div className="flex gap-1 mt-3">
-            {sustainableTrade.map((item, i) => (
-              <div
-                key={i}
-                className={`flex-1 text-center text-[10px] font-mono uppercase tracking-wide truncate transition-colors ${
-                  hoveredIndex === i ? "text-orange-600 font-semibold" : "text-gray-400"
-                }`}
-              >
-                {item.tagLabel}
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Table rows - Clean design */}
-        <div className="border border-gray-100 rounded-xl overflow-hidden bg-white shadow-sm">
-          {sustainableTrade.map((item, i) => (
-            <div
-              key={i}
-              className={`grid border-b last:border-b-0 border-gray-100 transition-all duration-200 ${
-                hoveredIndex === i ? "bg-orange-50" : "hover:bg-gray-50"
-              }`}
-              style={{ gridTemplateColumns: "60px 1fr 1.2fr 100px" }}
-              onMouseEnter={() => setHoveredIndex(i)}
-              onMouseLeave={() => setHoveredIndex(null)}
-            >
-              {/* Index */}
-              <div className={`flex items-center justify-center text-xs font-mono border-r border-gray-100 ${
-                hoveredIndex === i ? "text-orange-600 font-semibold" : "text-gray-400"
-              }`}>
-                {String(i + 1).padStart(2, "0")}
+          {/* Right: Detailed Dashboard Card */}
+          <div className="w-full lg:w-7/12">
+            <div className="bg-white rounded-[2rem] shadow-2xl border border-emerald-100/50 p-8 md:p-12 relative overflow-hidden transition-all duration-500 min-h-[400px] flex items-center">
+              
+              {/* Background watermark */}
+              <div className="absolute -right-16 -bottom-16 opacity-[0.03] text-emerald-900 pointer-events-none transform rotate-12 transition-all duration-700">
+                <ActiveIcon size={350} strokeWidth={1} />
               </div>
 
-              {/* Title */}
-              <div className="px-5 py-4 border-r border-gray-100">
-                <h3 className={`font-semibold mb-2 transition-colors ${
-                  hoveredIndex === i ? "text-orange-600" : "text-gray-900"
-                }`}>
-                  {item.title}
-                </h3>
-                <span className={`inline-block text-[10px] font-mono uppercase tracking-wide px-2 py-1 rounded-full border ${TAG[item.tag]}`}>
-                  {item.tagLabel}
-                </span>
-              </div>
+              <div className="relative z-10 flex flex-col md:flex-row gap-12 items-center md:items-start w-full">
+                
+                {/* Content Side */}
+                <div className="flex-1 text-center md:text-left">
+                  <div className="flex items-center justify-center md:justify-start gap-3 mb-6">
+                    <span className={`w-2.5 h-2.5 rounded-full animate-pulse shadow-sm ${DOT[activeItem.impact]}`} />
+                    <span className="text-xs font-mono font-bold uppercase tracking-widest text-gray-500">
+                      {activeItem.impactLabel}
+                    </span>
+                  </div>
+                  
+                  <h3 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 leading-tight transition-all duration-300">
+                    {activeItem.title}
+                  </h3>
+                  
+                  <p className="text-lg text-gray-600 leading-relaxed transition-all duration-300">
+                    {activeItem.description}
+                  </p>
+                </div>
 
-              {/* Description */}
-              <div className="px-5 py-4 border-r border-gray-100">
-                <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
-                  {item.description}
-                </p>
-              </div>
+                {/* Heat Ring Side */}
+                <div className="flex flex-col items-center justify-center shrink-0 bg-gray-50/50 p-6 rounded-3xl border border-gray-100/50">
+                  <div className="relative w-40 h-40 flex items-center justify-center drop-shadow-md">
+                    {/* Background Circle */}
+                    <svg className="w-full h-full transform -rotate-90 absolute inset-0">
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r={radius}
+                        stroke="currentColor"
+                        strokeWidth="12"
+                        fill="transparent"
+                        className="text-gray-200"
+                      />
+                      {/* Progress Circle */}
+                      <circle
+                        cx="80"
+                        cy="80"
+                        r={radius}
+                        stroke="currentColor"
+                        strokeWidth="12"
+                        fill="transparent"
+                        strokeDasharray={circumference}
+                        strokeDashoffset={strokeDashoffset}
+                        className="text-emerald-500 transition-all duration-1000 ease-out"
+                        strokeLinecap="round"
+                      />
+                    </svg>
+                    
+                    {/* Center Text */}
+                    <div className="text-center mt-1">
+                      <span className="text-4xl font-black text-gray-900 tracking-tighter">{activeItem.heat}</span>
+                      <span className="text-[10px] font-extrabold text-gray-400 block mt-0.5 tracking-widest">INDEX</span>
+                    </div>
+                  </div>
+                  <span className="text-[10px] font-mono font-bold text-emerald-600 mt-6 tracking-widest uppercase bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100/50">
+                    Strategic Priority
+                  </span>
+                </div>
 
-              {/* Impact */}
-              <div className="flex items-center justify-center gap-2">
-                <div className={`w-2 h-2 rounded-full ${DOT[item.impact]}`} />
-                <span className={`text-[10px] font-mono uppercase tracking-wide ${
-                  hoveredIndex === i ? "text-orange-500" : "text-gray-400"
-                }`}>
-                  {item.impactLabel}
-                </span>
               </div>
             </div>
-          ))}
+          </div>
+
         </div>
 
-        {/* Footer with orange accent */}
-        <div className="mt-8 flex flex-col sm:flex-row justify-between items-center gap-4 text-xs">
-          <div className="flex gap-4">
-            <span className="text-gray-400">🌱 EU Green Deal</span>
-            <span className="text-gray-400">🇮🇳 India Net Zero 2070</span>
-            <span className="text-gray-400">🌍 CBAM Cooperation</span>
-          </div>
-          <a
-            href="#"
-            className="inline-flex items-center gap-1 text-orange-600 hover:text-orange-700 font-medium transition-colors"
-          >
-            Full green roadmap
-            <span className="text-sm">→</span>
-          </a>
+        {/* Footer Links */}
+        <div className="mt-16 pt-8 border-t border-emerald-100/50 flex flex-wrap justify-center gap-6 md:gap-12 text-xs font-bold text-gray-400 uppercase tracking-widest">
+          <span className="flex items-center gap-2"><Leaf size={14} className="text-emerald-500"/> EU Green Deal</span>
+          <span className="flex items-center gap-2"><Zap size={14} className="text-yellow-500"/> India Net Zero 2070</span>
+          <span className="flex items-center gap-2"><Globe size={14} className="text-blue-500"/> Paris Agreement</span>
         </div>
 
       </div>
-    </section>
+    </div>
   );
 }

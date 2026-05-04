@@ -2,8 +2,8 @@ import { tradeOverview } from "../../../../content/trade-and-economy/eu-india-tr
 
 export default function TradeOverview() {
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-6xl mx-auto px-4">
+    <div className="w-full h-full">
+      <div className="max-w-6xl mx-auto">
         
         {/* Header */}
         <div className="text-center mb-12">
@@ -41,6 +41,6 @@ export default function TradeOverview() {
         </div>
 
       </div>
-    </section>
+    </div>
   );
 }

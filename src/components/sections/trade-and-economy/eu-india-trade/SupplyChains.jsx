@@ -1,144 +1,130 @@
-// SupplyChains.jsx
 import { supplyChains } from "../../../../content/trade-and-economy/eu-india-trade/supplyChains";
-import { useState } from "react";
-import { Accordion } from "../../../ui/Accordion";
-import { Grid } from "../../../ui/Grid";
-import { Card, CardBody } from "../../../ui/Card";
+import { ShieldAlert, Factory, Cpu, Route, Shield, Truck, Landmark } from "lucide-react";
 
-const TAG_STYLE = {
-  semicon:  "bg-blue-50 text-blue-700 border-blue-100",
-  pharma:   "bg-purple-50 text-purple-700 border-purple-100",
-  energy:   "bg-green-50 text-green-700 border-green-100",
-  digital:  "bg-indigo-50 text-indigo-700 border-indigo-100",
-  raw:      "bg-orange-50 text-orange-700 border-orange-100",
-  agri:     "bg-amber-50 text-amber-700 border-amber-100",
+const ICON_MAP = {
+  derisk: ShieldAlert,
+  sectors: Factory,
+  tech: Cpu,
+  imec: Route,
+  defense: Shield,
+  logistics: Truck,
+  policy: Landmark
 };
 
-const TICKER = ["Semiconductor fabs","Pharmaceutical APIs","Solar components","Subsea cables","Rare earth elements","Cold chain logistics","Battery minerals","Green hydrogen","Chip design IP","Biosimilars"];
+const BENTO_CLASSES = [
+  "md:col-span-2 lg:col-span-2 bg-gradient-to-br from-slate-900 to-slate-800 text-white border-slate-700 shadow-xl", // 0: De-risking
+  "bg-white border-gray-200 hover:border-blue-300", // 1: Manufacturing
+  "bg-white border-gray-200 hover:border-green-300", // 2: Tech
+  "bg-white border-gray-200 hover:border-purple-300", // 3: IMEC
+  "bg-white border-gray-200 hover:border-red-300", // 4: Defense
+  "bg-white border-gray-200 hover:border-orange-300", // 5: Logistics
+  "md:col-span-2 lg:col-span-2 bg-gradient-to-br from-orange-50 to-amber-50 border-orange-200 hover:border-orange-300", // 6: Policy
+];
+
+const TICKER = [
+  "Trade Diversion", "Semiconductor MoU", "IMEC Corridor", "Critical Minerals", 
+  "Defence R&D", "Global Gateway", "Decarbonisation", "FDI Growth", "API Security"
+];
 
 export default function SupplyChains() {
-  const [open, setOpen] = useState(null);
-
-  const accordionItems = supplyChains.map((item, i) => ({
-    number: i + 1,
-    title: item.title,
-    subtitle: item.sub,
-    badge: item.tagLabel,
-    badgeStyle: TAG_STYLE[item.sector],
-    content: (
-      <div className="flex flex-col sm:flex-row gap-6">
-        <div className="hidden sm:flex justify-center w-12 shrink-0">
-          <div className="w-px bg-orange-200 min-h-[80px]" />
-        </div>
-        <div className="flex-1 py-2">
-          <p className="text-sm leading-relaxed text-gray-600 mb-4">{item.description}</p>
-          <div className="flex gap-2 flex-wrap">
-            {item.actions?.map(a => (
-              <button key={a} className="font-mono text-[10px] tracking-widest uppercase px-3 py-1.5 border border-gray-200 rounded-full hover:bg-orange-500 hover:text-white hover:border-orange-500 transition-all text-gray-500">
-                {a} ↗
-              </button>
-            ))}
-          </div>
-        </div>
-      </div>
-    )
-  }));
-
   return (
-    <section className="py-16 bg-white">
-      <div className="max-w-6xl mx-auto px-4">
+    <div className="w-full h-full">
+      <div className="w-full">
         
-        {/* Header with orange accent */}
-        <div className="text-center mb-12">
-          <span className="text-xs font-mono uppercase tracking-wider text-orange-500">
+        {/* Header */}
+        <div className="text-center mb-16">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-orange-600 bg-orange-100 px-4 py-1.5 rounded-full">
             Strategic Cooperation
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
+          <h2 className="text-4xl md:text-5xl font-extrabold text-gray-900 mt-6 mb-6">
             Supply Chain Resilience
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto">
-            The EU and India are deepening cooperation to build resilient supply chains 
-            in critical industries and reduce strategic dependencies.
+          <p className="text-gray-600 text-lg md:text-xl max-w-3xl mx-auto leading-relaxed">
+            The EU-India FTA acts as a catalyst for a mutually reinforcing de-risking and diversification agenda, building democratic supply chains less reliant on China.
           </p>
         </div>
         
         {/* Ticker */}
-        <div className="border-y border-gray-100 overflow-hidden py-2 mb-12 bg-gray-50 rounded-xl">
-          <div className="flex gap-12 animate-[ticker_18s_linear_infinite] whitespace-nowrap">
-            {[...TICKER,...TICKER].map((t,i) => (
-              <span key={i} className="flex items-center gap-4 font-mono text-[11px] tracking-widest uppercase text-gray-400 shrink-0">
-                <span className="w-1 h-1 rounded-full bg-orange-400" />
+        <div className="border-y border-gray-200 overflow-hidden py-3 mb-16 bg-white shadow-sm rounded-2xl">
+          <div className="flex gap-12 animate-[ticker_25s_linear_infinite] whitespace-nowrap">
+            {[...TICKER, ...TICKER, ...TICKER].map((t, i) => (
+              <span key={i} className="flex items-center gap-4 font-mono text-xs font-bold tracking-widest uppercase text-gray-400 shrink-0">
+                <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
                 {t}
               </span>
             ))}
           </div>
         </div>
 
-        {/* Hero Section - Blue/Orange theme */}
-        <Card className="!rounded-xl border-gray-100 !shadow-sm max-w-none">
-          <Grid cols={1} md={2} gap={0}>
-            <div className="p-8 border-b md:border-b-0 md:border-r border-gray-100 bg-gradient-to-br from-gray-50 to-white">
-              <p className="font-mono text-[10px] tracking-[0.2em] uppercase text-orange-500 mb-6">
-                EU — India · Strategic Cooperation
-              </p>
-              <h2 className="text-4xl md:text-5xl font-bold leading-tight text-gray-900">
-                Supply<br />
-                <span className="text-orange-500">Chain</span><br />
-                Resilience
-              </h2>
-            </div>
-            <div className="p-8 flex flex-col justify-between">
-              <p className="text-sm leading-relaxed text-gray-500">
-                The EU and India are deepening cooperation to build resilient supply chains 
-                in critical industries and reduce strategic dependencies.
-              </p>
-              <div className="flex gap-8 mt-6">
-                {[["6","Priority Sectors"],["2","Strategic Blocs"],["∞","Opportunities"]].map(([n,l]) => (
-                  <div key={l}>
-                    <div className="text-2xl font-bold text-blue-600">{n}</div>
-                    <div className="font-mono text-[9px] tracking-widest uppercase text-gray-400 mt-0.5">{l}</div>
+        {/* Bento Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-min">
+          {supplyChains.map((item, i) => {
+            const isDark = i === 0;
+            const bentoClass = BENTO_CLASSES[i] || "bg-white border-gray-200";
+            const Icon = ICON_MAP[item.id] || Factory;
+
+            return (
+              <div 
+                key={item.id} 
+                className={`group rounded-[2rem] p-8 border transition-all duration-300 hover:shadow-2xl hover:-translate-y-1 flex flex-col justify-between ${bentoClass}`}
+              >
+                <div>
+                  <div className="flex items-start justify-between mb-6">
+                    <div className={`w-14 h-14 rounded-2xl flex items-center justify-center shadow-sm ${isDark ? "bg-white/10 text-white" : "bg-gray-50 text-gray-800 border border-gray-100 group-hover:scale-110 transition-transform"}`}>
+                      <Icon size={28} strokeWidth={1.5} />
+                    </div>
+                    <span className={`text-[10px] font-mono font-bold uppercase tracking-widest px-3 py-1 rounded-full ${isDark ? "bg-white/20 text-white" : "bg-gray-100 text-gray-600"}`}>
+                      {item.tagLabel}
+                    </span>
                   </div>
-                ))}
+                  
+                  <h3 className={`text-2xl font-bold mb-2 ${isDark ? "text-white" : "text-gray-900"}`}>
+                    {item.title}
+                  </h3>
+                  <p className={`text-sm font-semibold mb-4 ${isDark ? "text-slate-300" : "text-orange-600"}`}>
+                    {item.sub}
+                  </p>
+                  
+                  <p className={`text-base leading-relaxed mb-8 ${isDark ? "text-slate-300" : "text-gray-600"}`}>
+                    {item.description}
+                  </p>
+                </div>
+
+                <div className="flex gap-2 flex-wrap mt-auto">
+                  {item.actions?.map(a => (
+                    <span 
+                      key={a} 
+                      className={`text-xs font-bold px-3 py-1.5 rounded-lg border ${
+                        isDark 
+                          ? "border-slate-600 text-slate-200 bg-slate-800/50" 
+                          : "border-gray-200 text-gray-600 bg-gray-50 group-hover:bg-white group-hover:border-gray-300"
+                      }`}
+                    >
+                      {a}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          </Grid>
-        </Card>
-
-        {/* Progress Bar - Orange */}
-        <div className="h-1 bg-gray-100 rounded-full mt-4">
-          <div
-            className="h-full bg-orange-500 rounded-full transition-all duration-500"
-            style={{ width: open !== null ? `${((open + 1) / supplyChains.length) * 100}%` : "0%" }}
-          />
-        </div>
-
-        {/* Accordion */}
-        <div className="mt-4 border border-gray-100 rounded-xl overflow-hidden bg-white">
-          <Accordion 
-            items={accordionItems} 
-            openIndex={open} 
-            onChange={setOpen} 
-            className="border-none" 
-          />
+            );
+          })}
         </div>
 
         {/* Footer */}
-        <div className="mt-8 text-center text-xs text-gray-400">
-          Source · EU–India Trade & Technology Council | Updated March 2026
+        <div className="mt-16 text-center text-sm font-medium text-gray-400">
+          Source · EU–India Strategic Partnership Framework
         </div>
 
       </div>
 
-      {/* Add animation keyframes */}
       <style jsx>{`
         @keyframes ticker {
           0% { transform: translateX(0); }
-          100% { transform: translateX(-50%); }
+          100% { transform: translateX(-33.33%); }
         }
-        .animate-\[ticker_18s_linear_infinite\] {
-          animation: ticker 18s linear infinite;
+        .animate-\[ticker_25s_linear_infinite\] {
+          animation: ticker 25s linear infinite;
         }
       `}</style>
-    </section>
+    </div>
   );
 }

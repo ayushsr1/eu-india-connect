@@ -1,32 +1,50 @@
 export const tradeSectors = [
   {
+    id: "textiles",
+    iconName: "Shirt",
     title: "Textiles & Apparel",
+    tag: "8–12% Tariff Drop",
     description:
-      "Zero duty access will expand India's textile and garment exports to the EU market.",
+      "Elimination of EU tariffs (8–12%) will significantly boost India's garment exports, improving price competitiveness against countries like Bangladesh and Vietnam while supporting large-scale employment, especially for women.",
   },
   {
-    title: "Engineering Goods",
+    id: "pharma",
+    iconName: "Pill",
+    title: "Pharmaceuticals",
+    tag: "Regulatory Alignment",
     description:
-      "Preferential access will increase competitiveness of machinery and engineering exports.",
+      "Tariff reductions combined with streamlined regulatory approvals and mutual recognition will strengthen India’s position as a global supplier of generic medicines in the European market.",
   },
   {
-    title: "Agricultural Products",
+    id: "it",
+    iconName: "Monitor",
+    title: "IT & Professional Services",
+    tag: "Enhanced Mobility",
     description:
-      "Products like tea, coffee, spices, fruits and processed foods gain improved EU market access.",
+      "Reduction in non-tariff barriers and enhanced mobility frameworks will expand India’s access to the EU services market, reinforcing its global leadership in IT and digitally delivered services.",
   },
   {
-    title: "Chemicals",
+    id: "machinery",
+    iconName: "Factory",
+    title: "Machinery & Capital Equipment",
+    tag: "Manufacturing Expansion",
     description:
-      "Tariff elimination across most chemical exports will strengthen India's role in EU supply chains.",
+      "EU exports of industrial machinery and capital goods will grow as India’s manufacturing expansion increases demand for advanced equipment and production technologies.",
   },
   {
-    title: "Marine Products",
+    id: "auto",
+    iconName: "Car",
+    title: "Motor Vehicles",
+    tag: "Market Access",
     description:
-      "Tariff reductions are expected to boost seafood exports such as shrimp and fish products.",
+      "Partial tariff reductions from India’s high base rates will improve market access for European automotive brands, tapping into India’s rapidly growing middle-class consumer base.",
   },
   {
-    title: "Gems & Jewellery",
+    id: "wine",
+    iconName: "Wine",
+    title: "Wine & Spirits",
+    tag: "Premium Consumer Market",
     description:
-      "Preferential access will enhance India's competitiveness in the EU jewellery market.",
+      "Lower tariffs will open India’s expanding premium consumer market to European wine and spirits, driven by rising incomes and changing consumption patterns.",
   },
 ];
