@@ -1,18 +1,23 @@
-// content/investment/investmentOverview.js
 export const investmentOverview = {
-  headline: "€180BN",
-  subhead: "Total bilateral trade in goods & services — EU is India's largest trading partner.",
+  headline: "€136.5BN",
+  subhead: "Total EU–India trade in goods FY 2024-25 — EU is India's largest trading partner.",
   stats: [
-    { num: "€140BN", label: "EU FDI stock in India", sub: "EU remains leading investor" },
-    { num: "6,000+", label: "European companies in India", sub: "3.7 Mn direct jobs · Millions more indirect" },
-    { num: "67%", label: "EU FDI surge — last decade alone", sub: "FY26 inflows expected to surpass FY25" },
+    { num: "€140BN+", label: "EU FDI stock", sub: "6,000+ EU firms · 3.7Mn jobs" },
+    { num: "$100BN", label: "TEPA commitment", sub: "EFTA FDI over 15 yrs · Oct 1, 2025" },
+    { num: "€300BN", label: "Global Gateway", sub: "By 2027 · India key partner · EIB" },
   ],
-  milestones: [
-    { year: "2004", title: "EU–India Strategic Partnership established", meta: "Foundation of bilateral institutional framework" },
-    { year: "2017", title: "Investment Facilitation Mechanism launched", meta: "Dedicated mechanism to promote EU investment flows" },
-    { year: "2021", title: "EU–India Connectivity Partnership", meta: "Global Gateway · €15 Bn Team Europe investment committed" },
-    { year: "2024", title: "FEBI launched in India", meta: "Federation of European Business in India · New Delhi" },
-    { year: "2025", title: "FTA negotiations concluded", meta: "14th & final formal negotiating round · October 2025" },
-    { year: "2026", title: "16th EU–India Summit · FTA signed", meta: "€180 Bn trade · Mother of All Deals · Jan 27, New Delhi" },
+  sectors: [
+    { name: "Semiconductors", detail: "EU Chips Act 2030 · India PLI $100-110Bn · Germany 22 plants · EU-India MoU" },
+    { name: "Defense & Security", detail: "74% FDI via DPA · Cybersec · Space Dialogue · Critical tech protection" },
+    { name: "Blue Economy", detail: "€1Bn European Ocean Pact · Blue Raman cable · Maritime Amrit Kaal 2047" },
+    { name: "Green & Urban", detail: "Smart Urbanisation · 22 French firms · 700 firms · 4,50,000 jobs · €13Bn FDI" },
+    { name: "Startups", detail: "EU-India Startup Partnership · EIC + Start-up India · HPC access" },
   ],
+  csr: [
+    { focus: "Education & Skilling", percent: "80%" },
+    { focus: "Environmental Sustainability", percent: "63%" },
+    { focus: "Health & Sanitation", percent: "41%" },
+    { focus: "Rural Development", percent: "37%" },
+    { focus: "Gender Equality", percent: "31%" },
+  ]
 };
