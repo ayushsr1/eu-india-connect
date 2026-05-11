@@ -1,5 +1,7 @@
+import { useState } from "react";
 import { investmentOverview } from "../../../../content/trade-and-economy/investment-flows/investmentOverview";
-import { TrendingUp, Leaf, Cpu, Anchor, ArrowRight, Activity, Globe, Zap, Network } from 'lucide-react';
+import { globalGateway } from "../../../../content/trade-and-economy/investment-flows/globalGateway";
+import { TrendingUp, Leaf, Cpu, Anchor, ArrowRight, Globe, Zap, Network, Rocket } from 'lucide-react';
 
 const StatCard = ({ num, label, sub }) => (
   <div className="group relative bg-white dark:bg-slate-900 border border-border rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/50 overflow-hidden">
@@ -39,23 +41,68 @@ const PillarCard = ({ icon: Icon, title, points }) => (
   </div>
 );
 
-const CSRBar = ({ focus, percent }) => (
-  <div className="mb-6 group">
-    <div className="flex justify-between mb-2.5">
-      <span className="text-sm font-bold text-slate-800 dark:text-slate-200">{focus}</span>
-      <span className="text-sm font-extrabold text-primary">{percent}</span>
+const GlobalGatewayWidget = () => {
+  const [activeTab, setActiveTab] = useState(0);
+  const active = globalGateway.corridors[activeTab];
+
+  return (
+    <div className="bg-white dark:bg-slate-900 border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col h-full">
+      {/* Header */}
+      <div className="bg-primary/5 p-6 md:p-8 border-b border-border">
+         <div className="flex justify-between items-start mb-3">
+            <h3 className="font-extrabold text-3xl md:text-4xl text-slate-900 dark:text-white tracking-tight">{globalGateway.headline}</h3>
+            <span className="text-[10px] font-bold uppercase tracking-widest text-primary bg-primary/10 px-2.5 py-1 rounded-full">Global Gateway</span>
+         </div>
+         <p className="text-sm font-bold text-slate-600 dark:text-slate-400 tracking-wide uppercase">{globalGateway.headlineSub}</p>
+      </div>
+
+      {/* Tabs */}
+      <div className="flex overflow-x-auto border-b border-border scrollbar-hide">
+        {globalGateway.corridors.map((c, i) => (
+          <button
+            key={i}
+            onClick={() => setActiveTab(i)}
+            className={`whitespace-nowrap px-5 py-3.5 text-[11px] font-bold uppercase tracking-wider transition-all border-b-2 ${
+              activeTab === i 
+                ? "border-primary text-primary bg-primary/5" 
+                : "border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-50 dark:hover:bg-slate-800/50"
+            }`}
+          >
+            {c.tab}
+          </button>
+        ))}
+      </div>
+
+      {/* Content */}
+      <div className="p-6 md:p-8 flex-1 flex flex-col">
+        <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-3 tracking-tight">{active.title}</h4>
+        <p className="text-[15px] text-slate-600 dark:text-slate-400 mb-8 font-medium leading-relaxed">
+          {active.desc}
+        </p>
+
+        <div className="grid grid-cols-2 gap-4 md:gap-6 mb-8 mt-auto">
+           {active.metrics.map((m, i) => (
+             <div key={i} className="bg-surface dark:bg-slate-950 p-4 rounded-xl border border-border">
+               <div className="font-extrabold text-2xl text-primary mb-1.5">{m.n}</div>
+               <div className="text-[10px] font-bold uppercase tracking-widest text-slate-500 leading-snug">{m.l}</div>
+             </div>
+           ))}
+        </div>
+
+        <div className="flex flex-wrap gap-2 pt-6 border-t border-border">
+          {active.pills.map((p, i) => (
+            <span key={i} className="text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-md">
+              {p}
+            </span>
+          ))}
+        </div>
+      </div>
     </div>
-    <div className="w-full bg-slate-100 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden">
-      <div
-        className="bg-primary h-full rounded-full transition-all duration-1000 ease-out group-hover:bg-blue-500"
-        style={{ width: percent }}
-      />
-    </div>
-  </div>
-);
+  );
+};
 
 export default function InvestmentOverview() {
-  const { headline, subhead, stats, sectors, csr } = investmentOverview;
+  const { headline, subhead, stats, sectors } = investmentOverview;
 
   const pillars = [
     {
@@ -160,19 +207,12 @@ export default function InvestmentOverview() {
 
         <div className="xl:col-span-2">
           <div className="flex items-center gap-3 mb-8 md:mb-10">
-            <Activity className="text-primary" size={32} />
+            <Rocket className="text-primary" size={32} />
             <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
-              EU CSR in India
+              Global Gateway
             </h2>
           </div>
-          <div className="bg-white dark:bg-slate-900 border border-border rounded-2xl p-6 md:p-8 shadow-sm hover:shadow-xl transition-all duration-300">
-            {csr?.map((c, i) => (
-              <CSRBar key={i} {...c} />
-            ))}
-            <div className="text-xs font-bold text-slate-400 mt-8 tracking-wider uppercase">
-              Source: FEBI Survey 2026 / Roadmap 2025
-            </div>
-          </div>
+          <GlobalGatewayWidget />
         </div>
       </div>
     </section>
