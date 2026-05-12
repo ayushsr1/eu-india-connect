@@ -1,3 +1,4 @@
+import InvestmentOverview from "../../components/sections/trade-and-economy/investment-flows/InvestmentOverview";
 import GlobalGateway from "../../components/sections/trade-and-economy/investment-flows/GlobalGateway";
 import InvestmentSources from "../../components/sections/trade-and-economy/investment-flows/InvestmentSources";
 import FDI from "../../components/sections/trade-and-economy/investment-flows/FDI";
@@ -28,6 +29,7 @@ export default function InvestmentFlows() {
         />
       </Helmet>
 
+      <InvestmentOverview />
       <GlobalGateway />
       <InvestmentSources />
       <FDI />

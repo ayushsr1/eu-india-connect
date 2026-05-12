@@ -13,13 +13,4 @@ export const investmentOverview = {
     { name: "Green & Urban", detail: "Smart Urbanisation · 22 French firms · 700 firms · 4,50,000 jobs · €13Bn FDI" },
     { name: "Startups", detail: "EU-India Startup Partnership · EU India Business Forum · HPC access" },
   ],
-  csr: [
-    { focus: "Education & Skilling", percent: "80%" },
-    { focus: "Environmental Sustainability", percent: "63%" },
-    { focus: "Health & Sanitation", percent: "41%" },
-    { focus: "Rural Development", percent: "37%" },
-    { focus: "Gender Equality", percent: "31%" },
-  ]
 };
-
-
