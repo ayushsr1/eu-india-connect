@@ -45,8 +45,8 @@ export default async function handler(req, res) {
         <p><strong>Message:</strong></p>
         <p>${message.replace(/\n/g, '<br>')}</p>
       `,
-      sender: { name: 'EU-India Connect', email: 'noreply@yourdomain.com' },
-      to: [{ email: process.env.ADMIN_EMAIL || 'your-email@gmail.com' }],
+      sender: { name: 'EU-India Connect', email: 'info@euindiaconnect.com' },
+      to: [{ email: process.env.ADMIN_EMAIL || 'info@euindiaconnect.com' }],
       replyTo: { email: email, name: name },
     });
 

@@ -82,7 +82,7 @@ export default function InvestmentOverview() {
   ];
 
   return (
-    <section className="pt-24 pb-12 bg-surface dark:bg-slate-950">
+    <section className="section bg-surface dark:bg-slate-950">
       <div className="section-container">
       {/* 1. Global Gateway Hero (Incorporating the Overview Stats) */}
       <div className="max-w-5xl mx-auto text-center mb-16 md:mb-20">

@@ -15,43 +15,43 @@ const SourceCard = ({ s, index, metric }) => {
   return (
     <div 
       ref={ref}
-      className="group relative py-8 px-2 transition-all duration-300 border-b border-gray-50 hover:border-gray-200 cursor-pointer"
+      className="group relative p-6 bg-white dark:bg-slate-900 border border-border rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/50 cursor-pointer flex flex-col h-full"
       onClick={() => setExpanded(!expanded)}
     >
-      <div className="flex items-center justify-between mb-4">
-        <span className="text-3xl filter grayscale group-hover:grayscale-0 transition-all">
+      <div className="flex items-center justify-between mb-5">
+        <span className="text-4xl filter grayscale group-hover:grayscale-0 transition-all duration-300 drop-shadow-sm">
           {s.flag}
         </span>
-        <span className="text-gray-300 group-hover:text-gray-900 transition-colors">
+        <span className="text-slate-400 group-hover:text-primary transition-colors font-mono text-xl font-bold bg-slate-50 dark:bg-slate-800 w-8 h-8 rounded-full flex items-center justify-center">
           {expanded ? '−' : '+'}
         </span>
       </div>
 
-      <h3 className="font-['Cormorant'] text-2xl font-semibold text-gray-900 leading-none">
+      <h3 className="font-extrabold text-2xl md:text-3xl text-slate-900 dark:text-white tracking-tight mb-1">
         {s.country}
       </h3>
-      <p className="font-['Overpass_Mono'] text-[10px] tracking-widest uppercase text-gray-400 mt-1 mb-4">
+      <p className="font-bold text-[10px] tracking-widest uppercase text-slate-500 mb-4">
         {s.role}
       </p>
       
-      <p className={`text-[13px] font-light leading-relaxed text-gray-500 mb-6 transition-all ${expanded ? '' : 'line-clamp-2'}`}>
+      <p className={`text-[15px] font-medium leading-relaxed text-slate-600 dark:text-slate-400 mb-6 transition-all ${expanded ? '' : 'line-clamp-2'}`}>
         {s.desc}
       </p>
 
       {/* Expanded Detail */}
       {expanded && (
-        <div className="mb-6 p-3 bg-gray-50 rounded-lg text-xs">
-          <p className="font-semibold text-gray-700 mb-1">📍 Key Sectors</p>
-          <p className="text-gray-600">{s.sectors || 'Manufacturing, Financial Services, IT'}</p>
-          <p className="font-semibold text-gray-700 mt-2 mb-1">🏢 Major Investors</p>
-          <p className="text-gray-600">{s.companies || 'Multiple EU MNCs present'}</p>
+        <div className="mb-6 p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl text-sm border border-border animate-fade-in">
+          <p className="font-bold text-slate-900 dark:text-white mb-1.5 tracking-tight">📍 Key Sectors</p>
+          <p className="text-slate-600 dark:text-slate-400 font-medium mb-3">{s.sectors || 'Manufacturing, Financial Services, IT'}</p>
+          <p className="font-bold text-slate-900 dark:text-white mb-1.5 tracking-tight">🏢 Major Investors</p>
+          <p className="text-slate-600 dark:text-slate-400 font-medium">{s.companies || 'Multiple EU MNCs present'}</p>
         </div>
       )}
 
       {/* Bar + Tooltip */}
-      <div className="relative h-[2px] w-full bg-gray-100 overflow-hidden">
+      <div className="relative h-2 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-visible mt-auto">
         <div
-          className="absolute top-0 left-0 h-full transition-all duration-1000 ease-out cursor-help"
+          className="absolute top-0 left-0 h-full rounded-full transition-all duration-1000 ease-out cursor-help"
           style={{ 
             width: inView ? `${barValue}%` : '0%', 
             backgroundColor: BAR_COLORS[index % BAR_COLORS.length]
@@ -59,13 +59,13 @@ const SourceCard = ({ s, index, metric }) => {
           onMouseEnter={() => setShowTooltip(true)}
           onMouseLeave={() => setShowTooltip(false)}
         />
+        
+        {showTooltip && inView && (
+          <div className="absolute bottom-4 left-0 px-3 py-1.5 bg-slate-900 text-white dark:bg-white dark:text-slate-900 text-[11px] font-bold tracking-wider rounded shadow-xl z-20 whitespace-nowrap animate-fade-in pointer-events-none">
+            {metric === 'stock' ? `${s.bar}% of total EU FDI` : `€${(s.flow || s.bar * 0.15).toFixed(1)}B annual flow`}
+          </div>
+        )}
       </div>
-      
-      {showTooltip && inView && (
-        <div className="absolute -bottom-6 left-0 text-[10px] text-gray-400 font-mono">
-          {metric === 'stock' ? `${s.bar}% of total EU FDI` : `€${(s.flow || s.bar * 0.15).toFixed(1)}B annual flow`}
-        </div>
-      )}
     </div>
   );
 };
@@ -74,83 +74,80 @@ export default function InvestmentSources() {
   const [metric, setMetric] = useState('stock');
   
   return (
-    <section className="max-w-6xl mx-auto px-4 py-16 font-['Overpass'] bg-white dark:bg-transparent">
-      
-      <header className="grid md:grid-cols-2 gap-12 mb-12 items-start">
-        <div>
-          <div className="flex items-center gap-3 mb-6">
-            <div className="w-8 h-px bg-gray-300" />
-            <span className="font-['Overpass_Mono'] text-[10px] tracking-[0.2em] uppercase text-gray-400">
+    <section className="section bg-surface dark:bg-slate-950 border-t border-border">
+      <div className="section-container">
+        
+        <header className="grid lg:grid-cols-2 gap-12 mb-16 items-start">
+          <div>
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold tracking-wide uppercase mb-6 shadow-sm">
               Capital Origin · EU Member States
-            </span>
+            </div>
+            <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6 leading-[1.15]">
+              Where Europe's <span className="text-primary">Capital</span> Flows
+            </h2>
           </div>
-          <h2 className="font-['Cormorant'] text-5xl md:text-6xl font-light leading-[0.9] text-gray-900">
-            Where <br />
-            <span className="italic opacity-50">Europe&apos;s Capital</span> <br />
-            Flows
-          </h2>
-        </div>
-        <div className="md:pt-12 space-y-4">
-          <p className="text-lg font-light leading-relaxed text-gray-500 border-l border-gray-100 pl-8">
-            EU FDI in India is led by Netherlands, Cyprus, and Germany — reflecting 
-            corporate headquarters and routing. <strong className="text-orange-600">67% of all EU FDI</strong> was recorded 
-            in the last decade alone.
-          </p>
-          
-          {/* Metric Toggle */}
-          <div className="flex gap-2 pl-8">
-            <button 
-              onClick={() => setMetric('stock')}
-              className={`text-xs px-3 py-1.5 rounded-full transition ${
-                metric === 'stock' ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-            >
-              FDI Stock (Total)
-            </button>
-            <button 
-              onClick={() => setMetric('flow')}
-              className={`text-xs px-3 py-1.5 rounded-full transition ${
-                metric === 'flow' ? 'bg-gray-900 text-white' : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
-              }`}
-            >
-              Annual Flow (2024-25)
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Decade Insight Bar */}
-      <div className="mb-12">
-        <div className="flex justify-between text-xs text-gray-400 mb-2">
-          <span>Pre-2015</span>
-          <span>2015-2025: <span className="font-bold text-orange-600">67%</span> of total FDI</span>
-        </div>
-        <div className="relative h-1 bg-gray-100 rounded-full">
-          <div className="absolute left-0 top-0 h-full w-[67%] bg-gradient-to-r from-orange-500 to-blue-600 rounded-full" />
-        </div>
-      </div>
-
-      {/* Country Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-12 gap-y-4 mb-16">
-        {investmentSources.map((s, i) => (
-          <SourceCard key={i} s={s} index={i} metric={metric} />
-        ))}
-      </div>
-
-      {/* Footer Stats */}
-      <footer className="grid grid-cols-1 md:grid-cols-2 border-t border-gray-100 pt-10 gap-8">
-        {investmentSourcesFooter.map((f, i) => (
-          <div key={i} className="flex flex-col">
-            <span className="font-['Cormorant'] text-4xl font-medium text-gray-900 mb-2">
-              {f.num}
-            </span>
-            <p className="text-xs tracking-widest uppercase text-gray-400 font-['Overpass_Mono']">
-              {f.label}
+          <div className="lg:pt-6 space-y-6">
+            <p className="text-lg md:text-xl font-medium leading-relaxed text-slate-600 dark:text-slate-400 border-l-4 border-primary pl-6">
+              EU FDI in India is led by Netherlands, Cyprus, and Germany — reflecting 
+              corporate headquarters and routing. <strong className="text-primary">67% of all EU FDI</strong> was recorded 
+              in the last decade alone.
             </p>
+            
+            {/* Metric Toggle */}
+            <div className="flex gap-3 pl-6">
+              <button 
+                onClick={() => setMetric('stock')}
+                className={`text-sm font-bold px-5 py-2.5 rounded-xl transition-all ${
+                  metric === 'stock' ? 'bg-primary text-white shadow-md' : 'bg-white dark:bg-slate-900 border border-border text-slate-600 dark:text-slate-400 hover:border-primary/50 hover:text-primary'
+                }`}
+              >
+                FDI Stock (Total)
+              </button>
+              <button 
+                onClick={() => setMetric('flow')}
+                className={`text-sm font-bold px-5 py-2.5 rounded-xl transition-all ${
+                  metric === 'flow' ? 'bg-primary text-white shadow-md' : 'bg-white dark:bg-slate-900 border border-border text-slate-600 dark:text-slate-400 hover:border-primary/50 hover:text-primary'
+                }`}
+              >
+                Annual Flow (2024-25)
+              </button>
+            </div>
           </div>
-        ))}
-      </footer>
+        </header>
 
+        {/* Decade Insight Bar */}
+        <div className="mb-16">
+          <div className="flex justify-between text-[11px] font-bold uppercase tracking-widest text-slate-500 mb-3">
+            <span>Pre-2015</span>
+            <span>2015-2025: <span className="text-primary">67%</span> of total FDI</span>
+          </div>
+          <div className="relative h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div className="absolute left-0 top-0 h-full w-[67%] bg-primary rounded-full transition-all duration-1000" />
+          </div>
+        </div>
+
+        {/* Country Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-20">
+          {investmentSources.map((s, i) => (
+            <SourceCard key={i} s={s} index={i} metric={metric} />
+          ))}
+        </div>
+
+        {/* Footer Stats */}
+        <footer className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-12 border-t border-border">
+          {investmentSourcesFooter.map((f, i) => (
+            <div key={i} className="flex flex-col items-center md:items-start text-center md:text-left">
+              <span className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2">
+                {f.num}
+              </span>
+              <p className="text-xs font-bold tracking-widest uppercase text-slate-500">
+                {f.label}
+              </p>
+            </div>
+          ))}
+        </footer>
+
+      </div>
     </section>
   );
 }

@@ -7,10 +7,10 @@ export default function GlobalGateway() {
   const active = globalGateway.corridors[activeTab];
 
   return (
-    <section className="pb-24 bg-surface dark:bg-slate-950">
+    <section className="section bg-surface dark:bg-slate-950">
       <div className="section-container">
       {/* Global Gateway Interactive Corridors */}
-      <div className="mb-24 md:mb-32">
+      <div>
          <div className="flex items-center gap-3 mb-10">
           <Rocket className="text-primary" size={32} />
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">

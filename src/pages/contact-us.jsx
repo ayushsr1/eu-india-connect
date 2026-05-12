@@ -199,7 +199,7 @@ export default function ContactUs() {
             </p>
             <p className="mt-4 text-gray-700 leading-relaxed">
               For formal partnership proposals, please include relevant
-              documentation and institutional details in your inquiry.
+              documentation and institutional details in your inquiry or email us directly at <a href="mailto:info@euindiaconnect.com" className="text-orange-600 hover:underline font-medium">info@euindiaconnect.com</a>.
             </p>
           </div>
         </section>
