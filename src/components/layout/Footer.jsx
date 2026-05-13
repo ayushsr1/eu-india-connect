@@ -1,6 +1,12 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { Facebook, Linkedin, Youtube, Mail, Send } from "lucide-react";
+import { Facebook, Linkedin, Youtube, Mail } from "lucide-react";
+
+const XIcon = ({ size = 18, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+  </svg>
+);
 
 const BlueskyIcon = ({ size = 18, className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -103,8 +109,8 @@ export default function Footer() {
                 <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Facebook">
                   <Facebook size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Telegram">
-                  <Send size={18} className="group-hover:scale-110 transition-transform -translate-x-[1px] translate-y-[1px]" />
+                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="X (Twitter)">
+                  <XIcon size={16} className="group-hover:scale-110 transition-transform" />
                 </a>
                 <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Bluesky">
                   <BlueskyIcon size={18} className="group-hover:scale-110 transition-transform" />
