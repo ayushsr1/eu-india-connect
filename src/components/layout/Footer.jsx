@@ -1,5 +1,12 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
+import { Facebook, Linkedin, Youtube, Mail, Send } from "lucide-react";
+
+const BlueskyIcon = ({ size = 18, className = "" }) => (
+  <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
+    <path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.375 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.039.415-.056-.138.022-.276.04-.415.056-3.912.58-7.387 2.005-2.83 7.078 5.013 5.19 6.87-1.113 7.823-4.308.953 3.195 2.81 9.497 7.823 4.308 4.557-5.073 1.082-6.498-2.83-7.078-.139-.016-.277-.034-.415-.056.14.017.279.036.415.056 2.67.297 5.568-.628 6.383-3.364.249-.83.624-5.789.624-6.478 0-.69-.139-1.861-.902-2.206-.659-.3-1.664-.62-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8Z"/>
+  </svg>
+);
 
 // This data can eventually move to its own file (e.g., src/data/navigation.js)
 const FOOTER_SECTIONS = [
@@ -57,82 +64,129 @@ export default function Footer() {
   };
 
   return (
-    <footer className="bg-slate-900 text-gray-300 border-t-4 border-orange-500">
-      <section className="section">
-        <div className="section-container grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* Column 1: About */}
-          <div className="space-y-4">
-            <h3 className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400 text-lg font-bold tracking-tight">
-              EU–India Connect
+    <footer className="relative bg-slate-950 text-slate-300 border-t border-slate-800/80 overflow-hidden">
+      {/* Decorative background glow */}
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-orange-500/50 to-transparent opacity-50"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none"></div>
+
+      <section className="container mx-auto px-6 py-16 lg:py-20 relative z-10">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
+          
+          {/* Brand & Socials */}
+          <div className="lg:col-span-4 space-y-6">
+            <h3 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
+              <span className="bg-gradient-to-r from-blue-400 to-orange-400 bg-clip-text text-transparent">
+                EU–India
+              </span>
+              Connect
             </h3>
-            <p className="text-sm leading-relaxed text-gray-400">
+            <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
               A policy-focused platform analysing trade, digital cooperation,
               mobility, and strategic relations between the EU and India.
             </p>
+
+            <div className="pt-2">
+              <p className="text-sm font-medium text-slate-300 mb-5 flex items-center gap-2.5">
+                <Mail size={16} className="text-orange-400" />
+                <a href="mailto:info@euindiaconnect.com" className="hover:text-orange-400 transition-colors">
+                  info@euindiaconnect.com
+                </a>
+              </p>
+              
+              <div className="flex flex-wrap gap-3">
+                <a href="https://www.youtube.com/@EUIndiaConnect" target="_blank" rel="noreferrer" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="YouTube">
+                  <Youtube size={18} className="group-hover:scale-110 transition-transform" />
+                </a>
+                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="LinkedIn">
+                  <Linkedin size={18} className="group-hover:scale-110 transition-transform" />
+                </a>
+                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Facebook">
+                  <Facebook size={18} className="group-hover:scale-110 transition-transform" />
+                </a>
+                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Telegram">
+                  <Send size={18} className="group-hover:scale-110 transition-transform -translate-x-[1px] translate-y-[1px]" />
+                </a>
+                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Bluesky">
+                  <BlueskyIcon size={18} className="group-hover:scale-110 transition-transform" />
+                </a>
+              </div>
+            </div>
           </div>
 
-          {/* Columns 2 & 3: Dynamic Links */}
-          {FOOTER_SECTIONS.map((section) => (
-            <div key={section.title}>
-              <h4 className="text-white font-semibold mb-6 text-sm uppercase tracking-wider">
-                {section.title}
-              </h4>
-              <ul className="space-y-3 text-sm">
-                {section.links.map((link) => (
-                  <li key={link.path}>
-                    <Link to={link.path} className="hover:text-orange-400 hover:translate-x-1 inline-block transition-all duration-300">
-                      {link.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          {/* Links Sections */}
+          <div className="lg:col-span-4 flex flex-col sm:flex-row gap-12 sm:gap-24 lg:justify-center">
+            {FOOTER_SECTIONS.map((section) => (
+              <div key={section.title} className="space-y-6">
+                <h4 className="text-slate-100 font-semibold text-sm uppercase tracking-wider">
+                  {section.title}
+                </h4>
+                <ul className="space-y-3 text-sm">
+                  {section.links.map((link) => (
+                    <li key={link.path}>
+                      <Link 
+                        to={link.path} 
+                        className="text-slate-400 hover:text-orange-400 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all duration-300"
+                      >
+                        {link.name}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
 
-          {/* Column 4: Newsletter (Your Logic + My Styling) */}
-          <div className="space-y-4">
-            <h4 className="text-white font-semibold text-sm uppercase tracking-wider">Stay Updated</h4>
-            <p className="text-sm text-gray-400">Subscribe for insights on EU–India cooperation.</p>
+          {/* Newsletter */}
+          <div className="lg:col-span-4 space-y-6">
+            <div>
+              <h4 className="text-slate-100 font-semibold text-sm uppercase tracking-wider mb-2">Stay Updated</h4>
+              <p className="text-sm text-slate-400">Subscribe for insights on EU–India cooperation.</p>
+            </div>
 
             <form onSubmit={handleSubscribe} className="space-y-3">
-              <div className="flex rounded-gov overflow-hidden border border-border focus-within:border-orange-500 focus-within:ring-1 focus-within:ring-orange-500/50 transition-all">
-                <input
-                  type="email"
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="Policy updates..."
-                  className="bg-white/5 px-4 py-2 text-sm outline-none flex-1 text-white"
-                  disabled={status === "loading"}
-                />
-                <button
-                  type="submit"
-                  disabled={status === "loading"}
-                  className="btn bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 px-4 py-2 text-sm font-bold text-white transition disabled:opacity-50"
-                >
-                  {status === "loading" ? "..." : "Join"}
-                </button>
+              <div className="relative group">
+                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-orange-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
+                <div className="relative flex rounded-lg overflow-hidden bg-slate-900 border border-slate-800 focus-within:border-orange-500/50 transition-all">
+                  <div className="pl-3 flex items-center justify-center text-slate-500">
+                    <Mail size={16} />
+                  </div>
+                  <input
+                    type="email"
+                    value={email}
+                    onChange={(e) => setEmail(e.target.value)}
+                    placeholder="Enter your email..."
+                    className="bg-transparent px-3 py-2.5 text-sm outline-none flex-1 text-white placeholder:text-slate-600"
+                    disabled={status === "loading"}
+                  />
+                  <button
+                    type="submit"
+                    disabled={status === "loading"}
+                    className="bg-gradient-to-r from-blue-600 to-orange-500 hover:from-blue-500 hover:to-orange-400 px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-50 flex items-center justify-center min-w-[80px]"
+                  >
+                    {status === "loading" ? "..." : "Join"}
+                  </button>
+                </div>
               </div>
               {message && (
-                <p className={`text-[10px] font-medium uppercase tracking-tighter ${status === "success" ? "text-green-400" : "text-red-400"
-                  }`}>
+                <p className={`text-[11px] font-medium uppercase tracking-wider ${status === "success" ? "text-green-400" : "text-red-400"}`}>
                   {message}
                 </p>
               )}
             </form>
           </div>
         </div>
+      </section>
 
-        {/* Bottom Bar: Scalable Date */}
-        <div className="border-t border-white/10 bg-slate-800/50">
-          <div className="container mx-auto py-6 text-[12px] flex flex-col md:flex-row justify-between items-center opacity-70">
-            <p>© {new Date().getFullYear()} EU–India Connect. Institutional Repository.</p>
-            <div className="flex gap-8 mt-4 md:mt-0 uppercase tracking-widest font-bold">
-              <Link to="/about-us" className="hover:text-orange-400 transition-colors">About</Link>
-              <Link to="/contact-us" className="hover:text-orange-400 transition-colors">Contact</Link>
-            </div>
+      {/* Bottom Bar */}
+      <div className="border-t border-slate-800/80 bg-slate-950">
+        <div className="container mx-auto px-6 py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
+          <p>© {new Date().getFullYear()} EU–India Connect. All rights reserved.</p>
+          <div className="flex gap-6 uppercase tracking-wider font-medium">
+            <Link to="/about-us" className="hover:text-orange-400 transition-colors">About</Link>
+            <Link to="/contact-us" className="hover:text-orange-400 transition-colors">Contact</Link>
           </div>
         </div>
-      </section>
+      </div>
     </footer>
   );
 }
