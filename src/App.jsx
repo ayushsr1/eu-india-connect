@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { useEffect } from "react";
+import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
 import Layout from "./Layout";
 import Home from "./pages/Home";
 import AboutUs from "./pages/about-us";
@@ -23,9 +24,23 @@ import GlobalMobility from "./pages/talent-and-innovation/global-mobility";
 import PeopleToPeople from "./pages/talent-and-innovation/people-to-people";
 import ResearchAndInnovation from "./pages/talent-and-innovation/research-and-innovation";
 
+function EnforceLowercase() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    if (location.pathname !== location.pathname.toLowerCase()) {
+      navigate(location.pathname.toLowerCase() + location.search + location.hash, { replace: true });
+    }
+  }, [location, navigate]);
+
+  return null;
+}
+
 export default function App() {
   return (
     <BrowserRouter>
+      <EnforceLowercase />
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
