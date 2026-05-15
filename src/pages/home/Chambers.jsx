@@ -301,31 +301,33 @@ export default function BusinessChambersNetwork() {
   });
 
   return (
-    <div className="min-h-screen bg-gradient-to-b from-gray-50 to-white">
+    <div className="w-full bg-surface">
       
-      {/* Hero Section */}
-      <header className="bg-gradient-to-r from-blue-900 to-indigo-900 text-white">
-        <div className="max-w-7xl mx-auto px-6 py-20">
-          <div className="flex items-center gap-3 mb-6">
-            <Building2 className="w-8 h-8 text-orange-400" />
-            <span className="text-sm font-medium text-orange-300 uppercase tracking-wider">
+      {/* Hero Header */}
+      <header className="relative bg-slate-900 overflow-hidden rounded-[2.5rem] mb-12 shadow-2xl">
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/20 to-transparent pointer-events-none" />
+        
+        <div className="relative z-10 px-8 md:px-16 py-16 md:py-24">
+          <div className="flex items-center gap-3 mb-8">
+            <Building2 className="w-6 h-6 text-secondary" />
+            <span className="text-[10px] font-bold text-secondary uppercase tracking-[0.2em]">
               EU-India Business Network
             </span>
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold mb-6">
+          <h1 className="text-4xl md:text-7xl font-extrabold text-white mb-8 tracking-tighter leading-[1.1]">
             Business Chambers & <br />
-            <span className="text-orange-400">Trade Associations</span>
+            <span className="text-secondary italic">Trade Associations</span>
           </h1>
-          <p className="text-xl text-blue-100 max-w-2xl mb-8">
-            Connect with EU and Indian business networks. Access market intelligence, 
-            networking opportunities, and policy advocacy across 6,000+ European companies in India.
+          <p className="text-lg md:text-xl text-slate-300 max-w-2xl mb-12 font-medium leading-relaxed">
+            Connect with the definitive network of EU and Indian trade leaders. Access intelligence, 
+            networking, and advocacy across 6,000+ companies.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <button className="bg-orange-600 hover:bg-orange-700 text-white px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2">
-              Find a Chamber <ArrowRight className="w-4 h-4" />
+          <div className="flex flex-wrap gap-5">
+            <button className="btn btn-primary px-10 py-4 rounded-xl font-black uppercase tracking-widest text-[10px] transition-all shadow-xl hover:-translate-y-1">
+              Find a Chamber <ArrowRight className="w-4 h-4 ml-2 inline" />
             </button>
-            <button className="border border-blue-400 hover:bg-blue-800 text-white px-6 py-3 rounded-xl font-semibold transition-all flex items-center gap-2">
-              <Download className="w-4 h-4" />
+            <button className="btn border-2 border-white/20 text-white hover:bg-white/10 px-10 py-4 rounded-xl font-black uppercase tracking-widest text-[10px] transition-all">
+              <Download className="w-4 h-4 mr-2 inline" />
               Download Directory
             </button>
           </div>
@@ -333,52 +335,44 @@ export default function BusinessChambersNetwork() {
       </header>
 
       {/* Stats Bar */}
-      <section aria-label="Key Statistics" className="bg-white border-b border-gray-200">
-        <div className="max-w-7xl mx-auto px-6 py-8">
-          <dl className="grid grid-cols-2 md:grid-cols-4 gap-6">
-            <div className="text-center">
-              <dt className="text-3xl font-bold text-blue-600">30+</dt>
-              <dd className="text-sm text-gray-700">Bilateral Chambers</dd>
+      <section aria-label="Key Statistics" className="bg-white dark:bg-slate-900 border border-border rounded-3xl p-10 mb-16 shadow-xl">
+        <dl className="grid grid-cols-2 md:grid-cols-4 gap-12">
+          {[
+            { val: "30+", label: "Bilateral Chambers" },
+            { val: "6,000+", label: "EU Companies" },
+            { val: "27", label: "EU Member States" },
+            { val: "50+", label: "Annual Events" }
+          ].map((stat, i) => (
+            <div key={i} className="text-center">
+              <dt className="text-4xl font-black text-primary mb-2 tracking-tight">{stat.val}</dt>
+              <dd className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{stat.label}</dd>
             </div>
-            <div className="text-center">
-              <dt className="text-3xl font-bold text-blue-600">6,000+</dt>
-              <dd className="text-sm text-gray-700">EU Companies</dd>
-            </div>
-            <div className="text-center">
-              <dt className="text-3xl font-bold text-blue-600">27</dt>
-              <dd className="text-sm text-gray-700">EU Member States</dd>
-            </div>
-            <div className="text-center">
-              <dt className="text-3xl font-bold text-blue-600">50+</dt>
-              <dd className="text-sm text-gray-700">Events Yearly</dd>
-            </div>
-          </dl>
-        </div>
+          ))}
+        </dl>
       </section>
 
-      <main className="max-w-7xl mx-auto px-6 py-16">
-        
+      <main>
         {/* Search & Filter Bar */}
-        <section aria-label="Search and Filter" className="flex flex-col md:flex-row gap-4 mb-12">
-          <search className="flex-1 relative">
-            <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-gray-700 w-5 h-5" />
+        <section aria-label="Search and Filter" className="flex flex-col lg:flex-row gap-6 mb-12">
+          <div className="flex-1 relative group">
+            <Search className="absolute left-6 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors w-5 h-5" />
             <input
               type="search"
               placeholder="Search by chamber name, country, or industry..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-12 pr-4 py-4 rounded-xl border border-gray-200 focus:border-blue-400 focus:ring-2 focus:ring-blue-200 outline-none transition-all"
+              className="w-full pl-16 pr-6 py-5 rounded-2xl bg-white dark:bg-slate-900 border border-border focus:border-primary focus:ring-4 focus:ring-primary/10 outline-none transition-all font-medium text-slate-700 dark:text-white"
             />
-          </search>
-          <nav aria-label="Chamber Categories" className="flex gap-2 overflow-x-auto pb-2 md:pb-0">
+          </div>
+          <nav aria-label="Chamber Categories" className="flex gap-2 overflow-x-auto pb-2 lg:pb-0 scrollbar-hide">
             {chamberCategories.map((cat) => (
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-medium transition-all whitespace-nowrap ${
+                className={`flex items-center gap-3 px-8 py-4 rounded-2xl font-bold text-xs uppercase tracking-widest transition-all whitespace-nowrap ${
                   activeCategory === cat.id
-                    ? 'bg-blue-600 text-white shadow-md'
-                    : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
+                    ? 'bg-primary text-white shadow-xl scale-105'
+                    : 'bg-white dark:bg-slate-900 text-slate-500 hover:text-slate-900 dark:hover:text-white border border-border'
                 }`}
               >
                 {cat.icon}
@@ -388,52 +382,60 @@ export default function BusinessChambersNetwork() {
           </nav>
         </section>
 
-        {/* Results Count */}
-        <div className="mb-6">
-          <p className="text-sm text-gray-700">
-            Found <span className="font-semibold text-blue-600">{filteredChambers.length}</span> chambers
+        {/* Results Info */}
+        <div className="mb-10 flex items-center gap-4">
+          <div className="h-px flex-1 bg-border" />
+          <p className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] whitespace-nowrap">
+            Found <span className="text-primary">{filteredChambers.length}</span> verified chambers
           </p>
+          <div className="h-px flex-1 bg-border" />
         </div>
 
         {/* Chambers Grid */}
-        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
+        <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
           {filteredChambers.map((chamber) => (
             <li key={chamber.id}>
               <article
-                className="group bg-white rounded-2xl border border-gray-200 p-6 hover:shadow-xl hover:border-blue-200 transition-all duration-300 cursor-pointer h-full flex flex-col"
+                className="group bg-white dark:bg-slate-900 rounded-[2rem] border border-border p-8 hover:shadow-2xl hover:border-primary/30 transition-all duration-500 cursor-pointer h-full flex flex-col relative overflow-hidden"
                 onClick={() => setSelectedChamber(chamber)}
               >
-                <div className="flex items-start justify-between mb-4">
-                  <div className="text-5xl">{chamber.flag}</div>
-                  <span className="text-xs font-medium bg-blue-50 text-blue-700 px-2 py-1 rounded-full">
-                    {chamber.category === 'bilateral' ? 'Bilateral' : chamber.category === 'council' ? 'Council' : 'Joint Council'}
+                <div className="absolute top-0 right-0 w-24 h-24 bg-primary/5 rounded-bl-[4rem] group-hover:bg-primary/10 transition-colors" />
+                
+                <div className="flex items-start justify-between mb-8 relative z-10">
+                  <div className="text-5xl group-hover:scale-110 transition-transform duration-500">{chamber.flag}</div>
+                  <span className="text-[10px] font-black uppercase tracking-widest bg-primary/10 text-primary px-3 py-1.5 rounded-lg">
+                    {chamber.category}
                   </span>
                 </div>
-                <h3 className="text-xl font-bold text-gray-900 mb-1 group-hover:text-blue-600 transition-colors">
+                
+                <h3 className="text-xl font-black text-slate-900 dark:text-white mb-2 leading-tight tracking-tight group-hover:text-primary transition-colors">
                   {chamber.name}
                 </h3>
-                <p className="text-sm text-gray-700 mb-2">{chamber.country}</p>
-                <p className="text-gray-700 text-sm leading-relaxed mb-4 line-clamp-3 flex-grow">
+                <p className="text-xs font-bold text-slate-400 uppercase tracking-widest mb-6">{chamber.country}</p>
+                
+                <p className="text-slate-500 dark:text-slate-400 text-sm font-medium leading-relaxed mb-8 line-clamp-3 flex-grow">
                   {chamber.description}
                 </p>
-                <div className="flex flex-wrap gap-2 mb-4">
+                
+                <div className="flex flex-wrap gap-2 mb-8">
                   {chamber.services.slice(0, 2).map((service, i) => (
-                    <span key={i} className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+                    <span key={i} className="text-[10px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg border border-border">
                       {service}
                     </span>
                   ))}
                   {chamber.services.length > 2 && (
-                    <span className="text-xs bg-gray-100 text-gray-700 px-2 py-1 rounded-full">
+                    <span className="text-[10px] font-bold bg-slate-50 dark:bg-slate-800/50 text-slate-400 px-3 py-1.5 rounded-lg border border-border/50">
                       +{chamber.services.length - 2} more
                     </span>
                   )}
                 </div>
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-                  <div className="text-xs text-gray-700">
-                    {chamber.members} members
+                
+                <div className="flex items-center justify-between pt-6 border-t border-border mt-auto relative z-10">
+                  <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-widest">
+                    <Users className="w-3.5 h-3.5" /> {chamber.members}
                   </div>
-                  <button className="text-blue-600 text-sm font-medium flex items-center gap-1 group-hover:gap-2 transition-all">
-                    Connect <ExternalLink className="w-3 h-3" />
+                  <button className="text-primary text-xs font-black uppercase tracking-[0.2em] flex items-center gap-2 group-hover:translate-x-1 transition-all">
+                    Connect <ChevronRight className="w-4 h-4" />
                   </button>
                 </div>
               </article>
@@ -442,119 +444,122 @@ export default function BusinessChambersNetwork() {
         </ul>
 
         {/* Resources Section */}
-        <section aria-labelledby="resources-title" className="bg-gradient-to-r from-gray-100 to-gray-50 rounded-3xl p-8 mb-16">
-          <div className="flex items-center gap-3 mb-6">
-            <BookOpen className="w-6 h-6 text-blue-600" />
-            <h2 id="resources-title" className="text-2xl font-bold text-gray-900">EU-India Trade Resources</h2>
+        <section aria-labelledby="resources-title" className="bg-surface border border-border rounded-[2.5rem] p-12 mb-20 relative overflow-hidden">
+          <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+          
+          <div className="flex items-center gap-4 mb-12 relative z-10">
+            <div className="p-3 bg-primary text-white rounded-xl shadow-lg"><BookOpen className="w-6 h-6" /></div>
+            <h2 id="resources-title" className="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">EU-India Trade Resources</h2>
           </div>
-          <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
             {resources.map((resource, idx) => (
-              <li key={idx}>
-                <a
-                  href={resource.link}
-                  className="flex items-start gap-4 p-4 bg-white rounded-xl hover:shadow-md transition-all group h-full"
-                >
-                  <div className="text-blue-600 group-hover:text-orange-500 transition-colors">
-                    {resource.icon}
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-gray-900 group-hover:text-blue-600 transition-colors">
-                      {resource.title}
-                    </h3>
-                    <p className="text-xs text-gray-700 mt-1">{resource.description}</p>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-gray-700 ml-auto flex-shrink-0" />
-                </a>
-              </li>
+              <a
+                key={idx}
+                href={resource.link}
+                className="group flex items-start gap-6 p-8 bg-white dark:bg-slate-900 border border-border rounded-3xl hover:shadow-2xl hover:border-primary/30 transition-all duration-500"
+              >
+                <div className="text-primary group-hover:scale-110 transition-transform duration-500">
+                  {resource.icon}
+                </div>
+                <div className="flex-1">
+                  <h3 className="font-black text-slate-900 dark:text-white text-lg tracking-tight mb-2 group-hover:text-primary transition-colors">
+                    {resource.title}
+                  </h3>
+                  <p className="text-xs text-slate-500 dark:text-slate-400 font-medium leading-relaxed">{resource.description}</p>
+                </div>
+                <ArrowRight className="w-5 h-5 text-slate-300 group-hover:text-primary group-hover:translate-x-1 transition-all" />
+              </a>
             ))}
-          </ul>
+          </div>
         </section>
 
         {/* Member States Embassies */}
-        <section aria-labelledby="embassies-title" className="bg-white rounded-3xl border border-gray-200 p-8">
-          <div className="flex items-center gap-3 mb-6">
-            <Flag className="w-6 h-6 text-blue-600" />
-            <h2 id="embassies-title" className="text-2xl font-bold text-gray-900">EU Member States Embassies in New Delhi</h2>
+        <section aria-labelledby="embassies-title" className="bg-slate-900 rounded-[2.5rem] p-12 text-white relative overflow-hidden shadow-2xl">
+          <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-secondary/10 to-transparent pointer-events-none" />
+          
+          <div className="relative z-10">
+            <div className="flex items-center gap-4 mb-10">
+              <div className="p-3 bg-secondary text-white rounded-xl shadow-lg"><Flag className="w-6 h-6" /></div>
+              <h2 id="embassies-title" className="text-3xl font-black tracking-tighter">EU Member States Embassies</h2>
+            </div>
+            
+            <p className="text-lg text-slate-300 mb-12 max-w-3xl font-medium leading-relaxed">
+              Member State embassies provide strategic support, market research, 
+              and institutional connections for their national operators in the Indian market.
+            </p>
+            
+            <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+              {[
+                "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark",
+                "Finland", "France", "Germany", "Greece", "Hungary", "Ireland",
+                "Italy", "Luxembourg", "Netherlands", "Poland", "Sweden", "United Kingdom"
+              ].map((country, idx) => (
+                <li key={idx} className="group text-center p-4 bg-white/5 border border-white/5 rounded-2xl hover:bg-white/10 hover:border-white/10 transition-all cursor-default">
+                  <span className="text-xs font-bold text-slate-400 group-hover:text-white transition-colors uppercase tracking-widest">{country}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-          <p className="text-gray-700 mb-6">
-            Member States embassies offer a wide range of services to their national operators, including market research, 
-            local contacts, trade fairs, and business opportunities.
-          </p>
-          <ul className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-            {[
-              "Belgium", "Bulgaria", "Croatia", "Cyprus", "Czech Republic", "Denmark",
-              "Finland", "France", "Germany", "Greece", "Hungary", "Ireland",
-              "Italy", "Luxembourg", "Netherlands", "Poland", "Sweden", "United Kingdom"
-            ].map((country, idx) => (
-              <li key={idx} className="text-center p-2 hover:bg-gray-50 rounded-lg transition-colors">
-                <span className="text-sm text-gray-700">{country}</span>
-              </li>
-            ))}
-          </ul>
         </section>
-
       </main>
 
       {/* Modal for Chamber Details */}
       {selectedChamber && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4" onClick={() => setSelectedChamber(null)}>
-          <div className="bg-white rounded-2xl max-w-2xl w-full max-h-[90vh] overflow-y-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="sticky top-0 bg-white border-b border-gray-100 p-6 flex justify-between items-center">
-              <div className="flex items-center gap-3">
-                <div className="text-4xl">{selectedChamber.flag}</div>
+        <div className="fixed inset-0 bg-slate-950/80 backdrop-blur-md flex items-center justify-center z-50 p-6" onClick={() => setSelectedChamber(null)}>
+          <div className="bg-white dark:bg-slate-900 rounded-[3rem] max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-[0_30px_100px_rgba(0,0,0,0.4)] border border-border" onClick={(e) => e.stopPropagation()}>
+            <div className="sticky top-0 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-border p-10 flex justify-between items-center z-20">
+              <div className="flex items-center gap-6">
+                <div className="text-6xl">{selectedChamber.flag}</div>
                 <div>
-                  <h3 className="text-2xl font-bold text-gray-900">{selectedChamber.name}</h3>
-                  <p className="text-gray-700 text-sm">{selectedChamber.country}</p>
+                  <h3 className="text-3xl font-black text-slate-900 dark:text-white tracking-tighter">{selectedChamber.name}</h3>
+                  <p className="text-slate-500 font-bold uppercase tracking-[0.2em] text-[10px]">{selectedChamber.country}</p>
                 </div>
               </div>
-              <button onClick={() => setSelectedChamber(null)} className="text-gray-700 hover:text-gray-700 text-2xl">
-                ✕
+              <button onClick={() => setSelectedChamber(null)} className="p-3 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-2xl transition-colors">
+                <ChevronRight className="w-6 h-6 rotate-90 text-slate-400" />
               </button>
             </div>
-            <div className="p-6 space-y-6">
-              <p className="text-gray-700 leading-relaxed">{selectedChamber.description}</p>
+            
+            <div className="p-10 space-y-10">
+              <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">{selectedChamber.description}</p>
               
               <div>
-                <h4 className="font-semibold text-gray-900 mb-2">Services</h4>
-                <div className="flex flex-wrap gap-2">
+                <h4 className="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Expertise & Services</h4>
+                <div className="flex flex-wrap gap-3">
                   {selectedChamber.services.map((service, i) => (
-                    <span key={i} className="bg-blue-50 text-blue-700 px-3 py-1 rounded-full text-sm">
+                    <span key={i} className="bg-primary/5 text-primary border border-primary/10 px-4 py-2 rounded-xl text-xs font-bold">
                       {service}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <p className="text-xs text-gray-700 uppercase tracking-wide">Founded</p>
-                  <p className="font-medium text-gray-900">{selectedChamber.founded}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-700 uppercase tracking-wide">Members</p>
-                  <p className="font-medium text-gray-900">{selectedChamber.members}</p>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-700 uppercase tracking-wide">Location</p>
-                  <p className="font-medium text-gray-900 flex items-center gap-1">
-                    <MapPin className="w-3 h-3" /> {selectedChamber.location}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-xs text-gray-700 uppercase tracking-wide">Contact</p>
-                  <p className="font-medium text-gray-900 text-sm">{selectedChamber.email}</p>
-                </div>
+              <div className="grid grid-cols-2 gap-10">
+                {[
+                  { label: "Founded", val: selectedChamber.founded },
+                  { label: "Members", val: selectedChamber.members },
+                  { label: "Location", val: selectedChamber.location, icon: <MapPin className="w-3 h-3" /> },
+                  { label: "Contact", val: selectedChamber.email }
+                ].map((item, i) => (
+                  <div key={i}>
+                    <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-2">{item.label}</p>
+                    <p className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                      {item.icon}{item.val}
+                    </p>
+                  </div>
+                ))}
               </div>
 
-              <div className="flex gap-3 pt-4 border-t border-gray-100">
-                <a href={selectedChamber.website} className="flex-1 bg-blue-600 hover:bg-blue-700 text-white text-center py-3 rounded-xl font-semibold transition-colors flex items-center justify-center gap-2">
-                  Visit Website <ExternalLink className="w-4 h-4" />
+              <div className="flex gap-4 pt-10 border-t border-border">
+                <a href={selectedChamber.website} target="_blank" rel="noopener noreferrer" className="flex-1 btn btn-primary py-5 rounded-2xl font-black uppercase tracking-[0.2em] text-[10px] shadow-xl transition-all hover:-translate-y-1 flex items-center justify-center gap-3">
+                  Visit Global Website <ExternalLink className="w-4 h-4" />
                 </a>
-                <button className="px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-                  <Mail className="w-5 h-5 text-gray-700" />
+                <button className="p-5 border border-border rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                  <Mail className="w-5 h-5 text-slate-500" />
                 </button>
-                <button className="px-4 py-3 border border-gray-200 rounded-xl hover:bg-gray-50 transition-colors">
-                  <Linkedin className="w-5 h-5 text-gray-700" />
+                <button className="p-5 border border-border rounded-2xl hover:bg-slate-50 dark:hover:bg-slate-800 transition-all">
+                  <Linkedin className="w-5 h-5 text-slate-500" />
                 </button>
               </div>
             </div>

@@ -24,7 +24,7 @@ body {
 
   /* 🔗 NAVBAR */
   .nav-link {
-    @apply relative text-sm font-medium py-4 px-2 transition-colors;
+    @apply relative text-[15px] font-semibold py-4 px-2 transition-all tracking-tight;
   }
 
   .nav-underline {
@@ -38,7 +38,7 @@ body {
   }
 
   .dropdown-item {
-    @apply block px-6 py-2.5 hover:bg-surface hover:text-primary transition-colors text-sm font-medium;
+    @apply block px-6 py-3 hover:bg-slate-50 hover:text-primary transition-all text-sm font-semibold tracking-tight;
   }
 
 
@@ -65,4 +65,37 @@ body {
   .search-container {
     @apply flex items-center h-11 rounded-lg overflow-hidden border transition-all duration-300;
   }
+
+  /* ✨ AURA UTILITIES */
+  .aura-text {
+    @apply bg-aura-gradient bg-clip-text text-transparent;
+  }
+
+  .aura-card {
+    @apply bg-white dark:bg-slate-900 border border-border hover:border-primary/30 transition-all duration-500 shadow-xl rounded-[2rem] relative overflow-hidden;
+  }
+
+  .aura-card::before {
+    content: '';
+    @apply absolute inset-0 bg-gradient-to-br from-primary/5 to-secondary/5 opacity-0 transition-opacity duration-500;
+  }
+
+  .aura-card:hover::before {
+    @apply opacity-100;
+  }
+
+  .aura-btn {
+    @apply bg-aura-gradient text-white font-bold px-8 py-3.5 rounded-xl hover:shadow-[0_10px_30px_rgba(29,78,216,0.3)] transition-all active:scale-95;
+  }
+}
+
+/* Animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 6s ease-in-out infinite;
 }

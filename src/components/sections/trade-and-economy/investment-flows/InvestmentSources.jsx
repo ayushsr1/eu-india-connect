@@ -3,7 +3,7 @@ import { useState } from 'react';
 import { useInView } from 'react-intersection-observer';
 import { investmentSources, investmentSourcesFooter } from "../../../../content/trade-and-economy/investment-flows/investmentSources";
 
-const BAR_COLORS = ["#e77c00", "#1a1a2e", "#003189", "#009b77", "#c0392b", "#006aa7"];
+const BAR_COLORS = ["#EA580C", "#2563EB", "#0F172A", "#1E40AF", "#C2410C", "#1E3A8A"];
 
 const SourceCard = ({ s, index, metric }) => {
   const [ref, inView] = useInView({ triggerOnce: true, threshold: 0.2 });
@@ -74,8 +74,7 @@ export default function InvestmentSources() {
   const [metric, setMetric] = useState('stock');
   
   return (
-    <section className="section bg-surface dark:bg-slate-950 border-t border-border">
-      <div className="section-container">
+    <div className="w-full h-full">
         
         <header className="grid lg:grid-cols-2 gap-12 mb-16 items-start">
           <div>
@@ -147,7 +146,6 @@ export default function InvestmentSources() {
           ))}
         </footer>
 
-      </div>
-    </section>
+    </div>
   );
 }

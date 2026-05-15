@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { ArrowRight } from 'lucide-react';
 
 export default function AudienceSelector() {
   const [activeTab, setActiveTab] = useState('business');
@@ -131,23 +132,23 @@ export default function AudienceSelector() {
   const activeContent = content[displayTab];
 
   return (
-    <section>
+    <div className="w-full h-full">
       {/* Header */}
-      <header className="text-center mb-6">
-        <span className="text-sm font-semibold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500 uppercase tracking-wider">
+      <header className="text-center mb-10">
+        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-bold tracking-wide uppercase mb-6 shadow-sm">
           Empowering Global Growth
-        </span>
-        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 mt-2 mb-4">
-          Your Gateway to EU-India Trade
+        </div>
+        <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-slate-900 tracking-tight mb-4">
+          Your Gateway to <span className="aura-text">EU-India Trade</span>
         </h2>
-        <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+        <p className="text-lg text-slate-600 max-w-3xl mx-auto font-medium">
           Tailored insights and opportunities for every stakeholder in the partnership
         </p>
       </header>
 
-      {/* Tabs - With hover effects that change content */}
-      <nav aria-label="Audience Segments" className="flex justify-center mb-12 w-full px-2">
-        <div className="flex flex-col sm:flex-row bg-gray-200 rounded-3xl shadow-inner w-full sm:w-auto gap-1.5 sm:gap-0">
+      {/* Tabs */}
+      <nav aria-label="Audience Segments" className="flex justify-center mb-12 w-full">
+        <div className="flex flex-col sm:flex-row bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-[2rem] w-full sm:w-auto gap-1">
           {tabs.map((tab) => (
             <button
               key={tab.id}
@@ -155,15 +156,15 @@ export default function AudienceSelector() {
               onMouseEnter={() => setHoverTab(tab.id)}
               onMouseLeave={() => setHoverTab(null)}
               className={`
-                  flex-1 sm:flex-none px-4 sm:px-8 py-3 rounded-3xl font-bold transition-all duration-300
+                  flex-1 sm:flex-none px-8 py-3.5 rounded-[1.75rem] font-bold transition-all duration-300 text-sm sm:text-base
                   ${displayTab === tab.id
-                  ? 'bg-gradient-to-r from-primary to-orange-500 text-white shadow-lg sm:scale-105'
-                  : 'text-gray-600 hover:bg-gray-200'
+                  ? 'bg-aura-gradient text-white shadow-xl scale-105'
+                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
                 }
                 `}
             >
-              <div className="text-sm sm:text-base">{tab.label}</div>
-              <div className={`text-xs ${displayTab === tab.id ? 'text-blue-100' : 'text-gray-700'}`}>
+              <div>{tab.label}</div>
+              <div className={`text-[10px] uppercase tracking-widest mt-0.5 ${displayTab === tab.id ? 'text-white/70' : 'text-slate-400'}`}>
                 {tab.badge}
               </div>
             </button>
@@ -171,159 +172,138 @@ export default function AudienceSelector() {
         </div>
       </nav>
 
-      {/* Stats Row - With animation on change */}
-      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-12">
+      {/* Stats Row */}
+      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
         {activeContent.stats.map((stat, idx) => (
           <div
             key={idx}
-            className="bg-white rounded-2xl border border-gray-200 p-5 text-center hover:shadow-md transition-all flex flex-col"
-            style={{ animationDelay: `${idx * 100}ms` }}
+            className="bg-white dark:bg-slate-900 rounded-2xl border border-border p-6 text-center hover:shadow-lg transition-all duration-300 hover:border-primary/50 group"
           >
-            <dt className="order-1 text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-br from-blue-600 to-orange-500 mb-1">{stat.value}</dt>
-            <dd className="order-2">
-              <div className="text-sm font-semibold text-gray-700">{stat.label}</div>
+            <dt className="text-4xl font-extrabold text-primary group-hover:text-secondary transition-colors mb-2">{stat.value}</dt>
+            <dd>
+              <div className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-1">{stat.label}</div>
               {stat.description && (
-                <div className="text-xs text-gray-700 mt-1">{stat.description}</div>
+                <div className="text-xs text-slate-500 font-medium">{stat.description}</div>
               )}
             </dd>
           </div>
         ))}
       </dl>
 
-      {/* Main Content Grid - Equal height with flex */}
+      {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Main Cards Section - 4 cards */}
+        {/* Main Cards Section */}
         <div className="lg:col-span-7">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-5 sm:gap-6 h-full">
+          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 min-h-[580px]">
             {activeContent.cards.map((item, idx) => (
-              <li key={idx}>
+              <li key={idx} className="h-full">
                 <article
-                  className="group bg-white rounded-xl border border-gray-200 p-5 sm:p-6 transition-all duration-300 hover:shadow-xl hover:border-orange-400 hover:-translate-y-1 flex flex-col h-full"
+                  className="group bg-white dark:bg-slate-900 rounded-3xl border border-border p-8 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(37,99,235,0.1)] hover:border-primary/30 hover:-translate-y-2 flex flex-col h-full relative overflow-hidden"
                 >
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="text-4xl">{item.icon}</div>
-                    <span className="text-xs font-semibold bg-orange-50 text-orange-800 border border-orange-100 px-2 py-1 rounded-full">
+                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full pointer-events-none" />
+                  
+                  <div className="flex items-start justify-between mb-8 relative z-10">
+                    <div className="text-4xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">{item.icon}</div>
+                    <span className="text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r from-primary/10 to-secondary/10 text-primary border border-primary/20 px-4 py-2 rounded-xl">
                       {item.highlight}
                     </span>
                   </div>
-                  <h3 className="text-xl font-bold text-gray-900 mb-3 group-hover:text-orange-500 transition-colors">
+                  
+                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-primary transition-colors tracking-tight leading-tight">
                     {item.title}
                   </h3>
-                  <p className="text-gray-700 text-sm leading-relaxed flex-grow">
+                  
+                  <p className="text-slate-600 dark:text-slate-400 text-[15px] leading-relaxed font-medium flex-grow mb-8">
                     {item.desc}
                   </p>
-                  {item.stats && <div className="mt-auto pt-4 border-t text-xs text-gray-600">{item.stats}</div>}
+                  
+                  {item.stats && (
+                    <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                        {item.stats}
+                      </span>
+                      <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                        <ArrowRight className="w-4 h-4" />
+                      </div>
+                    </div>
+                  )}
                 </article>
               </li>
             ))}
           </ul>
         </div>
 
-        {/* Community Hub - Equal height with flex column */}
+        {/* Community Hub */}
         <aside className="lg:col-span-5">
-          <div className="bg-white rounded-2xl border border-gray-200 shadow-xl h-full flex flex-col overflow-hidden">
-            <div className="bg-gradient-to-r from-primary to-orange-500 px-5 sm:px-6 py-4 rounded-t-2xl">
-              <h3 className="text-lg sm:text-xl font-bold text-white">Community & Resources Hub</h3>
-              <p className="text-blue-100 text-xs sm:text-sm mt-1">Connect, learn, and grow </p>
+          <div className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-[2.5rem] border border-white/20 shadow-2xl h-full flex flex-col overflow-hidden transition-all duration-500 hover:border-primary/20">
+            <div className="bg-aura-gradient px-10 py-8">
+              <h3 className="text-xl font-bold text-white tracking-tight">Community & Resources Hub</h3>
+              <p className="text-white/70 text-xs mt-1 font-medium tracking-widest uppercase">Connect, learn, and grow</p>
             </div>
 
-            <div className="p-5 sm:p-6 flex flex-col flex-grow">
+            <div className="p-8 flex flex-col flex-grow">
               {/* Business Chambers */}
               <Link
                 to="/chambers"
-                className="flex items-center justify-between p-3 sm:p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-all cursor-pointer group mb-4">
-                <div className="flex items-center gap-3 sm:gap-4">
-                  <div className="text-2xl sm:text-3xl">🏢</div>
+                className="flex items-center justify-between p-5 bg-surface dark:bg-slate-800/50 rounded-2xl border border-border hover:border-secondary/50 transition-all cursor-pointer group mb-6">
+                <div className="flex items-center gap-5">
+                  <div className="text-3xl">🏢</div>
                   <div>
-                    <h4 className="font-bold text-gray-900 text-sm sm:text-base">Business Chambers Network</h4>
-                    <p className="text-xs text-gray-700">Connect with EU & Indian trade associations</p>
+                    <h4 className="font-bold text-slate-900 dark:text-white text-base">Business Chambers Network</h4>
+                    <p className="text-xs text-slate-500 font-medium">Connect with EU & Indian associations</p>
                   </div>
-                  <span className="text-orange-500 font-medium text-sm group-hover:translate-x-1 transition-transform">Explore →</span>
                 </div>
+                <ArrowRight className="text-secondary w-5 h-5 group-hover:translate-x-2 transition-transform" />
               </Link>
 
               {/* Quick Links Grid */}
-              <nav aria-label="Community Quick Links" className="mb-4">
-                <ul className="grid grid-cols-2 gap-2 sm:gap-3">
-                  <li>
-                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                      <div className="text-xl sm:text-2xl mb-1">🌐</div>
-                      <div className="text-xs font-semibold text-gray-900">Global People Ties</div>
-                      <div className="text-xs text-gray-700 hidden sm:block">Exchanges & culture</div>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                      <div className="text-xl sm:text-2xl mb-1">🔬</div>
-                      <div className="text-xs font-semibold text-gray-900">R&I Collaboration</div>
-                      <div className="text-xs text-gray-700 hidden sm:block">Horizon Europe</div>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                      <div className="text-xl sm:text-2xl mb-1">✈️</div>
-                      <div className="text-xs font-semibold text-gray-900">Mobility Programs</div>
-                      <div className="text-xs text-gray-700 hidden sm:block">Easier visas</div>
-                    </a>
-                  </li>
-                  <li>
-                    <a href="#" className="block p-2 sm:p-3 bg-gray-50 rounded-lg text-center hover:bg-gray-100 transition-all cursor-pointer group">
-                      <div className="text-xl sm:text-2xl mb-1">📅</div>
-                      <div className="text-xs font-semibold text-gray-900">Events & Briefings</div>
-                      <div className="text-xs text-gray-700 hidden sm:block">Webinars & summits</div>
-                    </a>
-                  </li>
+              <nav aria-label="Community Quick Links" className="mb-6">
+                <ul className="grid grid-cols-2 gap-4">
+                  {[
+                    { icon: '🌐', label: 'People Ties', sub: 'Exchanges' },
+                    { icon: '🔬', label: 'R&I Collab', sub: 'Horizon Europe' },
+                    { icon: '✈️', label: 'Mobility', sub: 'Talent Bridge' },
+                    { icon: '📅', label: 'Events', sub: 'Briefings' }
+                  ].map((link, i) => (
+                    <li key={i}>
+                      <a href="#" className="block p-4 bg-surface dark:bg-slate-800/50 rounded-xl border border-border text-center hover:border-primary/50 transition-all group">
+                        <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">{link.icon}</div>
+                        <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-tight">{link.label}</div>
+                        <div className="text-[10px] text-slate-500 font-medium mt-0.5">{link.sub}</div>
+                      </a>
+                    </li>
+                  ))}
                 </ul>
               </nav>
 
               {/* Live Dashboards */}
-              <section aria-label="Live Dashboards" className="border-t border-gray-200 pt-4 mb-4">
-                <a href="#" className="flex items-center justify-between p-2 sm:p-3 hover:bg-gray-50 rounded-lg transition-all cursor-pointer group">
-                  <div className="flex items-center gap-2 sm:gap-3">
-                    <div className="text-xl sm:text-2xl">📊</div>
+              <section aria-label="Live Dashboards" className="border-t border-border pt-6 mb-6">
+                <a href="#" className="flex items-center justify-between p-4 hover:bg-surface dark:hover:bg-slate-800/50 rounded-xl transition-all group">
+                  <div className="flex items-center gap-4">
+                    <div className="text-2xl">📊</div>
                     <div>
-                      <div className="font-semibold text-gray-900 text-sm sm:text-base">Live Trade Dashboards</div>
-                      <div className="text-xs text-gray-700">Real-time tariffs, FDI & exports</div>
+                      <div className="font-bold text-slate-900 dark:text-white text-sm">Live Trade Dashboards</div>
+                      <div className="text-xs text-slate-500 font-medium">Real-time tariffs, FDI & exports</div>
                     </div>
                   </div>
-                  <span className="text-orange-500 text-sm group-hover:translate-x-1 transition-transform">Access →</span>
+                  <ArrowRight className="text-secondary w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </a>
               </section>
 
               {/* CTA Button */}
               <Link
                 to="/chambers"
-                className="mt-auto py-3 bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 text-white font-semibold rounded-lg transition-all shadow-md flex items-center justify-center gap-2 text-sm sm:text-base border-none">
+                className="mt-auto btn btn-primary py-4 rounded-xl text-sm font-bold uppercase tracking-widest">
                 Connect with FEBI
-                <span className="group-hover:translate-x-1 transition-transform">→</span>
               </Link>
-              {/* Member Count Badge */}
-              <div className="mt-3 text-center">
-                <span className="text-xs ">✨ 🏢 Federation of European Business in India (FEBI) </span>
+              
+              <div className="mt-4 text-center">
+                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">✨ Federation of European Business in India</span>
               </div>
             </div>
           </div>
         </aside>
       </div>
-
-      {/* Add animation styles */}
-      <style jsx>{`
-        @keyframes fadeIn {
-          from {
-            opacity: 0;
-            transform: translateY(10px);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0);
-          }
-        }
-        
-        .animate-fade-in {
-          animation: fadeIn 0.3s ease-out forwards;
-          opacity: 0;
-        }
-      `}</style>
-    </section>
+    </div>
   );
 }

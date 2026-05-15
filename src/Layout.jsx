@@ -3,7 +3,6 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import BackToTop from "./components/common/BackToTop";
-import ScrollProgress from "./components/common/ScrollProgress";
 
 export default function Layout() {
   const [openMenu, setOpenMenu] = useState(null);
@@ -38,7 +37,6 @@ export default function Layout() {
           lockedMenu={lockedMenu}
           setLockedMenu={setLockedMenu}
         />
-        <ScrollProgress />
       </div>
       <main id="main-content" className="flex-1 w-full">
         <Outlet />

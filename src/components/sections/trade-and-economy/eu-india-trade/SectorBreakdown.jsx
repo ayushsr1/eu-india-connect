@@ -27,45 +27,45 @@ export default function SectorBreakdown() {
         
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="text-xs font-bold font-mono uppercase tracking-widest text-orange-600 bg-orange-100 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold font-mono uppercase tracking-widest text-secondary bg-orange-100 px-3 py-1 rounded-full">
             Sector Analysis
           </span>
-          <h2 className="text-3xl md:text-5xl font-bold text-gray-900 mt-6 mb-4">
+          <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-6 mb-4">
             Key Sectors in EU–India Trade
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto">
             Swipe through the primary industries expected to benefit from deeper trade integration.
           </p>
         </div>
 
         {/* Carousel Container */}
-        <div className="relative bg-gray-50 rounded-[2rem] border border-gray-100 shadow-lg overflow-hidden p-8 md:p-16 text-center transition-all duration-500">
+        <div className="relative bg-surface rounded-[2rem] border border-border shadow-lg overflow-hidden p-8 md:p-16 text-center transition-all duration-500">
           
           {/* Background decorative icon */}
           {Icon && (
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none text-orange-500 transition-all duration-500">
+            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none text-secondary transition-all duration-500">
               <Icon size={350} strokeWidth={1} />
             </div>
           )}
 
           <div className="relative z-10 flex flex-col items-center min-h-[320px] justify-center">
             {Icon && (
-              <div className="w-20 h-20 bg-white text-orange-600 rounded-2xl shadow-sm flex items-center justify-center mb-8 border border-orange-100">
+              <div className="w-20 h-20 bg-white text-secondary rounded-2xl shadow-sm flex items-center justify-center mb-8 border border-orange-100">
                 <Icon size={40} strokeWidth={1.5} />
               </div>
             )}
             
             {sector.tag && (
-              <span className="mb-5 inline-block text-sm font-mono font-bold text-orange-700 bg-orange-100 px-4 py-1.5 rounded-full">
+              <span className="mb-5 inline-block text-sm font-mono font-bold hover:text-secondary/80 bg-orange-100 px-4 py-1.5 rounded-full">
                 {sector.tag}
               </span>
             )}
             
-            <h3 className="text-3xl md:text-4xl font-extrabold text-gray-900 mb-6 transition-all duration-300">
+            <h3 className="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 transition-all duration-300">
               {sector.title}
             </h3>
             
-            <p className="text-lg md:text-xl text-gray-600 leading-relaxed max-w-3xl transition-all duration-300">
+            <p className="text-lg md:text-xl text-slate-600 leading-relaxed max-w-3xl transition-all duration-300">
               {sector.description}
             </p>
           </div>
@@ -74,13 +74,13 @@ export default function SectorBreakdown() {
           <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 md:px-6 pointer-events-none">
             <button 
               onClick={prevSlide}
-              className="pointer-events-auto w-12 h-12 rounded-full bg-white border border-gray-200 text-gray-800 shadow-sm flex items-center justify-center hover:bg-orange-50 hover:border-orange-200 hover:text-orange-600 transition-all focus:outline-none"
+              className="pointer-events-auto w-12 h-12 rounded-full bg-white border border-border text-slate-800 shadow-sm flex items-center justify-center hover:bg-secondary/10 hover:border-secondary/20 hover:text-secondary transition-all focus:outline-none"
             >
               <ChevronLeft size={24} />
             </button>
             <button 
               onClick={nextSlide}
-              className="pointer-events-auto w-12 h-12 rounded-full bg-white border border-gray-200 text-gray-800 shadow-sm flex items-center justify-center hover:bg-orange-50 hover:border-orange-200 hover:text-orange-600 transition-all focus:outline-none"
+              className="pointer-events-auto w-12 h-12 rounded-full bg-white border border-border text-slate-800 shadow-sm flex items-center justify-center hover:bg-secondary/10 hover:border-secondary/20 hover:text-secondary transition-all focus:outline-none"
             >
               <ChevronRight size={24} />
             </button>

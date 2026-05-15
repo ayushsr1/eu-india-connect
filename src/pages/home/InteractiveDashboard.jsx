@@ -85,69 +85,69 @@ export default function InteractiveDashboard() {
   const febiStats = [
     {
       id: 1,
-      value: "€15B",
-      label: "Europe Global Gateway",
-      subtitle: "Renewables, Digital & Transport",
-      change: "of €300B Global",
+      value: "35%",
+      label: "Investment Surge",
+      subtitle: "EU companies plan €50M+ investment",
+      change: "Next 5 Years",
       changeType: "positive",
-      icon: <Globe2 className="w-6 h-6" />,
-      color: "from-blue-600 to-orange-500",  // ✅ Blue
-      detail: "Supporting India's green and digital transition"
+      icon: <TrendingUp className="w-6 h-6" />,
+      color: "from-blue-600 to-blue-800",
+      detail: "Based on FEBI Survey 2026"
     },
     {
       id: 2,
-      value: "€140 Bn",
-      label: "EU FDI Stock in India",
-      subtitle: "Cumulative investment",
-      change: "+100%",
+      value: "78%",
+      label: "Employment Growth",
+      subtitle: "Expect FTA to increase jobs in India",
+      change: "Strategic Impact",
       changeType: "positive",
-      icon: <Euro className="w-6 h-6" />,
-      color: "from-blue-600 to-orange-500",  // ✅ Blue (was emerald)
-      detail: "Over 100% surge in last decade"
+      icon: <Users className="w-6 h-6" />,
+      color: "from-blue-600 to-blue-800",
+      detail: "Historic high in business confidence"
     },
     {
       id: 3,
-      value: "€50M",
-      label: "35% of EU companies ",
-      subtitle: "intend to invest in India",
-      change: "in next 5 years",
+      value: "21%",
+      label: "Massive Hiring",
+      subtitle: "Companies creating 1,000+ jobs each",
+      change: "Employment Impact",
       changeType: "positive",
-      icon: <Users className="w-6 h-6" />,
-      color: "from-blue-600 to-orange-500",  // ✅ Blue (was purple)
-      detail: "Broad-based investment surge"
+      icon: <Briefcase className="w-6 h-6" />,
+      color: "from-blue-600 to-blue-800",
+      detail: "Direct contribution to India's workforce"
     },
     {
       id: 4,
-      value: "6,000+",
-      label: "European Companies",
-      subtitle: "Operating in India",
-      change: "Active presence",
-      changeType: "neutral",
-      icon: <Building2 className="w-6 h-6" />,
-      color: "from-blue-600 to-orange-500",  // ✅ Keep Orange (accent card)
-      detail: "Long-term commitment across all sectors"
+      value: "€140B",
+      label: "EU FDI Stock",
+      subtitle: "Cumulative investment in India",
+      change: "+100% Decade",
+      changeType: "positive",
+      icon: <Euro className="w-6 h-6" />,
+      color: "from-blue-600 to-blue-800",
+      detail: "Europe is India's largest source of FDI"
     },
     {
       id: 5,
-      value: "60+",
-      label: "Years of Diplomacy",
-      subtitle: "Established 1962",
-      change: "Strategic Priority",
-      changeType: "positive",
-      icon: <TrendingUp className="w-6 h-6" />,
-      color: "from-blue-600 to-orange-500",  // ✅ Blue (was rose)
-      detail: "20 years of Strategic Partnership"
+      value: "6,000+",
+      label: "EU Companies",
+      subtitle: "Currently operating in India",
+      change: "Active Presence",
+      changeType: "neutral",
+      icon: <Building2 className="w-6 h-6" />,
+      color: "from-blue-600 to-blue-800",
+      detail: "Long-term commitment across sectors"
     },
     {
       id: 6,
-      value: "78%",
-      label: "increased employment expected ",
-      subtitle: "Businesses expecting growth",
-      change: "Historic confidence",
+      value: "€15B",
+      label: "Global Gateway",
+      subtitle: "Dedicated to India's green growth",
+      change: "Strategic Priority",
       changeType: "positive",
-      icon: <Shield className="w-6 h-6" />,
-      color: "from-blue-600 to-orange-500",  // ✅ Blue (was indigo)
-      detail: "90% EU businesses project positive FTA Impact"
+      icon: <Globe2 className="w-6 h-6" />,
+      color: "from-blue-600 to-blue-800",
+      detail: "Supporting sustainable infrastructure"
     }
   ];
 
@@ -259,112 +259,101 @@ export default function InteractiveDashboard() {
     plugins: {
       legend: { position: 'bottom', labels: { font: { size: 11 } } },
       tooltip: { backgroundColor: '#1f2937' }
-    },
-    cutout: '60%'
+    }
   };
 
   return (
-    <>
-
-      {/* Hero Section */}
-      <header className="relative bg-gradient-to-r from-blue-900 via-blue-700 to-orange-600 text-white overflow-hidden rounded-2xl">
-        {/* </div> */}
-        <div className="section-container relative z-10 px-16 py-16">
-          <div className="flex items-center gap-3 mb-6">
-            <span className="bg-white/20 backdrop-blur-sm px-4 py-1.5 rounded-3xl text-sm font-medium flex items-center gap-2">
-              <Flame className="w-4 h-4" />
-              FEBI Business Sentiment Survey 2026
+    <div className="w-full h-full">
+      {/* Hero Header */}
+      <header className="relative bg-aura-dark bg-slate-950 overflow-hidden rounded-[2.5rem] mb-0 shadow-2xl pb-16 border border-white/10">
+        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-orange-900/20 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-secondary/5 to-transparent pointer-events-none" />
+        
+        <div className="relative z-10 px-8 md:px-16 py-16 md:py-24">
+          <div className="flex flex-wrap items-center gap-3 mb-8">
+            <span className="bg-primary text-white px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg">
+              FEBI Survey 2026
             </span>
-            <span className="bg-white/10 backdrop-blur-sm px-4 py-1.5 rounded-3xl text-sm font-medium border border-white/10">
-              EU–India: Partnership of the World’s Largest Democracies
+            <span className="bg-white/5 backdrop-blur-md px-4 py-1.5 rounded-full text-white/80 text-[10px] font-bold uppercase tracking-widest border border-white/10">
+              Strategic Insights
             </span>
           </div>
-          <h1 className="text-5xl md:text-7xl font-bold mb-6 leading-tight">
+          
+          <h1 className="text-4xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-tight">
             EU-India Trade &<br />
-            <span className="bg-gradient-to-r from-sky-300 to-orange-300 bg-clip-text text-transparent">
-              FTA Impact Dashboard
-            </span>
+            <span className="text-secondary">FTA Impact</span> Dashboard
           </h1>
-          <p className="text-xl text-blue-100 max-w-2xl mb-8">
-            A defining partnership in global trade, innovation, and economic security
+          
+          <p className="text-lg md:text-xl text-slate-300 max-w-2xl mb-12 font-medium leading-relaxed opacity-90">
+            Analysing the definitive partnership in global trade, green innovation, and long-term economic security.
           </p>
-          <div className="flex flex-wrap gap-4">
-            <Button className="bg-white/20 text-white border border-white/20 hover:bg-white hover:text-orange-600 shadow-md gap-2" size="lg">
-              <Download className="w-5 h-5" />
-              Download Full Report
-            </Button>
-            <Button variant="outline" className="border-blue-400 text-white hover:bg-blue-800 border gap-2" size="lg">
-              <Share2 className="w-5 h-5" />
-              Share Insights
-            </Button>
+          
+          <div className="flex flex-wrap gap-5">
+            <button className="bg-white text-slate-900 hover:bg-secondary hover:text-white px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-xl">
+              <Download className="w-4 h-4 mr-2 inline" />
+              Download Report
+            </button>
           </div>
         </div>
       </header>
 
-      {/* Stats Grid - 6 Cards */}
-      <div className="section-container -mt-8">
-        <Grid cols={1} md={2} lg={3} gap={12}>
-          {febiStats.map((stat, idx) => (
-            <Card
-              key={stat.id}
-              className="group shadow-xl hover:shadow-2xl transition-all duration-300 overflow-hidden cursor-pointer transform hover:-translate-y-1 !rounded-2xl border-none"
-              onMouseEnter={() => setSelectedMetric(stat.id)}
-              onMouseLeave={() => setSelectedMetric(null)}
-            >
-              <div className={`bg-gradient-to-r ${stat.color} p-4 relative overflow-hidden`}>
-                <div className="absolute right-0 top-0 opacity-10">
-                  {stat.icon}
-                </div>
-                <div className="flex items-center justify-between text-white">
-                  <div className="bg-white/20 rounded-xl p-2">{stat.icon}</div>
-                  <span className="text-xs font-medium bg-white/20 px-2 py-1 rounded-full">
-                    FEBI 2026
-                  </span>
-                </div>
+      {/* Stats Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 relative z-20 -mt-12 px-4 md:px-8">
+        {febiStats.map((stat) => (
+          <article
+            key={stat.id}
+            className="group bg-white dark:bg-slate-900 border border-border rounded-3xl p-8 shadow-2xl hover:border-primary transition-all duration-300 flex flex-col"
+          >
+            <div className="flex items-center justify-between mb-8">
+              <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                {stat.icon}
               </div>
-              <CardBody className="p-6">
-                <div className="text-4xl font-bold text-blue-700 mb-1">{stat.value}</div>
-                <div className="text-lg font-semibold text-gray-800 mb-1">{stat.label}</div>
-                <div className="text-sm text-gray-500 mb-3">{stat.subtitle}</div>
-                <div className="flex items-center gap-2 mb-3">
-                  {stat.changeType === "positive" ? (
-                    <span className="inline-flex items-center gap-1 text-sky-800 text-sm font-medium bg-sky-50 px-2 py-1 rounded-full">
-                      <TrendingUp className="w-3 h-3" /> ↑ {stat.change}
-                    </span>
-                  ) : (
-                    <span className="text-gray-500 text-sm bg-gray-100 px-2 py-1 rounded-full">{stat.change}</span>
-                  )}
-                </div>
-                <p className="text-gray-600 text-sm">{stat.detail}</p>
-                <div className={`mt-4 text-orange-500 text-sm font-medium opacity-0 group-hover:opacity-100`}>
-                  Learn more <ChevronRight className="w-3 h-3" />
-                </div>
-              </CardBody>
-            </Card>
-          ))}
-        </Grid>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+                FEBI Survey Data
+              </span>
+            </div>
+
+            <div className="text-4xl font-bold text-slate-900 dark:text-white mb-1 tracking-tight">
+              {stat.value}
+            </div>
+            <div className="text-base font-bold text-slate-800 dark:text-slate-200 mb-1">
+              {stat.label}
+            </div>
+            <div className="text-sm text-slate-500 font-medium mb-6">
+              {stat.subtitle}
+            </div>
+
+            <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+              <span className="flex items-center gap-1.5 text-emerald-600 text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 rounded-full">
+                {stat.change}
+              </span>
+              <ArrowRight className="text-primary w-5 h-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+            </div>
+          </article>
+        ))}
       </div>
 
-      {/* Navigation Tabs - Desktop (Hidden on Mobile) */}
-      <nav aria-label="Dashboard Tabs" className="hidden md:block section-container mt-12">
-        <div className="flex flex-wrap justify-center gap-3 mb-4 px-4 sm:px-6">
+      {/* Navigation Tabs */}
+      <nav aria-label="Dashboard Tabs" className="mb-12">
+        <div className="flex flex-wrap justify-center gap-2 p-1.5 bg-white dark:bg-slate-900 rounded-full max-w-4xl mx-auto border border-border shadow-sm">
           {[
-            { id: 'overview', label: '📊 Overview', icon: <BarChart3 className="w-4 h-4" /> },
-            { id: 'tariffs', label: '🎯 Tariff Elimination', icon: <Target className="w-4 h-4" /> },
-            { id: 'investment', label: '💼 Investment Outlook', icon: <TrendingUp className="w-4 h-4" /> },
-            { id: 'sectors', label: '🏭 Sector Wins', icon: <Factory className="w-4 h-4" /> },
-            { id: 'strategy', label: '🎯 Strategic Agenda', icon: <Shield className="w-4 h-4" /> }
+            { id: 'overview', label: 'Overview', icon: <BarChart3 className="w-4 h-4" /> },
+            { id: 'tariffs', label: 'Tariffs', icon: <Target className="w-4 h-4" /> },
+            { id: 'investment', label: 'Investment', icon: <TrendingUp className="w-4 h-4" /> },
+            { id: 'sectors', label: 'Sectors', icon: <Factory className="w-4 h-4" /> },
+            { id: 'strategy', label: 'Strategy', icon: <Shield className="w-4 h-4" /> }
           ].map((tab) => (
             <button
               key={tab.id}
               onClick={() => {
                 setIsAnimating(true);
                 setActiveTab(tab.id);
-                setTimeout(() => setIsAnimating(false), 500);
+                setTimeout(() => setIsAnimating(false), 300);
               }}
-              className={`inline-flex items-center gap-2 px-6 py-3 rounded-xl font-semibold transition-all duration-300 ${activeTab === tab.id
-                ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white shadow-lg scale-105 border-0'
-                : 'bg-white text-gray-700 hover:bg-blue-50 hover:text-blue-600 shadow-md'
+              className={`flex items-center gap-2.5 px-8 py-3 rounded-full font-semibold text-[15px] transition-all duration-300 tracking-tight ${activeTab === tab.id
+                ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 scale-105'
+                : 'text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
             >
               {tab.icon}
@@ -375,466 +364,379 @@ export default function InteractiveDashboard() {
       </nav>
 
       {/* Dynamic Content Area */}
-      <section aria-label="Dashboard Interactive Content" className={`section-container py-6 transition-all duration-500 ${isAnimating ? 'opacity-50 scale-95' : 'opacity-100 scale-100'}`}>
-
-        {/* MOBILE TAB: OVERVIEW */}
-        <div className="md:hidden mb-4 scroll-mt-24" id="mobile-tab-overview">
-          <button onClick={() => {
-            const isClosing = activeTab === 'overview';
-            setIsAnimating(true);
-            setActiveTab(isClosing ? null : 'overview');
-            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-overview')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
-          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'overview' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
-            <span className="flex items-center gap-3"><BarChart3 className="w-5 h-5" /> 📊 Overview</span>
-          </button>
-        </div>
-
+      <div className={`transition-all duration-500 min-h-[600px] ${isAnimating ? 'opacity-0 translate-y-4' : 'opacity-100 translate-y-0'}`}>
         {/* OVERVIEW TAB */}
         {activeTab === 'overview' && (
-          <div className="space-y-8">
-            {/* Trade Composition Row */}
-            <Grid cols={1} lg={2} gap={8}>
-              <Card className="shadow-xl border-gray-100 !rounded-2xl">
-                <CardBody className="p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-blue-200 rounded-xl">
-                      <Package className="w-6 h-6 text-blue-600" />
-                    </div>
-                    <h2 className="text-2xl font-bold text-gray-900">EU Exports to India</h2>
+          <div className="space-y-12 animate-fade-in">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+                <header className="flex items-center gap-4 mb-10">
+                  <div className="p-3 bg-primary/10 rounded-2xl text-primary">
+                    <Package className="w-6 h-6" />
                   </div>
-                  <div className="h-64">
-                    <Pie
-                      data={{
-                        labels: euExportsComposition.labels,
-                        datasets: [{
-                          data: euExportsComposition.values,
-                          backgroundColor: euExportsComposition.colors,
-                          borderWidth: 0
-                        }]
-                      }}
-                      options={doughnutOptions}
-                    />
-                  </div>
-                  <p className="text-sm text-gray-500 mt-4 text-center">Machinery & Equipment dominate EU exports to India</p>
-                </CardBody>
-              </Card>
-
-              <Card className="shadow-xl border-gray-100 !rounded-2xl">
-                <CardBody className="p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-blue-200 rounded-xl">
-                      <Package className="w-6 h-6 text-blue-600" />
-                    </div>
-                    <h2 className="text-2xl font-bold text-gray-900">India Exports to EU</h2>
-                  </div>
-                  <div className="h-64">
-                    <Pie
-                      data={{
-                        labels: indiaExportsComposition.labels,
-                        datasets: [{
-                          data: indiaExportsComposition.values,
-                          backgroundColor: indiaExportsComposition.colors,
-                          borderWidth: 0
-                        }]
-                      }}
-                      options={doughnutOptions}
-                    />
-                  </div>
-                  <p className="text-sm text-gray-500 mt-4 text-center">Textiles & Chemicals lead India's exports to EU</p>
-                </CardBody>
-              </Card>
-            </Grid>
-
-            {/* Collaboration Areas */}
-            <Card className="shadow-xl border-gray-100 !rounded-2xl">
-              <CardBody className="p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2 bg-indigo-100 rounded-xl">
-                    <Sparkles className="w-6 h-6 text-indigo-600" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-gray-900">Future Collaboration Areas</h2>
-                  <span className="text-sm text-gray-400 ml-auto">FEBI Survey 2026</span>
-                </div>
-                <div className="space-y-6">
-                  {collaborationAreas.map((area, idx) => (
-                    <div key={idx}>
-                      <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700">{area.name}</span>
-                        <span className="text-blue-600 font-bold">{area.percentage}%</span>
-                      </div>
-                      <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-                        <div
-                          className="h-full rounded-full transition-all duration-1000"
-                          style={{ width: `${area.percentage}%`, backgroundColor: area.color }}
-                        />
-                      </div>
-                    </div>
-                  ))}
-                </div>
-                <div className="mt-6 p-4 bg-gradient-to-r from-blue-100 to-indigo-50 rounded-xl">
-                  <div className="flex items-start gap-3">
-                    <Lightbulb className="w-5 h-5 text-blue-600 flex-shrink-0 mt-0.5" />
-                    <p className="text-sm text-gray-700">
-                      <span className="font-semibold">Key Insight:</span> Manufacturing remains the core of EU-India collaboration, but sustainability and innovation are rapidly gaining ground. European companies see India as a strategic manufacturing hub, not just a market.
-                    </p>
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          </div>
-        )}
-
-        {/* MOBILE TAB: TARIFFS */}
-        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-tariffs">
-          <button onClick={() => {
-            const isClosing = activeTab === 'tariffs';
-            setIsAnimating(true);
-            setActiveTab(isClosing ? null : 'tariffs');
-            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-tariffs')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
-          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'tariffs' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
-            <span className="flex items-center gap-3"><Target className="w-5 h-5" /> 🎯 Tariff Elimination</span>
-          </button>
-        </div>
-
-        {/* TARIFF ELIMINATION TAB */}
-        {activeTab === 'tariffs' && (
-          <div className="space-y-8">
-            {/* Tariff Reduction Chart */}
-            <Card className="shadow-xl border-gray-100 !rounded-2xl">
-              <CardBody className="p-8">
-                <div className="flex items-center justify-between mb-6">
-                  <div className="flex items-center gap-3">
-                    <div className="p-2 bg-sky-100 rounded-xl">
-                      <Target className="w-6 h-6 text-sky-800" />
-                    </div>
-                    <h2 className="text-2xl font-bold text-gray-900">Tariff Elimination by Sector</h2>
-                  </div>
-                  <div className="text-sm text-gray-500">Before vs After FTA</div>
-                </div>
-                <div className="h-96">
-                  <Bar
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">EU Exports to India</h3>
+                </header>
+                <div className="h-72">
+                  <Pie
                     data={{
-                      labels: sectorTariffs.map(s => s.name),
-                      datasets: [
-                        { label: 'Current Tariff (%)', data: sectorTariffs.map(s => s.before), backgroundColor: '#ea580c', borderRadius: 8 },
-                        { label: 'Post-FTA Tariff (%)', data: sectorTariffs.map(s => s.after), backgroundColor: '#2563eb', borderRadius: 8 }
-                      ]
+                      labels: euExportsComposition.labels,
+                      datasets: [{
+                        data: euExportsComposition.values,
+                        backgroundColor: ['#1e40af', '#ea580c', '#2563eb', '#f97316', '#3b82f6', '#fb923c'],
+                        borderWidth: 0,
+                        hoverOffset: 20
+                      }]
                     }}
-                    options={barOptions}
+                    options={doughnutOptions}
                   />
                 </div>
-              </CardBody>
-            </Card>
+              </article>
 
-            {/* Tariff Breakdown Cards */}
-            <Grid cols={1} md={3} gap={6}>
-              <div className="bg-gradient-to-br from-blue-50 to-blue-100 rounded-2xl p-6 border border-blue-200">
-                <div className="text-4xl mb-3">⚡</div>
-                <div className="text-3xl font-bold text-blue-800">{tariffEliminationData.immediate.percentage}%</div>
-                <div className="font-semibold text-blue-800 mt-1">Immediate Zero Duty</div>
-                <div className="text-sm text-blue-700 mt-2">{tariffEliminationData.immediate.value}</div>
-                <div className="mt-3 flex flex-wrap gap-1">
-                  {tariffEliminationData.immediate.sectors.slice(0, 5).map((s, i) => (
-                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-blue-800">#{s}</span>
-                  ))}
+              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+                <header className="flex items-center gap-4 mb-10">
+                  <div className="p-3 bg-secondary/10 rounded-2xl text-secondary">
+                    <Package className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">India Exports to EU</h3>
+                </header>
+                <div className="h-72">
+                  <Pie
+                    data={{
+                      labels: indiaExportsComposition.labels,
+                      datasets: [{
+                        data: indiaExportsComposition.values,
+                        backgroundColor: ['#ea580c', '#1d4ed8', '#f97316', '#2563eb', '#fb923c', '#3b82f6'],
+                        borderWidth: 0,
+                        hoverOffset: 20
+                      }]
+                    }}
+                    options={doughnutOptions}
+                  />
                 </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-orange-50 to-orange-100 rounded-2xl p-6 border border-orange-200">
-                <div className="text-4xl mb-3">⏳</div>
-                <div className="text-3xl font-bold text-orange-800">{tariffEliminationData.phased3_5years.percentage}%</div>
-                <div className="font-semibold text-orange-800 mt-1">Phased over 3-5 Years</div>
-                <div className="text-sm text-orange-700 mt-2">{tariffEliminationData.phased3_5years.value}</div>
-                <div className="mt-3 flex flex-wrap gap-1">
-                  {tariffEliminationData.phased3_5years.sectors.map((s, i) => (
-                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-orange-800">#{s}</span>
-                  ))}
-                </div>
-              </div>
-
-              <div className="bg-gradient-to-br from-slate-50 to-slate-100 rounded-2xl p-6 border border-slate-200">
-                <div className="text-4xl mb-3">🎯</div>
-                <div className="text-3xl font-bold text-slate-800">{tariffEliminationData.preferential.percentage}%</div>
-                <div className="font-semibold text-slate-800 mt-1">Preferential Access</div>
-                <div className="text-sm text-slate-700 mt-2">{tariffEliminationData.preferential.value}</div>
-                <div className="mt-3 flex flex-wrap gap-1">
-                  {tariffEliminationData.preferential.sectors.map((s, i) => (
-                    <span key={i} className="text-xs bg-white/70 px-2 py-0.5 rounded-full text-slate-800">#{s}</span>
-                  ))}
-                </div>
-              </div>
-            </Grid>
-
-            {/* EU Market Size Opportunity */}
-            <div className="bg-gradient-to-r from-blue-900 to-orange-700 rounded-2xl p-8 text-white">
-              <h2 className="text-xl font-bold mb-4">🚀 Massive Market Opportunity</h2>
-              <Grid cols={2} md={4} gap={4}>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-sky-500">7.3% GDP</div>
-                  <div className="text-xs text-black-400">India's Growth Rate predited by IMF</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-sky-500">$ 7.3 T</div>
-                  <div className="text-xs text-black-400">India to become 3rd Largest economy by 2030</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-sky-500">100%</div>
-                  <div className="text-xs text-black-400">Surge in FDI from EU</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-2xl font-bold text-sky-500">60%</div>
-                  <div className="text-xs text-black-400">Bilateral Trade grown</div>
-                </div>
-              </Grid>
+              </article>
             </div>
+
+            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+              <header className="flex items-center gap-4 mb-12">
+                <div className="p-3 bg-primary/10 rounded-2xl text-primary">
+                  <Sparkles className="w-6 h-6" />
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Future Collaboration Areas</h3>
+                <span className="ml-auto text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Analysis</span>
+              </header>
+              
+              <div className="space-y-10">
+                {collaborationAreas.map((area, idx) => (
+                  <div key={idx} className="group">
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="text-base font-bold text-slate-700 dark:text-slate-300">{area.name}</span>
+                      <span className="text-lg font-bold text-primary">{area.percentage}%</span>
+                    </div>
+                    <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-primary group-hover:bg-secondary transition-all duration-1000 ease-out"
+                        style={{ width: `${area.percentage}%` }}
+                      />
+                    </div>
+                  </div>
+                ))}
+              </div>
+              
+              <div className="mt-12 p-8 bg-slate-50 dark:bg-slate-800/50 rounded-3xl border border-primary/10 relative overflow-hidden">
+                <div className="absolute top-0 right-0 p-4 text-primary/10"><Lightbulb className="w-16 h-16" /></div>
+                <div className="relative z-10 flex items-start gap-6">
+                  <div className="p-3 bg-primary text-white rounded-xl shadow-lg"><Zap className="w-5 h-5" /></div>
+                  <p className="text-base text-slate-600 dark:text-slate-400 font-semibold leading-relaxed">
+                    <span className="text-slate-900 dark:text-white font-bold block mb-1">Critical Insight:</span> 
+                    Manufacturing remains the strategic core of EU-India ties. However, the shift towards green hydrogen, circular economy models, and AI governance is accelerating, creating new high-value investment corridors for 2026.
+                  </p>
+                </div>
+              </div>
+            </article>
           </div>
         )}
 
-        {/* MOBILE TAB: INVESTMENT */}
-        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-investment">
-          <button onClick={() => {
-            const isClosing = activeTab === 'investment';
-            setIsAnimating(true);
-            setActiveTab(isClosing ? null : 'investment');
-            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-investment')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
-          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'investment' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
-            <span className="flex items-center gap-3"><TrendingUp className="w-5 h-5" /> 💼 Investment Outlook</span>
-          </button>
-        </div>
-
-        {/* INVESTMENT OUTLOOK TAB */}
+        {/* INVESTMENT TAB */}
         {activeTab === 'investment' && (
-          <div className="space-y-8">
-            {/* Investment Drivers */}
-            <Card className="shadow-xl border-gray-100 !rounded-2xl">
-              <CardBody className="p-8">
-                <div className="flex items-center gap-3 mb-6">
-                  <div className="p-2 bg-sky-100 rounded-xl">
-                    <TrendingUp className="w-6 h-6 text-sky-800" />
-                  </div>
-                  <h2 className="text-2xl font-bold text-gray-900">What Drives Investment?</h2>
-                  <span className="text-sm text-gray-400 ml-auto">FEBI Survey 2026</span>
+          <div className="space-y-12 animate-fade-in">
+             <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+              <header className="flex items-center gap-4 mb-12">
+                <div className="p-3 bg-primary/10 rounded-2xl text-primary">
+                  <TrendingUp className="w-6 h-6" />
                 </div>
-                <Grid cols={1} md={2} gap={6}>
-                  {investmentDrivers.map((driver, idx) => (
-                    <div key={idx}>
-                      <div className="flex justify-between mb-2">
-                        <span className="font-medium text-gray-700 flex items-center gap-2">
-                          <span>{driver.icon}</span> {driver.label}
-                        </span>
-                        <span className="text-blue-600 font-bold">{driver.percentage}%</span>
-                      </div>
-                      <div className="h-3 bg-gray-100 rounded-full overflow-hidden">
-                        <div
-                          className={`h-full ${driver.color} rounded-full transition-all duration-1000`}
-                          style={{ width: `${driver.percentage}%` }}
-                        />
-                      </div>
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Key Investment Drivers</h3>
+                <span className="ml-auto text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Sentiment</span>
+              </header>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
+                {investmentDrivers.map((driver, idx) => (
+                  <div key={idx} className="group">
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="text-base font-bold text-slate-700 dark:text-slate-300 flex items-center gap-3">
+                        <span className="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg group-hover:scale-110 transition-transform">{driver.icon}</span> 
+                        {driver.label}
+                      </span>
+                      <span className="text-lg font-bold text-primary">{driver.percentage}%</span>
                     </div>
-                  ))}
-                </Grid>
-              </CardBody>
-            </Card>
-
-            {/* Investment Plans */}
-            <Grid cols={1} lg={2} gap={8}>
-              <Card className="shadow-xl border-gray-100 !rounded-2xl">
-                <CardBody className="p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-indigo-100 rounded-xl">
-                      <Euro className="w-6 h-6 text-indigo-600" />
+                    <div className="h-2.5 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div
+                        className="h-full rounded-full bg-primary group-hover:bg-secondary transition-all duration-1000 ease-out"
+                        style={{ width: `${driver.percentage}%` }}
+                      />
                     </div>
-                    <h2 className="text-2xl font-bold text-gray-900">Planned Investment Scale</h2>
                   </div>
-                  <div className="space-y-4">
+                ))}
+              </div>
+            </article>
+
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+                 <header className="flex items-center gap-4 mb-10">
+                    <div className="p-3 bg-secondary/10 rounded-2xl text-secondary"><Euro className="w-6 h-6" /></div>
+                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Planned Investment Scale</h3>
+                 </header>
+                 <div className="space-y-8">
                     {investmentPlans.map((plan, idx) => (
                       <div key={idx}>
-                        <div className="flex justify-between mb-2">
-                          <span className="font-medium text-gray-700">{plan.range}</span>
-                          <span className="text-blue-600 font-bold">{plan.percentage}%</span>
+                        <div className="flex justify-between items-center mb-3">
+                           <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{plan.range}</span>
+                           <span className="text-base font-bold text-secondary">{plan.percentage}%</span>
                         </div>
-                        <div className="h-2 bg-gray-100 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full ${plan.color} rounded-full`}
-                            style={{ width: `${plan.percentage}%` }}
-                          />
+                        <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+                           <div className="h-full bg-secondary rounded-full" style={{ width: `${plan.percentage}%` }} />
                         </div>
-                        <div className="text-xs text-gray-500 mt-1">{plan.description}</div>
+                        <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2">{plan.description}</div>
                       </div>
                     ))}
-                  </div>
-                  <div className="mt-6 p-3 bg-blue-50 rounded-xl">
-                    <p className="text-sm text-blue-800">📊 35% of EU companies plan to invest €50M+ in next 5 years</p>
-                  </div>
-                </CardBody>
-              </Card>
+                 </div>
+               </article>
 
-              <Card className="shadow-xl border-gray-100 !rounded-2xl">
-                <CardBody className="p-8">
-                  <div className="flex items-center gap-3 mb-6">
-                    <div className="p-2 bg-blue-100 rounded-xl">
-                      <Users className="w-6 h-6 text-blue-600" />
-                    </div>
-                    <h2 className="text-2xl font-bold text-gray-900">Employment Impact</h2>
-                  </div>
-                  <div className="h-64">
+               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+                 <header className="flex items-center gap-4 mb-10">
+                    <div className="p-3 bg-primary/10 rounded-2xl text-primary"><Users className="w-6 h-6" /></div>
+                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Employment Impact</h3>
+                 </header>
+                 <div className="h-72">
                     <Doughnut
                       data={{
                         labels: employmentImpact.map(e => e.range),
                         datasets: [{
                           data: employmentImpact.map(e => e.percentage),
                           backgroundColor: ['#1e40af', '#ea580c', '#3b82f6', '#f97316'],
-                          borderWidth: 0
+                          borderWidth: 0,
+                          hoverOffset: 20
                         }]
                       }}
                       options={doughnutOptions}
                     />
-                  </div>
-                  <p className="text-sm text-gray-500 mt-4 text-center">21% of companies will create 1,000+ new jobs</p>
-                  <div className="mt-4 p-3 bg-sky-50 rounded-xl">
-                    <p className="text-sm text-sky-800">💼 78% of EU businesses expect FTA to increase employment in India</p>
-                  </div>
-                </CardBody>
-              </Card>
-            </Grid>
+                 </div>
+               </article>
+            </div>
           </div>
         )}
 
-        {/* MOBILE TAB: SECTORS */}
-        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-sectors">
-          <button onClick={() => {
-            const isClosing = activeTab === 'sectors';
-            setIsAnimating(true);
-            setActiveTab(isClosing ? null : 'sectors');
-            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-sectors')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
-          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'sectors' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
-            <span className="flex items-center gap-3"><Factory className="w-5 h-5" /> 🏭 Sector Wins</span>
-          </button>
-        </div>
+        {/* TARIFFS TAB */}
+        {activeTab === 'tariffs' && (
+          <div className="space-y-12 animate-fade-in">
+            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+              <header className="flex items-center justify-between mb-12">
+                <div className="flex items-center gap-4">
+                  <div className="p-3 bg-secondary/10 rounded-2xl text-secondary">
+                    <Target className="w-6 h-6" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Sector Tariff Elimination</h3>
+                </div>
+                <div className="flex items-center gap-4">
+                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                     <div className="w-3 h-3 bg-secondary rounded-full" /> Current
+                   </div>
+                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                     <div className="w-3 h-3 bg-primary rounded-full" /> Post-FTA
+                   </div>
+                </div>
+              </header>
+              <div className="h-[450px]">
+                <Bar
+                  data={{
+                    labels: sectorTariffs.map(s => s.name),
+                    datasets: [
+                      { label: 'Current (%)', data: sectorTariffs.map(s => s.before), backgroundColor: '#ea580c', borderRadius: 12, barThickness: 24 },
+                      { label: 'Post-FTA (%)', data: sectorTariffs.map(s => s.after), backgroundColor: '#2563eb', borderRadius: 12, barThickness: 24 }
+                    ]
+                  }}
+                  options={barOptions}
+                />
+              </div>
+            </article>
 
-        {/* SECTOR WINS TAB */}
-        {activeTab === 'sectors' && (
-          <div className="space-y-8">
-            {/* Sector Cards */}
-            <Grid cols={1} md={2} lg={3} gap={6}>
-              {sectorTariffs.map((sector, idx) => (
-                <Card key={idx} className="shadow-xl border-gray-100 hover:shadow-2xl transition-all group !rounded-2xl">
-                  <CardBody className="p-6">
-                    <div className="flex items-start justify-between mb-4">
-                      <div className="text-3xl">
-                        {sector.name === "Textiles & Apparel" && "👕"}
-                        {sector.name === "Leather & Footwear" && "👞"}
-                        {sector.name === "Marine Products" && "🐟"}
-                        {sector.name === "Gems & Jewellery" && "💎"}
-                        {sector.name === "Chemicals" && "🧪"}
-                        {sector.name === "Plastics & Rubber" && "🧴"}
-                        {sector.name === "Machinery" && "⚙️"}
-                      </div>
-                      <div className="text-right">
-                        <div className="text-2xl font-bold text-orange-800">{sector.before}% → {sector.after}%</div>
-                        <div className="text-xs text-gray-500">Tariff reduction</div>
-                      </div>
-                    </div>
-                    <h4 className="text-xl font-bold text-gray-900 mb-2">{sector.name}</h4>
-                    <div className="text-sm text-gray-600 mb-3">EU Market: {sector.euMarketSize}</div>
-                    <div className="inline-flex items-center gap-1 text-blue-600 text-sm font-medium">
-                      <CheckCircle2 className="w-4 h-4" />
-                      Zero-duty access
-                    </div>
-                  </CardBody>
-                </Card>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { 
+                  percentage: tariffEliminationData.immediate.percentage, 
+                  label: 'Immediate Zero Duty', 
+                  desc: tariffEliminationData.immediate.value, 
+                  color: 'primary', 
+                  icon: '⚡',
+                  tags: tariffEliminationData.immediate.sectors.map(s => `#${s}`).join('')
+                },
+                { 
+                  percentage: tariffEliminationData.phased3_5years.percentage, 
+                  label: 'Phased over 3-5 Years', 
+                  desc: tariffEliminationData.phased3_5years.value, 
+                  color: 'secondary', 
+                  icon: '⏳',
+                  tags: tariffEliminationData.phased3_5years.sectors.map(s => `#${s}`).join('')
+                },
+                { 
+                  percentage: tariffEliminationData.preferential.percentage, 
+                  label: 'Preferential Access', 
+                  desc: tariffEliminationData.preferential.value, 
+                  color: 'slate-900', 
+                  icon: '🎯',
+                  tags: tariffEliminationData.preferential.sectors.map(s => `#${s}`).join('')
+                }
+              ].map((item, i) => (
+                <article key={i} className={`bg-white dark:bg-slate-900 border border-border rounded-[2rem] p-8 shadow-lg hover:-translate-y-2 transition-all duration-300 flex flex-col h-full`}>
+                  <div className="text-4xl mb-6">{item.icon}</div>
+                  <div className={`text-5xl font-bold text-${item.color === 'slate-900' ? 'slate-900 dark:text-white' : item.color} mb-2 tracking-tighter`}>{item.percentage}%</div>
+                  <div className="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">{item.label}</div>
+                  <div className="text-sm font-bold text-slate-400 uppercase tracking-widest mb-4">{item.desc}</div>
+                  <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 text-[11px] font-bold text-primary dark:text-primary/80 leading-relaxed break-words">
+                    {item.tags}
+                  </div>
+                </article>
               ))}
-            </Grid>
-
-            {/* India Export Growth Projection */}
-            <div className="bg-gradient-to-r from-orange-50 to-blue-50 rounded-2xl p-8 border border-orange-200">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">📈 Projected Export Growth by 2030</h2>
-              <Grid cols={2} md={4} gap={6}>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-800">+35%</div>
-                  <div className="text-sm text-gray-600">Textiles & Apparel</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-800">+40%</div>
-                  <div className="text-sm text-gray-600">Leather & Footwear</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-orange-800">+50%</div>
-                  <div className="text-sm text-gray-600">Marine Products</div>
-                </div>
-                <div className="text-center">
-                  <div className="text-3xl font-bold text-blue-800">+25%</div>
-                  <div className="text-sm text-gray-600">Chemicals</div>
-                </div>
-              </Grid>
             </div>
+
+            <section className="bg-slate-900 rounded-[2.5rem] p-12 text-white relative overflow-hidden">
+               <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
+               <h3 className="text-2xl font-bold mb-10 tracking-tight flex items-center gap-3">
+                 <Rocket className="text-secondary w-6 h-6" /> Massive Market Opportunity 2030
+               </h3>
+               <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+                 {[
+                   { val: '7.3% GDP', label: 'Projected Growth' },
+                   { val: '$7.3 T', label: 'Economy by 2030' },
+                   { val: '2x FDI', label: 'Stock Surge' },
+                   { val: '+60%', label: 'Trade Growth' }
+                 ].map((stat, i) => (
+                   <div key={i}>
+                     <div className="text-4xl font-bold text-secondary mb-2">{stat.val}</div>
+                     <div className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">{stat.label}</div>
+                   </div>
+                 ))}
+               </div>
+            </section>
           </div>
         )}
 
-        {/* MOBILE TAB: STRATEGY */}
-        <div className="md:hidden mt-2 mb-4 scroll-mt-24" id="mobile-tab-strategy">
-          <button onClick={() => {
-            const isClosing = activeTab === 'strategy';
-            setIsAnimating(true);
-            setActiveTab(isClosing ? null : 'strategy');
-            setTimeout(() => { setIsAnimating(false); if (!isClosing) document.getElementById('mobile-tab-strategy')?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 250);
-          }} className={`w-full flex items-center justify-between px-6 py-4 rounded-xl font-bold transition-all shadow-sm border ${activeTab === 'strategy' ? 'bg-gradient-to-r from-blue-600 to-orange-500 text-white border-0' : 'bg-white text-gray-700 border-gray-100'}`}>
-            <span className="flex items-center gap-3"><Shield className="w-5 h-5" /> 🎯 Strategic Agenda</span>
-          </button>
-        </div>
-
-        {/* STRATEGIC AGENDA TAB */}
-        {activeTab === 'strategy' && (
-          <div className="space-y-8">
-            {/* Strategic Pillars */}
-            <Card className="shadow-xl border-gray-100 !rounded-2xl">
-              <CardBody className="p-8">
-                <h2 className="text-2xl font-bold text-gray-900 mb-6">EU-India Strategic Agenda 2030</h2>
-                <Grid cols={1} md={2} lg={5} gap={4}>
-                  {strategicPillars.map((pillar, idx) => (
-                    <div key={idx} className="text-center p-4 bg-gray-50 rounded-xl hover:bg-gray-100 transition-all">
-                      <div className={`w-12 h-12 mx-auto mb-3 rounded-full bg-${pillar.color}-100 flex items-center justify-center text-${pillar.color}-600`}>
-                        {pillar.icon}
-                      </div>
-                      <div className="font-semibold text-gray-800 text-sm">{pillar.name}</div>
+        {/* SECTORS TAB */}
+        {activeTab === 'sectors' && (
+          <div className="space-y-12 animate-fade-in">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {sectorTariffs.map((sector, idx) => (
+                <article key={idx} className="bg-white dark:bg-slate-900 border border-border rounded-3xl p-8 shadow-xl hover:border-primary/30 transition-all group">
+                  <header className="flex justify-between items-start mb-6">
+                    <div className="text-4xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">
+                      {sector.name === "Processed food" && "🍱"}
+                      {sector.name === "Motor vehicles" && "🚗"}
+                      {sector.name === "Machinery" && "⚙️"}
+                      {sector.name === "Wines" && "🍷"}
+                      {sector.name === "Olive Oil" && "🫒"}
+                      {sector.name === "Plastics & Rubber" && "🧪"}
+                      {sector.name === "Pharmaceuticals" && "💊"}
                     </div>
-                  ))}
-                </Grid>
-              </CardBody>
-            </Card>
-
-            {/* FTA Impact Stats */}
-            <Grid cols={1} md={3} gap={6}>
-              <div className="bg-gradient-to-br from-blue-600 to-blue-700 rounded-2xl p-6 text-white text-center">
-                <div className="text-5xl font-bold mb-2">90%</div>
-                <div className="font-semibold">Expect Positive FTA Impact</div>
-                <div className="text-sm text-blue-200 mt-2">Overwhelming business confidence</div>
-              </div>
-              <div className="bg-gradient-to-br from-orange-500 to-orange-600 rounded-2xl p-6 text-white text-center">
-                <div className="text-5xl font-bold mb-2">78%</div>
-                <div className="font-semibold">Expect Employment Growth</div>
-                <div className="text-sm text-orange-200 mt-2">Jobs across sectors</div>
-              </div>
-              <div className="bg-gradient-to-br from-blue-500 to-blue-600 rounded-2xl p-6 text-white text-center">
-                <div className="text-5xl font-bold mb-2">75%</div>
-                <div className="font-semibold">Will Increase Investments</div>
-                <div className="text-sm text-blue-200 mt-2">Post-FTA commitment</div>
-              </div>
-            </Grid>
-
-            {/* Call to Action */}
-            <div className="bg-gradient-to-r from-blue-900 to-orange-600 rounded-2xl p-8 text-white text-center">
-              <h3 className="text-2xl font-bold mb-4">🇪🇺🤝🇮🇳 Join FEBI's Network</h3>
-              <p className="text-orange-100 mb-6 max-w-2xl mx-auto">
-                Be part of the definitive voice of European businesses in India. 6,000+ companies already shaping the future of EU-India trade.
-              </p>
-              <Button className="bg-white/20 border border-white/30 hover:bg-white hover:text-orange-600 text-white shadow-lg items-center gap-2" size="lg">
-                Become a Member <ArrowRight className="w-4 h-4" />
-              </Button>
+                    <div className="text-right">
+                      <div className="text-2xl font-bold text-secondary tracking-tighter">
+                        {sector.before}% → {sector.after}%
+                      </div>
+                      <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tariff Reduction</div>
+                    </div>
+                  </header>
+                  <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{sector.name}</h4>
+                  <div className="text-sm text-slate-500 font-medium mb-6">Market Potential: <span className="text-primary">{sector.euMarketSize}</span></div>
+                  <div className="flex items-center gap-2 text-primary text-[10px] font-bold uppercase tracking-widest bg-primary/5 px-3 py-1.5 rounded-lg w-fit">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Zero-Duty Target
+                  </div>
+                </article>
+              ))}
             </div>
+
+            <article className="bg-slate-900 rounded-[2.5rem] p-10 text-white relative overflow-hidden shadow-2xl">
+              <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/20 to-transparent pointer-events-none" />
+              <h3 className="text-2xl font-bold mb-10 tracking-tight flex items-center gap-3">
+                <TrendingUp className="text-secondary w-6 h-6" /> Projected Export Growth by 2030
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+                {[
+                  { label: "Processed Food", val: "+45%", color: "text-secondary" },
+                  { label: "Auto Parts", val: "+60%", color: "text-primary" },
+                  { label: "Machinery", val: "+50%", color: "text-secondary" },
+                  { label: "Pharma", val: "+40%", color: "text-primary" }
+                ].map((stat, i) => (
+                  <div key={i} className="text-center md:text-left">
+                    <div className={`text-4xl font-bold ${stat.color} mb-1 tracking-tighter`}>{stat.val}</div>
+                    <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
+            </article>
           </div>
         )}
-      </section>
-    </>
+
+        {/* STRATEGY TAB */}
+        {activeTab === 'strategy' && (
+          <div className="space-y-12 animate-fade-in">
+            <article className="bg-white dark:bg-slate-900 border border-border rounded-[3rem] p-12 shadow-2xl">
+              <header className="mb-12">
+                <h3 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight mb-4 text-center">EU-India Strategic Agenda 2030</h3>
+                <p className="text-slate-500 text-center max-w-2xl mx-auto font-medium">The comprehensive roadmap for deepening ties across five critical pillars of cooperation.</p>
+              </header>
+              <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
+                {strategicPillars.map((pillar, idx) => (
+                  <div key={idx} className="group p-8 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-border hover:border-primary/50 transition-all text-center">
+                    <div className={`w-14 h-14 mx-auto mb-6 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-3 ${
+                      pillar.color === 'orange' ? 'bg-secondary text-white' : 'bg-primary text-white'
+                    }`}>
+                      {pillar.icon}
+                    </div>
+                    <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-tight leading-tight">{pillar.name}</div>
+                  </div>
+                ))}
+              </div>
+            </article>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {[
+                { val: "90%", label: "Positive Impact", desc: "EU businesses projecting success post-FTA", color: "from-blue-600 to-blue-800" },
+                { val: "78%", label: "Job Creation", desc: "Companies planning significant hiring surge", color: "from-orange-500 to-orange-700" },
+                { val: "75%", label: "Investment", desc: "Increase in capital allocation after deal", color: "from-blue-500 to-blue-700" }
+              ].map((card, i) => (
+                <article key={i} className={`bg-gradient-to-br ${card.color} rounded-[2rem] p-8 text-white shadow-xl hover:-translate-y-2 transition-all duration-500`}>
+                  <div className="text-5xl font-bold mb-4 tracking-tighter">{card.val}</div>
+                  <div className="text-lg font-bold mb-2">{card.label}</div>
+                  <p className="text-white/70 text-sm font-medium leading-relaxed">{card.desc}</p>
+                </article>
+              ))}
+            </div>
+
+            {/* Final CTA Area - Moved here */}
+            <section className="mt-12 bg-slate-900 rounded-[3rem] p-12 md:p-20 text-white text-center relative overflow-hidden shadow-2xl">
+              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 pointer-events-none" />
+              <div className="relative z-10">
+                <div className="text-5xl md:text-7xl mb-8">🇪🇺🤝🇮🇳</div>
+                <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tighter">Join the FEBI Network</h2>
+                <p className="text-xl text-slate-300 mb-12 max-w-3xl mx-auto font-medium leading-relaxed">
+                  Shape the future of EU-India trade as part of the definitive voice for European business in India. Over 6,000 companies are already integrated.
+                </p>
+                <button className="aura-btn px-10 py-4 text-sm uppercase tracking-[0.2em] shadow-[0_20px_50px_rgba(29,78,216,0.2)]">
+                  Become a Member Now <ArrowRight className="w-5 h-5 ml-3 inline" />
+                </button>
+              </div>
+            </section>
+          </div>
+        )}
+      </div>
+    </div>
   );
 }

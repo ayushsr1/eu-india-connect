@@ -5,7 +5,7 @@ const StatCard = ({ num, label, sub }) => (
   <div className="group relative bg-white dark:bg-slate-900 border border-border rounded-2xl p-6 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-primary/50 overflow-hidden">
     <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
     <div className="relative">
-      <div className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2 group-hover:text-primary transition-colors">
+      <div className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-2 group-hover:text-secondary transition-colors">
         {num}
       </div>
       <div className="text-sm font-bold text-slate-800 dark:text-slate-200 mb-1">
@@ -31,7 +31,7 @@ const PillarCard = ({ icon: Icon, title, points }) => (
     <div className="space-y-4">
       {points.map((p, i) => (
         <div key={i} className="flex gap-3 items-start">
-          <ArrowRight className="text-primary mt-1 shrink-0" size={18} />
+          <ArrowRight className="text-secondary mt-1 shrink-0" size={18} />
           <p className="text-[15px] text-slate-600 dark:text-slate-400 leading-relaxed font-medium">{p}</p>
         </div>
       ))}
@@ -82,11 +82,10 @@ export default function InvestmentOverview() {
   ];
 
   return (
-    <section className="section bg-surface dark:bg-slate-950">
-      <div className="section-container">
+    <div className="w-full h-full">
       {/* 1. Global Gateway Hero (Incorporating the Overview Stats) */}
       <div className="max-w-5xl mx-auto text-center mb-16 md:mb-20">
-        <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-primary/10 text-primary text-sm font-bold tracking-wide uppercase mb-6 animate-fade-in shadow-sm mx-auto">
+        <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-bold tracking-wide uppercase mb-6 animate-fade-in shadow-sm mx-auto">
           <Globe size={16} />
           EU-India Corridor
         </div>
@@ -100,14 +99,14 @@ export default function InvestmentOverview() {
       </div>
 
       {/* 2. Unified Stats Grid */}
-      <div className="grid md:grid-cols-3 gap-6 md:gap-8 mb-24 md:mb-32">
+      <div className="grid md:grid-cols-3 gap-6 md:gap-8 mb-12 md:mb-16">
         {stats.map((s, i) => (
           <StatCard key={i} {...s} />
         ))}
       </div>
 
       {/* 4. Strategic Pillars */}
-      <div className="mb-24 md:mb-32">
+      <div className="mb-12 md:mb-16">
         <div className="flex items-center gap-3 mb-10">
           <Network className="text-primary" size={32} />
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -122,7 +121,7 @@ export default function InvestmentOverview() {
       </div>
 
       {/* 5. Priority Sectors */}
-      <div className="pt-16 border-t border-border">
+      <div className="pt-4">
         <div className="flex items-center gap-3 mb-8 md:mb-10">
           <Zap className="text-primary" size={32} />
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
@@ -142,7 +141,6 @@ export default function InvestmentOverview() {
           ))}
         </div>
       </div>
-      </div>
-    </section>
+    </div>
   );
 }

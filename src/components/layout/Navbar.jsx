@@ -65,15 +65,24 @@ const NavItem = ({ label, menuId, openMenu, setOpenMenu, lockedMenu, setLockedMe
 export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMenu }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 40);
-    window.addEventListener("scroll", handleScroll);
+    const handleScroll = () => {
+      setScrolled(window.scrollY > 40);
+      
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const scrolledProgress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      setProgress(scrolledProgress);
+    };
+    
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
-    <div className={`sticky top-0 z-[999] w-full transition-all duration-500 ${scrolled ? "bg-white backdrop-blur-md shadow-md py-2 border-b-4 border-orange-500" : "bg-gradient-to-r from-primary to-orange-500 py-4 shadow-lg"
+    <div className={`sticky top-0 z-[999] w-full transition-all duration-500 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-lg py-2" : "bg-gradient-to-r from-primary to-secondary py-4 shadow-xl"
       }`}>
 
       {/* DESKTOP NAV WRAPPER */}
@@ -173,6 +182,21 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
           </div>
         </div>
       )}
+      {/* TOP Scroll Progress (Blue) */}
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none overflow-hidden z-[1001]">
+        <div 
+          className="h-full bg-primary transition-all duration-150 ease-out shadow-[0_0_10px_rgba(29,78,216,0.4)]"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
+
+      {/* BOTTOM Scroll Progress (Orange) */}
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none overflow-hidden z-[1001]">
+        <div 
+          className="h-full bg-secondary transition-all duration-300 ease-out shadow-[0_0_10px_rgba(249,115,22,0.4)]"
+          style={{ width: `${progress}%` }}
+        />
+      </div>
     </div>
   );
 }

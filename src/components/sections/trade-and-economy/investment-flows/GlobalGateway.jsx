@@ -7,12 +7,11 @@ export default function GlobalGateway() {
   const active = globalGateway.corridors[activeTab];
 
   return (
-    <section className="section bg-surface dark:bg-slate-950">
-      <div className="section-container">
+    <div className="w-full h-full">
       {/* Global Gateway Interactive Corridors */}
       <div>
          <div className="flex items-center gap-3 mb-10">
-          <Rocket className="text-primary" size={32} />
+          <Rocket className="text-secondary" size={32} />
           <h2 className="text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
             Global Gateway Initiatives
           </h2>
@@ -45,7 +44,7 @@ export default function GlobalGateway() {
               </p>
               <div className="flex flex-wrap gap-3">
                 {active.pills.map((p, i) => (
-                  <span key={i} className="text-xs font-bold uppercase tracking-wider px-4 py-2 bg-primary/10 text-primary rounded-lg">
+                  <span key={i} className="text-xs font-bold uppercase tracking-wider px-4 py-2 bg-secondary/10 text-secondary rounded-lg">
                     {p}
                   </span>
                 ))}
@@ -63,7 +62,6 @@ export default function GlobalGateway() {
           </div>
         </div>
       </div>
-      </div>
-    </section>
+    </div>
   );
 }

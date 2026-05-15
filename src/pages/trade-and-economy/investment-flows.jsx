@@ -9,31 +9,55 @@ export default function InvestmentFlows() {
   return (
     <>
       <Helmet>
-        <title>EU–India Investment Flows | FDI, Sectors & Global Gateway</title>
-
+        <title>EU–India Investment Flows | Global Gateway & FDI</title>
         <meta
           name="description"
           content="Analyse EU–India investment flows, foreign direct investment (FDI), key sectors, and Global Gateway initiatives shaping economic cooperation."
         />
-
         <link
           rel="canonical"
           href="https://euindiaconnect.com/trade-and-economy/investment-flows"
         />
-
-        {/* Optional (recommended) */}
-        <meta property="og:title" content="EU–India Investment Flows" />
-        <meta
-          property="og:description"
-          content="Insights into FDI, investment sources, and strategic sectors in EU–India relations."
-        />
       </Helmet>
 
-      <InvestmentOverview />
-      <GlobalGateway />
-      <InvestmentSources />
-      <FDI />
-      <KeySectors />
+      <main className="w-full bg-surface dark:bg-slate-950">
+        
+        {/* Overview */}
+        <section id="overview" className="section border-b border-border">
+          <div className="section-container">
+            <InvestmentOverview />
+          </div>
+        </section>
+
+        {/* Global Gateway */}
+        <section id="global-gateway" className="section bg-slate-50 dark:bg-slate-900 border-b border-border">
+          <div className="section-container">
+            <GlobalGateway />
+          </div>
+        </section>
+
+        {/* Investment Sources */}
+        <section id="sources" className="section border-b border-border">
+          <div className="section-container">
+            <InvestmentSources />
+          </div>
+        </section>
+
+        {/* FDI Analysis */}
+        <section id="fdi" className="section bg-slate-50 dark:bg-slate-900 border-b border-border">
+          <div className="section-container">
+            <FDI />
+          </div>
+        </section>
+
+        {/* Key Sectors */}
+        <section id="sectors" className="section border-b border-border">
+          <div className="section-container">
+            <KeySectors />
+          </div>
+        </section>
+
+      </main>
     </>
   );
 }

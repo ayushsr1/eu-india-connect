@@ -70,7 +70,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-slate-950 text-slate-300 border-t border-slate-800/80 overflow-hidden">
+    <footer className="relative bg-aura-dark bg-slate-950 text-slate-300 border-t border-white/5 overflow-hidden">
       {/* Decorative background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-orange-500/50 to-transparent opacity-50"></div>
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none"></div>
@@ -81,7 +81,7 @@ export default function Footer() {
           {/* Brand & Socials */}
           <div className="lg:col-span-4 space-y-6">
             <h3 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-              <span className="bg-gradient-to-r from-blue-400 to-orange-400 bg-clip-text text-transparent">
+              <span className="aura-text">
                 EU–India
               </span>
               Connect
@@ -167,7 +167,7 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="bg-gradient-to-r from-blue-600 to-orange-500 hover:from-blue-500 hover:to-orange-400 px-4 py-2.5 text-sm font-semibold text-white transition-colors disabled:opacity-50 flex items-center justify-center min-w-[80px]"
+                    className="aura-btn py-3 px-8 text-sm"
                   >
                     {status === "loading" ? "..." : "Join"}
                   </button>

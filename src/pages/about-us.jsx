@@ -18,16 +18,14 @@ export default function AboutUs() {
         <link rel="canonical" href="https://euindiaconnect.com/about-us" />
       </Helmet>
 
-      <div className="bg-white">
-
+      <div className="flex flex-col w-full overflow-hidden">
         {/* HERO */}
-        <section className="bg-slate-100 py-16">
-          <div className="max-w-5xl mx-auto px-6">
-            <h1 className="text-4xl md:text-5xl font-semibold text-gray-900">
+        <section className="section bg-surface border-b border-border">
+          <div className="section-container">
+            <h1 className="text-4xl md:text-5xl font-bold text-slate-900 tracking-tight">
               About EU–India Connect
             </h1>
-
-            <p className="mt-6 text-lg text-gray-700 max-w-3xl">
+            <p className="mt-6 text-lg text-slate-600 max-w-3xl font-medium leading-relaxed">
               EU–India Connect is a policy-focused digital platform dedicated to
               analysing the strategic partnership between the European Union
               and India across trade, technology, security, climate and connectivity.
@@ -36,111 +34,107 @@ export default function AboutUs() {
         </section>
 
         {/* MISSION */}
-        <section className="py-16">
-          <div className="max-w-4xl mx-auto px-6">
-            <h2 className="text-2xl font-semibold text-gray-900">
+        <section className="section bg-white">
+          <div className="section-container max-w-4xl">
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-8">
               Our Mission
             </h2>
-
-            <p className="mt-6 text-gray-700 leading-relaxed">
-              Our mission is to provide structured, evidence-based insights
-              into EU–India cooperation, supporting informed dialogue among
-              policymakers, researchers, businesses and civil society.
-            </p>
-
-            <p className="mt-4 text-gray-700 leading-relaxed">
-              By consolidating official documents, analytical commentary
-              and data indicators, the platform aims to enhance transparency
-              and long-term strategic understanding.
-            </p>
+            <div className="space-y-6">
+              <p className="text-lg text-slate-600 leading-relaxed font-medium">
+                Our mission is to provide structured, evidence-based insights
+                into EU–India cooperation, supporting informed dialogue among
+                policymakers, researchers, businesses and civil society.
+              </p>
+              <p className="text-lg text-slate-600 leading-relaxed font-medium">
+                By consolidating official documents, analytical commentary
+                and data indicators, the platform aims to enhance transparency
+                and long-term strategic understanding.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* FOCUS AREAS */}
-        <section className="bg-slate-50 py-16">
-          <div className="max-w-6xl mx-auto px-6">
-            <h2 className="text-3xl font-semibold text-gray-900 mb-12">
+        <section className="section bg-surface border-y border-border">
+          <div className="section-container">
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-12">
               Focus Areas
             </h2>
-
-            <Grid md={3} gap={10}>
-              <Card>
+            <Grid md={3} gap={8}>
+              <Card className="hover:border-primary/50 transition-all duration-300">
                 <CardBody className="p-8">
-                  <CardTitle className="mb-4 text-xl">
+                  <CardTitle className="mb-4 text-xl font-bold text-slate-900">
                     Trade & Investment
                   </CardTitle>
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                  <p className="text-[15px] text-slate-600 leading-relaxed font-medium">
                     Analysis of the Free Trade Agreement, investment frameworks
                     and economic integration dynamics.
                   </p>
                 </CardBody>
               </Card>
 
-              <Card>
+              <Card className="hover:border-primary/50 transition-all duration-300">
                 <CardBody className="p-8">
-                  <CardTitle className="mb-4 text-xl">
+                  <CardTitle className="mb-4 text-xl font-bold text-slate-900">
                     Technology & Security
                   </CardTitle>
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                  <p className="text-[15px] text-slate-600 leading-relaxed font-medium">
                     Coverage of the Trade and Technology Council, digital
                     governance, defence cooperation and Indo-Pacific strategy.
                   </p>
                 </CardBody>
               </Card>
 
-              <Card>
+              <Card className="hover:border-primary/50 transition-all duration-300">
                 <CardBody className="p-8">
-                  <CardTitle className="mb-4 text-xl">
+                  <CardTitle className="mb-4 text-xl font-bold text-slate-900">
                     Climate & Connectivity
                   </CardTitle>
-                  <p className="text-sm text-gray-700 leading-relaxed">
+                  <p className="text-[15px] text-slate-600 leading-relaxed font-medium">
                     Insights into sustainable infrastructure, green transition
                     initiatives and strategic corridor projects.
                   </p>
                 </CardBody>
               </Card>
             </Grid>
-
           </div>
         </section>
 
         {/* APPROACH */}
-        <section className="py-16">
-          <div className="max-w-4xl mx-auto px-6">
-            <h2 className="text-2xl font-semibold text-gray-900">
+        <section className="section bg-white">
+          <div className="section-container max-w-4xl">
+            <h2 className="text-3xl font-bold text-slate-900 tracking-tight mb-8">
               Our Approach
             </h2>
-
-            <p className="mt-6 text-gray-700 leading-relaxed">
-              The platform combines institutional documentation with
-              structured analytical commentary. Content is organised
-              thematically and chronologically to facilitate long-term
-              research and policy tracking.
-            </p>
-
-            <p className="mt-4 text-gray-700 leading-relaxed">
-              We aim to evolve into a comprehensive knowledge hub,
-              integrating data dashboards, research briefs and
-              interactive policy tools.
-            </p>
+            <div className="space-y-6">
+              <p className="text-lg text-slate-600 leading-relaxed font-medium">
+                The platform combines institutional documentation with
+                structured analytical commentary. Content is organised
+                thematically and chronologically to facilitate long-term
+                research and policy tracking.
+              </p>
+              <p className="text-lg text-slate-600 leading-relaxed font-medium">
+                We aim to evolve into a comprehensive knowledge hub,
+                integrating data dashboards, research briefs and
+                interactive policy tools.
+              </p>
+            </div>
           </div>
         </section>
 
         {/* DISCLAIMER */}
-        <section className="bg-slate-50 py-16">
-          <div className="max-w-4xl mx-auto px-6">
-            <h2 className="text-xl font-semibold text-gray-900">
+        <section className="section bg-surface border-t border-border">
+          <div className="section-container max-w-4xl">
+            <h2 className="text-2xl font-bold text-slate-900 tracking-tight mb-6">
               Independence & Transparency
             </h2>
-
-            <p className="mt-6 text-gray-700 leading-relaxed">
+            <p className="text-lg text-slate-600 leading-relaxed font-medium">
               EU–India Connect operates as an independent analytical
               platform. All views and interpretations presented are
               intended for informational and research purposes.
             </p>
           </div>
         </section>
-
       </div>
     </>
   );

@@ -14,8 +14,8 @@ const TAG_MAP = {
 const PILL_STYLES = {
   policy: "bg-indigo-50 text-indigo-700 border-indigo-100",
   trade: "bg-green-50 text-green-800 border-green-100",
-  invest: "bg-blue-50 text-blue-800 border-blue-100",
-  people: "bg-orange-50 text-orange-800 border-orange-100",
+  invest: "bg-primary/10 text-blue-800 border-blue-100",
+  people: "bg-secondary/10 text-orange-800 border-orange-100",
 };
 
 export default function TradeFramework() {
@@ -30,13 +30,13 @@ export default function TradeFramework() {
 
         {/* Section heading */}
         <div className="text-center mb-12">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-orange-500 bg-orange-50 px-3 py-1 rounded-full">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-secondary bg-secondary/10 px-3 py-1 rounded-full">
             Institutional Framework
           </span>
-          <h2 className="text-3xl md:text-5xl font-extrabold text-gray-900 mt-6 mb-6">
+          <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mt-6 mb-6">
             EU–India Trade Framework
           </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto leading-relaxed">
+          <p className="text-slate-600 text-lg max-w-2xl mx-auto leading-relaxed">
             Trade relations between the European Union and India are supported by
             several institutional mechanisms that promote economic cooperation,
             regulatory coordination and market access.
@@ -56,7 +56,7 @@ export default function TradeFramework() {
                 ${
                   activeFilter === f
                     ? "bg-orange-600 text-white shadow-md ring-2 ring-orange-200 ring-offset-1"
-                    : "bg-gray-50 text-gray-600 hover:bg-orange-50 hover:text-orange-600 border border-gray-200"
+                    : "bg-surface text-slate-600 hover:bg-secondary/10 hover:text-secondary border border-border"
                 }`}
             >
               {f}
@@ -72,7 +72,7 @@ export default function TradeFramework() {
               <div 
                 key={i} 
                 className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
-                  isOpen ? "border-orange-200 bg-orange-50/20 shadow-md" : "border-gray-200 bg-white hover:border-gray-300 hover:shadow-sm"
+                  isOpen ? "border-secondary/20 bg-secondary/10/20 shadow-md" : "border-border bg-white hover:border-gray-300 hover:shadow-sm"
                 }`}
               >
                 <button
@@ -87,11 +87,11 @@ export default function TradeFramework() {
                         {item.pillLabel}
                       </span>
                     )}
-                    <h3 className={`text-lg font-bold transition-colors ${isOpen ? "text-orange-700" : "text-gray-900 group-hover:text-orange-600"}`}>
+                    <h3 className={`text-lg font-bold transition-colors ${isOpen ? "hover:text-secondary/80" : "text-slate-900 group-hover:text-secondary"}`}>
                       {item.title}
                     </h3>
                   </div>
-                  <div className={`p-1.5 rounded-full transition-all duration-300 ${isOpen ? "bg-orange-100 text-orange-600 rotate-180" : "bg-gray-50 text-gray-400 group-hover:bg-orange-50 group-hover:text-orange-500"}`}>
+                  <div className={`p-1.5 rounded-full transition-all duration-300 ${isOpen ? "bg-orange-100 text-secondary rotate-180" : "bg-surface text-slate-400 group-hover:bg-secondary/10 group-hover:text-secondary"}`}>
                     <ChevronDown size={20} />
                   </div>
                 </button>
@@ -102,8 +102,8 @@ export default function TradeFramework() {
                     isOpen ? "max-h-60 opacity-100 pb-6 px-6" : "max-h-0 opacity-0 overflow-hidden px-6"
                   }`}
                 >
-                  <div className="pt-2 border-t border-gray-100">
-                    <p className="text-gray-600 text-base leading-relaxed pt-2">
+                  <div className="pt-2 border-t border-border">
+                    <p className="text-slate-600 text-base leading-relaxed pt-2">
                       {item.description}
                     </p>
                   </div>
@@ -114,7 +114,7 @@ export default function TradeFramework() {
         </div>
 
         {/* Footer */}
-        <div className="mt-16 pt-6 text-center text-xs font-medium text-gray-400 border-t border-gray-200">
+        <div className="mt-16 pt-6 text-center text-xs font-medium text-slate-400 border-t border-border">
           Source · EU–India Strategic Partnership | Updated March 2026
         </div>
 

@@ -18,5 +18,4 @@ export const fdiData = {
     { num: "26%", label: "Plan investments exceeding €100 Mn each" },
     { num: "75%", label: "Expect FTA to increase their investments" },
   ],
-  source: "FEBI Business Sentiment Survey 2026 · n=120",
 };

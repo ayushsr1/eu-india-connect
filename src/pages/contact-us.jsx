@@ -75,15 +75,14 @@ export default function ContactUs() {
         />
       </Helmet>
       
-      <div className="bg-white">
-
+      <div className="flex flex-col w-full overflow-hidden">
         {/* HERO */}
-        <section className="bg-slate-100 py-16">
-          <div className="max-w-5xl mx-auto px-6">
-            <h1 className="text-4xl md:text-5xl font-semibold text-gray-900">
+        <section className="section bg-surface border-b border-border">
+          <div className="section-container">
+            <h1 className="text-4xl md:text-5xl font-extrabold text-slate-900 tracking-tight">
               Contact Us
             </h1>
-            <p className="mt-6 text-lg text-gray-700 max-w-3xl">
+            <p className="mt-6 text-lg text-slate-600 max-w-3xl font-medium leading-relaxed">
               For research collaboration, institutional engagement,
               media inquiries or partnership opportunities, please
               reach out using the form below.
@@ -92,52 +91,55 @@ export default function ContactUs() {
         </section>
 
         {/* CONTACT FORM */}
-        <section className="py-16">
-          <div className="max-w-3xl mx-auto px-6">
-
+        <section className="section bg-white">
+          <div className="section-container max-w-3xl">
             {status === "success" ? (
-              <div className="bg-green-50 border border-green-200 rounded-lg p-8 text-center">
-                <h2 className="text-xl font-semibold text-green-700">
+              <div className="bg-emerald-50 border border-emerald-200 rounded-2xl p-10 text-center animate-fade-in">
+                <h2 className="text-2xl font-bold text-emerald-700 mb-4">
                   Thank you for your message.
                 </h2>
-                <p className="mt-4 text-sm text-gray-700">
+                <p className="text-slate-600 font-medium">
                   We will review your inquiry and respond accordingly.
                 </p>
               </div>
             ) : (
-              <form onSubmit={handleSubmit} className="bg-white border border-gray-200 rounded-lg p-10 shadow-sm space-y-6">
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Full Name *
-                  </label>
-                  <input
-                    type="text"
-                    name="name"
-                    value={formData.name}
-                    onChange={handleChange}
-                    required
-                    disabled={status === "loading"}
-                    className="mt-2 w-full border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-                  />
+              <form onSubmit={handleSubmit} className="bg-white border border-border rounded-2xl p-8 md:p-12 shadow-xl space-y-8">
+                <div className="grid md:grid-cols-2 gap-8">
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-slate-900 uppercase tracking-wider">
+                      Full Name *
+                    </label>
+                    <input
+                      type="text"
+                      name="name"
+                      value={formData.name}
+                      onChange={handleChange}
+                      required
+                      disabled={status === "loading"}
+                      placeholder="Jane Doe"
+                      className="w-full bg-surface border border-border rounded-xl px-4 py-3.5 text-[15px] font-medium outline-none transition-all focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <label className="block text-sm font-bold text-slate-900 uppercase tracking-wider">
+                      Email Address *
+                    </label>
+                    <input
+                      type="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={handleChange}
+                      required
+                      disabled={status === "loading"}
+                      placeholder="jane@organisation.com"
+                      className="w-full bg-surface border border-border rounded-xl px-4 py-3.5 text-[15px] font-medium outline-none transition-all focus:ring-2 focus:ring-primary/20 focus:border-primary"
+                    />
+                  </div>
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
-                    Email Address *
-                  </label>
-                  <input
-                    type="email"
-                    name="email"
-                    value={formData.email}
-                    onChange={handleChange}
-                    required
-                    disabled={status === "loading"}
-                    className="mt-2 w-full border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
-                  />
-                </div>
-
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                <div className="space-y-2">
+                  <label className="block text-sm font-bold text-slate-900 uppercase tracking-wider">
                     Organisation (Optional)
                   </label>
                   <input
@@ -146,64 +148,66 @@ export default function ContactUs() {
                     value={formData.organisation}
                     onChange={handleChange}
                     disabled={status === "loading"}
-                    className="mt-2 w-full border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                    placeholder="Your Company or Institution"
+                    className="w-full bg-surface border border-border rounded-xl px-4 py-3.5 text-[15px] font-medium outline-none transition-all focus:ring-2 focus:ring-primary/20 focus:border-primary"
                   />
                 </div>
 
-                <div>
-                  <label className="block text-sm font-medium text-gray-700">
+                <div className="space-y-2">
+                  <label className="block text-sm font-bold text-slate-900 uppercase tracking-wider">
                     Message *
                   </label>
                   <textarea
                     name="message"
-                    rows="6"
+                    rows="5"
                     value={formData.message}
                     onChange={handleChange}
                     required
                     disabled={status === "loading"}
-                    className="mt-2 w-full border border-gray-300 rounded-lg px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-orange-500 focus:border-orange-500"
+                    placeholder="How can we collaborate?"
+                    className="w-full bg-surface border border-border rounded-xl px-4 py-3.5 text-[15px] font-medium outline-none transition-all focus:ring-2 focus:ring-primary/20 focus:border-primary resize-none"
                   />
                 </div>
 
                 {message && (
-                  <p className={`text-sm ${status === "error" ? "text-red-600" : "text-gray-600"}`}>
+                  <div className={`p-4 rounded-xl text-sm font-bold ${status === "error" ? "bg-red-50 text-red-600 border border-red-100" : "bg-primary/5 text-primary border border-primary/10"}`}>
                     {message}
-                  </p>
+                  </div>
                 )}
 
                 <button
                   type="submit"
                   disabled={status === "loading"}
-                  className={`bg-orange-600 text-white px-6 py-3 text-sm font-medium rounded-lg transition ${
-                    status === "loading" ? "bg-orange-400 cursor-not-allowed" : "hover:bg-orange-700"
+                  className={`w-full md:w-auto btn px-10 py-4 text-sm font-bold uppercase tracking-widest ${
+                    status === "loading" ? "bg-slate-400 cursor-not-allowed text-white" : "bg-primary text-white hover:bg-blue-700 hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
                   }`}
                 >
                   {status === "loading" ? "Sending..." : "Submit Inquiry"}
                 </button>
               </form>
             )}
-
           </div>
         </section>
 
         {/* CONTACT INFO */}
-        <section className="bg-slate-50 py-16">
-          <div className="max-w-4xl mx-auto px-6">
-            <h2 className="text-xl font-semibold text-gray-900">
+        <section className="section bg-surface border-t border-border">
+          <div className="section-container max-w-4xl">
+            <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight mb-8">
               Institutional Engagement
             </h2>
-            <p className="mt-6 text-gray-700 leading-relaxed">
-              The EU–India Connect welcomes collaboration with academic
-              institutions, think tanks, policy bodies and private
-              sector stakeholders.
-            </p>
-            <p className="mt-4 text-gray-700 leading-relaxed">
-              For formal partnership proposals, please include relevant
-              documentation and institutional details in your inquiry or email us directly at <a href="mailto:info@euindiaconnect.com" className="text-orange-600 hover:underline font-medium">info@euindiaconnect.com</a>.
-            </p>
+            <div className="space-y-6">
+              <p className="text-lg text-slate-600 leading-relaxed font-medium">
+                The EU–India Connect welcomes collaboration with academic
+                institutions, think tanks, policy bodies and private
+                sector stakeholders.
+              </p>
+              <p className="text-lg text-slate-600 leading-relaxed font-medium">
+                For formal partnership proposals, please include relevant
+                documentation and institutional details in your inquiry or email us directly at <a href="mailto:info@euindiaconnect.com" className="text-primary hover:text-blue-700 font-bold transition-colors">info@euindiaconnect.com</a>.
+              </p>
+            </div>
           </div>
         </section>
-
       </div>
     </>
   );

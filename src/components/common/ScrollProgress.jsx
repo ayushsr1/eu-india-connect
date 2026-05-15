@@ -18,9 +18,15 @@ export default function ScrollProgress() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 h-[3px] z-[1001] bg-transparent pointer-events-none">
+    <div className="fixed top-0 left-0 right-0 h-[4px] z-[1001] bg-transparent pointer-events-none">
+      {/* Primary Aura Blue Line */}
       <div 
-        className="h-full bg-accent transition-all duration-150 ease-out shadow-[0_0_8px_rgba(249,115,22,0.5)]"
+        className="absolute top-0 left-0 h-[2px] bg-primary transition-all duration-150 ease-out shadow-[0_0_10px_rgba(29,78,216,0.4)]"
+        style={{ width: `${progress}%` }}
+      />
+      {/* Secondary Aura Orange Line */}
+      <div 
+        className="absolute top-[2px] left-0 h-[2px] bg-secondary transition-all duration-300 ease-out shadow-[0_0_10px_rgba(249,115,22,0.4)]"
         style={{ width: `${progress}%` }}
       />
     </div>
