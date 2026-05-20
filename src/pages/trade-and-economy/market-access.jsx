@@ -1,6 +1,6 @@
 import MarketAccessOverview from "../../components/sections/trade-and-economy/market-access/MarketAccessOverview";
-import TariffsAndTradeRules from "../../components/sections/trade-and-economy/market-access/TariffsAndTradeRules";
-import RegulatoryCooperation from "../../components/sections/trade-and-economy/market-access/RegulatoryCooperation";
+import KeySectors from "../../components/sections/trade-and-economy/market-access/KeySectors";
+import WorkerMobility from "../../components/sections/trade-and-economy/market-access/WorkerMobility";
 import SMEOpportunities from "../../components/sections/trade-and-economy/market-access/SMEOpportunities";
 import CustomsAndStandards from "../../components/sections/trade-and-economy/market-access/CustomsAndStandards";
 import { Helmet } from "react-helmet-async";
@@ -10,18 +10,14 @@ export default function MarketAccess() {
     <>
       <Helmet>
         <title>EU–India Market Access | Tariffs, Regulations & SME Opportunities</title>
-
         <meta
           name="description"
           content="Explore EU–India market access including tariffs, trade rules, regulatory cooperation, customs standards, and SME opportunities."
         />
-
         <link
           rel="canonical"
           href="https://euindiaconnect.com/trade-and-economy/market-access"
         />
-
-        {/* Optional */}
         <meta property="og:title" content="EU–India Market Access" />
         <meta
           property="og:description"
@@ -30,8 +26,8 @@ export default function MarketAccess() {
       </Helmet>
 
       <MarketAccessOverview />
-      <TariffsAndTradeRules />
-      <RegulatoryCooperation />
+      <KeySectors />
+      <WorkerMobility />
       <SMEOpportunities />
       <CustomsAndStandards />
     </>

@@ -1,136 +1,106 @@
-"use client";
 import { customsData } from "../../../../content/trade-and-economy/market-access/customsAndStandards";
-import { CheckCircle2, ArrowUpRight, MapPin, Package } from "lucide-react";
+import { CheckCircle2, MapPin, Package, FileCheck, ArrowRightLeft } from "lucide-react";
 
 export default function CustomsAndStandards() {
-  const { headline, gi, total, benefits } = customsData;
+  const { gi, total, benefits } = customsData;
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-16 bg-white">
-      
-      {/* Header with Orange Accent */}
-      <div className="text-center mb-12">
-        <span className="text-xs font-mono uppercase tracking-wider text-orange-500">
-          Customs & Standards
-        </span>
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-          {headline.title}
-        </h2>
-        <p className="text-gray-600 max-w-2xl mx-auto">
-          {headline.subtitle}
-        </p>
-      </div>
-
-      {/* GI Grid */}
-      <div className="grid md:grid-cols-2 gap-8 mb-12">
-        {/* EU Products */}
-        <div className="bg-gray-50 rounded-xl p-6">
-          <div className="flex items-center gap-2 mb-5">
-            <span className="text-2xl">🇪🇺</span>
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-              EU Products Protected
-            </h3>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {gi.eu.map((item, i) => (
-              <div key={i} className="bg-white rounded-lg p-3 border border-gray-100 hover:border-orange-200 hover:shadow-sm transition-all group">
-                <div className="text-sm font-medium text-gray-800 group-hover:text-orange-600 transition-colors">
-                  {item.name}
-                </div>
-                <div className="text-[10px] font-mono text-gray-400 mt-0.5">
-                  {item.type}
-                </div>
-              </div>
-            ))}
-          </div>
+    <section className="py-20 bg-gray-50 relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
+        
+        {/* Header */}
+        <div className="text-center mb-16">
+          <span className="text-sm font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 mb-4 block">
+            Operational Efficiency
+          </span>
+          <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
+            Customs Cooperation & <span className="aura-text">Standards</span>
+          </h2>
+          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+            Beyond tariffs, the EU-India FTA aims to dismantle non-tariff barriers through robust customs cooperation, mutual recognition of standards, and protection of Geographical Indications (GIs).
+          </p>
         </div>
 
-        {/* India Products */}
-        <div className="bg-gray-50 rounded-xl p-6">
-          <div className="flex items-center gap-2 mb-5">
-            <span className="text-2xl">🇮🇳</span>
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-              Indian Products Protected
-            </h3>
-          </div>
-          <div className="grid grid-cols-2 gap-3">
-            {gi.india.map((item, i) => (
-              <div key={i} className="bg-white rounded-lg p-3 border border-gray-100 hover:border-orange-200 hover:shadow-sm transition-all group">
-                <div className="text-sm font-medium text-gray-800 group-hover:text-orange-600 transition-colors">
-                  {item.name}
-                </div>
-                <div className="text-[10px] font-mono text-gray-400 mt-0.5">
-                  {item.type}
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Total & Benefits */}
-      <div className="flex flex-col md:flex-row gap-6">
-        {/* Total GI Card */}
-        <div className="md:w-1/3 bg-gradient-to-br from-orange-50 to-amber-50 rounded-xl p-8 border border-orange-100 text-center">
-          <div className="inline-flex items-center justify-center w-12 h-12 bg-orange-100 rounded-full mb-4">
-            <Package className="w-6 h-6 text-orange-600" />
-          </div>
-          <div className="text-4xl md:text-5xl font-bold text-orange-600 mb-2">
-            {total}
-          </div>
-          <div className="text-sm text-gray-600">
-            Geographical Indications Protected
-          </div>
-          <div className="text-xs text-gray-400 mt-2">
-            Under EU-India GI Agreement
-          </div>
-        </div>
-
-        {/* Benefits List */}
-        <div className="md:w-2/3 bg-gray-50 rounded-xl p-6">
-          <div className="flex items-center gap-2 mb-4">
-            <CheckCircle2 className="w-5 h-5 text-orange-500" />
-            <h3 className="text-sm font-semibold text-gray-700 uppercase tracking-wide">
-              Key Benefits
-            </h3>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {benefits.map((b, i) => (
-              <div key={i} className="flex items-center gap-2 text-sm text-gray-600 group">
-                <CheckCircle2 className="w-4 h-4 text-orange-500 group-hover:scale-110 transition-transform flex-shrink-0" />
-                <span>{b}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-
-      {/* Additional Customs Info */}
-      <div className="mt-8 p-5 bg-gray-50 rounded-xl">
-        <div className="flex items-start gap-3">
-          <div className="bg-orange-100 rounded-full p-1.5">
-            <MapPin className="w-4 h-4 text-orange-600" />
-          </div>
-          <div>
-            <h4 className="text-sm font-semibold text-gray-800 mb-1">Simplified Customs Procedures</h4>
-            <p className="text-xs text-gray-500">
-              Self-certification of origin, streamlined documentation, and mutual recognition of authorized economic operators (AEO) to reduce clearance times.
+        {/* Customs Cooperation Highlight */}
+        <div className="grid md:grid-cols-2 gap-6 mb-16">
+          <div className="aura-card p-8 bg-white border-l-4 border-l-blue-600 flex flex-col justify-center">
+            <FileCheck className="w-10 h-10 text-blue-600 mb-4" />
+            <h3 className="text-2xl font-bold text-slate-900 mb-3">Streamlined Customs</h3>
+            <p className="text-slate-600 mb-4">
+              Moving away from complex, paper-heavy border processes. The agreement introduces self-certification of origin, digital documentation, and advanced rulings to provide certainty to exporters before goods are shipped.
             </p>
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                <CheckCircle2 className="w-4 h-4 text-green-500" /> Digital documentation acceptance
+              </li>
+              <li className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                <CheckCircle2 className="w-4 h-4 text-green-500" /> Pre-arrival processing
+              </li>
+            </ul>
+          </div>
+
+          <div className="aura-card p-8 bg-white border-l-4 border-l-orange-500 flex flex-col justify-center">
+            <ArrowRightLeft className="w-10 h-10 text-orange-500 mb-4" />
+            <h3 className="text-2xl font-bold text-slate-900 mb-3">Mutual Recognition (AEO)</h3>
+            <p className="text-slate-600 mb-4">
+              By establishing mutual recognition of Authorized Economic Operators (AEOs), trusted traders from both regions will experience "green-lane" clearances, reducing port dwell times and slashing logistics costs.
+            </p>
+            <ul className="space-y-2">
+              <li className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                <CheckCircle2 className="w-4 h-4 text-green-500" /> Reduced physical inspections
+              </li>
+              <li className="flex items-center gap-2 text-sm font-medium text-slate-700">
+                <CheckCircle2 className="w-4 h-4 text-green-500" /> Priority clearance at ports
+              </li>
+            </ul>
           </div>
         </div>
-      </div>
 
-      {/* Footer */}
-      <div className="mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100">
-        <span className="font-mono text-[9px] tracking-widest uppercase text-gray-400">
-          Source: EU-India FTA · GI Agreement
-        </span>
-        <a href="#" className="inline-flex items-center gap-1 text-xs font-medium text-orange-600 hover:text-orange-700 transition-colors">
-          View Full GI Registry
-          <ArrowUpRight className="w-3 h-3" />
-        </a>
-      </div>
+        {/* Geographical Indications Section */}
+        <div className="text-center mb-8">
+          <h3 className="text-2xl font-bold text-slate-900">Geographical Indications (GIs)</h3>
+          <p className="text-slate-600 mt-2">Protecting premium local products from imitation across both markets.</p>
+        </div>
 
+        <div className="grid md:grid-cols-2 gap-8 mb-12">
+          {/* EU Products */}
+          <div className="aura-card p-6 bg-white">
+            <div className="flex items-center gap-2 mb-5">
+              <span className="text-3xl">🇪🇺</span>
+              <h3 className="text-lg font-bold text-slate-800">
+                EU Products Protected
+              </h3>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {gi.eu.map((item, i) => (
+                <div key={i} className="bg-slate-50 rounded-lg p-3 border border-gray-100 hover:border-blue-200 transition-colors">
+                  <div className="text-sm font-bold text-slate-800">{item.name}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">{item.type}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* India Products */}
+          <div className="aura-card p-6 bg-white">
+            <div className="flex items-center gap-2 mb-5">
+              <span className="text-3xl">🇮🇳</span>
+              <h3 className="text-lg font-bold text-slate-800">
+                Indian Products Protected
+              </h3>
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              {gi.india.map((item, i) => (
+                <div key={i} className="bg-slate-50 rounded-lg p-3 border border-gray-100 hover:border-orange-200 transition-colors">
+                  <div className="text-sm font-bold text-slate-800">{item.name}</div>
+                  <div className="text-xs text-slate-500 mt-0.5">{item.type}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+      </div>
     </section>
   );
 }

@@ -43,7 +43,7 @@ const NavItem = ({ label, menuId, openMenu, setOpenMenu, lockedMenu, setLockedMe
           setLockedMenu(lockedMenu === menuId ? null : menuId);
           setOpenMenu(lockedMenu === menuId ? null : menuId);
         }}
-        className="nav-link group flex items-center gap-1"
+        className="nav-link group flex items-center"
       >
         {label}
         <span className={`text-xs transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>▾</span>
@@ -88,12 +88,12 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
       {/* DESKTOP NAV WRAPPER */}
       <nav className="container mx-auto flex items-center h-full px-4 relative">
         {/* Logo */}
-        <Link to="/" className="flex-shrink-0 ml-8 md:ml-12 mr-16 lg:mr-24 transition-all">
-          <img src={logo} alt="EU-India Hub" className={`h-11 md:h-14 w-auto ${scrolled ? "scale-90" : "scale-100"}`} />
+        <Link to="/" className="flex-shrink-0 ml-8 md:ml-14 mr-16 lg:mr-24 transition-all">
+          <img src={logo} alt="EU-India Hub" className={`h-11 md:h-16 w-auto ${scrolled ? "scale-90" : "scale-100"}`} />
         </Link>
 
         {/* Desktop Links (Hidden on Mobile) */}
-        <div className={`hidden lg:flex items-center gap-10 ${scrolled ? "text-slate-900" : "text-white"}`}>
+        <div className={`hidden lg:flex lg:ml-auto items-center gap-5 ${scrolled ? "text-slate-900" : "text-white"}`}>
           <Link to="/" className="nav-link group"> Home
             <span className="nav-underline" />
           </Link>
@@ -124,7 +124,7 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
         </div>
 
         {/* 3. Search Bar: Pushed to the Right Side */}
-        <div className="hidden md:flex items-center ml-auto mr-4 lg:mr-12">
+        <div className="hidden md:flex items-center ml-auto lg:ml-12 mr-4 lg:mr-12">
           <div className={`search-container ${scrolled
               ? "bg-gray-100 border-border"
               : "bg-white/10 border-white/20 backdrop-blur-sm"

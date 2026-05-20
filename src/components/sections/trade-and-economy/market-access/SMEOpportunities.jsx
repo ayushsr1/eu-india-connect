@@ -1,114 +1,85 @@
-"use client";
-import { smeData } from "../../../../content/trade-and-economy/market-access/smeOpportunities";
-import { TrendingUp, Briefcase, Users, ArrowUpRight, CheckCircle2 } from "lucide-react";
-import { Grid } from "../../../ui/Grid";
-import { Card, CardBody } from "../../../ui/Card";
+import { Briefcase, ArrowRight, Network, Rocket, Globe } from "lucide-react";
 
 export default function SMEOpportunities() {
-  const { headline, stats, opportunities } = smeData;
-
-  const statIcons = [TrendingUp, Briefcase, Users];
+  const opportunities = [
+    {
+      title: "Global Supply Chain Integration",
+      desc: "European multinationals looking for 'China+1' alternatives are actively seeking Indian SME partners for component manufacturing and IT services.",
+      icon: Network,
+      color: "blue"
+    },
+    {
+      title: "Digital Trade & Services",
+      desc: "Reduced data localization requirements and streamlined digital trade rules allow small Indian tech firms to seamlessly service EU clients.",
+      icon: Globe,
+      color: "orange"
+    },
+    {
+      title: "Tech Transfer & Joint Ventures",
+      desc: "Special provisions for SME joint ventures, allowing Indian firms to access advanced European green-tech and precision manufacturing technologies.",
+      icon: Rocket,
+      color: "green"
+    }
+  ];
 
   return (
-    <section className="max-w-6xl mx-auto px-4 py-16 bg-white">
-      
-      {/* Header with Orange Accent */}
-      <div className="text-center mb-12">
-        <span className="text-xs font-mono uppercase tracking-wider text-orange-500">
-          SME Export Opportunities
-        </span>
-        <h2 className="text-3xl md:text-4xl font-bold text-gray-900 mt-2 mb-4">
-          {headline.title}
-        </h2>
-        <p className="text-gray-600 max-w-2xl mx-auto">
-          {headline.subtitle}
-        </p>
-      </div>
-
-      {/* Stats Row */}
-      <Grid cols={1} sm={3} gap={5} className="mb-16">
-        {stats.map((s, i) => {
-          const Icon = statIcons[i];
-          return (
-            <Card 
-              key={i} 
-              className="text-center group bg-gray-50 border-transparent hover:border-orange-200 hover:bg-orange-50 transition-all duration-300 cursor-pointer"
-            >
-              <CardBody className="p-6">
-                {Icon && <Icon className="w-6 h-6 text-orange-500 mx-auto mb-3" />}
-                <div className="text-3xl font-bold text-blue-700 group-hover:text-orange-600 transition-colors mb-1">
-                  {s.value}
-                </div>
-                <div className="text-xs text-gray-500 font-medium">
-                  {s.label}
-                </div>
-              </CardBody>
-            </Card>
-          );
-        })}
-      </Grid>
-
-      {/* Opportunity Cards */}
-      <div>
-        <div className="flex items-center gap-2 mb-6">
-          <div className="w-8 h-px bg-orange-400" />
-          <span className="text-xs font-mono uppercase tracking-wider text-orange-500">
-            Key Opportunities
+    <section className="py-20 bg-white relative overflow-hidden">
+      <div className="container mx-auto px-4 relative z-10 max-w-7xl">
+        
+        {/* Header */}
+        <div className="text-center mb-16">
+          <span className="text-sm font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 mb-4 block">
+            SME Integration
           </span>
+          <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mb-6 tracking-tight">
+            MSME Supply Chain <span className="aura-text">Opportunities</span>
+          </h2>
+          <p className="text-lg text-slate-600 max-w-3xl mx-auto">
+            Small and Medium Enterprises are the backbone of both economies. The FTA includes a dedicated MSME chapter to cut red tape, simplify origin rules, and integrate small businesses into global value chains.
+          </p>
         </div>
-        <Grid cols={1} md={2} gap={4}>
-          {opportunities.map((o, i) => (
-            <Card 
-              key={i} 
-              className="group bg-gray-50 border-gray-100 hover:border-orange-200 hover:bg-orange-50/30 transition-all duration-300 cursor-pointer"
-            >
-              <CardBody className="p-5 flex items-start gap-4">
-                <div className="w-10 h-10 rounded-lg bg-orange-100 flex items-center justify-center text-orange-600 font-bold text-sm group-hover:bg-orange-200 transition-colors shrink-0">
-                  {String(i + 1).padStart(2, "0")}
+
+        {/* Opportunity Cards */}
+        <div className="grid md:grid-cols-3 gap-6 mb-16">
+          {opportunities.map((opt, idx) => {
+            const Icon = opt.icon;
+            return (
+              <div key={idx} className="aura-card p-8 bg-white flex flex-col hover:-translate-y-2 transition-transform duration-300">
+                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center mb-6 ${
+                  opt.color === 'blue' ? 'bg-blue-100 text-blue-600' :
+                  opt.color === 'orange' ? 'bg-orange-100 text-orange-600' :
+                  'bg-green-100 text-green-600'
+                }`}>
+                  <Icon className="w-7 h-7" />
                 </div>
-                <div className="flex-1">
-                  <h3 className="font-semibold text-gray-900 mb-1 group-hover:text-orange-600 transition-colors">
-                    {o.title}
-                  </h3>
-                  <p className="text-sm text-gray-500 leading-relaxed">
-                    {o.desc}
-                  </p>
-                  <div className="mt-3 opacity-0 group-hover:opacity-100 transition-opacity">
-                    <span className="text-xs text-orange-600 font-medium inline-flex items-center gap-1">
-                      Learn more <ArrowUpRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </div>
-              </CardBody>
-            </Card>
-          ))}
-        </Grid>
+                <h3 className="text-xl font-bold text-slate-900 mb-3">{opt.title}</h3>
+                <p className="text-slate-600 mb-6 flex-1">{opt.desc}</p>
+                
+                <a href="#" className="inline-flex items-center gap-2 text-sm font-bold text-primary group">
+                  Explore pathways
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </a>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Feature Box */}
+        <div className="bg-slate-900 rounded-3xl p-8 md:p-12 text-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-aura-gradient opacity-10" />
+          <Briefcase className="w-12 h-12 text-orange-500 mx-auto mb-6 relative z-10" />
+          <h3 className="text-2xl md:text-3xl font-bold text-white mb-4 relative z-10">
+            Simplified Rules of Origin for SMEs
+          </h3>
+          <p className="text-slate-300 max-w-2xl mx-auto mb-8 relative z-10">
+            The agreement drastically simplifies the proof of origin process, allowing small businesses to self-certify their products without expensive legal and administrative overhead, ensuring they can actually utilize the zero-tariff benefits.
+          </p>
+          <button className="aura-btn relative z-10">
+            Download MSME Guidebook
+          </button>
+        </div>
+
       </div>
-
-      {/* Additional SME Support Note */}
-      <Card className="mt-12 bg-gradient-to-r from-gray-50 to-orange-50 border-gray-100">
-        <CardBody className="p-5 flex items-start gap-3">
-          <CheckCircle2 className="w-5 h-5 text-orange-500 flex-shrink-0 mt-0.5" />
-          <div>
-            <h4 className="text-sm font-semibold text-gray-800 mb-1">MSME Support Under FTA</h4>
-            <p className="text-xs text-gray-500">
-              Simplified rules of origin, self-certification, and dedicated MSME chapters to help small businesses integrate into EU-India value chains.
-            </p>
-          </div>
-        </CardBody>
-      </Card>
-
-      {/* Footer */}
-      <div className="mt-8 pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 border-t border-gray-100">
-        <span className="font-mono text-[9px] tracking-widest uppercase text-gray-400">
-          Source: FEBI Survey 2026 · FTA MSME Chapter
-        </span>
-        <a href="#" className="inline-flex items-center gap-1 text-xs font-medium text-orange-600 hover:text-orange-700 transition-colors">
-          Explore SME Resources
-          <ArrowUpRight className="w-3 h-3" />
-        </a>
-      </div>
-
     </section>
   );
 }

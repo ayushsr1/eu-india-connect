@@ -181,6 +181,10 @@ export default function MarketAccess() {
         <p className="text-gray-600 max-w-2xl mx-auto">
           {headline.subtitle}
         </p>
+        <div className="mt-6 inline-flex items-center gap-2 bg-blue-50 border border-blue-100 text-blue-800 px-4 py-2 rounded-full text-sm font-medium">
+          <Zap className="w-4 h-4 text-orange-500" />
+          Strategic Context: Benchmarked against recent EFTA & UK-India FTA frameworks
+        </div>
       </div>
 
       {/* Stats Grid */}
