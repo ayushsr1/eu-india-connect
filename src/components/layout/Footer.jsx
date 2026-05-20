@@ -70,10 +70,10 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-aura-dark bg-slate-950 text-slate-300 border-t border-white/5 overflow-hidden">
+    <footer className="relative bg-[#080B14] text-slate-300 border-t border-white/10 overflow-hidden">
       {/* Decorative background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-[1px] bg-gradient-to-r from-transparent via-orange-500/50 to-transparent opacity-50"></div>
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-blue-600/10 blur-[120px] rounded-full pointer-events-none"></div>
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[1px] bg-gradient-to-r from-transparent via-orange-500/70 to-transparent opacity-70"></div>
+      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-r from-blue-600/20 to-orange-600/10 blur-[120px] rounded-full pointer-events-none"></div>
 
       <section className="container mx-auto px-6 py-16 lg:py-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
@@ -184,7 +184,7 @@ export default function Footer() {
       </section>
 
       {/* Bottom Bar */}
-      <div className="border-t border-slate-800/80 bg-slate-950">
+      <div className="border-t border-white/5 bg-black/40 backdrop-blur-md relative z-10">
         <div className="container mx-auto px-6 py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
           <p>© {new Date().getFullYear()} EU–India Connect. All rights reserved.</p>
           <div className="flex gap-6 uppercase tracking-wider font-medium">
