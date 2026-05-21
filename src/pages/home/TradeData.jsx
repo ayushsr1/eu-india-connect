@@ -86,7 +86,7 @@ const factsData = [
 ];
 
   return (
-    <section aria-labelledby="trade-facts-title" className="section bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-primary/10 via-slate-950 to-slate-950 rounded-[3rem] overflow-hidden py-24 mb-10 relative border border-white/5">
+    <section aria-labelledby="trade-facts-title" className="section bg-slate-900 rounded-[3rem] overflow-hidden py-24 mb-10 relative border border-white/10 shadow-2xl">
       <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 opacity-50" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 opacity-60" />
       

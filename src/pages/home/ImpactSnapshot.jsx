@@ -45,9 +45,7 @@ const outcomes = [
 ];
 
 export default function StrategicNexus() {
-  const [active, setActive] = useState(
-    typeof window !== 'undefined' && window.innerWidth >= 1024 ? outcomes[0] : null
-  );
+  const [active, setActive] = useState(outcomes[0]);
 
   return (
     <div className="w-full h-full">

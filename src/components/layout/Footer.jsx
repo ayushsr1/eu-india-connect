@@ -167,7 +167,7 @@ export default function Footer() {
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="aura-btn py-3 px-8 text-sm"
+                    className="bg-aura-gradient text-white font-bold py-3 px-6 text-sm hover:shadow-lg transition-all active:bg-blue-600"
                   >
                     {status === "loading" ? "..." : "Join"}
                   </button>

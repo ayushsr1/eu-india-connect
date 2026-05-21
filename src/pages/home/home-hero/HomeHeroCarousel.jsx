@@ -115,21 +115,21 @@ export default function HomeHeroCarousel() {
 
       {/* Navigation Controls */}
       {/* Navigation Controls - Screen Edges */}
-      <div className="absolute inset-y-0 left-6 z-20 hidden md:flex items-center">
+      <div className="absolute inset-y-0 left-2 md:left-6 z-20 flex items-center">
         <button 
           onClick={prev} 
-          className="w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
+          className="w-10 h-10 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
         >
-          <span className="group-hover:-translate-x-1 transition-transform text-2xl">←</span>
+          <span className="group-hover:-translate-x-1 transition-transform text-xl md:text-2xl">←</span>
         </button>
       </div>
 
-      <div className="absolute inset-y-0 right-6 z-20 hidden md:flex items-center">
+      <div className="absolute inset-y-0 right-2 md:right-6 z-20 flex items-center">
         <button 
           onClick={next} 
-          className="w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
+          className="w-10 h-10 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
         >
-          <span className="group-hover:translate-x-1 transition-transform text-2xl">→</span>
+          <span className="group-hover:translate-x-1 transition-transform text-xl md:text-2xl">→</span>
         </button>
       </div>
 

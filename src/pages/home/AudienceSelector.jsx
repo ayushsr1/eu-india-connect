@@ -131,6 +131,66 @@ export default function AudienceSelector() {
 
   const activeContent = content[displayTab];
 
+  const renderTabContent = (content) => (
+    <div className="w-full animate-fade-in mt-6 sm:mt-0">
+      {/* Stats Row */}
+      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
+        {content.stats.map((stat, idx) => (
+          <div
+            key={idx}
+            className="bg-white dark:bg-slate-900 rounded-2xl border border-border p-6 text-center hover:shadow-lg transition-all duration-300 hover:border-primary/50 group"
+          >
+            <dt className="text-4xl font-extrabold text-primary group-hover:text-secondary transition-colors mb-2">{stat.value}</dt>
+            <dd>
+              <div className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-1">{stat.label}</div>
+              {stat.description && (
+                <div className="text-xs text-slate-500 font-medium">{stat.description}</div>
+              )}
+            </dd>
+          </div>
+        ))}
+      </dl>
+
+      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:min-h-[580px]">
+        {content.cards.map((item, idx) => (
+          <li key={idx} className="h-full">
+            <article
+              className="group bg-white dark:bg-slate-900 rounded-3xl border border-border p-8 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(37,99,235,0.1)] hover:border-primary/30 hover:-translate-y-2 flex flex-col h-full relative overflow-hidden"
+            >
+              <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full pointer-events-none" />
+              
+              <div className="flex items-start justify-between mb-8 relative z-10">
+                <div className="text-4xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">{item.icon}</div>
+                <span className="text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r from-primary/10 to-secondary/10 text-primary border border-primary/20 px-4 py-2 rounded-xl">
+                  {item.highlight}
+                </span>
+              </div>
+              
+              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-primary transition-colors tracking-tight leading-tight">
+                {item.title}
+              </h3>
+              
+              <p className="text-slate-600 dark:text-slate-400 text-[15px] leading-relaxed font-medium flex-grow mb-8">
+                {item.desc}
+              </p>
+              
+              {item.stats && (
+                <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                    {item.stats}
+                  </span>
+                  <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                    <ArrowRight className="w-4 h-4" />
+                  </div>
+                </div>
+              )}
+            </article>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+
   return (
     <div className="w-full h-full">
       {/* Header */}
@@ -148,94 +208,46 @@ export default function AudienceSelector() {
 
       {/* Tabs */}
       <nav aria-label="Audience Segments" className="flex justify-center mb-12 w-full">
-        <div className="flex flex-col sm:flex-row bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-[2rem] w-full sm:w-auto gap-1">
+        <div className="flex flex-col sm:flex-row bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-3xl sm:rounded-[2rem] w-full sm:w-auto gap-1">
           {tabs.map((tab) => (
-            <button
-              key={tab.id}
-              onClick={() => setActiveTab(tab.id)}
-              onMouseEnter={() => setHoverTab(tab.id)}
-              onMouseLeave={() => setHoverTab(null)}
-              className={`
-                  flex-1 sm:flex-none px-8 py-3.5 rounded-[1.75rem] font-bold transition-all duration-300 text-sm sm:text-base
-                  ${displayTab === tab.id
-                  ? 'bg-aura-gradient text-white shadow-xl scale-105'
-                  : 'text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
-                }
-                `}
-            >
-              <div>{tab.label}</div>
-              <div className={`text-[10px] uppercase tracking-widest mt-0.5 ${displayTab === tab.id ? 'text-white/70' : 'text-slate-400'}`}>
-                {tab.badge}
-              </div>
-            </button>
+            <React.Fragment key={tab.id}>
+              <button
+                onClick={() => setActiveTab(tab.id)}
+                onMouseEnter={() => setHoverTab(tab.id)}
+                onMouseLeave={() => setHoverTab(null)}
+                className={`
+                    flex-1 sm:flex-none px-8 py-3.5 rounded-[1.75rem] font-bold transition-all duration-300 text-sm sm:text-base
+                    ${displayTab === tab.id
+                    ? 'bg-aura-gradient text-white shadow-xl scale-[1.02] sm:scale-105'
+                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
+                  }
+                  `}
+              >
+                <div>{tab.label}</div>
+                <div className={`text-[10px] uppercase tracking-widest mt-0.5 ${displayTab === tab.id ? 'text-white/70' : 'text-slate-400'}`}>
+                  {tab.badge}
+                </div>
+              </button>
+              {displayTab === tab.id && (
+                <div className="sm:hidden w-full px-2 pb-4">
+                  {renderTabContent(content[tab.id])}
+                </div>
+              )}
+            </React.Fragment>
           ))}
         </div>
       </nav>
 
-      {/* Stats Row */}
-      <dl className="grid grid-cols-1 sm:grid-cols-3 gap-6 mb-12">
-        {activeContent.stats.map((stat, idx) => (
-          <div
-            key={idx}
-            className="bg-white dark:bg-slate-900 rounded-2xl border border-border p-6 text-center hover:shadow-lg transition-all duration-300 hover:border-primary/50 group"
-          >
-            <dt className="text-4xl font-extrabold text-primary group-hover:text-secondary transition-colors mb-2">{stat.value}</dt>
-            <dd>
-              <div className="text-sm font-bold text-slate-900 dark:text-white uppercase tracking-wider mb-1">{stat.label}</div>
-              {stat.description && (
-                <div className="text-xs text-slate-500 font-medium">{stat.description}</div>
-              )}
-            </dd>
-          </div>
-        ))}
-      </dl>
-
       {/* Main Content Grid */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Main Cards Section */}
-        <div className="lg:col-span-7">
-          <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 min-h-[580px]">
-            {activeContent.cards.map((item, idx) => (
-              <li key={idx} className="h-full">
-                <article
-                  className="group bg-white dark:bg-slate-900 rounded-3xl border border-border p-8 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(37,99,235,0.1)] hover:border-primary/30 hover:-translate-y-2 flex flex-col h-full relative overflow-hidden"
-                >
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full pointer-events-none" />
-                  
-                  <div className="flex items-start justify-between mb-8 relative z-10">
-                    <div className="text-4xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">{item.icon}</div>
-                    <span className="text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r from-primary/10 to-secondary/10 text-primary border border-primary/20 px-4 py-2 rounded-xl">
-                      {item.highlight}
-                    </span>
-                  </div>
-                  
-                  <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-primary transition-colors tracking-tight leading-tight">
-                    {item.title}
-                  </h3>
-                  
-                  <p className="text-slate-600 dark:text-slate-400 text-[15px] leading-relaxed font-medium flex-grow mb-8">
-                    {item.desc}
-                  </p>
-                  
-                  {item.stats && (
-                    <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                      <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
-                        {item.stats}
-                      </span>
-                      <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
-                        <ArrowRight className="w-4 h-4" />
-                      </div>
-                    </div>
-                  )}
-                </article>
-              </li>
-            ))}
-          </ul>
+        {/* Main Cards Section - Desktop only */}
+        <div className="hidden sm:block lg:col-span-7">
+          {renderTabContent(activeContent)}
         </div>
 
         {/* Community Hub */}
         <aside className="lg:col-span-5">
-          <div className="bg-white/70 dark:bg-slate-900/70 backdrop-blur-xl rounded-[2.5rem] border border-white/20 shadow-2xl h-full flex flex-col overflow-hidden transition-all duration-500 hover:border-primary/20">
+          <div className="bg-white dark:bg-slate-900 backdrop-blur-xl rounded-[2.5rem] border border-slate-200 shadow-2xl h-full flex flex-col overflow-hidden transition-all duration-500 hover:border-primary/20">
             <div className="bg-aura-gradient px-10 py-8">
               <h3 className="text-xl font-bold text-white tracking-tight">Community & Resources Hub</h3>
               <p className="text-white/70 text-xs mt-1 font-medium tracking-widest uppercase">Connect, learn, and grow</p>
@@ -245,7 +257,7 @@ export default function AudienceSelector() {
               {/* Business Chambers */}
               <Link
                 to="/chambers"
-                className="flex items-center justify-between p-5 bg-surface dark:bg-slate-800/50 rounded-2xl border border-border hover:border-secondary/50 transition-all cursor-pointer group mb-6">
+                className="flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-border hover:border-secondary/50 transition-all cursor-pointer group mb-6">
                 <div className="flex items-center gap-5">
                   <div className="text-3xl">🏢</div>
                   <div>
@@ -266,7 +278,7 @@ export default function AudienceSelector() {
                     { icon: '📅', label: 'Events', sub: 'Briefings' }
                   ].map((link, i) => (
                     <li key={i}>
-                      <a href="#" className="block p-4 bg-surface dark:bg-slate-800/50 rounded-xl border border-border text-center hover:border-primary/50 transition-all group">
+                      <a href="#" className="block p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-border text-center hover:border-primary/50 transition-all group">
                         <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">{link.icon}</div>
                         <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-tight">{link.label}</div>
                         <div className="text-[10px] text-slate-500 font-medium mt-0.5">{link.sub}</div>
@@ -278,7 +290,7 @@ export default function AudienceSelector() {
 
               {/* Live Dashboards */}
               <section aria-label="Live Dashboards" className="border-t border-border pt-6 mb-6">
-                <a href="#" className="flex items-center justify-between p-4 hover:bg-surface dark:hover:bg-slate-800/50 rounded-xl transition-all group">
+                <a href="#" className="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all group">
                   <div className="flex items-center gap-4">
                     <div className="text-2xl">📊</div>
                     <div>

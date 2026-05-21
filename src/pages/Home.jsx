@@ -22,7 +22,7 @@ export default function Home() {
       </section>
 
       <div className="flex flex-col w-full overflow-hidden">
-        <section id="audience" className="section bg-surface">
+        <section id="audience" className="section bg-white">
           <div className="section-container">
             <AudienceSelector />
           </div>

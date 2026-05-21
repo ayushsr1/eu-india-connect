@@ -73,9 +73,7 @@ ChartJS.register(
 );
 
 export default function InteractiveDashboard() {
-  const [activeTab, setActiveTab] = useState(
-    typeof window !== 'undefined' && window.innerWidth >= 768 ? 'overview' : null
-  );
+  const [activeTab, setActiveTab] = useState('overview');
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
 
