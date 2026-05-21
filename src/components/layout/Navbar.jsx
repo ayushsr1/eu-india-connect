@@ -43,10 +43,10 @@ const NavItem = ({ label, menuId, openMenu, setOpenMenu, lockedMenu, setLockedMe
           setLockedMenu(lockedMenu === menuId ? null : menuId);
           setOpenMenu(lockedMenu === menuId ? null : menuId);
         }}
-        className="nav-link group flex items-center"
+        className="nav-link group flex items-center gap-1.5"
       >
         {label}
-        <span className={`text-xs transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>▾</span>
+        <span className={`text-[10px] transition-transform duration-300 ${isOpen ? 'rotate-180' : ''}`}>▾</span>
         <span className="nav-underline" />
       </button>
 
