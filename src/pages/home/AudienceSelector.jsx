@@ -151,36 +151,37 @@ export default function AudienceSelector() {
         ))}
       </dl>
 
-      <ul className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:min-h-[580px]">
+      <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {content.cards.map((item, idx) => (
           <li key={idx} className="h-full">
             <article
-              className="group bg-white dark:bg-slate-900 rounded-3xl border border-border p-8 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(37,99,235,0.1)] hover:border-primary/30 hover:-translate-y-2 flex flex-col h-full relative overflow-hidden"
+              className="group bg-white dark:bg-slate-900 rounded-3xl border border-border p-6 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(37,99,235,0.1)] hover:border-primary/30 hover:-translate-y-2 flex flex-col h-full relative overflow-hidden"
             >
               <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/5 to-transparent rounded-bl-full pointer-events-none" />
               
-              <div className="flex items-start justify-between mb-8 relative z-10">
+              <div className="flex items-start justify-between mb-6 relative z-10">
                 <div className="text-4xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">{item.icon}</div>
-                <span className="text-[10px] font-bold uppercase tracking-widest bg-gradient-to-r from-primary/10 to-secondary/10 text-primary border border-primary/20 px-4 py-2 rounded-xl">
-                  {item.highlight}
-                </span>
               </div>
               
-              <h3 className="text-xl font-bold text-slate-900 dark:text-white mb-4 group-hover:text-primary transition-colors tracking-tight leading-tight">
+              <span className="text-[10px] font-bold uppercase tracking-widest text-primary mb-3 block">
+                {item.highlight}
+              </span>
+
+              <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-3 group-hover:text-primary transition-colors tracking-tight leading-tight">
                 {item.title}
               </h3>
               
-              <p className="text-slate-600 dark:text-slate-400 text-[15px] leading-relaxed font-medium flex-grow mb-8">
+              <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed font-medium flex-grow mb-6">
                 {item.desc}
               </p>
               
               {item.stats && (
-                <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                  <span className="text-[11px] font-bold text-slate-400 uppercase tracking-widest">
+                <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest line-clamp-1">
                     {item.stats}
                   </span>
-                  <div className="w-8 h-8 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
-                    <ArrowRight className="w-4 h-4" />
+                  <div className="w-6 h-6 shrink-0 rounded-full bg-slate-50 dark:bg-slate-800 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-white transition-all">
+                    <ArrowRight className="w-3 h-3" />
                   </div>
                 </div>
               )}
@@ -192,7 +193,7 @@ export default function AudienceSelector() {
   );
 
   return (
-    <div className="w-full h-full">
+    <div className="w-full">
       {/* Header */}
       <header className="text-center mb-10">
         <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-bold tracking-wide uppercase mb-6 shadow-sm">
@@ -212,7 +213,21 @@ export default function AudienceSelector() {
           {tabs.map((tab) => (
             <React.Fragment key={tab.id}>
               <button
-                onClick={() => setActiveTab(tab.id)}
+                id={`tab-btn-${tab.id}`}
+                onClick={() => {
+                  setActiveTab(tab.id);
+                  if (typeof window !== 'undefined' && window.innerWidth < 640) {
+                    // 150ms delay ensures React has fully updated the DOM and heights have settled
+                    setTimeout(() => {
+                      const el = document.getElementById(`tab-btn-${tab.id}`);
+                      if (el) {
+                        // Scroll exactly to the button with 20px breathing room at the top
+                        const y = el.getBoundingClientRect().top + window.scrollY - 80;
+                        window.scrollTo({ top: y, behavior: 'smooth' });
+                      }
+                    }, 150);
+                  }
+                }}
                 onMouseEnter={() => setHoverTab(tab.id)}
                 onMouseLeave={() => setHoverTab(null)}
                 className={`
@@ -238,83 +253,76 @@ export default function AudienceSelector() {
         </div>
       </nav>
 
-      {/* Main Content Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-        {/* Main Cards Section - Desktop only */}
-        <div className="hidden sm:block lg:col-span-7">
-          {renderTabContent(activeContent)}
-        </div>
+      {/* Main Content Area */}
+      <div className="hidden sm:block mb-16">
+        {renderTabContent(activeContent)}
+      </div>
 
-        {/* Community Hub */}
-        <aside className="lg:col-span-5">
-          <div className="bg-white dark:bg-slate-900 backdrop-blur-xl rounded-[2.5rem] border border-slate-200 shadow-2xl h-full flex flex-col overflow-hidden transition-all duration-500 hover:border-primary/20">
-            <div className="bg-aura-gradient px-10 py-8">
-              <h3 className="text-xl font-bold text-white tracking-tight">Community & Resources Hub</h3>
-              <p className="text-white/70 text-xs mt-1 font-medium tracking-widest uppercase">Connect, learn, and grow</p>
-            </div>
+      {/* Community Hub - Converted to Horizontal Banner */}
+      <div className="bg-slate-900 rounded-[2.5rem] border border-slate-800 shadow-2xl overflow-hidden text-white w-full">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          
+          {/* Banner Title */}
+          <div className="lg:col-span-4 bg-aura-gradient p-8 md:p-10 flex flex-col justify-center">
+            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Community &<br/>Resources Hub</h3>
+            <p className="text-white/80 text-sm font-medium tracking-widest uppercase">Connect, learn, and grow</p>
+            <Link
+              to="/chambers"
+              className="mt-8 bg-white text-slate-900 hover:bg-slate-100 py-3 px-6 rounded-xl text-sm font-bold uppercase tracking-widest text-center w-max transition-colors">
+              Connect with FEBI
+            </Link>
+          </div>
 
-            <div className="p-8 flex flex-col flex-grow">
+          {/* Links Grid */}
+          <div className="lg:col-span-8 p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            
+            {/* Quick Links */}
+            <ul className="grid grid-cols-2 gap-4">
+              {[
+                { icon: '🌐', label: 'People Ties', sub: 'Exchanges' },
+                { icon: '🔬', label: 'R&I Collab', sub: 'Horizon Europe' },
+                { icon: '✈️', label: 'Mobility', sub: 'Talent Bridge' },
+                { icon: '📅', label: 'Events', sub: 'Briefings' }
+              ].map((link, i) => (
+                <li key={i}>
+                  <a href="#" className="block p-4 bg-white/5 rounded-xl border border-white/10 text-center hover:border-orange-500/50 hover:bg-white/10 transition-all group">
+                    <div className="text-2xl mb-1 group-hover:scale-110 transition-transform">{link.icon}</div>
+                    <div className="text-[11px] font-bold text-white uppercase tracking-tight">{link.label}</div>
+                  </a>
+                </li>
+              ))}
+            </ul>
+
+            <div className="space-y-4">
               {/* Business Chambers */}
               <Link
                 to="/chambers"
-                className="flex items-center justify-between p-5 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-border hover:border-secondary/50 transition-all cursor-pointer group mb-6">
-                <div className="flex items-center gap-5">
+                className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 hover:bg-white/10 transition-all cursor-pointer group">
+                <div className="flex items-center gap-4">
                   <div className="text-3xl">🏢</div>
                   <div>
-                    <h4 className="font-bold text-slate-900 dark:text-white text-base">Business Chambers Network</h4>
-                    <p className="text-xs text-slate-500 font-medium">Connect with EU & Indian associations</p>
+                    <h4 className="font-bold text-white text-sm md:text-base">Business Chambers</h4>
+                    <p className="text-xs text-slate-400 font-medium">EU & Indian associations</p>
                   </div>
                 </div>
-                <ArrowRight className="text-secondary w-5 h-5 group-hover:translate-x-2 transition-transform" />
+                <ArrowRight className="text-orange-400 w-5 h-5 group-hover:translate-x-2 transition-transform" />
               </Link>
-
-              {/* Quick Links Grid */}
-              <nav aria-label="Community Quick Links" className="mb-6">
-                <ul className="grid grid-cols-2 gap-4">
-                  {[
-                    { icon: '🌐', label: 'People Ties', sub: 'Exchanges' },
-                    { icon: '🔬', label: 'R&I Collab', sub: 'Horizon Europe' },
-                    { icon: '✈️', label: 'Mobility', sub: 'Talent Bridge' },
-                    { icon: '📅', label: 'Events', sub: 'Briefings' }
-                  ].map((link, i) => (
-                    <li key={i}>
-                      <a href="#" className="block p-4 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-border text-center hover:border-primary/50 transition-all group">
-                        <div className="text-2xl mb-2 group-hover:scale-110 transition-transform">{link.icon}</div>
-                        <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-tight">{link.label}</div>
-                        <div className="text-[10px] text-slate-500 font-medium mt-0.5">{link.sub}</div>
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </nav>
 
               {/* Live Dashboards */}
-              <section aria-label="Live Dashboards" className="border-t border-border pt-6 mb-6">
-                <a href="#" className="flex items-center justify-between p-4 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all group">
-                  <div className="flex items-center gap-4">
-                    <div className="text-2xl">📊</div>
-                    <div>
-                      <div className="font-bold text-slate-900 dark:text-white text-sm">Live Trade Dashboards</div>
-                      <div className="text-xs text-slate-500 font-medium">Real-time tariffs, FDI & exports</div>
-                    </div>
+              <a href="#" className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 hover:bg-white/10 transition-all group">
+                <div className="flex items-center gap-4">
+                  <div className="text-3xl">📊</div>
+                  <div>
+                    <div className="font-bold text-white text-sm md:text-base">Live Dashboards</div>
+                    <div className="text-xs text-slate-400 font-medium">Tariffs, FDI & exports</div>
                   </div>
-                  <ArrowRight className="text-secondary w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                </a>
-              </section>
-
-              {/* CTA Button */}
-              <Link
-                to="/chambers"
-                className="mt-auto btn btn-primary py-4 rounded-xl text-sm font-bold uppercase tracking-widest">
-                Connect with FEBI
-              </Link>
-              
-              <div className="mt-4 text-center">
-                <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">✨ Federation of European Business in India</span>
-              </div>
+                </div>
+                <ArrowRight className="text-orange-400 w-5 h-5 group-hover:translate-x-2 transition-transform" />
+              </a>
             </div>
+
           </div>
-        </aside>
+        </div>
       </div>
     </div>
   );
