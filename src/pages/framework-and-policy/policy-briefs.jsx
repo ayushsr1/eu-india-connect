@@ -1,7 +1,4 @@
-import FTAAndTrade from "../../components/sections/framework-and-policy/policy-briefs/FTAAndTrade";
-// import   from "../../../components/sections/insights/policy-briefs/ProsperitySection";
-// import   from "../../../components/sections/insights/policy-briefs/TechInnovation";
-// import   from "../../../components/sections/insights/policy-briefs/ConnectivitySection";
+import FoundationalCommitments from "../../components/sections/framework-and-policy/policy-briefs/FoundationalCommitments";
 import { Helmet } from "react-helmet-async";
 
 export default function PolicyBriefs() {
@@ -28,7 +25,7 @@ export default function PolicyBriefs() {
         />
       </Helmet>
       <main>
-      <FTAAndTrade/>
+        <FoundationalCommitments />
       </main>
     </>
   );
