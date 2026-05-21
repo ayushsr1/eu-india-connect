@@ -40,7 +40,7 @@ export default function TechAndInnovation() {
               The 2030 agenda mandates the creation of specialized hubs to bring together manufacturers, start-ups, investors, and civil society.
             </p>
             
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {hubs.map((hub, idx) => {
                 const Icon = hub.icon;
                 return (
