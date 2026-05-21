@@ -5,7 +5,6 @@ import Home from "./pages/Home";
 import AboutUs from "./pages/about-us";
 import ContactUs from "./pages/contact-us";
 import FTA2026 from "./pages/home/Fta-2026";
-import PartnershipsTimeline from "./pages/home/PartnershipTimeline";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
 
@@ -45,7 +44,6 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/fta-2026" element={<FTA2026 />} />
-          <Route path="/partnershipTimeline" element={<PartnershipsTimeline />} />
           <Route path="/tradeData" element={<TradeDataInsights />} />
           <Route path="/chambers" element={<BusinessChambersNetwork />} />
 
