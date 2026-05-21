@@ -32,11 +32,12 @@ export const peopleToPeople = {
         "Horizon Europe consortia — Indian institutions in projects valued over €500 million",
         "Exploring India's association to Horizon Europe for equal participation rights",
         "SPARC (Scheme for Promotion of Academic and Research Collaboration)",
-        "Jean Monnet Network for India — EU studies research platform under Erasmus+",
-        "Track 1.5 Strategic Dialogues — think tanks and academic institutions",
         "Euratom-India Agreement on nuclear energy R&D cooperation",
         "ITER project — successful cooperation on nuclear fusion",
         "EC-SERB implementation agreement — Indian scientists joining ERC teams in Europe",
+        "Promote research on contemporary India in Europe and on the EU in India",
+        "Organise annual meetings of European academics and experts on India",
+        "Explore Horizon-funded projects to promote European understanding of India"
       ],
       quotes: [
         {
@@ -65,7 +66,6 @@ export const peopleToPeople = {
         "Horizon Europe — Indian participation in research consortia",
         "Education and Skills Dialogue — new high-level mechanism",
         "Union of Skills initiative — strengthening mobility exchanges",
-        "Jean Monnet Network — dedicated India platform for EU studies",
         "DUO India and other balanced mobility initiatives",
         "Higher Education Fairs and Erasmus+ Student and Alumni Alliance (ESAA)",
         "Recognition of qualifications and learning periods abroad",
@@ -116,27 +116,22 @@ export const peopleToPeople = {
     },
     {
       id: "culture",
-      band: "Culture & Exchange",
+      band: "Cultural Diplomacy",
       accent: "#c47a6e",
       headline: "Film, Literature, Ideas",
       subhead: "Connecting on culture through film festivals, literature exchanges, and diplomatic dialogue",
-      body: "The EU and India reinforce cooperation in the cultural and creative sectors, particularly in publishing and printing, architecture and cultural heritage, including through research and innovation as well as artist exchanges and cultural co-creation. The partnership promotes two-way cultural and language exchanges to increase mutual understanding. Initiatives include Film and Literature Festivals featuring authors, artists, and interactive two-way cultural exchanges. The Think Tank Twinning Initiative enhances the exchange of ideas on issues of core relevance for the EU-India strategic partnership.",
+      body: "The EU and India reinforce cooperation in the cultural and creative sectors, particularly in publishing and printing, architecture and cultural heritage, including through research and innovation as well as artist exchanges and cultural co-creation. The partnership promotes two-way cultural and language exchanges to increase mutual understanding.",
       stats: [
         { val: "Film", label: "Festivals", sub: "EU-India cultural exchanges" },
-        { val: "Think Tank", label: "Twinning", sub: "Academic exchange initiative" },
-        { val: "Track 1.5", label: "Dialogues", sub: "Structured policy engagement" },
+        { val: "Events", label: "Long Nights", sub: "Interactive literary dialogue" },
+        { val: "2-Way", label: "Language", sub: "Mutual understanding" },
       ],
       mechanisms: [
-        "Film and Literature Festivals featuring authors, artists, and interactive exchanges",
+        "Expand two-way cultural and language exchanges to increase mutual understanding",
+        "Grow initiatives such as the EU Film Festival and Long Nights of Literature",
+        "Promote two-way Film and Literature Festivals with active participation from both sides",
         "Cooperation in cultural and creative sectors — publishing, architecture, cultural heritage",
-        "Artist exchanges and cultural co-creation",
-        "EU-India Think Tank Twinning Initiative",
-        "Track 1.5 Strategic Dialogues — think tanks and academic institutions",
-        "Collaborative platforms pairing leading think tanks from both regions",
-        "Jean Monnet Network for India — EU studies research",
-        "Early career diplomat exchanges and emerging leader contact",
-        "Cultural diplomacy cooperation",
-        "Two-way language exchanges",
+        "Artist exchanges and cultural co-creation"
       ],
       quotes: [
         {
@@ -146,11 +141,71 @@ export const peopleToPeople = {
       ],
     },
     {
+      id: "think-tanks",
+      band: "Think Tanks & Academic Dialogue",
+      accent: "#3b82f6",
+      headline: "Strategic Ideas",
+      subhead: "Creating collaborative platforms pairing leading think tanks and academic institutions from both regions",
+      body: "To support evidence-based policymaking, the EU and India are committed to regular high-level participation in Track 1.5 Dialogues, including strengthening existing formats. A new dedicated Jean Monnet network for India under Erasmus+ brings together higher education institutions to deepen knowledge and strengthen public awareness of the partnership.",
+      stats: [
+        { val: "Track 1.5", label: "Dialogues", sub: "Strategic policy engagement" },
+        { val: "Jean Monnet", label: "Network", sub: "Dedicated India platform" },
+        { val: "Annual", label: "Roundtables", sub: "Evidence-based policymaking" },
+      ],
+      mechanisms: [
+        "Create collaborative platforms pairing leading think tanks and academic institutions",
+        "Generate regular roundtables and policy briefings to support evidence-based policymaking",
+        "Commit to regular high-level participation in Track 1.5 Dialogues",
+        "Establish a new dedicated Jean Monnet network for India under Erasmus+",
+        "EU-India Think Tank Twinning Initiative"
+      ],
+    },
+    {
+      id: "business",
+      band: "Business & Professionals",
+      accent: "#e07a5f",
+      headline: "The Single Voice",
+      subhead: "Strengthening FEBI (Federation of European Business in India) as the single voice of EU business in India",
+      body: "The partnership is expanding its engagement with young professionals, diplomats, and the private sector. By establishing an EU-India Business Forum and encouraging industry delegation visits, the strategic relationship ensures greater consultation of companies within critical technology and trade work strands.",
+      stats: [
+        { val: "FEBI", label: "Federation", sub: "Single voice of EU business" },
+        { val: "Annual", label: "Business Forum", sub: "Ahead of bilateral summits" },
+        { val: "TTC", label: "Consultation", sub: "Private-sector alignment" },
+      ],
+      mechanisms: [
+        "Strengthen FEBI (Federation of European Business in India, est. 2024)",
+        "Establish an EU-India Business Forum meeting annually ahead of bilateral summits",
+        "Encourage industry delegation visits involving private-sector associations",
+        "Greater consultation of companies within TTC work strands",
+        "Strengthen professional expertise through exchanges between early-career diplomats",
+        "Launch new initiatives to promote contacts between emerging leaders and young professionals"
+      ],
+    },
+    {
+      id: "institutional",
+      band: "Institutional Engagement",
+      accent: "#3d5a80",
+      headline: "Beyond the Center",
+      subhead: "Broadening outreach to India's 28 states and 8 union territories",
+      body: "The EU-India relationship is moving beyond centralized diplomacy. The EU and its Member States are broadening their outreach to engage directly with India's 28 states and 8 union territories, while increasing bilateral contacts between European Commissioners and their Indian counterparts.",
+      stats: [
+        { val: "28", label: "States", sub: "Expanded diplomatic outreach" },
+        { val: "8", label: "Union Territories", sub: "Regional engagement" },
+        { val: "Global", label: "Fora", sub: "Bilateral contacts" },
+      ],
+      mechanisms: [
+        "Broaden EU and Member States' outreach to India's 28 states and 8 union territories",
+        "Increase bilateral contacts between European Commissioners and Indian counterparts",
+        "Enhance coordination in international fora"
+      ],
+    },
+    {
       id: "entrepreneurship",
       band: "Entrepreneurs & Innovation",
       accent: "#8b7ec8",
       headline: "Startup Bridge",
-      subhead: "EU-India Startup Partnership promoting cross-border investment and-India Startup Partnership, launched in collaboration with the European Innovation Council and Start-up India, promotes cross-border investment, co-creation, and deep-tech scale-ups. EU-India Innovation Hubs bring together policymakers, industry leaders, startups, investors, and civil society to catalyse joint innovation in critical emerging technologies. The FTA includes a dedicated chapter helping small EU businesses take full advantage of new export opportunities, with dedicated contact points providing SMEs with relevant information.",
+      subhead: "EU-India Startup Partnership promoting cross-border investment, co-creation, and deep-tech scale-ups.",
+      body: "EU-India Innovation Hubs bring together policymakers, industry leaders, startups, investors, and civil society to catalyse joint innovation in critical emerging technologies. The FTA includes a dedicated chapter helping small EU businesses take full advantage of new export opportunities, with dedicated contact points providing SMEs with relevant information.",
       stats: [
         { val: "EIC", label: "Partner", sub: "European Innovation Council" },
         { val: "Start-up India", label: "Partner", sub: "Government of India" },
@@ -162,7 +217,6 @@ export const peopleToPeople = {
         "EU-India Innovation Hubs — dialogue, knowledge exchange, joint projects",
         "Blue Valleys — strategic value chains for private sector engagement",
         "FTA SME chapter — dedicated contact points for small businesses",
-        "EU-India Business Forum — regular business perspectives to inform policymaking",
         "Soft landing measures for innovators and startups",
         "EU-India Innovation Platform (or joint centre) — co-creation and wealth generation",
       ],
@@ -220,7 +274,6 @@ export const peopleToPeople = {
           "Education and Skills Dialogue (new) — policymakers, quality assurance, institutions",
           "EU-India Strategic Dialogue — ministerial-level foreign and security policy",
           "EU-India Trade and Technology Council (TTC) — trade, trusted deep-tech scale-ups",
-            "The EU technology, security",
           "High-Level Dialogue on Migration and Mobility (HLDMM)",
         ],
       },
