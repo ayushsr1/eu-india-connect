@@ -35,9 +35,7 @@ export const peopleToPeople = {
         "Euratom-India Agreement on nuclear energy R&D cooperation",
         "ITER project — successful cooperation on nuclear fusion",
         "EC-SERB implementation agreement — Indian scientists joining ERC teams in Europe",
-        "Promote research on contemporary India in Europe and on the EU in India",
-        "Organise annual meetings of European academics and experts on India",
-        "Explore Horizon-funded projects to promote European understanding of India"
+        "Promote research on contemporary India in Europe and on the EU in India"
       ],
       quotes: [
         {
@@ -127,8 +125,8 @@ export const peopleToPeople = {
         { val: "2-Way", label: "Language", sub: "Mutual understanding" },
       ],
       mechanisms: [
-        "Expand two-way cultural and language exchanges to increase mutual understanding",
-        "Grow initiatives such as the EU Film Festival and Long Nights of Literature",
+        "Expand two-way cultural and language exchanges as a cornerstone of mutual understanding",
+        "Expand the EU Film Festival in India and Long Nights of Literature — featuring authors, artists, and interactive two-way cultural exchanges",
         "Promote two-way Film and Literature Festivals with active participation from both sides",
         "Cooperation in cultural and creative sectors — publishing, architecture, cultural heritage",
         "Artist exchanges and cultural co-creation"
@@ -156,8 +154,10 @@ export const peopleToPeople = {
         "Create collaborative platforms pairing leading think tanks and academic institutions",
         "Generate regular roundtables and policy briefings to support evidence-based policymaking",
         "Commit to regular high-level participation in Track 1.5 Dialogues",
-        "Establish a new dedicated Jean Monnet network for India under Erasmus+",
-        "EU-India Think Tank Twinning Initiative"
+        "Establish a new dedicated Jean Monnet network for India under Erasmus+ — bringing together higher education institutions and other relevant bodies",
+        "EU-India Think Tank Twinning Initiative",
+        "Annual meetings of European academics and experts on India",
+        "Explore Horizon-funded projects to promote European understanding of India"
       ],
     },
     {
@@ -174,11 +174,11 @@ export const peopleToPeople = {
       ],
       mechanisms: [
         "Strengthen FEBI (Federation of European Business in India, est. 2024)",
-        "Establish an EU-India Business Forum meeting annually ahead of bilateral summits",
-        "Encourage industry delegation visits involving private-sector associations",
-        "Greater consultation of companies within TTC work strands",
+        "Regular annual Business Forum meetings to be held ahead of bilateral summits and key EU-India fora — not just ad hoc",
+        "Industry delegation visits involving private-sector associations to be actively encouraged",
+        "Greater consultation of companies within TTC work strands to maximise market uptake of EU-India initiatives",
         "Strengthen professional expertise through exchanges between early-career diplomats",
-        "Launch new initiatives to promote contacts between emerging leaders and young professionals"
+        "New initiatives specifically for young people to promote contacts between emerging leaders and young professionals — not just diplomat exchanges"
       ],
     },
     {
@@ -194,9 +194,10 @@ export const peopleToPeople = {
         { val: "Global", label: "Fora", sub: "Bilateral contacts" },
       ],
       mechanisms: [
-        "Broaden EU and Member States' outreach to India's 28 states and 8 union territories",
-        "Increase bilateral contacts between European Commissioners and Indian counterparts",
-        "Enhance coordination in international fora"
+        "EU and Member States to broaden outreach beyond Delhi — reaching India's 28 states and 8 union territories",
+        "Commission members committed to increasing bilateral contacts with Indian counterparts including in international fora",
+        "Enhance coordination in international fora",
+        "Joint implementation committee at senior officials' level reporting to leaders ahead of each annual Summit"
       ],
     },
     {
