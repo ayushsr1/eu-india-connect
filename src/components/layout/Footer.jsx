@@ -103,10 +103,10 @@ export default function Footer() {
                 <a href="https://www.youtube.com/@EUIndiaConnect" target="_blank" rel="noreferrer" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="YouTube">
                   <Youtube size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/company/eu-india-connect/" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="LinkedIn">
                   <Linkedin size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="#" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Facebook">
+                <a href="https://www.facebook.com/euindiaconnect" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Facebook">
                   <Facebook size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
                 <a href="https://x.com/EUIndiaConnect" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="X (Twitter)">
