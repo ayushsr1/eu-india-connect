@@ -20,6 +20,11 @@ export default function SectorBreakdown() {
 
   const sector = tradeSectors[currentIndex];
   const Icon = iconMap[sector.iconName] || null;
+  const isBlue = currentIndex % 2 === 0;
+  const themeColor = isBlue ? "text-primary" : "text-secondary";
+  const themeBg = isBlue ? "bg-blue-100 text-primary" : "bg-orange-100 text-secondary";
+  const themeBorder = isBlue ? "border-blue-100" : "border-orange-100";
+  const themeHover = isBlue ? "hover:bg-primary/10 hover:border-primary/20 hover:text-primary" : "hover:bg-secondary/10 hover:border-secondary/20 hover:text-secondary";
 
   return (
     <div className="w-full h-full">
@@ -27,7 +32,7 @@ export default function SectorBreakdown() {
         
         {/* Header */}
         <div className="text-center mb-12">
-          <span className="text-xs font-bold font-mono uppercase tracking-widest text-secondary bg-orange-100 px-3 py-1 rounded-full">
+          <span className="text-xs font-bold font-mono uppercase tracking-widest text-primary bg-blue-100 px-3 py-1 rounded-full">
             Sector Analysis
           </span>
           <h2 className="text-3xl md:text-5xl font-bold text-slate-900 mt-6 mb-4">
@@ -43,20 +48,20 @@ export default function SectorBreakdown() {
           
           {/* Background decorative icon */}
           {Icon && (
-            <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none text-secondary transition-all duration-500">
+            <div className={`absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 opacity-5 pointer-events-none transition-all duration-500 ${themeColor}`}>
               <Icon size={350} strokeWidth={1} />
             </div>
           )}
 
           <div className="relative z-10 flex flex-col items-center min-h-[320px] justify-center">
             {Icon && (
-              <div className="w-20 h-20 bg-white text-secondary rounded-2xl shadow-sm flex items-center justify-center mb-8 border border-orange-100">
+              <div className={`w-20 h-20 bg-white rounded-2xl shadow-sm flex items-center justify-center mb-8 border ${themeColor} ${themeBorder}`}>
                 <Icon size={40} strokeWidth={1.5} />
               </div>
             )}
             
             {sector.tag && (
-              <span className="mb-5 inline-block text-sm font-mono font-bold hover:text-secondary/80 bg-orange-100 px-4 py-1.5 rounded-full">
+              <span className={`mb-5 inline-block text-sm font-mono font-bold px-4 py-1.5 rounded-full ${themeBg}`}>
                 {sector.tag}
               </span>
             )}
@@ -74,13 +79,13 @@ export default function SectorBreakdown() {
           <div className="absolute inset-y-0 left-0 right-0 flex items-center justify-between px-4 md:px-6 pointer-events-none">
             <button 
               onClick={prevSlide}
-              className="pointer-events-auto w-12 h-12 rounded-full bg-white border border-border text-slate-800 shadow-sm flex items-center justify-center hover:bg-secondary/10 hover:border-secondary/20 hover:text-secondary transition-all focus:outline-none"
+              className={`pointer-events-auto w-12 h-12 rounded-full bg-white border border-border text-slate-800 shadow-sm flex items-center justify-center transition-all focus:outline-none ${themeHover}`}
             >
               <ChevronLeft size={24} />
             </button>
             <button 
               onClick={nextSlide}
-              className="pointer-events-auto w-12 h-12 rounded-full bg-white border border-border text-slate-800 shadow-sm flex items-center justify-center hover:bg-secondary/10 hover:border-secondary/20 hover:text-secondary transition-all focus:outline-none"
+              className={`pointer-events-auto w-12 h-12 rounded-full bg-white border border-border text-slate-800 shadow-sm flex items-center justify-center transition-all focus:outline-none ${themeHover}`}
             >
               <ChevronRight size={24} />
             </button>
@@ -93,7 +98,9 @@ export default function SectorBreakdown() {
                 key={idx}
                 onClick={() => setCurrentIndex(idx)}
                 className={`w-2 h-2 rounded-full transition-all duration-300 ${
-                  currentIndex === idx ? "bg-orange-600 w-8" : "bg-gray-300 hover:bg-gray-400"
+                  currentIndex === idx 
+                    ? (isBlue ? "bg-primary w-8" : "bg-orange-600 w-8")
+                    : "bg-gray-300 hover:bg-gray-400"
                 }`}
                 aria-label={`Go to slide ${idx + 1}`}
               />

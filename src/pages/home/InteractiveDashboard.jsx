@@ -288,10 +288,15 @@ export default function InteractiveDashboard() {
           </p>
           
           <div className="flex flex-wrap gap-5">
-            <button className="bg-white text-slate-900 hover:bg-secondary hover:text-white px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-xl">
+            <a 
+              href="https://febi.co.in/assets/febi-image/Febi_Business_Sentiments_Survey_2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="bg-white text-slate-900 hover:bg-secondary hover:text-white px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-xl inline-flex items-center"
+            >
               <Download className="w-4 h-4 mr-2 inline" />
               Download Report
-            </button>
+            </a>
           </div>
         </div>
       </header>

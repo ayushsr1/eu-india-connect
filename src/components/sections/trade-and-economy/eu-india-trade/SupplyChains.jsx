@@ -17,8 +17,8 @@ const BENTO_CLASSES = [
   "bg-white border-border hover:border-green-300", // 2: Tech
   "bg-white border-border hover:border-purple-300", // 3: IMEC
   "bg-white border-border hover:border-red-300", // 4: Defense
-  "bg-white border-border hover:border-orange-300", // 5: Logistics
-  "md:col-span-2 lg:col-span-2 bg-gradient-to-br from-orange-50 to-amber-50 border-secondary/20 hover:border-orange-300", // 6: Policy
+  "bg-white border-border hover:border-blue-300", // 5: Logistics
+  "md:col-span-2 lg:col-span-2 bg-gradient-to-br from-blue-50 to-orange-50 border-primary/20 hover:border-orange-300", // 6: Policy
 ];
 
 const TICKER = [
@@ -33,7 +33,7 @@ export default function SupplyChains() {
         
         {/* Header */}
         <div className="text-center mb-16">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-secondary bg-orange-100 px-4 py-1.5 rounded-full">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary bg-orange-50/50 px-4 py-1.5 rounded-full border border-orange-100/50">
             Strategic Cooperation
           </span>
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 mt-6 mb-6">
@@ -49,7 +49,7 @@ export default function SupplyChains() {
           <div className="flex gap-12 animate-[ticker_25s_linear_infinite] whitespace-nowrap">
             {[...TICKER, ...TICKER, ...TICKER].map((t, i) => (
               <span key={i} className="flex items-center gap-4 font-mono text-xs font-bold tracking-widest uppercase text-slate-400 shrink-0">
-                <span className="w-1.5 h-1.5 rounded-full bg-secondary" />
+                <span className={`w-1.5 h-1.5 rounded-full ${i % 2 === 0 ? "bg-primary" : "bg-secondary"}`} />
                 {t}
               </span>
             ))}
@@ -81,7 +81,7 @@ export default function SupplyChains() {
                   <h3 className={`text-2xl font-bold mb-2 ${isDark ? "text-white" : "text-slate-900"}`}>
                     {item.title}
                   </h3>
-                  <p className={`text-sm font-semibold mb-4 ${isDark ? "text-slate-300" : "text-secondary"}`}>
+                  <p className={`text-sm font-semibold mb-4 ${isDark ? "text-slate-300" : (i % 2 === 0 ? "text-secondary" : "text-primary")}`}>
                     {item.sub}
                   </p>
                   

@@ -58,7 +58,7 @@ export default function HomeHeroCarousel() {
             {/* Left Content */}
             <div className="lg:col-span-6 space-y-8 animate-fade-in">
               <div className="inline-block px-4 py-1.5 bg-secondary text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg">
-                Exclusive Analysis 2026
+                {heroSlides[current]?.label || "Exclusive Analysis 2026"}
               </div>
               <h1 className="text-5xl md:text-8xl font-bold text-white leading-[0.95] tracking-tighter drop-shadow-2xl">
                 {heroSlides[current]?.title.split(' ').map((word, i) => (

@@ -30,7 +30,7 @@ export default function TradeFramework() {
 
         {/* Section heading */}
         <div className="text-center mb-12">
-          <span className="text-xs font-mono font-bold uppercase tracking-widest text-secondary bg-secondary/10 px-3 py-1 rounded-full">
+          <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary bg-primary/10 px-3 py-1 rounded-full">
             Institutional Framework
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 mt-6 mb-6">
@@ -45,7 +45,9 @@ export default function TradeFramework() {
 
         {/* Filters - Blue/Orange theme */}
         <div className="flex flex-wrap justify-center gap-2 mb-12">
-          {FILTERS.map((f) => (
+          {FILTERS.map((f, i) => {
+            const isBlue = i % 2 === 0;
+            return (
             <button
               key={f}
               onClick={() => {
@@ -55,24 +57,32 @@ export default function TradeFramework() {
               className={`px-5 py-2 rounded-full text-sm font-semibold transition-all duration-200
                 ${
                   activeFilter === f
-                    ? "bg-orange-600 text-white shadow-md ring-2 ring-orange-200 ring-offset-1"
-                    : "bg-surface text-slate-600 hover:bg-secondary/10 hover:text-secondary border border-border"
+                    ? isBlue
+                      ? "bg-blue-600 text-white shadow-md ring-2 ring-blue-200 ring-offset-1"
+                      : "bg-orange-600 text-white shadow-md ring-2 ring-orange-200 ring-offset-1"
+                    : isBlue
+                      ? "bg-surface text-slate-600 hover:bg-primary/10 hover:text-primary border border-border"
+                      : "bg-surface text-slate-600 hover:bg-secondary/10 hover:text-secondary border border-border"
                 }`}
             >
               {f}
             </button>
-          ))}
+            );
+          })}
         </div>
 
         {/* Accordion List */}
         <div className="flex flex-col gap-4">
           {filtered.map((item, i) => {
             const isOpen = openIndex === i;
+            const isBlue = i % 2 === 0;
             return (
               <div 
                 key={i} 
                 className={`border rounded-2xl overflow-hidden transition-all duration-300 ${
-                  isOpen ? "border-secondary/20 bg-secondary/10/20 shadow-md" : "border-border bg-white hover:border-gray-300 hover:shadow-sm"
+                  isOpen 
+                    ? isBlue ? "border-primary/20 bg-primary/10/20 shadow-md" : "border-secondary/20 bg-secondary/10/20 shadow-md"
+                    : "border-border bg-white hover:border-gray-300 hover:shadow-sm"
                 }`}
               >
                 <button
@@ -87,11 +97,11 @@ export default function TradeFramework() {
                         {item.pillLabel}
                       </span>
                     )}
-                    <h3 className={`text-lg font-bold transition-colors ${isOpen ? "hover:text-secondary/80" : "text-slate-900 group-hover:text-secondary"}`}>
+                    <h3 className={`text-lg font-bold transition-colors ${isOpen ? (isBlue ? "hover:text-primary/80" : "hover:text-secondary/80") : (isBlue ? "text-slate-900 group-hover:text-primary" : "text-slate-900 group-hover:text-secondary")}`}>
                       {item.title}
                     </h3>
                   </div>
-                  <div className={`p-1.5 rounded-full transition-all duration-300 ${isOpen ? "bg-orange-100 text-secondary rotate-180" : "bg-surface text-slate-400 group-hover:bg-secondary/10 group-hover:text-secondary"}`}>
+                  <div className={`p-1.5 rounded-full transition-all duration-300 ${isOpen ? (isBlue ? "bg-blue-100 text-primary rotate-180" : "bg-orange-100 text-secondary rotate-180") : (isBlue ? "bg-surface text-slate-400 group-hover:bg-primary/10 group-hover:text-primary" : "bg-surface text-slate-400 group-hover:bg-secondary/10 group-hover:text-secondary")}`}>
                     <ChevronDown size={20} />
                   </div>
                 </button>
@@ -112,12 +122,6 @@ export default function TradeFramework() {
             );
           })}
         </div>
-
-        {/* Footer */}
-        <div className="mt-16 pt-6 text-center text-xs font-medium text-slate-400 border-t border-border">
-          Source · EU–India Strategic Partnership | Updated March 2026
-        </div>
-
       </div>
     </div>
   );

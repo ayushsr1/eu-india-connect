@@ -12,6 +12,7 @@ export const heroSlides = [
     fact: "EU–India FTA concluded January 27, 2026 : The largest trade deal ever signed by either side",
     ctaText: "Read the deal",
     link: "/fta-2026",
+    label: "Historic Milestone",
   },
   {
     image: carousel2,
@@ -19,6 +20,7 @@ export const heroSlides = [
     fact: "$136 billion in bilateral trade for 2024–25 : EU is India's largest trading partner",
     ctaText: "Explore trade data",
     link: "/tradeData",
+    label: "Economic Partnership",
   },
   {
     image: carousel3,
@@ -26,6 +28,7 @@ export const heroSlides = [
     fact: "25% of global population and GDP : with $24 trillion combined market and 2 billion people",
     ctaText: "The strategic agenda",
     link: "/framework-and-policy/strategic-agenda",
+    label: "Strategic Alignment",
   },
   {
     image: carousel4,
@@ -33,6 +36,7 @@ export const heroSlides = [
     fact: "1 million Schengen visas in 2024 · Highest number of EU Blue Cards issued to Indians",
     ctaText: "People-to-people ties",
     link: "/",
+    label: "Demographic Dividend",
   },
 ];
 
