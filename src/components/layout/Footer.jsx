@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 import { useState } from "react";
-import { Facebook, Linkedin, Youtube, Mail } from "lucide-react";
+import { Facebook, Linkedin, Youtube, Mail, Instagram } from "lucide-react";
 
 const XIcon = ({ size = 18, className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -109,6 +109,9 @@ export default function Footer() {
                 <a href="https://www.facebook.com/euindiaconnect" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Facebook">
                   <Facebook size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
+                <a href="https://www.instagram.com/euindiaconnect/" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Instagram">
+                  <Instagram size={18} className="group-hover:scale-110 transition-transform" />
+                </a>
                 <a href="https://x.com/EUIndiaConnect" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="X (Twitter)">
                   <XIcon size={16} className="group-hover:scale-110 transition-transform" />
                 </a>
@@ -187,9 +190,13 @@ export default function Footer() {
       <div className="border-t border-white/5 bg-black/40 backdrop-blur-md relative z-10">
         <div className="container mx-auto px-6 py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
           <p>© {new Date().getFullYear()} EU–India Connect. All rights reserved.</p>
-          <div className="flex gap-6 uppercase tracking-wider font-medium">
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6 uppercase tracking-wider font-medium">
             <Link to="/about-us" className="hover:text-orange-400 transition-colors">About</Link>
             <Link to="/contact-us" className="hover:text-orange-400 transition-colors">Contact</Link>
+            <Link to="/privacy-policy" className="hover:text-orange-400 transition-colors">Privacy Policy</Link>
+            <Link to="/legal" className="hover:text-orange-400 transition-colors">Legal</Link>
+            <Link to="/rules" className="hover:text-orange-400 transition-colors">Rules</Link>
+            <Link to="/sitemap" className="hover:text-orange-400 transition-colors">Sitemap</Link>
           </div>
         </div>
       </div>

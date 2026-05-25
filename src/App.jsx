@@ -4,6 +4,10 @@ import Layout from "./Layout";
 import Home from "./pages/Home";
 import AboutUs from "./pages/about-us";
 import ContactUs from "./pages/contact-us";
+import PrivacyPolicy from "./pages/privacy-policy";
+import Legal from "./pages/legal";
+import Rules from "./pages/rules";
+import Sitemap from "./pages/sitemap";
 import FTA2026 from "./pages/home/Fta-2026";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
@@ -66,6 +70,12 @@ export default function App() {
           <Route path="/about-us" element={<AboutUs />} />
           {/* Contact */}
           <Route path="/contact-us" element={<ContactUs />} />
+          
+          {/* Legal & Meta */}
+          <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+          <Route path="/legal" element={<Legal />} />
+          <Route path="/rules" element={<Rules />} />
+          <Route path="/sitemap" element={<Sitemap />} />
         </Route>
       </Routes>
     </BrowserRouter>
