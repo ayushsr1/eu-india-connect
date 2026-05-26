@@ -21,6 +21,7 @@ const FOOTER_SECTIONS = [
     links: [
       { name: "EU–India Partnership", path: "/trade-and-economy/eu-india-trade" },
       { name: "Areas of Cooperation", path: "/trade-and-economy/investment-flows" },
+      { name: "Explore Trade Data", path: "/explore-trade-data" },
       { name: "Media & Resources", path: "/chambers" },
       { name: "Opportunities", path: "/talent-and-innovation/global-mobility" },
     ],

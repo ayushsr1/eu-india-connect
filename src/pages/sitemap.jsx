@@ -16,6 +16,10 @@ const SITEMAP_LINKS = [
       { name: "EU-India Trade", path: "/trade-and-economy/eu-india-trade" },
       { name: "Investment Flows", path: "/trade-and-economy/investment-flows" },
       { name: "Market Access", path: "/trade-and-economy/market-access" },
+      { name: "Explore Trade Data", path: "/explore-trade-data" },
+      { name: "Trade Data Insights", path: "/tradeData" },
+      { name: "FTA 2026 Roadmap", path: "/fta-2026" },
+      { name: "Business Chambers Network", path: "/chambers" },
     ]
   },
   {
