@@ -301,15 +301,15 @@ export default function BusinessChambersNetwork() {
   });
 
   return (
-    <div className="min-h-screen bg-[#080B11] text-slate-300 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
-      {/* Dynamic Background Glows */}
-      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-600/10 rounded-full blur-[120px] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-orange-600/10 rounded-full blur-[120px] pointer-events-none" />
+    <div className="min-h-screen bg-[#F8FAFC] text-slate-600 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      {/* Soft Pastel Background Glows */}
+      <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />
+      <div className="absolute bottom-[-10%] right-[-10%] w-[500px] h-[500px] bg-orange-500/5 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto space-y-12 relative z-10">
         
         {/* Hero Header */}
-        <header className="relative bg-slate-900/30 border border-white/5 backdrop-blur-md overflow-hidden rounded-[2.5rem] shadow-2xl">
+        <header className="relative bg-[#0F172A] border border-slate-800 overflow-hidden rounded-[2.5rem] shadow-xl">
           <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
           
           <div className="relative z-10 px-6 md:px-12 py-12 md:py-20 space-y-6">
@@ -358,23 +358,23 @@ export default function BusinessChambersNetwork() {
             { val: "27", label: "EU Member States" },
             { val: "50+", label: "Annual Events" }
           ].map((stat, i) => (
-            <div key={i} className="bg-slate-950/40 border border-white/5 backdrop-blur-md rounded-2xl p-6 text-center hover:border-blue-500/20 transition-all duration-300">
-              <div className="text-3xl font-black text-white tracking-tight bg-gradient-to-r from-blue-400 to-orange-400 bg-clip-text text-transparent">{stat.val}</div>
-              <div className="text-[9px] font-extrabold text-slate-500 uppercase tracking-widest mt-1.5">{stat.label}</div>
+            <div key={i} className="bg-white border border-slate-200/80 shadow-sm rounded-2xl p-6 text-center hover:border-blue-500/20 hover:shadow-md transition-all duration-300">
+              <div className="text-3xl font-black bg-gradient-to-r from-blue-600 to-orange-500 bg-clip-text text-transparent tracking-tight">{stat.val}</div>
+              <div className="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest mt-1.5">{stat.label}</div>
             </div>
           ))}
         </section>
 
         {/* Search & Filter Bar */}
-        <section id="chambers-explore" aria-label="Search and Filter" className="flex flex-col lg:flex-row gap-4 items-center justify-between border-t border-white/5 pt-8">
+        <section id="chambers-explore" aria-label="Search and Filter" className="flex flex-col lg:flex-row gap-4 items-center justify-between border-t border-slate-200/60 pt-8">
           <div className="relative group w-full lg:max-w-md">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-500 group-focus-within:text-blue-500 transition-colors w-4 h-4" />
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-blue-600 transition-colors w-4 h-4" />
             <input
               type="search"
               placeholder="Search chamber, country, or keyword..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-950/50 border border-white/10 text-white placeholder:text-slate-500 focus:border-blue-500/50 focus:ring-1 focus:ring-blue-500/25 outline-none transition-all text-xs font-semibold"
+              className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-blue-500/50 focus:ring-4 focus:ring-blue-500/5 outline-none transition-all text-xs font-semibold shadow-sm"
             />
           </div>
           
@@ -383,10 +383,10 @@ export default function BusinessChambersNetwork() {
               <button
                 key={cat.id}
                 onClick={() => setActiveCategory(cat.id)}
-                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all whitespace-nowrap border ${
+                className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all whitespace-nowrap border shadow-sm ${
                   activeCategory === cat.id
-                    ? 'bg-aura-gradient text-white border-white/10 shadow-lg scale-105'
-                    : 'bg-slate-950/40 text-slate-400 hover:text-white border-white/5'
+                    ? 'bg-aura-gradient text-white border-white/10 scale-105'
+                    : 'bg-white text-slate-500 hover:text-slate-900 border-slate-200 hover:border-slate-300'
                 }`}
               >
                 {cat.icon}
@@ -398,11 +398,11 @@ export default function BusinessChambersNetwork() {
 
         {/* Results Info */}
         <div className="flex items-center gap-4 py-2">
-          <div className="h-px flex-1 bg-white/5" />
-          <p className="text-[9px] font-black text-slate-500 uppercase tracking-[0.25em] whitespace-nowrap">
-            Found <span className="text-secondary">{filteredChambers.length}</span> verified chambers
+          <div className="h-px flex-1 bg-slate-200" />
+          <p className="text-[9px] font-black text-slate-400 uppercase tracking-[0.25em] whitespace-nowrap">
+            Found <span className="text-secondary font-black">{filteredChambers.length}</span> verified chambers
           </p>
-          <div className="h-px flex-1 bg-white/5" />
+          <div className="h-px flex-1 bg-slate-200" />
         </div>
 
         {/* Chambers Grid */}
@@ -410,25 +410,25 @@ export default function BusinessChambersNetwork() {
           {filteredChambers.map((chamber) => (
             <li key={chamber.id} className="h-full">
               <article
-                className="group bg-slate-900/30 border border-white/5 rounded-3xl p-6 hover:border-blue-500/20 hover:shadow-2xl transition-all duration-300 cursor-pointer h-full flex flex-col justify-between relative overflow-hidden backdrop-blur-sm"
+                className="group bg-white border border-slate-200 rounded-3xl p-6 hover:border-blue-500/20 hover:shadow-xl transition-all duration-300 cursor-pointer h-full flex flex-col justify-between relative overflow-hidden shadow-sm"
                 onClick={() => setSelectedChamber(chamber)}
               >
-                <div className="absolute top-0 right-0 w-20 h-20 bg-white/[0.01] rounded-bl-[3rem] group-hover:bg-blue-500/[0.03] transition-colors" />
+                <div className="absolute top-0 right-0 w-20 h-20 bg-slate-50 rounded-bl-[3rem] group-hover:bg-blue-500/[0.02] transition-colors" />
                 
                 <div>
                   <div className="flex items-start justify-between mb-6 relative z-10">
                     <div className="text-4xl group-hover:scale-110 transition-transform duration-300">{chamber.flag}</div>
-                    <span className="text-[8px] font-black uppercase tracking-widest bg-blue-500/10 text-blue-400 border border-blue-500/25 px-2 py-1 rounded">
+                    <span className="text-[8px] font-black uppercase tracking-widest bg-blue-50/5 text-blue-600 border border-blue-200/50 px-2.5 py-1 rounded">
                       {chamber.category}
                     </span>
                   </div>
                   
-                  <h3 className="text-lg font-bold text-white leading-snug group-hover:text-blue-400 transition-colors">
+                  <h3 className="text-lg font-bold text-slate-900 leading-snug group-hover:text-blue-600 transition-colors">
                     {chamber.name}
                   </h3>
-                  <p className="text-[9px] font-extrabold text-slate-500 uppercase tracking-wider mt-1">{chamber.country}</p>
+                  <p className="text-[9px] font-extrabold text-slate-400 uppercase tracking-wider mt-1">{chamber.country}</p>
                   
-                  <p className="text-slate-400 text-xs font-medium leading-relaxed my-4 line-clamp-3">
+                  <p className="text-slate-500 text-xs font-medium leading-relaxed my-4 line-clamp-3">
                     {chamber.description}
                   </p>
                 </div>
@@ -436,22 +436,22 @@ export default function BusinessChambersNetwork() {
                 <div className="space-y-4 mt-auto">
                   <div className="flex flex-wrap gap-1.5">
                     {chamber.services.slice(0, 2).map((service, i) => (
-                      <span key={i} className="text-[9px] font-bold bg-slate-950/60 text-slate-400 border border-white/5 px-2 py-1 rounded">
+                      <span key={i} className="text-[9px] font-bold bg-slate-50 text-slate-500 border border-slate-100 px-2.5 py-1 rounded">
                         {service}
                       </span>
                     ))}
                     {chamber.services.length > 2 && (
-                      <span className="text-[9px] font-bold bg-slate-950/20 text-slate-500 border border-white/5/50 px-2 py-1 rounded">
+                      <span className="text-[9px] font-bold bg-slate-50/50 text-slate-400 border border-slate-100/50 px-2.5 py-1 rounded">
                         +{chamber.services.length - 2} more
                       </span>
                     )}
                   </div>
                   
-                  <div className="flex items-center justify-between pt-4 border-t border-white/5 text-[9px] font-extrabold text-slate-500 uppercase tracking-widest">
+                  <div className="flex items-center justify-between pt-4 border-t border-slate-100 text-[9px] font-extrabold text-slate-400 uppercase tracking-widest">
                     <span className="flex items-center gap-1">
-                      <Users className="w-3.5 h-3.5 text-slate-600" /> {chamber.members}
+                      <Users className="w-3.5 h-3.5 text-slate-400" /> {chamber.members}
                     </span>
-                    <span className="text-blue-400 group-hover:translate-x-1 transition-transform flex items-center gap-1">
+                    <span className="text-blue-600 group-hover:translate-x-1 transition-transform flex items-center gap-1">
                       Connect <ChevronRight className="w-3.5 h-3.5" />
                     </span>
                   </div>
@@ -462,14 +462,14 @@ export default function BusinessChambersNetwork() {
         </ul>
 
         {/* Resources Section */}
-        <section aria-labelledby="resources-title" className="bg-slate-900/20 border border-white/5 rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden backdrop-blur-md">
+        <section aria-labelledby="resources-title" className="bg-slate-100/60 border border-slate-200 rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-64 h-64 bg-primary/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2 pointer-events-none" />
           
           <div className="flex items-center gap-3 mb-10 relative z-10">
-            <div className="p-2.5 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded-xl">
+            <div className="p-2.5 bg-blue-50 text-blue-600 border border-blue-100 rounded-xl">
               <BookOpen className="w-5 h-5" />
             </div>
-            <h2 id="resources-title" className="text-2xl font-black text-white tracking-tighter">EU-India Trade Resources</h2>
+            <h2 id="resources-title" className="text-2xl font-black text-slate-900 tracking-tighter">EU-India Trade Resources</h2>
           </div>
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 relative z-10">
@@ -477,36 +477,36 @@ export default function BusinessChambersNetwork() {
               <a
                 key={idx}
                 href={resource.link}
-                className="group flex items-start gap-4 p-5 bg-slate-950/40 border border-white/5 rounded-2xl hover:border-blue-500/20 hover:shadow-2xl transition-all duration-300"
+                className="group flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-2xl hover:border-blue-500/20 hover:shadow-md transition-all duration-300"
               >
-                <div className="text-blue-400 p-2 bg-blue-500/10 border border-blue-500/20 rounded-lg group-hover:scale-110 transition-transform duration-300">
+                <div className="text-blue-600 p-2 bg-blue-50 border border-blue-100 rounded-lg group-hover:scale-110 transition-transform duration-300">
                   {resource.icon}
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="font-bold text-white text-sm tracking-tight mb-1 group-hover:text-blue-400 transition-colors truncate">
+                  <h3 className="font-bold text-slate-900 text-sm tracking-tight mb-1 group-hover:text-blue-600 transition-colors truncate">
                     {resource.title}
                   </h3>
-                  <p className="text-[11px] text-slate-500 font-medium leading-normal">{resource.description}</p>
+                  <p className="text-[11px] text-slate-400 font-medium leading-normal">{resource.description}</p>
                 </div>
-                <ArrowRight className="w-4 h-4 text-slate-600 group-hover:text-blue-400 group-hover:translate-x-0.5 transition-all mt-1 flex-shrink-0" />
+                <ArrowRight className="w-4 h-4 text-slate-400 group-hover:text-blue-600 group-hover:translate-x-0.5 transition-all mt-1 flex-shrink-0" />
               </a>
             ))}
           </div>
         </section>
 
         {/* Member States Embassies */}
-        <section aria-labelledby="embassies-title" className="bg-slate-900/30 border border-white/5 rounded-[2.5rem] p-8 md:p-12 text-white relative overflow-hidden backdrop-blur-md">
+        <section aria-labelledby="embassies-title" className="bg-slate-100/60 border border-slate-200 rounded-[2.5rem] p-8 md:p-12 text-slate-800 relative overflow-hidden">
           <div className="absolute top-0 left-0 w-1/2 h-full bg-gradient-to-r from-secondary/5 to-transparent pointer-events-none" />
           
           <div className="relative z-10 space-y-6">
             <div className="flex items-center gap-3">
-              <div className="p-2.5 bg-orange-500/10 text-orange-400 border border-orange-500/20 rounded-xl">
+              <div className="p-2.5 bg-orange-50 text-orange-600 border border-orange-100 rounded-xl">
                 <Flag className="w-5 h-5" />
               </div>
-              <h2 id="embassies-title" className="text-2xl font-black tracking-tighter">EU Member States Embassies</h2>
+              <h2 id="embassies-title" className="text-2xl font-black text-slate-900 tracking-tighter">EU Member States Embassies</h2>
             </div>
             
-            <p className="text-sm text-slate-400 max-w-3xl font-medium leading-relaxed">
+            <p className="text-sm text-slate-500 max-w-3xl font-medium leading-relaxed">
               Member State embassies provide strategic support, market research, and institutional connections for national operators in the Indian market.
             </p>
             
@@ -516,8 +516,8 @@ export default function BusinessChambersNetwork() {
                 "Finland", "France", "Germany", "Greece", "Hungary", "Ireland",
                 "Italy", "Luxembourg", "Netherlands", "Poland", "Sweden", "United Kingdom"
               ].map((country, idx) => (
-                <li key={idx} className="group text-center p-3 bg-slate-950/40 border border-white/5 rounded-xl hover:bg-slate-900/60 hover:border-white/10 transition-all cursor-default">
-                  <span className="text-[10px] font-extrabold text-slate-500 group-hover:text-white transition-colors uppercase tracking-widest">{country}</span>
+                <li key={idx} className="group text-center p-3 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 hover:border-slate-300 transition-all cursor-default shadow-sm">
+                  <span className="text-[10px] font-extrabold text-slate-400 group-hover:text-slate-800 transition-colors uppercase tracking-widest">{country}</span>
                 </li>
               ))}
             </ul>
@@ -527,45 +527,45 @@ export default function BusinessChambersNetwork() {
 
       {/* Modal for Chamber Details */}
       {selectedChamber && (
-        <div className="fixed inset-0 bg-slate-950/85 backdrop-blur-md flex items-center justify-center z-50 p-4 sm:p-6" onClick={() => setSelectedChamber(null)}>
-          <div className="bg-[#080b11] border border-white/10 rounded-[2rem] max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
-            <div className="sticky top-0 bg-[#080b11]/95 backdrop-blur-md border-b border-white/5 p-6 flex justify-between items-center z-20">
+        <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center z-50 p-4 sm:p-6" onClick={() => setSelectedChamber(null)}>
+          <div className="bg-white border border-slate-200 rounded-[2rem] max-w-xl w-full max-h-[85vh] overflow-y-auto shadow-2xl relative" onClick={(e) => e.stopPropagation()}>
+            <div className="sticky top-0 bg-white/95 backdrop-blur-md border-b border-slate-100 p-6 flex justify-between items-center z-20">
               <div className="flex items-center gap-4">
                 <div className="text-5xl">{selectedChamber.flag}</div>
                 <div>
-                  <h3 className="text-xl font-bold text-white tracking-tight leading-snug">{selectedChamber.name}</h3>
-                  <p className="text-slate-500 font-extrabold uppercase tracking-widest text-[9px] mt-0.5">{selectedChamber.country}</p>
+                  <h3 className="text-xl font-bold text-slate-900 tracking-tight leading-snug">{selectedChamber.name}</h3>
+                  <p className="text-slate-400 font-extrabold uppercase tracking-widest text-[9px] mt-0.5">{selectedChamber.country}</p>
                 </div>
               </div>
-              <button onClick={() => setSelectedChamber(null)} className="p-2 hover:bg-white/5 rounded-xl transition-colors border border-white/5 text-slate-400 hover:text-white">
+              <button onClick={() => setSelectedChamber(null)} className="p-2 hover:bg-slate-50 rounded-xl transition-colors border border-slate-200 text-slate-400 hover:text-slate-800">
                 <ChevronRight className="w-5 h-5 rotate-90" />
               </button>
             </div>
             
             <div className="p-6 space-y-8">
-              <p className="text-xs text-slate-400 font-medium leading-relaxed">{selectedChamber.description}</p>
+              <p className="text-xs text-slate-600 font-medium leading-relaxed">{selectedChamber.description}</p>
               
               <div className="space-y-3">
-                <h4 className="text-[9px] font-black text-slate-500 uppercase tracking-widest">Expertise & Services</h4>
+                <h4 className="text-[9px] font-black text-slate-400 uppercase tracking-widest">Expertise & Services</h4>
                 <div className="flex flex-wrap gap-2">
                   {selectedChamber.services.map((service, i) => (
-                    <span key={i} className="bg-blue-500/10 text-blue-400 border border-blue-500/20 px-2.5 py-1 rounded-lg text-[10px] font-bold">
+                    <span key={i} className="bg-blue-50 text-blue-600 border border-blue-100 px-2.5 py-1 rounded-lg text-[10px] font-bold">
                       {service}
                     </span>
                   ))}
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-6 border-t border-b border-white/5 py-6">
+              <div className="grid grid-cols-2 gap-6 border-t border-b border-slate-100 py-6">
                 {[
                   { label: "Founded", val: selectedChamber.founded },
                   { label: "Members", val: selectedChamber.members },
-                  { label: "Location", val: selectedChamber.location, icon: <MapPin className="w-3.5 h-3.5 text-blue-400" /> },
+                  { label: "Location", val: selectedChamber.location, icon: <MapPin className="w-3.5 h-3.5 text-blue-600" /> },
                   { label: "Contact", val: selectedChamber.email }
                 ].map((item, i) => (
                   <div key={i} className="space-y-1">
-                    <p className="text-[9px] font-extrabold text-slate-500 uppercase tracking-widest">{item.label}</p>
-                    <p className="text-xs font-bold text-white flex items-center gap-1.5">
+                    <p className="text-[9px] font-extrabold text-slate-400 uppercase tracking-widest">{item.label}</p>
+                    <p className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
                       {item.icon}{item.val}
                     </p>
                   </div>
@@ -576,10 +576,10 @@ export default function BusinessChambersNetwork() {
                 <a href={selectedChamber.website} target="_blank" rel="noopener noreferrer" className="flex-1 bg-aura-gradient hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] text-white text-[10px] font-bold uppercase tracking-widest py-4 rounded-xl flex items-center justify-center gap-2 transition-all">
                   Visit Global Website <ExternalLink className="w-3.5 h-3.5" />
                 </a>
-                <a href={`mailto:${selectedChamber.email}`} className="p-4 border border-white/10 hover:border-white/20 rounded-xl hover:bg-white/5 text-slate-400 hover:text-white transition-all flex items-center justify-center">
+                <a href={`mailto:${selectedChamber.email}`} className="p-4 border border-slate-200 hover:border-slate-300 rounded-xl hover:bg-slate-50 text-slate-500 hover:text-slate-800 transition-all flex items-center justify-center">
                   <Mail className="w-4 h-4" />
                 </a>
-                <button className="p-4 border border-white/10 hover:border-white/20 rounded-xl hover:bg-white/5 text-slate-400 hover:text-white transition-all flex items-center justify-center">
+                <button className="p-4 border border-slate-200 hover:border-slate-300 rounded-xl hover:bg-slate-50 text-slate-500 hover:text-slate-800 transition-all flex items-center justify-center">
                   <Linkedin className="w-4 h-4" />
                 </button>
               </div>
