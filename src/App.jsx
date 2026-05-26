@@ -16,6 +16,7 @@ import BusinessChambersNetwork from "./pages/home/Chambers";
 import EUIndiaTrade from "./pages/trade-and-economy/eu-india-trade";
 import InvestmentFlows from "./pages/trade-and-economy/investment-flows";
 import MarketAccess from "./pages/trade-and-economy/market-access";
+import ExploreTradeData from "./pages/trade-and-economy/explore-trade-data";
 
 // framework-and-policy
 import PartnershipTimeline from "./pages/framework-and-policy/partnership-timeline";
@@ -55,6 +56,7 @@ export default function App() {
           <Route path="/trade-and-economy/eu-india-trade" element={<EUIndiaTrade />} />
           <Route path="/trade-and-economy/investment-flows" element={<InvestmentFlows />} />
           <Route path="/trade-and-economy/market-access" element={<MarketAccess />} />
+          <Route path="/explore-trade-data" element={<ExploreTradeData />} />
 
           {/* framework-and-policy */}
           <Route path="/framework-and-policy/strategic-agenda" element={<StrategicAgenda />} />

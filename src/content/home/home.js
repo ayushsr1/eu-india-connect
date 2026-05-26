@@ -19,7 +19,7 @@ export const heroSlides = [
     title: "Bilateral trade doubled over last decade",
     fact: "$136 billion in bilateral trade for 2024–25 : EU is India's largest trading partner",
     ctaText: "Explore trade data",
-    link: "/tradeData",
+    link: "/explore-trade-data",
     label: "Economic Partnership",
   },
   {
