@@ -1,6 +1,11 @@
 import { Helmet } from "react-helmet-async";
 
 export default function PrivacyPolicy() {
+  const handleResetCookies = () => {
+    localStorage.removeItem("eu-india-cookie-consent");
+    window.location.reload();
+  };
+
   return (
     <>
       <Helmet>
@@ -22,6 +27,27 @@ export default function PrivacyPolicy() {
 
         <section className="section bg-white">
           <div className="section-container max-w-4xl space-y-8">
+            <div>
+              <h2 className="text-2xl font-bold text-slate-900 mb-4">GDPR Compliance & Cookie Policy</h2>
+              <p className="text-lg text-slate-600 leading-relaxed font-medium mb-4">
+                EU-India Connect is fully committed to user privacy and complies with the General Data Protection Regulation (GDPR). We enforce a strict "Consent-First" policy: no non-essential cookies or analytics tracking scripts (such as Google Analytics) are loaded on your device unless you explicitly opt-in using our cookie settings banner.
+              </p>
+              <div className="p-5 bg-slate-50 border border-slate-200/80 rounded-2xl flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                <div>
+                  <h4 className="text-base font-bold text-slate-800">Your Cookie Consent Choices</h4>
+                  <p className="text-sm text-slate-500 mt-1">
+                    You can reset your cookie settings to view the banner and change your preferences at any time.
+                  </p>
+                </div>
+                <button
+                  onClick={handleResetCookies}
+                  className="px-4 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition-all active:scale-98 shrink-0 self-start sm:self-center"
+                >
+                  Reset Cookie Preferences
+                </button>
+              </div>
+            </div>
+
             <div>
               <h2 className="text-2xl font-bold text-slate-900 mb-4">1. Information We Collect</h2>
               <p className="text-lg text-slate-600 leading-relaxed font-medium">
