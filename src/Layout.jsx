@@ -3,6 +3,8 @@ import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import BackToTop from "./components/common/BackToTop";
+import CookieConsent from "./components/common/CookieConsent";
+import { trackPageView } from "./content/analytics";
 
 export default function Layout() {
   const [openMenu, setOpenMenu] = useState(null);
@@ -22,14 +24,16 @@ export default function Layout() {
     return () => document.removeEventListener("mousedown", handleClickOutside);
   }, []);
 
-  // Scroll to top + smooth behavior
+  // Scroll to top + smooth behavior + track page views
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "smooth" });
+    trackPageView(location.pathname);
   }, [location.pathname]);
 
   return (
     <div className="min-h-screen flex flex-col bg-surface font-sans">
       <BackToTop />
+      <CookieConsent />
       <div className="sticky top-0 z-[999] w-full" ref={navRef}>
         <Navbar
           openMenu={openMenu}
