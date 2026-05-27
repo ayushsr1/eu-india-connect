@@ -21,7 +21,7 @@ export default function Legal() {
         </section>
 
         <section className="section bg-white">
-          <div className="section-container max-w-4xl space-y-8">
+          {/* <div className="section-container max-w-4xl space-y-8">
             <div>
               <h2 className="text-2xl font-bold text-slate-900 mb-4">Terms of Service</h2>
               <p className="text-lg text-slate-600 leading-relaxed font-medium">
@@ -46,7 +46,22 @@ export default function Legal() {
                 Our website may contain links to external websites that are not provided or maintained by or in any way affiliated with EU-India Connect. Please note that we do not guarantee the accuracy, relevance, timeliness, or completeness of any information on these external websites.
               </p>
             </div>
+          </div> */}
+          <div className="section-container max-w-4xl space-y-8">
+          EU–India Connect provides information for research, educational, and informational purposes only. 
+          It is not professional or legal advice. We use official and reputable sources, but we do not guarantee
+          completeness or absolute accuracy. Use the information at your own risk; we are not liable for losses or damages 
+          arising from its use.
+
+          All original content, branding, and analysis are the intellectual property of EU–India Connect. 
+          You may share and link to our content for non‑commercial, educational purposes with clear attribution.
+          Republishing or commercial use requires explicit written permission.
+
+          External links are not endorsed by us, and we are not responsible for their content.
+
+          Questions or permission requests: info@euindiaconnect.com
           </div>
+          
         </section>
       </div>
     </>
