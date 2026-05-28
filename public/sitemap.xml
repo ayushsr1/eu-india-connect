@@ -13,16 +13,16 @@
     <loc>https://euindiaconnect.com/contact-us</loc>
   </url>
 
-    <url>
+  <url>
     <loc>https://euindiaconnect.com/fta-2026</loc>
   </url>
 
-    <url>
-    <loc>https://euindiaconnect.com/partnershipTimeline</loc>
+  <url>
+    <loc>https://euindiaconnect.com/tradedata</loc>
   </url>
 
-    <url>
-    <loc>https://euindiaconnect.com/tradeData</loc>
+  <url>
+    <loc>https://euindiaconnect.com/chambers</loc>
   </url>
 
   <!-- Trade & Economy -->
@@ -36,6 +36,10 @@
 
   <url>
     <loc>https://euindiaconnect.com/trade-and-economy/market-access</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/explore-trade-data</loc>
   </url>
 
   <!-- Framework & Policy -->
@@ -62,6 +66,23 @@
 
   <url>
     <loc>https://euindiaconnect.com/talent-and-innovation/people-to-people</loc>
+  </url>
+
+  <!-- Legal & Meta -->
+  <url>
+    <loc>https://euindiaconnect.com/privacy-policy</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/legal</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/rules</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/sitemap</loc>
   </url>
 
 </urlset>
