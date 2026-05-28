@@ -40,8 +40,11 @@ export default function HomeHeroCarousel() {
         >
           {/* Main Image Layer */}
           <div 
-            className="absolute inset-0 w-full h-full bg-cover bg-center bg-no-repeat"
-            style={{ backgroundImage: `url(${slide.image})` }} 
+            className="absolute inset-0 w-full h-full bg-cover bg-no-repeat animate-fade-in"
+            style={{ 
+              backgroundImage: `url(${slide.image})`,
+              backgroundPosition: idx === 0 ? 'center 30%' : 'center center'
+            }} 
           />
           
           {/* Overlay Gradients */}

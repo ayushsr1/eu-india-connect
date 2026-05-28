@@ -23,9 +23,9 @@ const NAV_LINKS = [
   {
     title: "TALENT & INNOVATION",
     links: [
-      { name: "Global Mobility", path: "/talent-and-innovation/global-mobility" },
-      { name: "People to People", path: "/talent-and-innovation/people-to-people" },
-      { name: "Research & Innovation", path: "/talent-and-innovation/research-and-innovation" },
+      { name: "Talent & Mobility", path: "/talent-and-innovation/talent-and-mobility" },
+      { name: "Premium Career Corridor", path: "/talent-and-innovation/premium-career-corridor" },
+      { name: "Industrial Tech & Innovation", path: "/talent-and-innovation/industrial-tech-innovation" },
     ],
   },
 ];
@@ -183,7 +183,7 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
         </div>
       )}
       {/* TOP Scroll Progress (Blue) */}
-      <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none overflow-hidden z-[1001]">
+      <div className="absolute top-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none overflow-hidden z-[50]">
         <div 
           className="h-full bg-primary transition-all duration-150 ease-out shadow-[0_0_10px_rgba(29,78,216,0.4)]"
           style={{ width: `${progress}%` }}
@@ -191,7 +191,7 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
       </div>
 
       {/* BOTTOM Scroll Progress (Orange) */}
-      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none overflow-hidden z-[1001]">
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-transparent pointer-events-none overflow-hidden z-[50]">
         <div 
           className="h-full bg-secondary transition-all duration-300 ease-out shadow-[0_0_10px_rgba(249,115,22,0.4)]"
           style={{ width: `${progress}%` }}

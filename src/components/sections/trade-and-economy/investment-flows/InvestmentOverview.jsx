@@ -87,7 +87,7 @@ export default function InvestmentOverview() {
       <div className="max-w-5xl mx-auto text-center mb-16 md:mb-20">
         <div className="inline-flex items-center justify-center gap-2 px-4 py-1.5 rounded-full bg-secondary/10 text-secondary text-sm font-bold tracking-wide uppercase mb-6 animate-fade-in shadow-sm mx-auto">
           <Globe size={16} />
-          EU-India Corridor
+          Bilateral Trade Volume
         </div>
 
         <h1 className="text-4xl md:text-6xl lg:text-7xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-6 leading-[1.15]">

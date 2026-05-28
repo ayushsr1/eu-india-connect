@@ -80,14 +80,14 @@ const frameworkSections = [
   }
 ];
 
-export default function GlobalMobility() {
+export default function TalentMobility() {
   return (
     <>
       <Helmet>
-        <title>Global Mobility & Talent | EU-India Connect</title>
+        <title>Talent & Mobility | EU-India Connect</title>
         <meta
           name="description"
-          content="Explore the EU-India Global Mobility framework, encompassing talent corridors, education, visa access, and skills mobility."
+          content="Explore the EU-India Talent & Mobility framework, encompassing talent corridors, education, visa access, and skills mobility."
         />
       </Helmet>
 
@@ -103,7 +103,7 @@ export default function GlobalMobility() {
             Talent Corridors
           </div>
           <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight">
-            Global <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400">Mobility</span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400">Talent & Mobility</span>
           </h1>
           <p className="text-lg md:text-xl text-slate-300 font-medium leading-relaxed mb-12">
             Building the most consequential people-to-people infrastructure in the world. Empowering students, researchers, and professionals to cross borders, share knowledge, and drive joint prosperity.

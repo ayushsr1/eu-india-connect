@@ -1,7 +1,7 @@
 import React from "react";
-import { riMeta, riHeadlineStats, proposition } from "../../../../content/talent-and-innovation/research-and-innovation/researchInnovation";
+import { riMeta, riHeadlineStats, proposition } from "../../../../content/talent-and-innovation/industrial-tech-innovation/industrialTechInnovation";
 
-export default function ResearchHero() {
+export default function IndustrialTechHero() {
   return (
     <section className="relative pt-32 pb-24 overflow-hidden bg-slate-950">
       <div className="absolute inset-0 bg-gradient-to-br from-blue-900/30 via-slate-900 to-orange-900/20" />

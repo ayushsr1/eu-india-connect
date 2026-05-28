@@ -2,9 +2,9 @@ export const investmentOverview = {
   headline: "€136.5BN",
   subhead: "Total EU–India trade in FY 2024-25 — EU is India's largest trading partner.",
   stats: [
-    { num: "$100BN", label: "TEPA commitment", sub: "EFTA FDI over 15 yrs · Oct 1, 2025" },
-    { num: "€300BN", label: "Global Gateway", sub: "By 2027 · India key partner · EIB" },
-    { num: "$2Tn", label: "India's export target", sub: "By 2030-31" },
+    { num: "$100BN", label: "TEPA FDI Commitment", sub: "EFTA-India investment over 15 yrs" },
+    { num: "€300BN", label: "Global Gateway Budget", sub: "EU Global Infrastructure Allocation · India key partner" },
+    { num: "$2Tn", label: "India's Export Target", sub: "Global export target by 2030-31" },
   ],
   sectors: [
     { name: "Semiconductors", detail: "EU Chips Act 2030  · EU-India Semiconductor Agreement · EU-India MoU" },

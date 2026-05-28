@@ -1,26 +1,28 @@
 import React from "react";
-import { strategicDomains } from "../../../../content/talent-and-innovation/research-and-innovation/researchInnovation";
-import { CheckCircle2, ChevronRight } from "lucide-react";
+import { peopleToPeople } from "../../../../content/talent-and-innovation/premium-career-corridor/premiumCareerCorridor";
+import { CheckCircle2 } from "lucide-react";
 
-export default function StrategicDomains() {
+export default function Dimensions() {
+  const { dimensions } = peopleToPeople;
+
   return (
     <section className="section bg-slate-50 dark:bg-slate-900 border-b border-border">
       <div className="section-container max-w-7xl mx-auto">
         
         <div className="mb-20 text-center">
           <span className="text-orange-500 font-bold tracking-widest uppercase text-xs mb-2 block animate-fade-in-up">
-            Strategic Corridors
+            Corridors of Cooperation
           </span>
           <h2 className="text-4xl md:text-6xl font-extrabold text-slate-900 dark:text-white mb-6 tracking-tight animate-fade-in-up delay-100">
-            Domains of Cooperation
+            Dimensions of Mobility
           </h2>
           <p className="text-lg text-slate-600 dark:text-slate-400 max-w-3xl mx-auto animate-fade-in-up delay-200">
-            A comprehensive framework bridging world-class research infrastructure with vast digital economies.
+            Exploring the structural pipelines connecting talent, culture, and ideas between the European Union and India.
           </p>
         </div>
 
         <div className="space-y-12 md:space-y-16">
-          {strategicDomains.map((dim, idx) => {
+          {dimensions.map((dim, idx) => {
             const isEven = idx % 2 === 0;
 
             return (
@@ -60,6 +62,17 @@ export default function StrategicDomains() {
                       <p className="text-slate-600 dark:text-slate-300 text-lg leading-relaxed mb-8">
                         {dim.body}
                       </p>
+
+                      {dim.quotes && dim.quotes[0] && (
+                        <blockquote className="border-l-4 pl-6 py-2 my-8 rounded-r-2xl bg-slate-100/50 dark:bg-slate-800/30" style={{ borderColor: dim.accent }}>
+                          <p className="text-slate-700 dark:text-slate-300 italic mb-3 font-medium">
+                            "{dim.quotes[0].text}"
+                          </p>
+                          <footer className="text-[10px] font-bold uppercase tracking-wider text-slate-500">
+                            — {dim.quotes[0].source}
+                          </footer>
+                        </blockquote>
+                      )}
                     </div>
 
                     {/* Stats & Mechanisms Column */}

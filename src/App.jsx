@@ -24,9 +24,9 @@ import PolicyBriefs from "./pages/framework-and-policy/policy-briefs";
 import StrategicAgenda from "./pages/framework-and-policy/strategic-agenda";
 
 // Talent Mobility
-import GlobalMobility from "./pages/talent-and-innovation/global-mobility";
-import PeopleToPeople from "./pages/talent-and-innovation/people-to-people";
-import ResearchAndInnovation from "./pages/talent-and-innovation/research-and-innovation";
+import TalentMobility from "./pages/talent-and-innovation/talent-and-mobility";
+import PremiumCareerCorridor from "./pages/talent-and-innovation/premium-career-corridor";
+import IndustrialTechInnovation from "./pages/talent-and-innovation/industrial-tech-innovation";
 
 function EnforceLowercase() {
   const location = useLocation();
@@ -64,9 +64,9 @@ export default function App() {
           <Route path="/framework-and-policy/partnership-timeline" element={<PartnershipTimeline />} />
 
           {/* Talent Mobility */}
-          <Route path="/talent-and-innovation/global-mobility" element={<GlobalMobility />} />
-          <Route path="/talent-and-innovation/research-and-innovation" element={<ResearchAndInnovation />} />
-          <Route path="/talent-and-innovation/people-to-people" element={<PeopleToPeople />} />
+          <Route path="/talent-and-innovation/talent-and-mobility" element={<TalentMobility />} />
+          <Route path="/talent-and-innovation/industrial-tech-innovation" element={<IndustrialTechInnovation />} />
+          <Route path="/talent-and-innovation/premium-career-corridor" element={<PremiumCareerCorridor />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />

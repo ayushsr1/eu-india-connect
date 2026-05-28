@@ -1,5 +1,5 @@
 import React from "react";
-import { peopleToPeople } from "../../../../content/talent-and-innovation/people-to-people/PeopleToPeople";
+import { peopleToPeople } from "../../../../content/talent-and-innovation/premium-career-corridor/premiumCareerCorridor";
 import { Building2, ArrowRight } from "lucide-react";
 
 export default function PolicyArchitecture() {

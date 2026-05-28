@@ -99,31 +99,31 @@ export default function AudienceSelector() {
       cards: [
         {
           icon: '✈️',
-          title: 'Global Mobility',
-          desc: 'A one-stop hub in India to streamline worker movement',
-          highlight: 'European Legal Gateway Office',
-          stats: 'Digital Talent Bridge'
+          title: 'Talent & Mobility',
+          desc: 'A comprehensive guide to streamlining professional, research, and skilled worker movement between the EU and India.',
+          highlight: 'Visa & Blue Cards',
+          stats: 'Legal Mobility Pathways'
         },
         {
-          icon: '🤝',
-          title: 'Research & Career Growth',
-          desc: 'Supporting doctoral training and staff exchanges via the EU-CSIR co-funding mechanism',
-          highlight: 'Scientific Excellence',
-          stats: '2,800+ Indian MSCA Fellows'
+          icon: '💼',
+          title: 'Premium Career Corridor',
+          desc: 'Connecting top Indian tech leaders and engineers with major European employers in India like Capgemini and Bosch.',
+          highlight: 'Corporate Talent Pipelines',
+          stats: '3.7M Local Jobs Created'
         },
         {
           icon: '🔬',
-          title: 'Research & Innovation',
-          desc: 'Deepening ties through Erasmus Mundus Joint Masters and Jean Monnet networks.',
-          highlight: 'Horizon Europe',
-          stats: '5,000+ Indian Erasmus Students' 
+          title: 'Industrial Tech & Innovation',
+          desc: 'Shaping next-generation R&D, TTC sovereign tech, and joint semiconductor initiatives with Airbus and Siemens.',
+          highlight: 'Airbus & Bosch Showcases',
+          stats: 'Horizon Europe Grants'
         },
         {
-          icon: '🎓',
-          title: 'Education & Skills',
-          desc: '70% of Indian students studying abroad pursue STEM fields',
-          highlight: 'Talent Development',
-          stats: '1.7M+ Indian Diaspora'
+          icon: '📅',
+          title: 'Strategic Forum & Briefings',
+          desc: 'Curated policy roundtables, digital business webinars, and high-level corporate event networking opportunities.',
+          highlight: 'Events & Briefings',
+          stats: 'Exclusive Partner Forums'
         },
       ],
     },
@@ -281,16 +281,17 @@ export default function AudienceSelector() {
             {/* Quick Links */}
             <ul className="grid grid-cols-2 gap-4">
               {[
-                { icon: '🌐', label: 'People Ties', sub: 'Exchanges' },
-                { icon: '🔬', label: 'R&I Collab', sub: 'Horizon Europe' },
-                { icon: '✈️', label: 'Mobility', sub: 'Talent Bridge' },
-                { icon: '📅', label: 'Events', sub: 'Briefings' }
+                { icon: '🌐', label: 'Career Corridor', sub: 'Talent Showcase', path: '/talent-and-innovation/premium-career-corridor' },
+                { icon: '🔬', label: 'Industrial Tech', sub: 'Airbus & Bosch R&D', path: '/talent-and-innovation/industrial-tech-innovation' },
+                { icon: '✈️', label: 'Talent & Mobility', sub: 'EU Blue Cards', path: '/talent-and-innovation/talent-and-mobility' },
+                { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/policy-briefs' }
               ].map((link, i) => (
                 <li key={i}>
-                  <a href="#" className="block p-4 bg-white/5 rounded-xl border border-white/10 text-center hover:border-orange-500/50 hover:bg-white/10 transition-all group">
+                  <Link to={link.path} className="block p-4 bg-white/5 rounded-xl border border-white/10 text-center hover:border-orange-500/50 hover:bg-white/10 transition-all group">
                     <div className="text-2xl mb-1 group-hover:scale-110 transition-transform">{link.icon}</div>
                     <div className="text-[11px] font-bold text-white uppercase tracking-tight">{link.label}</div>
-                  </a>
+                    <div className="text-[9px] text-slate-400 font-semibold group-hover:text-orange-400 transition-colors mt-0.5">{link.sub}</div>
+                  </Link>
                 </li>
               ))}
             </ul>
@@ -311,7 +312,7 @@ export default function AudienceSelector() {
               </Link>
 
               {/* Live Dashboards */}
-              <a href="#" className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 hover:bg-white/10 transition-all group">
+              <Link to="/explore-trade-data" className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 hover:bg-white/10 transition-all group">
                 <div className="flex items-center gap-4">
                   <div className="text-3xl">📊</div>
                   <div>
@@ -320,7 +321,7 @@ export default function AudienceSelector() {
                   </div>
                 </div>
                 <ArrowRight className="text-orange-400 w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </a>
+              </Link>
             </div>
 
           </div>

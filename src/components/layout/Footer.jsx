@@ -14,24 +14,35 @@ const BlueskyIcon = ({ size = 18, className = "" }) => (
   </svg>
 );
 
-// This data can eventually move to its own file (e.g., src/data/navigation.js)
+// Balanced footer navigation columns
 const FOOTER_SECTIONS = [
   {
     title: "Explore",
     links: [
-      { name: "EU–India Partnership", path: "/trade-and-economy/eu-india-trade" },
-      { name: "Areas of Cooperation", path: "/trade-and-economy/investment-flows" },
+      { name: "EU–India Trade", path: "/trade-and-economy/eu-india-trade" },
+      { name: "Investment Flows", path: "/trade-and-economy/investment-flows" },
       { name: "Explore Trade Data", path: "/explore-trade-data" },
-      { name: "Media & Resources", path: "/chambers" },
-      { name: "Opportunities", path: "/talent-and-innovation/global-mobility" },
+      { name: "Strategic Agenda", path: "/framework-and-policy/strategic-agenda" },
+      { name: "Business Chambers", path: "/chambers" },
     ],
   },
   {
-    title: "Resources",
+    title: "Talent & Tech",
     links: [
-      { name: "Policy Explained", path: "/framework-and-policy/policy-briefs" },
-      { name: "Briefs & Readings", path: "/framework-and-policy/strategic-agenda" },
-      { name: "Contact", path: "/contact-us" },
+      { name: "Talent & Mobility", path: "/talent-and-innovation/talent-and-mobility" },
+      { name: "Premium Career Corridor", path: "/talent-and-innovation/premium-career-corridor" },
+      { name: "Industrial Tech & Innovation", path: "/talent-and-innovation/industrial-tech-innovation" },
+      { name: "Policy Briefs", path: "/framework-and-policy/policy-briefs" },
+    ],
+  },
+  {
+    title: "Resources & Legal",
+    links: [
+      { name: "About Us", path: "/about-us" },
+      { name: "Contact Us", path: "/contact-us" },
+      { name: "Privacy Policy", path: "/privacy-policy" },
+      { name: "Legal Disclaimers", path: "/legal" },
+      { name: "Terms & Rules", path: "/rules" },
     ],
   },
 ];
@@ -71,7 +82,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#080B14] text-slate-300 border-t border-white/10 overflow-hidden">
+    <footer className="relative bg-[#06080F] text-slate-300 border-t border-white/5 overflow-hidden">
       {/* Decorative background glow */}
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[1px] bg-gradient-to-r from-transparent via-orange-500/70 to-transparent opacity-70"></div>
       <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-r from-blue-600/20 to-orange-600/10 blur-[120px] rounded-full pointer-events-none"></div>
@@ -80,14 +91,14 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           
           {/* Brand & Socials */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-3 space-y-6">
             <h3 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
               <span className="aura-text">
                 EU–India
               </span>
               Connect
             </h3>
-            <p className="text-sm leading-relaxed text-slate-400 max-w-sm">
+            <p className="text-sm leading-relaxed text-slate-400">
               A policy-focused platform analysing trade, digital cooperation,
               mobility, and strategic relations between the EU and India.
             </p>
@@ -123,8 +134,8 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Links Sections */}
-          <div className="lg:col-span-4 flex flex-col sm:flex-row gap-12 sm:gap-24 lg:justify-center">
+          {/* Links Sections - Expanded to Grid Layout */}
+          <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12">
             {FOOTER_SECTIONS.map((section) => (
               <div key={section.title} className="space-y-6">
                 <h4 className="text-slate-100 font-semibold text-sm uppercase tracking-wider">
@@ -147,7 +158,7 @@ export default function Footer() {
           </div>
 
           {/* Newsletter */}
-          <div className="lg:col-span-4 space-y-6">
+          <div className="lg:col-span-3 space-y-6">
             <div>
               <h4 className="text-slate-100 font-semibold text-sm uppercase tracking-wider mb-2">Stay Updated</h4>
               <p className="text-sm text-slate-400">Subscribe for insights on EU–India cooperation.</p>
@@ -191,13 +202,8 @@ export default function Footer() {
       <div className="border-t border-white/5 bg-black/40 backdrop-blur-md relative z-10">
         <div className="container mx-auto px-6 py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
           <p>© {new Date().getFullYear()} EU–India Connect. All rights reserved.</p>
-          <div className="flex flex-wrap justify-center gap-4 md:gap-6 uppercase tracking-wider font-medium">
-            <Link to="/about-us" className="hover:text-orange-400 transition-colors">About</Link>
-            <Link to="/contact-us" className="hover:text-orange-400 transition-colors">Contact</Link>
-            <Link to="/privacy-policy" className="hover:text-orange-400 transition-colors">Privacy Policy</Link>
-            <Link to="/legal" className="hover:text-orange-400 transition-colors">Legal</Link>
-            <Link to="/rules" className="hover:text-orange-400 transition-colors">Rules</Link>
-            <Link to="/sitemap" className="hover:text-orange-400 transition-colors">Sitemap</Link>
+          <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500">
+            <span className="text-slate-600">Deepening cooperation through analysis</span>
           </div>
         </div>
       </div>

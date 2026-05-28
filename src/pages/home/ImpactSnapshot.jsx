@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Shield, Cpu, Leaf, Landmark, Smartphone, Anchor, Tractor, Scale, ArrowRight } from 'lucide-react';
 
 const outcomes = [
@@ -8,7 +9,9 @@ const outcomes = [
     title: "Trade Expansion",
     desc: "Implementing the EU–India FTA, Investment Protection Agreement, and GI framework to unlock trade, protect investors, and boost market access.",
     icon: <Scale className="w-8 h-8" />,
-    color: "bg-blue-500"
+    color: "bg-blue-500",
+    btnText: "Explore Trade Data",
+    link: "/explore-trade-data"
   },
   {
     id: "02",
@@ -16,7 +19,9 @@ const outcomes = [
     title: "Critical Technologies",
     desc: "Advancing cooperation in AI, quantum, and semiconductors through Innovation Hubs, joint R&D, and resilient supply chain development.",
     icon: <Cpu className="w-8 h-8" />,
-    color: "bg-orange-500"
+    color: "bg-orange-500",
+    btnText: "View Tech Roadmap",
+    link: "/talent-and-innovation/industrial-tech-innovation"
   },
   {
     id: "03",
@@ -24,7 +29,9 @@ const outcomes = [
     title: "Green Transition",
     desc: "Strengthening cooperation on green hydrogen, carbon markets (ETS & CCTS), and industrial decarbonisation to accelerate net-zero goals.",
     icon: <Leaf className="w-8 h-8" />,
-    color: "bg-blue-400"
+    color: "bg-blue-400",
+    btnText: "View Green Policies",
+    link: "/framework-and-policy/policy-briefs"
   },
   {
     id: "04",
@@ -32,7 +39,9 @@ const outcomes = [
     title: "Global Connectivity",
     desc: "Expanding connectivity through IMEC, green shipping corridors, and secure digital infrastructure like the Blue Raman cable system.",
     icon: <Anchor className="w-8 h-8" />,
-    color: "bg-orange-400"
+    color: "bg-orange-400",
+    btnText: "Read Strategic Agenda",
+    link: "/framework-and-policy/strategic-agenda"
   },
   {
     id: "05",
@@ -40,7 +49,9 @@ const outcomes = [
     title: "Talent Exchange",
     desc: "Facilitating movement of students, researchers, and professionals through EU Talent Pool, Erasmus+, and the Legal Gateway Office in India.",
     icon: <Smartphone className="w-8 h-8" />,
-    color: "bg-blue-600"
+    color: "bg-blue-600",
+    btnText: "Explore Mobility Pathways",
+    link: "/talent-and-innovation/talent-and-mobility"
   },
 ];
 
@@ -63,7 +74,7 @@ export default function StrategicNexus() {
           {outcomes.map((item) => (
             <div key={item.id} id={`mobile-snapshot-${item.id}`} className="scroll-mt-24">
               <button
-                onMouseEnter={() => { if (typeof window !== 'undefined' && window.innerWidth >= 1024) setActive(item); }}
+                 onMouseEnter={() => { if (typeof window !== 'undefined' && window.innerWidth >= 1024) setActive(item); }}
                 onClick={() => { 
                   const isMobile = typeof window !== 'undefined' && window.innerWidth < 1024;
                   const isClosing = isMobile && active?.id === item.id;
@@ -96,9 +107,12 @@ export default function StrategicNexus() {
                       <h2 className="text-3xl font-bold mb-2 leading-tight text-slate-900">{item.stat}</h2>
                       <p className="text-sm text-slate-600 leading-relaxed font-medium">{item.desc}</p>
                     </div>
-                    <button className="w-full btn btn-primary py-3.5 rounded-full text-sm">
-                      View Data Case
-                    </button>
+                    <Link 
+                      to={item.link}
+                      className="w-full btn btn-primary py-3.5 rounded-full text-sm text-center block font-semibold transition-all hover:bg-secondary hover:text-white"
+                    >
+                      {item.btnText}
+                    </Link>
                   </div>
                 </div>
               )}
@@ -132,9 +146,12 @@ export default function StrategicNexus() {
 
                 <div className="mt-12 flex items-center gap-8 border-t border-border pt-8">
                   <p className="text-sm text-slate-500 font-bold uppercase tracking-wider">Join 500+ policy experts reviewing this sector</p>
-                  <button className="ml-auto btn btn-primary px-8 py-3.5 rounded-full text-sm">
-                    View Data Case
-                  </button>
+                  <Link 
+                    to={active.link}
+                    className="ml-auto btn btn-primary px-8 py-3.5 rounded-full text-sm text-center font-semibold transition-all hover:bg-secondary hover:text-white"
+                  >
+                    {active.btnText}
+                  </Link>
                 </div>
               </article>
             </div>

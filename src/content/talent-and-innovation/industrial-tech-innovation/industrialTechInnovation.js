@@ -1,9 +1,9 @@
 // content/talent-and-innovation/research-and-innovation/researchInnovation.js
 
 export const riMeta = {
-  kicker: "Research & Innovation · EU–India Knowledge Partnership",
-  title: "The Lab",
-  subtitle: "where two continents think together",
+  kicker: "Industrial Tech & Innovation · EU–India Knowledge Partnership",
+  title: "Industrial Tech & Innovation",
+  subtitle: "Accelerating TTC, semiconductor pipelines, and joint industrial R&D",
   footerSource: "EU Factsheet 2025 & 2026 · Towards 2030 Strategic Agenda · Roadmap 2025",
   footerCta: "Explore the research partnership",
 };

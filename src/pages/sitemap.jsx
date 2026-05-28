@@ -33,9 +33,9 @@ const SITEMAP_LINKS = [
   {
     category: "Talent & Innovation",
     links: [
-      { name: "Global Mobility", path: "/talent-and-innovation/global-mobility" },
-      { name: "Research & Innovation", path: "/talent-and-innovation/research-and-innovation" },
-      { name: "People to People", path: "/talent-and-innovation/people-to-people" },
+      { name: "Talent & Mobility", path: "/talent-and-innovation/talent-and-mobility" },
+      { name: "Industrial Tech & Innovation", path: "/talent-and-innovation/industrial-tech-innovation" },
+      { name: "Premium Career Corridor", path: "/talent-and-innovation/premium-career-corridor" },
     ]
   },
   {

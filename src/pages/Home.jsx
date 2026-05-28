@@ -40,11 +40,9 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="trade-data" className="section bg-surface">
-          <div className="section-container">
-            <TradeDataInsights />
-          </div>
-        </section>
+        <div id="trade-data">
+          <TradeDataInsights />
+        </div>
 
       </div>
     </>
