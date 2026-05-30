@@ -2,6 +2,7 @@ name: Request Search Engine Indexing
 
 on:
   deployment_status:
+  workflow_dispatch:
 
 jobs:
   request-indexing:
