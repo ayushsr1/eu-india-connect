@@ -60,7 +60,7 @@ export default function HomeHeroCarousel() {
             
             {/* Left Content */}
             <div className="lg:col-span-6 space-y-8 animate-fade-in">
-              <div className="inline-block px-4 py-1.5 bg-secondary text-white text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg">
+              <div className="inline-block px-4 py-1.5 bg-orange-500/10 text-orange-400 border border-orange-500/20 text-[10px] font-black uppercase tracking-[0.2em] rounded-full shadow-lg">
                 {heroSlides[current]?.label || "Exclusive Analysis 2026"}
               </div>
               <h1 className="text-5xl md:text-8xl font-bold text-white leading-[0.95] tracking-tighter drop-shadow-2xl">
@@ -121,6 +121,7 @@ export default function HomeHeroCarousel() {
       <div className="absolute inset-y-0 left-2 md:left-6 z-20 flex items-center">
         <button 
           onClick={prev} 
+          aria-label="Previous slide"
           className="w-10 h-10 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
         >
           <span className="group-hover:-translate-x-1 transition-transform text-xl md:text-2xl">←</span>
@@ -130,6 +131,7 @@ export default function HomeHeroCarousel() {
       <div className="absolute inset-y-0 right-2 md:right-6 z-20 flex items-center">
         <button 
           onClick={next} 
+          aria-label="Next slide"
           className="w-10 h-10 md:w-16 md:h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
         >
           <span className="group-hover:translate-x-1 transition-transform text-xl md:text-2xl">→</span>
@@ -142,6 +144,7 @@ export default function HomeHeroCarousel() {
           <button
             key={i}
             onClick={() => setCurrent(i)}
+            aria-label={`Go to slide ${i + 1}`}
             className={`h-1.5 rounded-full transition-all duration-500 ${
               i === current ? "w-12 bg-secondary" : "w-4 bg-white/20"
             }`}

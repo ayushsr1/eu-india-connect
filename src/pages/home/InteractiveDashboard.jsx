@@ -278,10 +278,10 @@ export default function InteractiveDashboard() {
             </span>
           </div>
           
-          <h1 className="text-4xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-tight">
+          <h2 className="text-4xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-tight">
             EU-India Trade &<br />
             <span className="text-secondary">FTA Impact</span> Dashboard
-          </h1>
+          </h2>
           
           <p className="text-lg md:text-xl text-slate-300 max-w-2xl mb-12 font-medium leading-relaxed opacity-90">
             Analysing the definitive partnership in global trade, green innovation, and long-term economic security.
@@ -312,7 +312,7 @@ export default function InteractiveDashboard() {
               <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
                 {stat.icon}
               </div>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
                 FEBI Survey Data
               </span>
             </div>
@@ -323,7 +323,7 @@ export default function InteractiveDashboard() {
             <div className="text-base font-bold text-slate-800 dark:text-slate-200 mb-1">
               {stat.label}
             </div>
-            <div className="text-sm text-slate-500 font-medium mb-6">
+            <div className="text-sm text-slate-600 dark:text-slate-400 font-medium mb-6">
               {stat.subtitle}
             </div>
 
@@ -425,7 +425,7 @@ export default function InteractiveDashboard() {
                   <Sparkles className="w-6 h-6" />
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Future Collaboration Areas</h3>
-                <span className="ml-auto text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Analysis</span>
+                <span className="ml-auto text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Analysis</span>
               </header>
               
               <div className="space-y-10">
@@ -468,7 +468,7 @@ export default function InteractiveDashboard() {
                   <TrendingUp className="w-6 h-6" />
                 </div>
                 <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Key Investment Drivers</h3>
-                <span className="ml-auto text-[10px] font-bold text-slate-400 uppercase tracking-widest bg-white dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Sentiment</span>
+                <span className="ml-auto text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest bg-slate-50 dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Sentiment</span>
               </header>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-8">
                 {investmentDrivers.map((driver, idx) => (
@@ -507,7 +507,7 @@ export default function InteractiveDashboard() {
                         <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
                            <div className="h-full bg-secondary rounded-full" style={{ width: `${plan.percentage}%` }} />
                         </div>
-                        <div className="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-2">{plan.description}</div>
+                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest mt-2">{plan.description}</div>
                       </div>
                     ))}
                  </div>
@@ -652,7 +652,7 @@ export default function InteractiveDashboard() {
                       <div className="text-2xl font-bold text-secondary tracking-tighter">
                         {sector.before}% → {sector.after}%
                       </div>
-                      <div className="text-[10px] font-bold text-slate-400 uppercase tracking-widest">Tariff Reduction</div>
+                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">Tariff Reduction</div>
                     </div>
                   </header>
                   <h4 className="text-xl font-bold text-slate-900 dark:text-white mb-2 tracking-tight">{sector.name}</h4>

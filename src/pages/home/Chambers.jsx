@@ -537,7 +537,7 @@ export default function BusinessChambersNetwork() {
                   <p className="text-slate-400 font-extrabold uppercase tracking-widest text-[9px] mt-0.5">{selectedChamber.country}</p>
                 </div>
               </div>
-              <button onClick={() => setSelectedChamber(null)} className="p-2 hover:bg-slate-50 rounded-xl transition-colors border border-slate-200 text-slate-400 hover:text-slate-800">
+              <button onClick={() => setSelectedChamber(null)} aria-label="Close details modal" className="p-2 hover:bg-slate-50 rounded-xl transition-colors border border-slate-200 text-slate-400 hover:text-slate-800">
                 <ChevronRight className="w-5 h-5 rotate-90" />
               </button>
             </div>
@@ -579,7 +579,7 @@ export default function BusinessChambersNetwork() {
                 <a href={`mailto:${selectedChamber.email}`} className="p-4 border border-slate-200 hover:border-slate-300 rounded-xl hover:bg-slate-50 text-slate-500 hover:text-slate-800 transition-all flex items-center justify-center">
                   <Mail className="w-4 h-4" />
                 </a>
-                <button className="p-4 border border-slate-200 hover:border-slate-300 rounded-xl hover:bg-slate-50 text-slate-500 hover:text-slate-800 transition-all flex items-center justify-center">
+                <button aria-label="LinkedIn profile" className="p-4 border border-slate-200 hover:border-slate-300 rounded-xl hover:bg-slate-50 text-slate-500 hover:text-slate-800 transition-all flex items-center justify-center">
                   <Linkedin className="w-4 h-4" />
                 </button>
               </div>

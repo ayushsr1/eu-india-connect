@@ -234,12 +234,12 @@ export default function AudienceSelector() {
                     flex-1 sm:flex-none px-8 py-3.5 rounded-[1.75rem] font-bold transition-all duration-300 text-sm sm:text-base
                     ${displayTab === tab.id
                     ? 'bg-aura-gradient text-white shadow-xl scale-[1.02] sm:scale-105'
-                    : 'text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
+                    : 'text-slate-600 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
                   }
                   `}
               >
                 <div>{tab.label}</div>
-                <div className={`text-[10px] uppercase tracking-widest mt-0.5 ${displayTab === tab.id ? 'text-white/70' : 'text-slate-400'}`}>
+                <div className={`text-[10px] uppercase tracking-widest mt-0.5 ${displayTab === tab.id ? 'text-white/90' : 'text-slate-500 font-extrabold'}`}>
                   {tab.badge}
                 </div>
               </button>
