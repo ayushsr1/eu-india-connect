@@ -371,8 +371,8 @@ export default function InteractiveDashboard() {
       </div>
 
       {/* Navigation Tabs */}
-      <nav aria-label="Dashboard Tabs" className="mb-12">
-        <div className="flex flex-wrap justify-center gap-2 p-1.5 bg-white dark:bg-slate-900 rounded-full max-w-4xl mx-auto border border-border shadow-sm">
+      <nav aria-label="Dashboard Tabs" className="mb-12 px-4 md:px-8">
+        <div className="flex flex-wrap justify-center gap-2 p-1.5 bg-white dark:bg-slate-900 rounded-[1.5rem] sm:rounded-full max-w-4xl mx-auto border border-border shadow-sm">
           {[
             { id: 'overview', label: 'Overview', icon: <BarChart3 className="w-4 h-4" /> },
             { id: 'tariffs', label: 'Tariffs', icon: <Target className="w-4 h-4" /> },
@@ -387,8 +387,8 @@ export default function InteractiveDashboard() {
                 setActiveTab(tab.id);
                 setTimeout(() => setIsAnimating(false), 300);
               }}
-              className={`flex items-center gap-2.5 px-8 py-3 rounded-full font-semibold text-[15px] transition-all duration-300 tracking-tight ${activeTab === tab.id
-                ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 scale-105'
+              className={`flex items-center gap-2 px-5 sm:px-8 py-2.5 sm:py-3 rounded-full font-semibold text-sm sm:text-[15px] transition-all duration-300 tracking-tight whitespace-nowrap ${activeTab === tab.id
+                ? 'bg-gradient-to-r from-primary to-secondary text-white shadow-lg shadow-primary/20 scale-[1.03] sm:scale-105'
                 : 'text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-50 dark:hover:bg-slate-800'
                 }`}
             >
@@ -405,7 +405,7 @@ export default function InteractiveDashboard() {
         {activeTab === 'overview' && (
           <div className="space-y-12 animate-fade-in">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
                 <header className="flex items-center gap-4 mb-10">
                   <div className="p-3 bg-primary/10 rounded-2xl text-primary">
                     <Package className="w-6 h-6" />
@@ -428,7 +428,7 @@ export default function InteractiveDashboard() {
                 </div>
               </article>
 
-              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
                 <header className="flex items-center gap-4 mb-10">
                   <div className="p-3 bg-secondary/10 rounded-2xl text-secondary">
                     <Package className="w-6 h-6" />
@@ -452,7 +452,7 @@ export default function InteractiveDashboard() {
               </article>
             </div>
 
-            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
               <header className="flex items-center gap-4 mb-12">
                 <div className="p-3 bg-primary/10 rounded-2xl text-primary">
                   <Sparkles className="w-6 h-6" />
@@ -495,7 +495,7 @@ export default function InteractiveDashboard() {
         {/* INVESTMENT TAB */}
         {activeTab === 'investment' && (
           <div className="space-y-12 animate-fade-in">
-             <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+             <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
               <header className="flex items-center gap-4 mb-12">
                 <div className="p-3 bg-primary/10 rounded-2xl text-primary">
                   <TrendingUp className="w-6 h-6" />
@@ -525,7 +525,7 @@ export default function InteractiveDashboard() {
             </article>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
                  <header className="flex items-center gap-4 mb-10">
                     <div className="p-3 bg-secondary/10 rounded-2xl text-secondary"><Euro className="w-6 h-6" /></div>
                     <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Planned Investment Scale</h3>
@@ -546,7 +546,7 @@ export default function InteractiveDashboard() {
                  </div>
                </article>
 
-               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
+               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
                  <header className="flex items-center gap-4 mb-10">
                     <div className="p-3 bg-primary/10 rounded-2xl text-primary"><Users className="w-6 h-6" /></div>
                     <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Employment Impact</h3>
@@ -573,8 +573,8 @@ export default function InteractiveDashboard() {
         {/* TARIFFS TAB */}
         {activeTab === 'tariffs' && (
           <div className="space-y-12 animate-fade-in">
-            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-10 shadow-xl">
-              <header className="flex items-center justify-between mb-12">
+            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
+              <header className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8 sm:mb-12">
                 <div className="flex items-center gap-4">
                   <div className="p-3 bg-secondary/10 rounded-2xl text-secondary">
                     <Target className="w-6 h-6" />
@@ -590,7 +590,7 @@ export default function InteractiveDashboard() {
                    </div>
                 </div>
               </header>
-              <div className="h-[450px]">
+              <div className="h-[300px] sm:h-[450px]">
                 <Bar
                   data={{
                     labels: sectorTariffs.map(s => s.name),
@@ -604,7 +604,7 @@ export default function InteractiveDashboard() {
               </div>
             </article>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {[
                 { 
                   percentage: tariffEliminationData.immediate.percentage, 
@@ -631,7 +631,7 @@ export default function InteractiveDashboard() {
                   tags: tariffEliminationData.preferential.sectors.map(s => `#${s}`).join('')
                 }
               ].map((item, i) => (
-                <article key={i} className={`bg-white dark:bg-slate-900 border border-border rounded-[2rem] p-8 shadow-lg hover:-translate-y-2 transition-all duration-300 flex flex-col h-full`}>
+                <article key={i} className={`bg-white dark:bg-slate-900 border border-border rounded-[2rem] p-6 sm:p-8 shadow-lg hover:-translate-y-2 transition-all duration-300 flex flex-col h-full`}>
                   <div className="text-4xl mb-6">{item.icon}</div>
                   <div className={`text-5xl font-bold text-${item.color === 'slate-900' ? 'slate-900 dark:text-white' : item.color} mb-2 tracking-tighter`}>{item.percentage}%</div>
                   <div className="text-lg font-bold text-slate-800 dark:text-slate-200 mb-1">{item.label}</div>
@@ -643,12 +643,12 @@ export default function InteractiveDashboard() {
               ))}
             </div>
 
-            <section className="bg-slate-900 rounded-[2.5rem] p-12 text-white relative overflow-hidden">
+            <section className="bg-slate-900 rounded-[2.5rem] p-6 sm:p-12 text-white relative overflow-hidden">
                <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
                <h3 className="text-2xl font-bold mb-10 tracking-tight flex items-center gap-3">
                  <Rocket className="text-secondary w-6 h-6" /> Massive Market Opportunity 2030
                </h3>
-               <div className="grid grid-cols-2 md:grid-cols-4 gap-12">
+               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-12">
                  {[
                    { val: '7.3% GDP', label: 'Projected Growth' },
                    { val: '$7.3 T', label: 'Economy by 2030' },
@@ -670,7 +670,7 @@ export default function InteractiveDashboard() {
           <div className="space-y-12 animate-fade-in">
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {sectorTariffs.map((sector, idx) => (
-                <article key={idx} className="bg-white dark:bg-slate-900 border border-border rounded-3xl p-8 shadow-xl hover:border-primary/30 transition-all group">
+                <article key={idx} className="bg-white dark:bg-slate-900 border border-border rounded-3xl p-6 sm:p-8 shadow-xl hover:border-primary/30 transition-all group">
                   <header className="flex justify-between items-start mb-6">
                     <div className="text-4xl filter drop-shadow-sm group-hover:scale-110 transition-transform duration-500">
                       {sector.name === "Processed food" && "🍱"}
@@ -698,12 +698,12 @@ export default function InteractiveDashboard() {
               ))}
             </div>
 
-            <article className="bg-slate-900 rounded-[2.5rem] p-10 text-white relative overflow-hidden shadow-2xl">
+            <article className="bg-slate-900 rounded-[2.5rem] p-6 sm:p-10 text-white relative overflow-hidden shadow-2xl">
               <div className="absolute top-0 right-0 w-1/3 h-full bg-gradient-to-l from-primary/20 to-transparent pointer-events-none" />
               <h3 className="text-2xl font-bold mb-10 tracking-tight flex items-center gap-3">
                 <TrendingUp className="text-secondary w-6 h-6" /> Projected Export Growth by 2030
               </h3>
-              <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-8">
                 {[
                   { label: "Processed Food", val: "+45%", color: "text-secondary" },
                   { label: "Auto Parts", val: "+60%", color: "text-primary" },
@@ -723,14 +723,14 @@ export default function InteractiveDashboard() {
         {/* STRATEGY TAB */}
         {activeTab === 'strategy' && (
           <div className="space-y-12 animate-fade-in">
-            <article className="bg-white dark:bg-slate-900 border border-border rounded-[3rem] p-12 shadow-2xl">
+            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2rem] sm:rounded-[3rem] p-6 sm:p-12 shadow-2xl">
               <header className="mb-12">
                 <h3 className="text-3xl font-bold text-slate-900 dark:text-white tracking-tight mb-4 text-center">EU-India Strategic Agenda 2030</h3>
                 <p className="text-slate-500 text-center max-w-2xl mx-auto font-medium">The comprehensive roadmap for deepening ties across five critical pillars of cooperation.</p>
               </header>
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 {strategicPillars.map((pillar, idx) => (
-                  <div key={idx} className="group p-8 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-border hover:border-primary/50 transition-all text-center">
+                  <div key={idx} className="group p-6 sm:p-8 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-border hover:border-primary/50 transition-all text-center">
                     <div className={`w-14 h-14 mx-auto mb-6 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-3 ${
                       pillar.color === 'orange' ? 'bg-secondary text-white' : 'bg-primary text-white'
                     }`}>
@@ -742,13 +742,13 @@ export default function InteractiveDashboard() {
               </div>
             </article>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {[
                 { val: "90%", label: "Positive Impact", desc: "EU businesses projecting success post-FTA", color: "from-blue-600 to-blue-800" },
                 { val: "78%", label: "Job Creation", desc: "Companies planning significant hiring surge", color: "from-orange-500 to-orange-700" },
                 { val: "75%", label: "Investment", desc: "Increase in capital allocation after deal", color: "from-blue-500 to-blue-700" }
               ].map((card, i) => (
-                <article key={i} className={`bg-gradient-to-br ${card.color} rounded-[2rem] p-8 text-white shadow-xl hover:-translate-y-2 transition-all duration-500`}>
+                <article key={i} className={`bg-gradient-to-br ${card.color} rounded-[2rem] p-6 sm:p-8 text-white shadow-xl hover:-translate-y-2 transition-all duration-500`}>
                   <div className="text-5xl font-bold mb-4 tracking-tighter">{card.val}</div>
                   <div className="text-lg font-bold mb-2">{card.label}</div>
                   <p className="text-white/70 text-sm font-medium leading-relaxed">{card.desc}</p>
@@ -761,13 +761,24 @@ export default function InteractiveDashboard() {
 
       {/* Deep-Dive Interactive Insights Modal Overlay */}
       {selectedMetric && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-fade-in">
+        <div 
+          onClick={() => setSelectedMetric(null)}
+          className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in"
+        >
           {/* Modal Container */}
-          <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] w-full max-w-xl overflow-hidden shadow-2xl p-6 sm:p-8 flex flex-col justify-between max-h-[92vh] animate-scale-up">
+          <div 
+            onClick={(e) => e.stopPropagation()}
+            className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl md:rounded-[2.5rem] w-full max-w-lg overflow-hidden shadow-2xl p-5 sm:p-8 flex flex-col justify-between max-h-[90vh] md:max-h-[85vh] animate-scale-up"
+          >
+            {/* Subtle Blue-Orange Aura Backdrops */}
+            <div className="absolute inset-0 bg-aura-soft opacity-[0.15] dark:opacity-[0.08] pointer-events-none" />
+            <div className="absolute -top-24 -left-24 w-48 h-48 bg-primary/10 rounded-full blur-3xl pointer-events-none" />
+            <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
+
             {/* Close Button Capsule */}
             <button 
               onClick={() => setSelectedMetric(null)}
-              className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-slate-100 hover:bg-primary hover:text-white dark:bg-slate-800 dark:hover:bg-primary text-slate-500 dark:text-slate-400 transition-all shadow-sm"
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-slate-100 hover:bg-secondary hover:text-white dark:bg-slate-800 dark:hover:bg-secondary text-slate-500 dark:text-slate-400 transition-all shadow-sm z-[50]"
               aria-label="Close details"
             >
               <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -775,10 +786,10 @@ export default function InteractiveDashboard() {
               </svg>
             </button>
 
-            <div className="space-y-5">
+            <div className="space-y-5 overflow-y-auto pr-1 flex-1 relative z-10">
               {/* Header category badge */}
               <div className="flex items-center gap-2">
-                <span className="p-2 bg-primary/10 rounded-lg text-primary">
+                <span className="p-2 bg-gradient-to-br from-primary/10 to-secondary/10 border border-primary/20 rounded-lg text-primary dark:text-accent">
                   {selectedMetric.icon}
                 </span>
                 <span className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">
@@ -865,9 +876,9 @@ export default function InteractiveDashboard() {
                         <div className="text-[9px] font-black text-slate-400 uppercase">2020</div>
                         <div className="text-xs font-extrabold text-slate-800 dark:text-slate-200">€108 Billion</div>
                       </div>
-                      <div className="p-2.5 bg-white dark:bg-slate-900 border border-primary dark:border-primary/80 rounded-xl bg-primary/5 shadow-sm">
-                        <div className="text-[9px] font-black text-primary uppercase">2026</div>
-                        <div className="text-sm font-black text-primary">€140 Billion</div>
+                      <div className="p-2.5 bg-white dark:bg-slate-900 border border-secondary dark:border-secondary/80 rounded-xl bg-secondary/5 shadow-sm">
+                        <div className="text-[9px] font-black text-secondary uppercase">2026</div>
+                        <div className="text-sm font-black text-secondary">€140 Billion</div>
                       </div>
                     </div>
                   </div>
@@ -911,12 +922,12 @@ export default function InteractiveDashboard() {
             </div>
 
             {/* Footer Actions */}
-            <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-100 dark:border-slate-800 mt-6">
+            <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-100 dark:border-slate-800 mt-6 relative z-10">
               <a 
                 href="https://febi.co.in/assets/febi-image/Febi_Business_Sentiments_Survey_2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex-1 bg-primary hover:bg-secondary text-white py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-md text-center inline-flex items-center justify-center gap-2"
+                className="flex-1 bg-aura-gradient text-white py-3 rounded-xl font-bold uppercase tracking-widest text-[11px] hover:shadow-[0_10px_25px_rgba(29,78,216,0.25)] transition-all shadow-md text-center inline-flex items-center justify-center gap-2 active:scale-95"
               >
                 <Download className="w-3.5 h-3.5" />
                 Download Sentiment Survey

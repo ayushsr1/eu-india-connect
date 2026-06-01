@@ -82,7 +82,7 @@ export default function HomeHeroCarousel() {
 
       {/* Content Layer */}
       <div className="relative z-10 h-full w-full">
-        <div className="section-container h-full flex items-center">
+        <div className="section-container h-full flex items-center pt-24 pb-12 md:pt-0 md:pb-0">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center w-full">
             
             {/* Left Content */}
@@ -159,24 +159,24 @@ export default function HomeHeroCarousel() {
         </div>
       </div>
 
-      {/* Navigation Controls - Screen Edges (Desktop Only) */}
-      <div className="hidden md:flex absolute inset-y-0 left-6 z-20 items-center">
+      {/* Navigation Controls - Screen Edges (Visible on all screens with responsive sizing) */}
+      <div className="flex absolute inset-y-0 left-2 md:left-6 z-20 items-center">
         <button 
           onClick={prev} 
           aria-label="Previous slide"
-          className="w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
+          className="w-10 h-10 md:w-16 md:h-16 rounded-full bg-slate-900/40 md:bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl active:scale-90 md:active:scale-100"
         >
-          <span className="group-hover:-translate-x-1 transition-transform text-2xl">←</span>
+          <span className="group-hover:-translate-x-1 transition-transform text-lg md:text-2xl">←</span>
         </button>
       </div>
 
-      <div className="hidden md:flex absolute inset-y-0 right-6 z-20 items-center">
+      <div className="flex absolute inset-y-0 right-2 md:right-6 z-20 items-center">
         <button 
           onClick={next} 
           aria-label="Next slide"
-          className="w-16 h-16 rounded-full bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl"
+          className="w-10 h-10 md:w-16 md:h-16 rounded-full bg-slate-900/40 md:bg-white/5 backdrop-blur-md border border-white/10 text-white hover:bg-aura-gradient hover:border-transparent transition-all flex items-center justify-center group shadow-2xl active:scale-90 md:active:scale-100"
         >
-          <span className="group-hover:translate-x-1 transition-transform text-2xl">→</span>
+          <span className="group-hover:translate-x-1 transition-transform text-lg md:text-2xl">→</span>
         </button>
       </div>
 
