@@ -77,6 +77,34 @@ export default function InteractiveDashboard() {
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
 
+  // Deep-dive detail mappings for the 6 stats cards
+  const metricDetails = {
+    1: {
+      category: "Investment & Expansion",
+      description: "European companies are signaling a major surge in investments as confidence in India’s high-growth economy peaks. 35% of surveyed European enterprises plan new investments exceeding €50 million over the next 5 years. This capital injection will primarily power advanced manufacturing plants, green tech R&D, and engineering centers, showing a massive commitment to localization and strategic partnership.",
+    },
+    2: {
+      category: "Human Capital & Employment",
+      description: "The prospective EU-India Free Trade Agreement (FTA) is widely recognized as a major catalyst for human capital development. 78% of surveyed firms project that tariff reductions, simplified customs, and standardized regulatory environments will immediately lead to significant job creation inside their Indian operations.",
+    },
+    3: {
+      category: "Job Localization",
+      description: "High-volume direct employment is a central pillar of EU-India corporate collaboration. 21% of major European MNCs are preparing to recruit over 1,000 additional workers in India, driven by local product assembly facilities, global capability centers, and deep-tech engineering integrations.",
+    },
+    4: {
+      category: "Bilateral Trade & Capital",
+      description: "The European Union remains one of India's largest and most consistent sources of Foreign Direct Investment. The current FDI stock stands at a monumental €140 Billion, representing a massive 100% increase over the past decade, heavily concentrated in critical engineering, chemicals, transport, and service sectors.",
+    },
+    5: {
+      category: "Corporate Integration",
+      description: "Over 6,000 European companies are fully integrated into India's economic fabric. These enterprises employ over 1.5 million people directly and 5 million indirectly, demonstrating a robust, long-term commitment to localization, skills transfer, and local community development.",
+    },
+    6: {
+      category: "Sustainable Development",
+      description: "Under the EU's Global Gateway framework, €15 Billion is mobilized specifically for India's clean energy grid, sustainable transport systems (such as high-speed metropolitan metro networks), and digital connectivity infrastructure to power a greener future.",
+    }
+  };
+
   // ============ REAL DATA FROM FEBI SURVEY 2026 ============
 
   // FEBI Survey Key Stats
@@ -306,32 +334,37 @@ export default function InteractiveDashboard() {
         {febiStats.map((stat) => (
           <article
             key={stat.id}
-            className="group bg-white dark:bg-slate-900 border border-border rounded-3xl p-8 shadow-2xl hover:border-primary transition-all duration-300 flex flex-col"
+            onClick={() => setSelectedMetric(stat)}
+            className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 shadow-2xl hover:border-primary cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-all duration-300 flex flex-col"
           >
             <div className="flex items-center justify-between mb-8">
               <div className="p-3 bg-slate-50 dark:bg-slate-800 rounded-xl text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
                 {stat.icon}
               </div>
-              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest">
+              <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest bg-slate-100 dark:bg-slate-800/80 px-2 py-1 rounded-md">
                 FEBI Survey Data
               </span>
             </div>
 
-            <div className="text-4xl font-bold text-slate-900 dark:text-white mb-1 tracking-tight">
+            <div className="text-4xl font-black text-slate-900 dark:text-white mb-1 tracking-tight">
               {stat.value}
             </div>
-            <div className="text-base font-bold text-slate-800 dark:text-slate-200 mb-1">
+            <div className="text-base font-extrabold text-slate-800 dark:text-slate-200 mb-1 flex items-center gap-1.5">
               {stat.label}
+              <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-pulse group-hover:scale-125 transition-transform" />
             </div>
             <div className="text-sm text-slate-600 dark:text-slate-400 font-medium mb-6">
               {stat.subtitle}
             </div>
 
             <div className="mt-auto pt-6 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
-              <span className="flex items-center gap-1.5 text-emerald-600 text-xs font-bold bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 rounded-full">
+              <span className="flex items-center gap-1.5 text-emerald-600 text-[10px] uppercase tracking-wider font-extrabold bg-emerald-50 dark:bg-emerald-500/10 px-3 py-1.5 rounded-full">
                 {stat.change}
               </span>
-              <ArrowRight className="text-primary w-5 h-5 opacity-0 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />
+              <div className="flex items-center gap-1 text-primary text-xs font-black uppercase tracking-wider opacity-60 group-hover:opacity-100 group-hover:text-secondary transition-all">
+                <span>Explore Insights</span>
+                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+              </div>
             </div>
           </article>
         ))}
@@ -722,24 +755,182 @@ export default function InteractiveDashboard() {
                 </article>
               ))}
             </div>
-
-            {/* Final CTA Area - Moved here */}
-            <section className="mt-12 bg-slate-900 rounded-[3rem] p-12 md:p-20 text-white text-center relative overflow-hidden shadow-2xl">
-              <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-secondary/20 pointer-events-none" />
-              <div className="relative z-10">
-                <div className="text-5xl md:text-7xl mb-8">🇪🇺🤝🇮🇳</div>
-                <h2 className="text-4xl md:text-6xl font-bold mb-8 tracking-tighter">Join the FEBI Network</h2>
-                <p className="text-xl text-slate-300 mb-12 max-w-3xl mx-auto font-medium leading-relaxed">
-                  Shape the future of EU-India trade as part of the definitive voice for European business in India. Over 6,000 companies are already integrated.
-                </p>
-                <button className="aura-btn px-10 py-4 text-sm uppercase tracking-[0.2em] shadow-[0_20px_50px_rgba(29,78,216,0.2)]">
-                  Become a Member Now <ArrowRight className="w-5 h-5 ml-3 inline" />
-                </button>
-              </div>
-            </section>
           </div>
         )}
       </div>
+
+      {/* Deep-Dive Interactive Insights Modal Overlay */}
+      {selectedMetric && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-md animate-fade-in">
+          {/* Modal Container */}
+          <div className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2.5rem] w-full max-w-xl overflow-hidden shadow-2xl p-6 sm:p-8 flex flex-col justify-between max-h-[92vh] animate-scale-up">
+            {/* Close Button Capsule */}
+            <button 
+              onClick={() => setSelectedMetric(null)}
+              className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-slate-100 hover:bg-primary hover:text-white dark:bg-slate-800 dark:hover:bg-primary text-slate-500 dark:text-slate-400 transition-all shadow-sm"
+              aria-label="Close details"
+            >
+              <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+
+            <div className="space-y-5">
+              {/* Header category badge */}
+              <div className="flex items-center gap-2">
+                <span className="p-2 bg-primary/10 rounded-lg text-primary">
+                  {selectedMetric.icon}
+                </span>
+                <span className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">
+                  {metricDetails[selectedMetric.id]?.category || "Executive Insight"}
+                </span>
+              </div>
+
+              {/* Stat callout */}
+              <div className="space-y-1">
+                <div className="text-5xl sm:text-6xl font-black text-transparent bg-clip-text bg-gradient-to-r from-primary to-orange-500 tracking-tight">
+                  {selectedMetric.value}
+                </div>
+                <h3 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white leading-snug">
+                  {selectedMetric.label}
+                </h3>
+              </div>
+
+              {/* Explanatory summary */}
+              <p className="text-sm text-slate-650 dark:text-slate-350 leading-relaxed font-medium">
+                {metricDetails[selectedMetric.id]?.description}
+              </p>
+
+              {/* Dynamic visual statistics panel */}
+              <div className="bg-slate-50 dark:bg-slate-950 p-5 rounded-2xl border border-slate-100 dark:border-slate-800/80">
+                <h4 className="text-[9px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest mb-3">
+                  Supporting Projections & Metrics
+                </h4>
+
+                {selectedMetric.id === 1 && (
+                  <div className="space-y-2.5">
+                    {investmentPlans.map((plan, i) => (
+                      <div key={i} className="space-y-0.5">
+                        <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
+                          <span>{plan.range} <span className="text-[9px] font-normal text-slate-400">({plan.description})</span></span>
+                          <span className="text-primary font-black">{plan.percentage}%</span>
+                        </div>
+                        <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className={`h-full ${plan.color} rounded-full`} style={{ width: `${plan.percentage}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {selectedMetric.id === 2 && (
+                  <div className="space-y-2.5">
+                    {employmentImpact.map((plan, i) => (
+                      <div key={i} className="space-y-0.5">
+                        <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
+                          <span>{plan.range}</span>
+                          <span className="text-secondary font-black">{plan.percentage}%</span>
+                        </div>
+                        <div className="h-1.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className={`h-full ${plan.color} rounded-full`} style={{ width: `${plan.percentage}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+
+                {selectedMetric.id === 3 && (
+                  <div className="space-y-2">
+                    <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
+                      <span>Strategic High-Volume Hiring</span>
+                      <span className="text-primary font-black">21% of MNCs</span>
+                    </div>
+                    <div className="h-2.5 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                      <div className="h-full bg-gradient-to-r from-primary to-orange-400 rounded-full" style={{ width: '21%' }} />
+                    </div>
+                    <p className="text-[10px] text-slate-500 font-bold leading-normal pt-1">
+                      This represents massive local capacity development, engineering recruitment, and localized business process operations scaling in major metros.
+                    </p>
+                  </div>
+                )}
+
+                {selectedMetric.id === 4 && (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-3 gap-2 text-center">
+                      <div className="p-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+                        <div className="text-[9px] font-black text-slate-400 uppercase">2014</div>
+                        <div className="text-xs font-extrabold text-slate-800 dark:text-slate-200">€70 Billion</div>
+                      </div>
+                      <div className="p-2.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl shadow-sm">
+                        <div className="text-[9px] font-black text-slate-400 uppercase">2020</div>
+                        <div className="text-xs font-extrabold text-slate-800 dark:text-slate-200">€108 Billion</div>
+                      </div>
+                      <div className="p-2.5 bg-white dark:bg-slate-900 border border-primary dark:border-primary/80 rounded-xl bg-primary/5 shadow-sm">
+                        <div className="text-[9px] font-black text-primary uppercase">2026</div>
+                        <div className="text-sm font-black text-primary">€140 Billion</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {selectedMetric.id === 5 && (
+                  <div className="space-y-3">
+                    <div className="grid grid-cols-2 gap-4">
+                      <div className="space-y-0.5">
+                        <div className="text-[9px] text-slate-400 uppercase font-black">Direct Employment</div>
+                        <div className="text-sm font-black text-slate-800 dark:text-white">1.5 Million+ Jobs</div>
+                      </div>
+                      <div className="space-y-0.5">
+                        <div className="text-[9px] text-slate-400 uppercase font-black">Indirect Employment</div>
+                        <div className="text-sm font-black text-slate-800 dark:text-white">5.0 Million+ Jobs</div>
+                      </div>
+                    </div>
+                  </div>
+                )}
+
+                {selectedMetric.id === 6 && (
+                  <div className="space-y-2.5">
+                    {[
+                      { area: 'Green Transition & Power Grids', share: 45, color: 'bg-emerald-500' },
+                      { area: 'Metropolitan Metro Networks', share: 30, color: 'bg-blue-600' },
+                      { area: 'Digital Systems & Connectivity', share: 25, color: 'bg-orange-500' }
+                    ].map((item, i) => (
+                      <div key={i} className="space-y-0.5">
+                        <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-350">
+                          <span>{item.area}</span>
+                          <span className="font-black text-slate-800 dark:text-white">{item.share}%</span>
+                        </div>
+                        <div className="h-1 w-full bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                          <div className={`h-full ${item.color} rounded-full`} style={{ width: `${item.share}%` }} />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Footer Actions */}
+            <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-100 dark:border-slate-800 mt-6">
+              <a 
+                href="https://febi.co.in/assets/febi-image/Febi_Business_Sentiments_Survey_2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex-1 bg-primary hover:bg-secondary text-white py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-md text-center inline-flex items-center justify-center gap-2"
+              >
+                <Download className="w-3.5 h-3.5" />
+                Download Sentiment Survey
+              </a>
+              <button 
+                onClick={() => setSelectedMetric(null)}
+                className="flex-1 sm:flex-none border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 py-3 px-6 rounded-xl font-bold uppercase tracking-widest text-xs transition-all"
+              >
+                Close Insights
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

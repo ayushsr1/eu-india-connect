@@ -208,48 +208,73 @@ export default function AudienceSelector() {
       </header>
 
       {/* Tabs */}
-      <nav aria-label="Audience Segments" className="flex justify-center mb-12 w-full">
-        <div className="flex flex-col sm:flex-row bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-3xl sm:rounded-[2rem] w-full sm:w-auto gap-1">
-          {tabs.map((tab) => (
-            <React.Fragment key={tab.id}>
-              <button
-                id={`tab-btn-${tab.id}`}
-                onClick={() => {
-                  setActiveTab(tab.id);
-                  if (typeof window !== 'undefined' && window.innerWidth < 640) {
-                    // 150ms delay ensures React has fully updated the DOM and heights have settled
-                    setTimeout(() => {
-                      const el = document.getElementById(`tab-btn-${tab.id}`);
-                      if (el) {
-                        // Scroll exactly to the button with 20px breathing room at the top
-                        const y = el.getBoundingClientRect().top + window.scrollY - 80;
-                        window.scrollTo({ top: y, behavior: 'smooth' });
-                      }
-                    }, 150);
-                  }
-                }}
-                onMouseEnter={() => setHoverTab(tab.id)}
-                onMouseLeave={() => setHoverTab(null)}
-                className={`
-                    flex-1 sm:flex-none px-8 py-3.5 rounded-[1.75rem] font-bold transition-all duration-300 text-sm sm:text-base
-                    ${displayTab === tab.id
-                    ? 'bg-aura-gradient text-white shadow-xl scale-[1.02] sm:scale-105'
-                    : 'text-slate-600 hover:text-slate-900 dark:hover:text-white hover:bg-white dark:hover:bg-slate-800'
-                  }
+      <nav aria-label="Audience Segments" className="flex justify-center mb-12 w-full px-2">
+        <div className="flex flex-col sm:flex-row bg-slate-100 dark:bg-slate-800/50 p-1.5 rounded-3xl sm:rounded-[2rem] w-full sm:w-auto gap-1.5">
+          {tabs.map((tab) => {
+            const isActive = displayTab === tab.id;
+            return (
+              <React.Fragment key={tab.id}>
+                <button
+                  id={`tab-btn-${tab.id}`}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    if (typeof window !== 'undefined' && window.innerWidth < 640) {
+                      // 150ms delay ensures React has fully updated the DOM and heights have settled
+                      setTimeout(() => {
+                        const el = document.getElementById(`tab-btn-${tab.id}`);
+                        if (el) {
+                          // Scroll exactly to the button with 20px breathing room at the top
+                          const y = el.getBoundingClientRect().top + window.scrollY - 80;
+                          window.scrollTo({ top: y, behavior: 'smooth' });
+                        }
+                      }, 150);
+                    }
+                  }}
+                  onMouseEnter={() => setHoverTab(tab.id)}
+                  onMouseLeave={() => setHoverTab(null)}
+                  className={`
+                    w-full sm:w-auto transition-all duration-300 rounded-[1.5rem] sm:rounded-[1.75rem] px-6 py-4 sm:px-8 sm:py-3.5 flex flex-col items-center justify-center border text-center
+                    ${isActive
+                      ? 'bg-aura-gradient text-white border-transparent shadow-xl scale-[1.02] sm:scale-105'
+                      : 'bg-white dark:bg-slate-900 border-slate-200/80 dark:border-slate-800 text-slate-700 dark:text-slate-300 shadow-sm hover:shadow-md hover:border-orange-500/50 hover:bg-slate-50 mt-3 sm:mt-0 sm:bg-transparent sm:dark:bg-transparent sm:border-transparent sm:dark:border-transparent sm:shadow-none sm:hover:shadow-none sm:hover:border-transparent sm:hover:bg-white/80'
+                    }
                   `}
-              >
-                <div>{tab.label}</div>
-                <div className={`text-[10px] uppercase tracking-widest mt-0.5 ${displayTab === tab.id ? 'text-white/90' : 'text-slate-500 font-extrabold'}`}>
-                  {tab.badge}
-                </div>
-              </button>
-              {displayTab === tab.id && (
-                <div className="sm:hidden w-full px-2 pb-4">
-                  {renderTabContent(content[tab.id])}
-                </div>
-              )}
-            </React.Fragment>
-          ))}
+                >
+                  <div className="flex flex-col items-center text-center w-full">
+                    {/* Title with cute pulsing beacon */}
+                    <div className="flex items-center gap-1.5 justify-center">
+                      <span className="font-extrabold text-sm sm:text-base tracking-tight">{tab.label}</span>
+                      {!isActive && (
+                        <span className="relative flex h-1.5 w-1.5 shrink-0">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-orange-500"></span>
+                        </span>
+                      )}
+                    </div>
+                    
+                    {/* Subtitle with cute micro-badge */}
+                    <div className="flex items-center gap-2 mt-1 justify-center">
+                      <span className={`text-[9px] uppercase tracking-widest ${isActive ? 'text-white/85' : 'text-slate-500 font-extrabold'}`}>
+                        {tab.badge}
+                      </span>
+                      <span className={`text-[8px] font-mono uppercase tracking-wider font-black px-1.5 py-0.5 rounded border leading-none ${
+                        isActive 
+                          ? 'bg-white/20 border-white/30 text-white' 
+                          : 'bg-orange-50 dark:bg-orange-950/20 border-orange-100 dark:border-orange-900/40 text-orange-600 dark:text-orange-400'
+                      }`}>
+                        {isActive ? 'Active' : 'Open'}
+                      </span>
+                    </div>
+                  </div>
+                </button>
+                {isActive && (
+                  <div className="sm:hidden w-full px-2 pb-4 mt-4">
+                    {renderTabContent(content[tab.id])}
+                  </div>
+                )}
+              </React.Fragment>
+            );
+          })}
         </div>
       </nav>
 

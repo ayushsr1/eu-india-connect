@@ -51,6 +51,15 @@ export default function SearchVisualizerModal({ query, onClose }) {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [onClose]);
 
+  // Body scroll lock effect
+  useEffect(() => {
+    const originalStyle = window.getComputedStyle(document.body).overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = originalStyle;
+    };
+  }, []);
+
   useEffect(() => {
     const normalized = query.trim().toLowerCase();
     
@@ -143,7 +152,7 @@ export default function SearchVisualizerModal({ query, onClose }) {
       {/* Main Container */}
       <div 
         onClick={(e) => e.stopPropagation()}
-        className="relative w-full max-w-lg bg-slate-900/90 border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-white cursor-default"
+        className="relative w-full max-w-lg max-h-[85vh] md:max-h-[90vh] bg-slate-900/90 border border-white/10 rounded-2xl shadow-2xl flex flex-col overflow-hidden text-white cursor-default"
       >
         
         {/* Loading Overlay */}
@@ -171,7 +180,7 @@ export default function SearchVisualizerModal({ query, onClose }) {
         )}
 
         {/* Modal Header */}
-        <div className="flex items-center justify-between px-5 py-4 border-b border-white/5 bg-slate-950/45">
+        <div className="flex items-center justify-between px-5 py-4 border-b border-white/5 bg-slate-950/45 flex-shrink-0">
           <div className="flex items-center gap-2.5">
             <div className="p-1.5 bg-gradient-to-br from-primary to-orange-500 rounded-lg text-white shadow-md">
               <Cpu className="w-4 h-4" />
@@ -183,16 +192,16 @@ export default function SearchVisualizerModal({ query, onClose }) {
           </div>
           <button 
             onClick={onClose}
-            className="p-1.5 text-slate-400 hover:text-white bg-white/5 hover:bg-white/10 rounded-full transition-all"
+            className="p-2 text-slate-400 hover:text-white active:text-white bg-white/5 hover:bg-white/10 active:bg-white/15 rounded-full transition-all"
             aria-label="Close modal"
           >
-            <X className="w-3.5 h-3.5" />
+            <X className="w-5 h-5" />
           </button>
         </div>
 
         {/* Dynamic Context Intercept banner */}
         {isOffTopic && (
-          <div className="bg-gradient-to-r from-orange-950/20 to-blue-950/20 border-b border-orange-500/10 px-5 py-2.5 flex items-start gap-2.5">
+          <div className="bg-gradient-to-r from-orange-950/20 to-blue-950/20 border-b border-orange-500/10 px-5 py-2.5 flex items-start gap-2.5 flex-shrink-0">
             <Sparkles className="w-3.5 h-3.5 text-orange-400 flex-shrink-0 mt-0.5 animate-pulse" />
             <p className="text-[10px] text-slate-300 leading-normal">
               <span className="font-bold text-orange-400">Context Pivot:</span> {synthesizedData?.pivotText}
@@ -202,7 +211,7 @@ export default function SearchVisualizerModal({ query, onClose }) {
 
         {/* Modal Body */}
         {synthesizedData && (
-          <div className="p-6 space-y-5">
+          <div className="p-6 space-y-5 overflow-y-auto flex-1 scrollbar-thin scrollbar-thumb-slate-700 scrollbar-track-transparent">
             
             {/* Title & Category Header */}
             <div>
@@ -237,7 +246,7 @@ export default function SearchVisualizerModal({ query, onClose }) {
         )}
 
         {/* Modal Footer Links */}
-        <div className="border-t border-white/5 px-5 py-4 bg-slate-950/45 flex items-center justify-between text-[11px] text-slate-400">
+        <div className="border-t border-white/5 px-5 py-4 bg-slate-950/45 flex items-center justify-between text-[11px] text-slate-400 flex-shrink-0">
           <div className="flex items-center gap-1">
             <Sparkles className="w-3.5 h-3.5 text-orange-400" />
             <span>EU-India Co-innovation Brief</span>

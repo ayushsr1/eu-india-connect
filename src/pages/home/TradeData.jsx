@@ -96,8 +96,8 @@ const factsData = [
             <Lightbulb className="w-4 h-4" />
             Did You Know?
           </div>
-          <h2 id="trade-facts-title" className="text-4xl md:text-7xl font-bold text-white mb-8 tracking-tighter">
-            Awesome <span className="aura-text">Facts & Stories</span>
+          <h2 id="trade-facts-title" className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
+            Bilateral <span className="aura-text">Pillars & Milestones</span>
           </h2>
           <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto font-medium leading-relaxed opacity-80">
             Discover the game-changing components, institutions, and business successes driving the historic EU-India strategic partnership.
@@ -116,7 +116,7 @@ const factsData = [
                 {/* FRONT FACE - Sleek Dark Glass UI */}
                 <div className="absolute inset-0 w-full h-full 
                 bg-white/5 backdrop-blur-xl border border-white/10 
-                rounded-3xl p-8 flex flex-col gap-6 overflow-hidden">
+                rounded-3xl p-8 flex flex-col justify-between overflow-hidden">
 
                   {/* Top */}
                   <div className="flex justify-between items-start">
@@ -133,24 +133,38 @@ const factsData = [
                     {fact.front}
                   </h3>
 
-                  {/* Preview */}
-                  <p className="text-slate-400 text-sm font-medium leading-relaxed line-clamp-3">
-                    <span className="text-secondary font-bold block mb-1">
-                      {fact.title}
-                    </span>
-                    {fact.back}
-                  </p>
+                  {/* Preview & Interactive Hint */}
+                  <div className="space-y-4">
+                    <p className="text-slate-400 text-xs font-semibold leading-relaxed line-clamp-2">
+                      <span className="text-secondary font-extrabold block mb-0.5">
+                        {fact.title}
+                      </span>
+                      {fact.back}
+                    </p>
+                    
+                    <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[9px] uppercase tracking-widest font-extrabold text-slate-500">
+                      <span>Milestone</span>
+                      <span className="flex items-center gap-1 bg-white/10 dark:bg-white/5 text-[9px] text-secondary group-hover:text-primary group-hover:bg-primary/20 px-2.5 py-1 rounded-full border border-white/10 transition-all">
+                        <span className="inline-block animate-pulse">↻</span> Reveal
+                      </span>
+                    </div>
+                  </div>
 
                 </div>                
 
                 {/* BACK FACE - Glowing Gradient Focus */}
                 <div 
-                  className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br ${fact.color} border-b-4 rounded-3xl p-8 flex flex-col justify-center text-center`}
+                  className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br ${fact.color} border-b-4 rounded-3xl p-8 flex flex-col justify-between text-center`}
                 >
-                  <h4 className="text-2xl font-bold text-white mb-4 tracking-tighter">{fact.title}</h4>
-                  <p className="text-white/90 leading-relaxed text-sm font-bold">
-                    {fact.back}
-                  </p>
+                  <div className="my-auto space-y-3">
+                    <h4 className="text-2xl font-black text-white tracking-tighter">{fact.title}</h4>
+                    <p className="text-white/90 leading-relaxed text-sm font-bold">
+                      {fact.back}
+                    </p>
+                  </div>
+                  <div className="text-[9px] font-black uppercase text-white/50 tracking-widest flex items-center justify-center gap-1">
+                    <span>↻ Return</span>
+                  </div>
                 </div>
 
               </div>

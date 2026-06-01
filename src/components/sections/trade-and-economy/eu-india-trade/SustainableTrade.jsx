@@ -1,6 +1,6 @@
 import { sustainableTrade } from "../../../../content/trade-and-economy/eu-india-trade/sustainableTrade";
-import { useState } from "react";
-import { Globe, Leaf, Zap, RefreshCw, Cpu, ShieldCheck } from "lucide-react";
+import { useState, useEffect } from "react";
+import { Globe, Leaf, Zap, RefreshCw, Cpu, ShieldCheck, ChevronRight } from "lucide-react";
 
 const ICON_MAP = {
   trade: ShieldCheck,
@@ -19,8 +19,14 @@ const DOT = {
 export default function SustainableTrade() {
   const [activeIndex, setActiveIndex] = useState(0);
 
-  const activeItem = sustainableTrade[activeIndex];
-  const ActiveIcon = ICON_MAP[activeItem.tag] || Leaf;
+  useEffect(() => {
+    if (typeof window !== "undefined" && window.innerWidth < 1024) {
+      setActiveIndex(-1); // Start collapsed on mobile so user sees all options
+    }
+  }, []);
+
+  const activeItem = sustainableTrade[activeIndex] || sustainableTrade[0];
+  const ActiveIcon = ICON_MAP[activeItem?.tag] || Leaf;
 
   const renderDashboardCard = (item, Icon) => {
     const radius = 60;
@@ -100,6 +106,13 @@ export default function SustainableTrade() {
           
           {/* Left: Tab List */}
           <div className="w-full lg:w-5/12 flex flex-col gap-3">
+            <div className="lg:hidden text-center mb-2 text-slate-400 font-extrabold uppercase tracking-widest text-[9.5px] flex items-center justify-center gap-2 py-2 bg-slate-50 border border-slate-200/50 rounded-xl">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+              </span>
+              <span>Tap a card below to explore strategic metrics</span>
+            </div>
             {sustainableTrade.map((item, i) => {
               const isActive = activeIndex === i;
               const Icon = ICON_MAP[item.tag] || Leaf;
@@ -107,22 +120,41 @@ export default function SustainableTrade() {
                 <div key={i} className="flex flex-col">
                   <button
                     onClick={() => setActiveIndex(isActive && typeof window !== 'undefined' && window.innerWidth < 1024 ? -1 : i)}
-                    className={`flex items-center gap-5 p-4 rounded-[1.25rem] transition-all duration-300 border text-left group ${
+                    className={`w-full flex items-center justify-between p-4 rounded-[1.25rem] transition-all duration-300 border text-left group ${
                       isActive 
                         ? "bg-white border-emerald-200 shadow-lg ring-1 ring-emerald-100 transform lg:scale-[1.02] z-10" 
-                        : "bg-transparent border-transparent hover:bg-white/60 text-slate-500 hover:text-slate-900"
+                        : "bg-white/80 border-slate-200/60 text-slate-500 hover:text-slate-900 shadow-sm hover:bg-white"
                     }`}
                   >
-                    <div className={`p-3 rounded-xl transition-all duration-300 shadow-sm ${isActive ? "bg-emerald-500 text-white shadow-emerald-200" : "bg-white text-slate-400 group-hover:text-emerald-500 border border-border"}`}>
-                      <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
+                    <div className="flex items-center gap-5 flex-1 min-w-0">
+                      <div className={`p-3 rounded-xl transition-all duration-300 shadow-sm shrink-0 ${isActive ? "bg-emerald-500 text-white shadow-emerald-200" : "bg-slate-50 text-slate-400 group-hover:text-emerald-500 border border-slate-200/50"}`}>
+                        <Icon size={24} strokeWidth={isActive ? 2.5 : 2} />
+                      </div>
+                      <div className="flex-1 min-w-0">
+                        <h3 className={`font-bold text-base md:text-xl transition-colors truncate ${isActive ? "text-slate-900" : "text-slate-700"}`}>
+                          {item.title}
+                        </h3>
+                        <p className={`text-[10px] md:text-xs font-mono font-bold uppercase tracking-widest mt-1 transition-colors ${isActive ? "text-emerald-600" : "text-slate-400"}`}>
+                          {item.tagLabel}
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className={`font-bold text-lg md:text-xl transition-colors ${isActive ? "text-slate-900" : ""}`}>
-                        {item.title}
-                      </h3>
-                      <p className={`text-[10px] md:text-xs font-mono font-bold uppercase tracking-widest mt-1 transition-colors ${isActive ? "text-emerald-600" : "text-slate-400"}`}>
-                        {item.tagLabel}
-                      </p>
+                    {/* Interactive Expand/Collapse Chevron with Pulsing Beacon */}
+                    <div className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all duration-300 shrink-0 ${
+                      isActive 
+                        ? "bg-emerald-50 border-emerald-200 text-emerald-600 animate-none" 
+                        : "bg-slate-50 border-slate-200/60 text-slate-400 group-hover:text-slate-700 hover:border-slate-300"
+                    }`}>
+                      {!isActive && (
+                        <span className="relative flex h-2 w-2">
+                          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+                        </span>
+                      )}
+                      <span className="text-[9.5px] font-mono font-extrabold uppercase tracking-widest">
+                        {isActive ? "Collapse" : "Tap to Expand"}
+                      </span>
+                      <ChevronRight size={14} className={`transition-transform duration-300 ${isActive ? "rotate-90" : ""}`} />
                     </div>
                   </button>
 
