@@ -4,8 +4,16 @@ import ImpactSnapshot from "../pages/home/ImpactSnapshot";
 import InteractiveDashboard from "../pages/home/InteractiveDashboard";
 import TradeDataInsights from "../pages/home/TradeData";
 import { Helmet } from "react-helmet-async";
+import { getRegionFromHostname } from "../utils/subdomain";
+import NordicsDashboard from "./regions/NordicsDashboard";
 
 export default function Home() {
+  const activeRegion = getRegionFromHostname();
+
+  if (activeRegion === "nordics") {
+    return <NordicsDashboard />;
+  }
+
   return (
     <>
       <Helmet>

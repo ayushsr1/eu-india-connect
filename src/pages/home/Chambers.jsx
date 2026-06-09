@@ -572,6 +572,20 @@ export default function BusinessChambersNetwork() {
                 ))}
               </div>
 
+              {(selectedChamber.id === 7 || selectedChamber.id === 10) && (
+                <div className="pt-2">
+                  <a 
+                    href={window.location.hostname.includes("euindiaconnect.com") ? "https://nordics.euindiaconnect.com" : "/regions/nordics"}
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-650 hover:to-amber-550 hover:shadow-[0_0_20px_rgba(249,115,22,0.5)] text-white text-[10px] font-extrabold uppercase tracking-widest py-4 rounded-xl flex items-center justify-center gap-2 transition-all"
+                  >
+                    <span>{selectedChamber.id === 7 ? "Launch Sweden-India Bilateral Portal" : "Launch Nordics-India Corridor"}</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+              )}
+
               <div className="flex gap-3 pt-2">
                 <a href={selectedChamber.website} target="_blank" rel="noopener noreferrer" className="flex-1 bg-aura-gradient hover:shadow-[0_0_20px_rgba(59,130,246,0.3)] text-white text-[10px] font-bold uppercase tracking-widest py-4 rounded-xl flex items-center justify-center gap-2 transition-all">
                   Visit Global Website <ExternalLink className="w-3.5 h-3.5" />

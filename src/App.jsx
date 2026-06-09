@@ -11,6 +11,8 @@ import Sitemap from "./pages/sitemap";
 import FTA2026 from "./pages/home/Fta-2026";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
+import NordicsDashboard from "./pages/regions/NordicsDashboard";
+
 
 // Economic Integration
 import EUIndiaTrade from "./pages/trade-and-economy/eu-india-trade";
@@ -68,11 +70,14 @@ export default function App() {
           <Route path="/talent-and-innovation/industrial-tech-innovation" element={<IndustrialTechInnovation />} />
           <Route path="/talent-and-innovation/premium-career-corridor" element={<PremiumCareerCorridor />} />
 
+          {/* Regional Hubs */}
+          <Route path="/regions/nordics" element={<NordicsDashboard />} />
+
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />
           {/* Contact */}
           <Route path="/contact-us" element={<ContactUs />} />
-          
+
           {/* Legal & Meta */}
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />
           <Route path="/legal" element={<Legal />} />
