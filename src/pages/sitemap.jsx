@@ -39,6 +39,12 @@ const SITEMAP_LINKS = [
     ]
   },
   {
+    category: "Regional Hubs",
+    links: [
+      { name: "Nordics Gateway", path: "/regions/nordics" },
+    ]
+  },
+  {
     category: "Legal & Meta",
     links: [
       { name: "Privacy Policy", path: "/privacy-policy" },
