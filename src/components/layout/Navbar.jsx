@@ -243,9 +243,6 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
           <Link to="/about-us" className="nav-link group"> About Us
             <span className="nav-underline" />
           </Link>
-          <Link to="/contact-us" className="nav-link group"> Contact Us
-            <span className="nav-underline" />
-          </Link>
         </div>
 
         {/* 3. Search Bar: Pushed to the Right Side */}
