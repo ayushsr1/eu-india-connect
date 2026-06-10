@@ -47,19 +47,77 @@ export default function Legal() {
               </p>
             </div>
           </div> */}
-          <div className="section-container max-w-4xl space-y-8">
-          EU–India Connect provides information for research, educational, and informational purposes only. 
-          It is not professional or legal advice. We use official and reputable sources, but we do not guarantee
-          completeness or absolute accuracy. Use the information at your own risk; we are not liable for losses or damages 
-          arising from its use.
+          <div className="section-container max-w-4xl space-y-10 py-8 text-slate-700">
+            <div className="border-l-4 border-primary pl-4 py-2 bg-slate-50 rounded-r-lg">
+              <p className="text-sm font-semibold text-slate-800 uppercase tracking-wider">Notice for Researchers and Corridor Partners</p>
+              <p className="text-xs text-slate-500 mt-1">Last Updated: June 2026</p>
+            </div>
 
-          All original content, branding, and analysis are the intellectual property of EU–India Connect. 
-          You may share and link to our content for non‑commercial, educational purposes with clear attribution.
-          Republishing or commercial use requires explicit written permission.
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                1. General Purpose and Disclaimer
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600 font-normal">
+                EU–India Connect is a platform dedicated to facilitating trade, career advancement, and regulatory understanding between the EU and India. The information provided on this platform is for <strong>research, educational, and informational purposes only</strong>. It does not constitute professional, legal, or investment advice.
+              </p>
+            </div>
 
-          External links are not endorsed by us, and we are not responsible for their content.
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                2. Intellectual Property and Scope of Ownership
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600 font-normal">
+                All original research publications, custom analysis frameworks, synthesized policy briefs, platform UI/UX designs, custom code architecture, brand identity assets, and proprietary datasets are the exclusive intellectual property of EU–India Connect. You may link to or reference our original content for non-commercial, educational purposes provided that clear and prominent attribution is given.
+              </p>
+            </div>
 
-          Questions or permission requests: info@euindiaconnect.com
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                3. Third-Party Data, Official Feeds, and API Attribution
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600 font-normal">
+                We pull directories, job listings, diplomatic resources, and research metrics from official national portals, public databases, and partner chambers (including <strong>Arbetsförmedlingen</strong>, <strong>Sveriges Dataportal</strong>, <strong>Sweden Abroad</strong>, <strong>EURES</strong>, <strong>JBC Nordic</strong>, and <strong>SCCI</strong>). 
+              </p>
+              <p className="text-sm leading-relaxed text-slate-600 font-normal bg-orange-50/50 border border-orange-100 p-4 rounded-xl">
+                <strong>Explicit Ownership Clarification:</strong> EU-India Connect does <strong>not</strong> claim ownership, copyright, or exclusive intellectual property rights over any imported third-party data, government feeds, official summit publications, or external chamber profiles. All external trademarks, service marks, logo assets, and source datasets remain the sole property of their respective creators, publishers, or licensing authorities. They are integrated here under open-data guidelines, public access APIs, or fair-use provisions for academic, research, and non-commercial coordination.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                4. Data Accuracy and Liability Limitation
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600 font-normal">
+                While we make every effort to sync and present accurate and timely information, we use third-party sources and APIs that we do not control. Consequently, we cannot and do not guarantee the completeness, reliability, or absolute accuracy of any data. Any actions taken based on the information provided by this portal are done strictly at your own risk, and EU-India Connect is not liable for any losses or damages incurred.
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                5. Commercial Use and Syndication
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600 font-normal">
+                Republishing, commercial syndication, or automated scraping of our compiled databases for commercial services is strictly prohibited without explicit written permission from EU-India Connect. 
+              </p>
+            </div>
+
+            <div className="space-y-4">
+              <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-primary" />
+                6. Contact Information
+              </h2>
+              <p className="text-sm leading-relaxed text-slate-600 font-normal">
+                For questions, permission inquiries, or to report data inaccuracies, please contact:{" "}
+                <a href="mailto:info@euindiaconnect.com" className="text-primary hover:underline font-semibold">
+                  info@euindiaconnect.com
+                </a>
+              </p>
+            </div>
           </div>
           
         </section>
