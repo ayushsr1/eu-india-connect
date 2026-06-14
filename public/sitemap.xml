@@ -68,9 +68,21 @@
     <loc>https://euindiaconnect.com/talent-and-innovation/premium-career-corridor</loc>
   </url>
 
-  <!-- Regional Hubs -->
+  <!-- Strategic Pillars -->
   <url>
-    <loc>https://euindiaconnect.com/regions/nordics</loc>
+    <loc>https://euindiaconnect.com/pillars/sustainability</loc>
+  </url>
+  <url>
+    <loc>https://euindiaconnect.com/pillars/tech</loc>
+  </url>
+  <url>
+    <loc>https://euindiaconnect.com/pillars/security</loc>
+  </url>
+  <url>
+    <loc>https://euindiaconnect.com/pillars/people</loc>
+  </url>
+  <url>
+    <loc>https://euindiaconnect.com/pillars/global</loc>
   </url>
 
   <!-- Legal & Meta -->

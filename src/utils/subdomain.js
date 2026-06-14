@@ -1,17 +1,35 @@
-export function getRegionFromHostname() {
+export function getPillarFromHostname() {
   if (typeof window === "undefined") return null;
   const hostname = window.location.hostname;
   
-  // Subdomain detection
-  if (hostname.startsWith("nordics.")) {
-    return "nordics";
+  const pillars = ["sustainability", "tech", "security", "people", "global"];
+  
+  // 1. Subdomain detection
+  for (const pillar of pillars) {
+    if (hostname.startsWith(`${pillar}.`)) {
+      return pillar;
+    }
   }
   
-  // Local development fallback
+  // 2. Local development fallback (both ?pillar= and ?region=)
   const params = new URLSearchParams(window.location.search);
-  if (params.get("region") === "nordics") {
-    return "nordics";
+  const paramValue = params.get("pillar") || params.get("region");
+  if (pillars.includes(paramValue)) {
+    return paramValue;
+  }
+  
+  // Legacy mappings for backward compatibility
+  if (paramValue === "nordics") {
+    return "sustainability";
+  }
+  if (hostname.startsWith("nordics.")) {
+    return "sustainability";
   }
   
   return null;
+}
+
+// Keep the old function as an alias to avoid breaking imports
+export function getRegionFromHostname() {
+  return getPillarFromHostname();
 }

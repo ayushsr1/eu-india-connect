@@ -11,7 +11,7 @@ import Sitemap from "./pages/sitemap";
 import FTA2026 from "./pages/home/Fta-2026";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
-import NordicsDashboard from "./pages/regions/NordicsDashboard";
+import PillarDashboard from "./pages/pillars/PillarDashboard";
 
 
 // Economic Integration
@@ -70,8 +70,8 @@ export default function App() {
           <Route path="/talent-and-innovation/industrial-tech-innovation" element={<IndustrialTechInnovation />} />
           <Route path="/talent-and-innovation/premium-career-corridor" element={<PremiumCareerCorridor />} />
 
-          {/* Regional Hubs */}
-          <Route path="/regions/nordics" element={<NordicsDashboard />} />
+          {/* Strategic Pillars */}
+          <Route path="/pillars/:pillarId" element={<PillarDashboard />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />

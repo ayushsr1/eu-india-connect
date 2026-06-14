@@ -33,9 +33,13 @@ const NAV_LINKS = [
     ],
   },
   {
-    title: "REGIONAL HUBS",
+    title: "STRATEGIC PILLARS",
     links: [
-      { name: "Nordics Gateway", path: "/regions/nordics" },
+      { name: "Prosperity and Sustainability", path: "/pillars/sustainability" },
+      { name: "Technology and Innovation", path: "/pillars/tech" },
+      { name: "Security and Defence", path: "/pillars/security" },
+      { name: "Connectivity and Global issues", path: "/pillars/global" },
+      { name: "Enabling Factors", path: "/pillars/people" },
     ],
   },
 ];
@@ -73,8 +77,8 @@ const NavItem = ({ label, menuId, openMenu, setOpenMenu, lockedMenu, setLockedMe
 };
 
 export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMenu }) {
-  const activeRegion = getRegionFromHostname();
-  const homePath = activeRegion ? `/?region=${activeRegion}` : "/";
+  const activePillar = getRegionFromHostname();
+  const homePath = activePillar ? `/?pillar=${activePillar}` : "/";
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -210,9 +214,15 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
         {/* Logo */}
         <Link to={homePath} className="flex-shrink-0 ml-8 md:ml-14 mr-16 lg:mr-24 transition-all flex items-center gap-3">
           <img src={logo} alt="EU-India Hub" className={`h-11 md:h-16 w-auto ${scrolled ? "scale-90" : "scale-100"}`} />
-          {activeRegion === "nordics" && (
-            <span className="bg-orange-500 text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full shadow-[0_0_12px_rgba(249,115,22,0.4)] animate-pulse shrink-0">
-              Nordics Ed.
+          {activePillar && (
+            <span className={`text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full animate-pulse shrink-0 ${
+              activePillar === "sustainability" ? "bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.4)]" :
+              activePillar === "tech" ? "bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.4)]" :
+              activePillar === "security" ? "bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.4)]" :
+              activePillar === "people" ? "bg-fuchsia-500 shadow-[0_0_12px_rgba(217,70,239,0.4)]" :
+              "bg-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.4)]"
+            }`}>
+              {activePillar} Ed.
             </span>
           )}
         </Link>

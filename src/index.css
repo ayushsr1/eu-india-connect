@@ -29,7 +29,7 @@ body {
 
   /* 🔗 NAVBAR */
   .nav-link {
-    @apply relative text-[16px] font-semibold py-3 px-2 transition-all tracking-tight;
+    @apply relative text-[16px] font-semibold py-3 px-2 transition-all tracking-tight whitespace-nowrap;
   }
 
   .nav-underline {
@@ -39,7 +39,7 @@ body {
 
   /* 📦 DROPDOWN */
   .dropdown-menu {
-    @apply absolute left-0 top-full w-64 bg-white border border-border shadow-xl rounded-2xl py-3 text-slate-900 z-[1000];
+    @apply absolute left-0 top-full w-80 bg-white border border-border shadow-xl rounded-2xl py-3 text-slate-900 z-[1000];
   }
 
   .dropdown-item {

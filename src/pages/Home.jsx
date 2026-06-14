@@ -4,14 +4,14 @@ import ImpactSnapshot from "../pages/home/ImpactSnapshot";
 import InteractiveDashboard from "../pages/home/InteractiveDashboard";
 import TradeDataInsights from "../pages/home/TradeData";
 import { Helmet } from "react-helmet-async";
-import { getRegionFromHostname } from "../utils/subdomain";
-import NordicsDashboard from "./regions/NordicsDashboard";
+import { getPillarFromHostname } from "../utils/subdomain";
+import PillarDashboard from "./pillars/PillarDashboard";
 
 export default function Home() {
-  const activeRegion = getRegionFromHostname();
+  const activePillar = getPillarFromHostname();
 
-  if (activeRegion === "nordics") {
-    return <NordicsDashboard />;
+  if (activePillar) {
+    return <PillarDashboard pillar={activePillar} />;
   }
 
   return (

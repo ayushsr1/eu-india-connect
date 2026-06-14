@@ -39,9 +39,13 @@ const SITEMAP_LINKS = [
     ]
   },
   {
-    category: "Regional Hubs",
+    category: "Strategic Pillars",
     links: [
-      { name: "Nordics Gateway", path: "/regions/nordics" },
+      { name: "Prosperity and Sustainability", path: "/pillars/sustainability" },
+      { name: "Technology and Innovation", path: "/pillars/tech" },
+      { name: "Security and Defence", path: "/pillars/security" },
+      { name: "Connectivity and Global issues", path: "/pillars/global" },
+      { name: "Enabling Factors", path: "/pillars/people" },
     ]
   },
   {
