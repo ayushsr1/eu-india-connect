@@ -1,0 +1,39 @@
+[
+  {
+    "title": "Sveriges dataportal",
+    "url": "https://www.dataportal.se/en/",
+    "desc": "Sweden's national open data portal, providing datasets on public services, environmental data, and trade registries.",
+    "category": "Open Data Portal",
+    "pillar": "sustainability"
+  },
+  {
+    "title": "south sweden portal",
+    "url": "https://investinskane.com/en",
+    "desc": "Trade and investment promotion agency for Southern Sweden, facilitating regional green-tech partnerships.",
+    "category": "Investment Hub",
+    "pillar": "sustainability"
+  },
+  {
+    "title": "sweden job site",
+    "url": "https://arbetsformedlingen.se/other-languages/english-engelska",
+    "desc": "Sweden's public employment service offering job search databases and resources for international engineering talents.",
+    "category": "Talent Mobility",
+    "pillar": "people",
+    "extraText": "Platsbanken: https://arbetsformedlingen.se/platsbanken/",
+    "extraText1": "International Jobs: https://arbetsformedlingen.se/for-arbetssokande/sa-hittar-du-jobbet/hitta-jobbet-utomlands"
+  },
+  {
+    "title": "EURES (EUROPEAN Employment Services)",
+    "url": "https://europa.eu/eures/portal/jv-se/jv-details/MTAwMDEtMTAwMzE1MTc1NS1TIDE?jvDisplayLanguage=de&lang=sv",
+    "desc": "Cooperation network designed to facilitate the free movement of workers within the EU-India corridor.",
+    "category": "Job Matching",
+    "pillar": "people"
+  },
+  {
+    "title": "sweden abroad site",
+    "url": "https://www.swedenabroad.se/en/",
+    "desc": "Official Swedish consular services website providing visa guides, work permits, and residency application pipelines.",
+    "category": "Consular Services",
+    "pillar": "people"
+  }
+]

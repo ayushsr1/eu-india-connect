@@ -63,6 +63,66 @@ export const pillarConfig = {
         }
       }
     },
+    tradeFigures: {
+      title: "Bilateral Clean-Tech Trade Expansion",
+      subtitle: "Current volume and targeted growth under LeadIT 3.0 bilateral mandates",
+      data: [
+        { label: "Green Hydrogen Supply Contract", value: "1.2M Tons", growth: "+45% YoY", unit: "per annum (2028 Target)" },
+        { label: "Circular Biomass Technology Transfer", value: "€320M", growth: "+18% YoY", unit: "investment value" },
+        { label: "Bilateral Green Steel Shipments", value: "850K Tons", growth: "+22% YoY", unit: "co-produced volume" },
+        { label: "Offshore Wind Component Export", value: "€410M", growth: "+30% YoY", unit: "bilateral value" }
+      ]
+    },
+    policies: [
+      {
+        title: "LeadIT 3.0 Decarbonization Mandate",
+        category: "Industrial Policy",
+        status: "Active Implementation",
+        desc: "Framework aligning low-carbon industrial manufacturing standards and green certification for EU-bound shipments."
+      },
+      {
+        title: "Carbon Border Adjustment Mechanism (CBAM) SME Support",
+        category: "Trade Regulation",
+        status: "Compliance Phase",
+        desc: "Joint advisory programs helping Indian steel and metal exporters calculate and report carbon intensities under EU customs laws."
+      },
+      {
+        title: "Nordic-India Green Hydrogen Alliance",
+        category: "Renewable Energy",
+        status: "Strategic Accord",
+        desc: "Funding pipeline for developing green ammonia shipping corridors and high-capacity alkaline electrolyzers."
+      }
+    ],
+    marketNeeds: [
+      {
+        industry: "Renewable Grid Software",
+        offering: "Indian software developers and algorithm engineers specialized in IoT power grid optimization.",
+        target: "Nordic Grid Operators",
+        expectation: "Integration of smart forecasting systems for unpredictable wind and hydro power loads."
+      },
+      {
+        industry: "Green Metallurgy & Hydrogen",
+        offering: "European clean hydrogen technology, steel mill retrofit specifications, and heavy-industry design parameters.",
+        target: "Indian Heavy Industries",
+        expectation: "Setting up co-production steel plants in Odisha and Gujarat for carbon-neutral metal supply."
+      }
+    ],
+    testimonials: [
+      {
+        name: "Dr. Ananya Sen",
+        role: "Head of CleanTech Solutions",
+        company: "GreenTech India Corp",
+        text: "Co-producing high-density bio-composites in Pune using Finnish engineering expertise has helped us supply EU automotive brands while reducing logistics carbon footprint by 40%.",
+        avatarLetter: "A"
+      },
+      {
+        name: "Lars Lindström",
+        role: "Director of Supply Chain Sustainability",
+        company: "Svea Steel AB",
+        text: "The LeadIT 3.0 framework took the administrative guesswork out of our joint venture. Compliance standards are now clear, and the data transfer is seamless.",
+        avatarLetter: "L"
+      }
+    ],
     pillars: [
       {
         id: "sust-pillar-1",
@@ -163,6 +223,66 @@ export const pillarConfig = {
         }
       }
     },
+    tradeFigures: {
+      title: "Bilateral High-Tech Integration",
+      subtitle: "Bilateral hardware and software market growth under Trade & Technology Council benchmarks",
+      data: [
+        { label: "Bilateral Tech-Services Procurement", value: "€8.4B", growth: "+29% YoY", unit: "annual contract volume" },
+        { label: "Joint R&D Funding Allocations", value: "€180M", growth: "+15% YoY", unit: "government grants" },
+        { label: "AI Startups Fast-Tracked", value: "95 Firms", growth: "+40% YoY", unit: "incubated via SITAC" },
+        { label: "6G Standards Patents Co-Filed", value: "32 Patents", growth: "+50% YoY", unit: "academic & corporate filings" }
+      ]
+    },
+    policies: [
+      {
+        title: "TTC Joint Artificial Intelligence Roadmap",
+        category: "Regulatory Standard",
+        status: "Active Execution",
+        desc: "Joint development of safety evaluations, risk mitigation guidelines, and benchmarking frameworks for generative AI models."
+      },
+      {
+        title: "Sweden-India Technology & AI Corridor (SITAC)",
+        category: "Trade Bridge",
+        status: "Operational",
+        desc: "Incubator networks and cross-border regulatory sandboxes allowing tech companies to test smart factory solutions without regulatory delays."
+      },
+      {
+        title: "EU-India Quantum Key Cryptography Initiative",
+        category: "Secure Networks",
+        status: "R&D Phase",
+        desc: "Co-developing secure satellite-to-ground links using quantum entanglement distributions between Munich and Bengaluru."
+      }
+    ],
+    marketNeeds: [
+      {
+        industry: "Automotive Industrial IoT",
+        offering: "Indian deep-tech startups offering highly resilient embedded ML models for predictive assembly lines.",
+        target: "German Mittelstand Clients",
+        expectation: "Compliance with DIN standards and seamless integration with existing industrial robotics software."
+      },
+      {
+        industry: "High-Performance Computing",
+        offering: "French cooling technologies, chip instruction sets, and advanced lithography software frameworks.",
+        target: "Indian Research Institutes",
+        expectation: "Establishing supercomputing nodes to power bilateral aerospace and quantum research."
+      }
+    ],
+    testimonials: [
+      {
+        name: "Vikram Nair",
+        role: "Chief Technology Officer",
+        company: "AutoAI Systems Ltd",
+        text: "Partnering through the SITAC corridor enabled our mechatronics team to deploy and test predictive models inside a German automotive plant within weeks, bypassing traditional licensing delays.",
+        avatarLetter: "V"
+      },
+      {
+        name: "Dr. Geneviève Blanc",
+        role: "Principal Quantum Researcher",
+        company: "Atos Quantum France",
+        text: "The collaborative computing labs in Bengaluru provided the scale we needed to benchmark our cryptography algorithms. It is a true win-win for secure communications.",
+        avatarLetter: "G"
+      }
+    ],
     pillars: [
       {
         id: "tech-pillar-1",
@@ -257,6 +377,66 @@ export const pillarConfig = {
         }
       }
     },
+    tradeFigures: {
+      title: "Bilateral Strategic Procurement",
+      subtitle: "Bilateral defense hardware contracts and joint telemetry infrastructure development",
+      data: [
+        { label: "Defense Co-Development Pipeline", value: "€8.5B", growth: "+35% YoY", unit: "active contracts (2026-2030)" },
+        { label: "Maritime Surveillance Networks", value: "14 Nodes", growth: "+100% YoY", unit: "satellite telemetry points" },
+        { label: "Cybersecurity Drill Exercises", value: "6 Drills", growth: "Annual", unit: "joint simulation drills" },
+        { label: "Tactical Data Share Speed", value: "Real-time", growth: "Optimized", unit: "secure server link" }
+      ]
+    },
+    policies: [
+      {
+        title: "Indo-Pacific Maritime Domain Awareness (IPMDA)",
+        category: "Bilateral Security",
+        status: "Active Agreement",
+        desc: "Framework sharing high-resolution satellite tracking feeds to ensure safe passage of trade ships through Indian Ocean corridors."
+      },
+      {
+        title: "ENISA-CERT-In Threat Intel Bridge",
+        category: "Cybersecurity",
+        status: "Signed Protocol",
+        desc: "Structured exchange of malware patterns, vulnerability reports, and critical server defense metrics between EU and India."
+      },
+      {
+        title: "Defense Industrial Roadmap Co-Production Accord",
+        category: "Military Procurement",
+        status: "Implementation",
+        desc: "Treaty facilitating licensing, tech-transfers, and local components co-production for submarine turbine blades and radar assemblies."
+      }
+    ],
+    marketNeeds: [
+      {
+        industry: "Satellite Component Engineering",
+        offering: "Indian private aerospace component suppliers providing sub-orbital testing assemblies.",
+        target: "European Defense Manufacturers",
+        expectation: "Strict adherence to AS9100 aerospace quality standards and secure digital supply chain certifications."
+      },
+      {
+        industry: "Sovereign Encryption Chips",
+        offering: "German and French secure hardware architectures, secure cloud nodes, and hardware-level root-of-trust chips.",
+        target: "Indian Infrastructure Operators",
+        expectation: "Deployment in telecom nodes to build networks resilient against state-sponsored intrusions."
+      }
+    ],
+    testimonials: [
+      {
+        name: "Admiral (Retd.) J. P. Singh",
+        role: "Bilateral Strategic Advisor",
+        company: "Indo-Pacific Council",
+        text: "The IPMDA telemetry integration has given cargo shipping lines unmatched foresight. We have mitigated piracy threats and cut logistics delays across critical shipping lanes by 15%.",
+        avatarLetter: "J"
+      },
+      {
+        name: "Jean-Pierre Durand",
+        role: "VP of Defense Logistics",
+        company: "Thales Group",
+        text: "Moving from a buyer-seller relationship to local co-production under the new Defense Industrial Roadmap is a massive step. It guarantees compliance and speeds up implementation.",
+        avatarLetter: "D"
+      }
+    ],
     pillars: [
       {
         id: "sec-pillar-1",
@@ -365,6 +545,114 @@ export const pillarConfig = {
         }
       }
     },
+    vdiXpand: {
+      title: "VDI-Xpand Bilateral Mobility & Mentoring Portal",
+      partner: "Verein Deutscher Ingenieure (German Association of Engineers)",
+      desc: "An exclusive collaborative channel connecting Indian technical professionals and SMEs with German industry mentors, simplifying migration pathways and aligning supply quality with strict German expectations.",
+      ctaLink: "https://www.vdi.de/mitgliedschaft/coaching-angebote/vdi-xpand",
+      qualityStandards: [
+        {
+          standard: "DIN Norms Alignment",
+          description: "All products must comply strictly with German Institute for Standardization (DIN) regulations. Quality manuals must show clear traceability."
+        },
+        {
+          standard: "ISO 9001 & CE Certifications",
+          description: "SMEs entering the supply chain must possess accredited ISO certifications and CE marking for safety, health, and environmental protection."
+        },
+        {
+          standard: "Engineering Documentation Precision",
+          description: "German clients expect meticulous CAD/CAM drawings, raw material chemical test sheets, and structural load calculations."
+        }
+      ],
+      relocationSteps: [
+        {
+          step: "1. Credential Evaluation (Anabin)",
+          description: "Determine if your Indian university degree is rated H+ (fully recognized) on the German Anabin database for immediate work visa eligibility."
+        },
+        {
+          step: "2. Fast-Track Skilled Immigration",
+          description: "Under the German Skilled Immigration Act, employers can initiate a fast-track procedure to reduce visa processing from months to 2-3 weeks."
+        },
+        {
+          step: "3. Language Proficiency & Integration",
+          description: "While IT roles are English-centric, securing a B1/B2 level in German increases CV visibility and accelerates Permanent Residency applications."
+        }
+      ],
+      coachingBenefits: [
+        {
+          benefit: "CV Alignment Auditing",
+          description: "Get your engineering resume refactored into the structured, factual German format ('Lebenslauf') that local HR departments prefer."
+        },
+        {
+          benefit: "1-on-1 Senior Engineering Mentors",
+          description: "Connect with retired and active German senior engineers who explain localized industrial compliance expectations."
+        },
+        {
+          benefit: "German Business Etiquette Training",
+          description: "Learn communication practices, punctual reporting standards, and meeting protocol guidelines common in German corporate life."
+        }
+      ]
+    },
+    tradeFigures: {
+      title: "Talent Mobility Statistics",
+      subtitle: "Bilateral exchange numbers, visa timelines, and targets",
+      data: [
+        { label: "Indian Tech Talents in Germany", value: "48,000 Professionals", growth: "+32% YoY", unit: "employed specialists" },
+        { label: "Erasmus+ Academic Scholars", value: "14,500 Scholars", growth: "+12% YoY", unit: "enrolled students" },
+        { label: "Bilateral Blue Cards Issued", value: "18,200 Cards", growth: "+25% YoY", unit: "annual allocations" },
+        { label: "Visa Processing Target", value: "15 Days", growth: "-70% delay", unit: "for registered IT professionals" }
+      ]
+    },
+    policies: [
+      {
+        title: "Bilateral Migration and Mobility Partnership Agreement (MMPA)",
+        category: "Mobility Treaty",
+        status: "Ratified & Active",
+        desc: "Framework simplifying the issuance of visas, residency cards, and credentials evaluation while fighting unauthorized border crossings."
+      },
+      {
+        title: "German Skilled Immigration Act (Fachkräfteeinwanderungsgesetz)",
+        category: "Immigration Law",
+        status: "Active Updates",
+        desc: "Legal reform lowering entry criteria for foreign specialists, recognizing vocational training, and allowing job seekers to reside in Germany."
+      },
+      {
+        title: "France Airport Transit Visa (ATV) Exemption",
+        category: "Consular Relief",
+        status: "Active Execution",
+        desc: "Exempting Indian passport holders from transit visa requirements if transiting through French Schengen airports on connecting flights."
+      }
+    ],
+    marketNeeds: [
+      {
+        industry: "Mechatronics & Embedded Software",
+        offering: "Indian STEM graduates possessing strong programming logic and mathematical foundations.",
+        target: "German Industrial Hubs",
+        expectation: "Structured knowledge of DIN engineering norms, safety documentation, and functional German communication."
+      },
+      {
+        industry: "Vocational Engineering Internships",
+        offering: "Dual vocational study pathways co-sponsored by German chambers and Indian technical colleges.",
+        target: "Indian Technical Students",
+        expectation: "Commitment to structured 3-year curricula containing direct placements in local assembly plants."
+      }
+    ],
+    testimonials: [
+      {
+        name: "Priyesh Patel",
+        role: "Robotics Engineer",
+        company: "Kuka Mechatronics Germany",
+        text: "The VDI-Xpand program was instrumental. My mentor, a senior engineer from Stuttgart, reviewed my CV and taught me how to articulate my skills in line with DIN standards. I got a mechatronics offer in just 3 months!",
+        avatarLetter: "P"
+      },
+      {
+        name: "Dr. Sandeep Mehta",
+        role: "Dean of Bilateral Studies",
+        company: "IIT Delhi",
+        text: "Under the MMPA framework, our dual master's programme with TU Munich has seen student visa processing fall from 90 days to just under 2 weeks. The mobility flow is faster than ever.",
+        avatarLetter: "S"
+      }
+    ],
     pillars: [
       {
         id: "peop-pillar-1",
@@ -470,6 +758,66 @@ export const pillarConfig = {
         }
       }
     },
+    tradeFigures: {
+      title: "Bilateral Macroeconomic Indicators",
+      subtitle: "Free Trade Agreement trade values, negotiations, and investment targets",
+      data: [
+        { label: "Bilateral Trade Volume", value: "€128B", growth: "+14% YoY", unit: "annual goods & services" },
+        { label: "Negotiated FTA Chapters", value: "18 Chapters", growth: "In review", unit: "out of 23 chapters total" },
+        { label: "EU Direct Investments (FDI)", value: "€96B", growth: "+20% YoY", unit: "cumulative asset value" },
+        { label: "Corridor Connectivity Target", value: "€20B", growth: "+38% YoY", unit: "allocated corridor development" }
+      ]
+    },
+    policies: [
+      {
+        title: "EU-India Free Trade Agreement (FTA) Rules of Origin",
+        category: "Customs Treaty",
+        status: "Active Negotiation",
+        desc: "Defining local content percentages required for goods to qualify for zero-tariff status between Indian and EU ports."
+      },
+      {
+        title: "Investment Protection Agreement (IPA)",
+        category: "Legal Framework",
+        status: "Drafting Stage",
+        desc: "Establishing the Investment Court System (ICS) to resolve investor-state disputes via a transparent panel rather than ad-hoc arbitration."
+      },
+      {
+        title: "India-Middle East-Europe Economic Corridor (IMEC)",
+        category: "Infrastructure Policy",
+        status: "Multilateral Accord",
+        desc: "Cooperation agreement to build high-capacity rail, shipping, green hydrogen pipelines, and optical links connecting Mumbai to Piraeus."
+      }
+    ],
+    marketNeeds: [
+      {
+        industry: "phytosanitary Standards",
+        offering: "Indian food and agricultural exporters offering organic crops and spices.",
+        target: "EU Health Inspections",
+        expectation: "Harmonization of trace pesticide tolerance limits to prevent border rejection incidents."
+      },
+      {
+        industry: "Single-Window Investment",
+        offering: "India's Invest India and state-level Invest UP portals providing fast-tracked land allotments and power hookups.",
+        target: "European SME Investors",
+        expectation: "Clear online maps of industrial zones, pre-approved environmental permits, and digital logistics tracking."
+      }
+    ],
+    testimonials: [
+      {
+        name: "Jean-Marc Dubois",
+        role: "VP of Supply Chain Logistics",
+        company: "Alstom Manufacturing",
+        text: "Leveraging the Invest UP single-window portal cut our manufacturing plant approval time in Noida by 60%. Regulatory processes are finally catching up with industrial speed.",
+        avatarLetter: "J"
+      },
+      {
+        name: "Sanjay Singhal",
+        role: "Joint FTA Coordinator",
+        company: "Ministry of Commerce, India",
+        text: "We are working hard to balance intellectual property considerations with service mobility. A successful FTA will trigger a massive structural increase in trade.",
+        avatarLetter: "S"
+      }
+    ],
     pillars: [
       {
         id: "glob-pillar-1",
