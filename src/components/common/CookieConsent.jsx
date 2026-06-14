@@ -1,12 +1,16 @@
 import { useState, useEffect } from "react";
-import { Cookie, Settings, ShieldCheck, X } from "lucide-react";
+import { Cookie, ShieldCheck, Lock, UserCheck, Activity, Database, X } from "lucide-react";
 import { initializeGA } from "../../content/analytics";
 
 export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
-  const [showSettings, setShowSettings] = useState(false);
   const [consentGiven, setConsentGiven] = useState(null);
-  const [analyticsEnabled, setAnalyticsEnabled] = useState(false);
+  const [preferences, setPreferences] = useState({
+    necessary: true,
+    diplomatic: false,
+    analytics: false,
+    cache: false,
+  });
 
   useEffect(() => {
     // Check if consent has already been recorded
@@ -18,16 +22,22 @@ export default function CookieConsent() {
         initializeGA();
       }
     } else {
-      // Delay displaying the banner by 1.5 seconds for a premium, non-intrusive feel
+      // Delay displaying the banner by 1.2 seconds for a premium entry transition
       const timer = setTimeout(() => {
         setIsVisible(true);
-      }, 1500);
+      }, 1200);
       return () => clearTimeout(timer);
     }
   }, []);
 
   const handleAcceptAll = () => {
-    const consentObject = { status: "accepted", analytics: true, timestamp: new Date().toISOString() };
+    const consentObject = { 
+      status: "accepted", 
+      analytics: true, 
+      diplomatic: true,
+      cache: true,
+      timestamp: new Date().toISOString() 
+    };
     localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     setConsentGiven("accepted");
     setIsVisible(false);
@@ -35,7 +45,13 @@ export default function CookieConsent() {
   };
 
   const handleDeclineAll = () => {
-    const consentObject = { status: "declined", analytics: false, timestamp: new Date().toISOString() };
+    const consentObject = { 
+      status: "declined", 
+      analytics: false, 
+      diplomatic: false,
+      cache: false,
+      timestamp: new Date().toISOString() 
+    };
     localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     setConsentGiven("declined");
     setIsVisible(false);
@@ -44,145 +60,214 @@ export default function CookieConsent() {
   const handleSaveCustomSettings = () => {
     const consentObject = { 
       status: "custom", 
-      analytics: analyticsEnabled, 
+      analytics: preferences.analytics, 
+      diplomatic: preferences.diplomatic,
+      cache: preferences.cache,
       timestamp: new Date().toISOString() 
     };
     localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     setConsentGiven("custom");
     setIsVisible(false);
     
-    if (analyticsEnabled) {
+    if (preferences.analytics) {
       initializeGA();
     }
+  };
+
+  const togglePreference = (key) => {
+    if (key === "necessary") return;
+    setPreferences(prev => ({
+      ...prev,
+      [key]: !prev[key]
+    }));
   };
 
   if (!isVisible || consentGiven) return null;
 
   return (
-    <div
-      className={`fixed bottom-6 left-6 right-6 md:left-auto md:right-6 md:max-w-md z-[1000] bg-white/95 backdrop-blur-md border border-slate-200/80 rounded-2xl shadow-[0_20px_50px_rgba(8,112,184,0.15)] p-6 transition-all duration-500 ease-out transform translate-y-0 opacity-100`}
-      role="dialog"
-      aria-label="Cookie consent banner"
-    >
-      {/* Header */}
-      <div className="flex items-start justify-between gap-4 mb-4">
-        <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-blue-50 text-blue-600 rounded-xl">
-            <Cookie className="w-5 h-5 animate-pulse" />
+    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 animate-fadeIn">
+      <div 
+        className="bg-white border border-slate-200/80 rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] max-w-2xl w-full p-6 sm:p-8 relative overflow-hidden transition-all duration-300"
+        role="dialog"
+        aria-label="Cookie consent settings banner"
+      >
+        {/* Background Decorative Blur */}
+        <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+
+        {/* Header */}
+        <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-slate-100">
+          <div className="flex items-center gap-3.5">
+            <div className="p-3 bg-gradient-to-br from-blue-50 to-orange-100/30 text-blue-600 rounded-2xl shadow-inner">
+              <Cookie className="w-6 h-6 animate-pulse text-blue-600" />
+            </div>
+            <div>
+              <h3 className="text-xl font-black text-slate-900 tracking-tight leading-tight">
+                Privacy & Consent Center
+              </h3>
+              <p className="text-xs font-bold tracking-widest uppercase mt-0.5 aura-text">EU-India Connect</p>
+            </div>
           </div>
-          <div>
-            <h3 className="text-lg font-bold text-slate-900 leading-tight">
-              Cookie Preferences
-            </h3>
-            <p className="text-xs text-blue-600/80 font-medium">EU-India Connect</p>
+          <button
+            onClick={handleDeclineAll}
+            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-650 hover:bg-slate-50 transition-all active:scale-90"
+            aria-label="Dismiss banner"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Introduction Text */}
+        <p className="text-sm text-slate-600 leading-relaxed mb-6 font-medium">
+          To deliver a personalized diplomatic experience, customize strategic pillar displays, and analyze audience engagement, we request your consent to use cookies. Adjust your preferences below or accept all to enable the full experience.
+        </p>
+
+        {/* Options Stack */}
+        <div className="space-y-4 mb-7 bg-slate-50/60 border border-slate-100 p-5 rounded-2xl">
+          {/* Necessary */}
+          <div className="flex items-start justify-between gap-4">
+            <div className="flex items-start gap-3">
+              <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-slate-500 mt-0.5 shrink-0">
+                <Lock className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                  Strictly Necessary
+                  <span className="text-[9px] bg-slate-200/80 text-slate-600 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Required</span>
+                </h4>
+                <p className="text-xs text-slate-500 mt-1 leading-normal">
+                  Saves security preferences and maintains essential portal sessions.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              disabled
+              className="relative inline-flex items-center h-6 rounded-full w-11 bg-aura-gradient opacity-60 cursor-not-allowed shrink-0"
+            >
+              <span className="inline-block w-4 h-4 transform translate-x-6 bg-white rounded-full shadow-sm" />
+            </button>
+          </div>
+
+          {/* Personalization */}
+          <div className="flex items-start justify-between gap-4 pt-4 border-t border-slate-200/40">
+            <div className="flex items-start gap-3">
+              <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-blue-500 mt-0.5 shrink-0">
+                <UserCheck className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                  Personalization & Feeds
+                  <span className="text-[9px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
+                </h4>
+                <p className="text-xs text-slate-500 mt-1 leading-normal">
+                  Remembers your active strategic pillar layout, language choice, and regional priorities.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => togglePreference("diplomatic")}
+              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 ${
+                preferences.diplomatic ? "bg-aura-gradient" : "bg-slate-200"
+              }`}
+            >
+              <span
+                className={`inline-block w-4 h-4 transform rounded-full bg-white shadow-sm transition-transform duration-300 ${
+                  preferences.diplomatic ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Analytics */}
+          <div className="flex items-start justify-between gap-4 pt-4 border-t border-slate-200/40">
+            <div className="flex items-start gap-3">
+              <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-orange-550 mt-0.5 shrink-0">
+                <Activity className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                  Performance & Analytics
+                  <span className="text-[9px] bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
+                </h4>
+                <p className="text-xs text-slate-500 mt-1 leading-normal">
+                  Loads safe Google Analytics scripts to measure page speeds and feature usage.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => togglePreference("analytics")}
+              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 ${
+                preferences.analytics ? "bg-aura-gradient" : "bg-slate-200"
+              }`}
+            >
+              <span
+                className={`inline-block w-4 h-4 transform rounded-full bg-white shadow-sm transition-transform duration-300 ${
+                  preferences.analytics ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
+          </div>
+
+          {/* Cache */}
+          <div className="flex items-start justify-between gap-4 pt-4 border-t border-slate-200/40">
+            <div className="flex items-start gap-3">
+              <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-indigo-500 mt-0.5 shrink-0">
+                <Database className="w-4 h-4" />
+              </div>
+              <div>
+                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                  Simulation & Tools State
+                  <span className="text-[9px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
+                </h4>
+                <p className="text-xs text-slate-500 mt-1 leading-normal">
+                  Caches inputs for Tariff Calculators and Regulatory Solver tools for your next visit.
+                </p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => togglePreference("cache")}
+              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 ${
+                preferences.cache ? "bg-aura-gradient" : "bg-slate-200"
+              }`}
+            >
+              <span
+                className={`inline-block w-4 h-4 transform rounded-full bg-white shadow-sm transition-transform duration-300 ${
+                  preferences.cache ? "translate-x-6" : "translate-x-1"
+                }`}
+              />
+            </button>
           </div>
         </div>
-        <button
-          onClick={handleDeclineAll}
-          className="p-1 rounded-lg text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-colors"
-          aria-label="Dismiss banner"
-        >
-          <X className="w-4.5 h-4.5" />
-        </button>
-      </div>
 
-      {/* Primary Banner View */}
-      {!showSettings ? (
-        <>
-          <p className="text-sm text-slate-600 leading-relaxed mb-6 font-medium">
-            We use Google Analytics to analyze site traffic and improve your browsing experience. Accepting cookies helps us build a better platform.
-          </p>
-
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:justify-end">
+        {/* Actions Section */}
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col sm:flex-row gap-3">
             <button
-              onClick={() => setShowSettings(true)}
-              className="flex items-center justify-center gap-2 px-4 py-2.5 text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all active:scale-98"
+              onClick={handleSaveCustomSettings}
+              className="flex-1 px-5 py-3.5 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all active:scale-98 text-center"
             >
-              <Settings className="w-4 h-4" />
-              Settings
-            </button>
-            <button
-              onClick={handleDeclineAll}
-              className="px-4 py-2.5 text-sm font-semibold text-slate-500 hover:text-slate-700 border border-slate-200 hover:border-slate-300 rounded-xl transition-all active:scale-98"
-            >
-              Decline
+              Save Custom Choices
             </button>
             <button
               onClick={handleAcceptAll}
-              className="px-5 py-2.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-lg shadow-blue-500/20 hover:shadow-blue-500/35 transition-all hover:-translate-y-0.5 active:scale-98"
+              className="flex-[2] px-6 py-3.5 text-sm font-bold text-white bg-aura-gradient hover:shadow-[0_10px_25px_rgba(29,78,216,0.35)] rounded-xl transition-all active:scale-98 text-center"
             >
-              Accept All
+              Accept All & Enable Experience
             </button>
           </div>
-        </>
-      ) : (
-        /* Customize Preference Settings Panel */
-        <div className="space-y-5 animate-fadeIn">
-          <div className="border-t border-slate-100 pt-4 space-y-4">
-            
-            {/* Essential Cookies */}
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                  Strictly Necessary
-                  <span className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded font-bold uppercase">Required</span>
-                </h4>
-                <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Required to save your cookie preferences. Cannot be disabled.
-                </p>
-              </div>
-              <div className="relative inline-flex items-center h-6 rounded-full w-11 bg-blue-600 cursor-not-allowed opacity-60">
-                <span className="inline-block w-4 h-4 transform translate-x-6 bg-white rounded-full" />
-              </div>
-            </div>
-
-            {/* Analytics Cookies Toggle */}
-            <div className="flex items-start justify-between gap-3 pt-3 border-t border-slate-100/70">
-              <div>
-                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-1.5">
-                  Analytics & Performance
-                  <span className="text-[10px] bg-blue-50 text-blue-600 px-1.5 py-0.5 rounded font-bold uppercase">Optional</span>
-                </h4>
-                <p className="text-xs text-slate-500 mt-0.5 leading-relaxed">
-                  Enables Google Analytics tracking to help us understand how visitors interact with our content.
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setAnalyticsEnabled(!analyticsEnabled)}
-                className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors focus:outline-none ${
-                  analyticsEnabled ? "bg-blue-600" : "bg-slate-200"
-                }`}
-              >
-                <span
-                  className={`inline-block w-4 h-4 transform rounded-full bg-white transition-transform ${
-                    analyticsEnabled ? "translate-x-6" : "translate-x-1"
-                  }`}
-                />
-              </button>
-            </div>
-          </div>
-
-          {/* Action Buttons inside Settings */}
-          <div className="flex items-center justify-between gap-3 pt-2">
-            <button
-              onClick={() => setShowSettings(false)}
-              className="text-xs font-bold text-blue-600 hover:text-blue-700 hover:underline transition-colors"
-            >
-              Back
-            </button>
-            <div className="flex items-center gap-2">
-              <button
-                onClick={handleSaveCustomSettings}
-                className="flex items-center gap-1.5 px-4 py-2 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl transition-all active:scale-98"
-              >
-                <ShieldCheck className="w-4 h-4" />
-                Save Settings
-              </button>
-            </div>
-          </div>
+          
+          <button
+            onClick={handleDeclineAll}
+            className="text-xs font-semibold text-slate-400 hover:text-slate-500 hover:underline text-center pt-2 transition-all"
+          >
+            Decline All Optional Cookies (Limited Experience)
+          </button>
         </div>
-      )}
+      </div>
     </div>
   );
 }
