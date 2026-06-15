@@ -4,12 +4,14 @@ export function getPillarFromHostname() {
   
   const pillars = ["sustainability", "tech", "security", "people", "global"];
   
-  // 1. Subdomain detection
+  // 1. Subdomain detection (Disabled for now - uncomment for later expansion)
+  /*
   for (const pillar of pillars) {
     if (hostname.startsWith(`${pillar}.`)) {
       return pillar;
     }
   }
+  */
   
   // 2. Local development fallback (both ?pillar= and ?region=)
   const params = new URLSearchParams(window.location.search);
@@ -18,13 +20,15 @@ export function getPillarFromHostname() {
     return paramValue;
   }
   
-  // Legacy mappings for backward compatibility
+  // Legacy mappings (Disabled)
+  /*
   if (paramValue === "nordics") {
     return "sustainability";
   }
   if (hostname.startsWith("nordics.")) {
     return "sustainability";
   }
+  */
   
   return null;
 }
