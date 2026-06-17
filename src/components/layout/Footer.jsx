@@ -201,7 +201,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/5 bg-black/40 backdrop-blur-md relative z-10">
         <div className="container mx-auto px-6 py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
-          <p>© {new Date().getFullYear()} EU–India Connect. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} EU–India Connect. Operated by DIALEKTIKA (GSTIN: 09GBKPS8993F1ZL). All rights reserved.</p>
           <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500">
             <span className="text-slate-600">Deepening cooperation through analysis</span>
           </div>
