@@ -6,7 +6,7 @@ export const peopleToPeople = {
   byline: "An editorial overview of the human infrastructure powering the EU-India Strategic Partnership",
 
   headline: {
-    stat: "€180B",
+    stat: "€120B",
     label: "Bilateral Trade",
     context: "Goods & services (2024)",
     detail: "Supporting close to 800,000 EU jobs. The EU is India's largest trading partner. India is the EU's largest in the Global South.",

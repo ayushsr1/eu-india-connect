@@ -30,6 +30,36 @@ export default function Layout() {
     trackPageView(location.pathname);
   }, [location.pathname]);
 
+  // Global click listener to handle clicking a link for the current page
+  useEffect(() => {
+    const handleSamePageClick = (e) => {
+      const anchor = e.target.closest("a");
+      if (!anchor) return;
+
+      const href = anchor.getAttribute("href");
+      if (!href) return;
+
+      // Ignore external links, mailto, tel, etc.
+      if (href.startsWith("http") && !href.startsWith(window.location.origin)) return;
+      if (href.startsWith("mailto:") || href.startsWith("tel:")) return;
+
+      try {
+        const targetUrl = new URL(href, window.location.origin);
+        const targetPathname = targetUrl.pathname.replace(/\/$/, "") || "/";
+        const currentPathname = window.location.pathname.replace(/\/$/, "") || "/";
+
+        if (targetPathname === currentPathname && !targetUrl.hash) {
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } catch (err) {
+        // Safe fallback
+      }
+    };
+
+    document.addEventListener("click", handleSamePageClick);
+    return () => document.removeEventListener("click", handleSamePageClick);
+  }, []);
+
   return (
     <div className="min-h-screen flex flex-col bg-surface font-sans">
       <BackToTop />
