@@ -153,10 +153,10 @@ export default function ExploreTradeData() {
     labels: activeData.map(d => d.year),
     datasets: [
       {
-        label: 'Trade Balance (million EUR)',
+        label: 'Net Integration Flow (million EUR)',
         data: activeData.map(d => d.balance),
-        backgroundColor: activeData.map(d => d.balance >= 0 ? 'rgba(16, 185, 129, 0.6)' : 'rgba(239, 68, 68, 0.6)'),
-        borderColor: activeData.map(d => d.balance >= 0 ? 'rgb(16, 185, 129)' : 'rgb(239, 68, 68)'),
+        backgroundColor: activeData.map(d => d.balance >= 0 ? 'rgba(99, 102, 241, 0.6)' : 'rgba(148, 163, 184, 0.6)'),
+        borderColor: activeData.map(d => d.balance >= 0 ? 'rgb(99, 102, 241)' : 'rgb(148, 163, 184)'),
         borderWidth: 1.5
       }
     ]
@@ -183,7 +183,7 @@ export default function ExploreTradeData() {
       icon: <ArrowRightLeft className="w-5 h-5" />,
       subsections: [
         { id: 'key-figures', label: 'Key Figures & 2024 Imports/Exports' },
-        { id: 'flows-balance', label: 'Trade Flows & Balance (2014-2024)' },
+        { id: 'flows-balance', label: 'Trade Flows & Net Profile (2014-2024)' },
         { id: 'sitc-flows', label: 'SITC Flows (2021-2024)' },
         { id: 'hs-flows', label: 'HS Section Flows (2021-2024)' }
       ]
@@ -193,7 +193,7 @@ export default function ExploreTradeData() {
       label: 'India Trade with World',
       icon: <Globe2 className="w-5 h-5" />,
       subsections: [
-        { id: 'india-balance', label: 'Trade Flows & Balance (2014-2024)' },
+        { id: 'india-balance', label: 'Trade Flows & Net Profile (2014-2024)' },
         { id: 'india-partners', label: 'Top Trading Partners (2024)' }
       ]
     },
@@ -202,7 +202,7 @@ export default function ExploreTradeData() {
       label: 'EU Trade with World',
       icon: <TrendingUp className="w-5 h-5" />,
       subsections: [
-        { id: 'eu-balance', label: 'Trade Flows & Balance (2014-2024)' },
+        { id: 'eu-balance', label: 'Trade Flows & Net Profile (2014-2024)' },
         { id: 'eu-partners', label: 'Top Trading Partners (2024)' },
         { id: 'eu-products', label: 'Top Product Sections (2024)' }
       ]
@@ -263,7 +263,7 @@ export default function ExploreTradeData() {
                 { label: 'EU Imports from India', value: '€71,281 M', desc: 'Rank as EU Partner: 7th', share: '2.9% of EU Trade', growth: '+9.0% (2023-24)', type: 'import' },
                 { label: 'EU Exports to India', value: '€48,771 M', desc: 'Rank as EU Partner: 10th', share: '1.9% of EU Trade', growth: '+0.7% (2023-24)', type: 'export' },
                 { label: 'Total Bilateral Trade', value: '€120,052 M', desc: 'Rank as EU Partner: 9th', share: '2.4% of EU Trade', growth: 'Growth: Strong', type: 'total' },
-                { label: 'EU Trade Balance', value: '-€22,510 M', desc: 'EU Deficit / India Surplus', share: 'Net Inbound Trade', growth: 'Deficit Increased', type: 'balance' }
+                { label: 'Bilateral Sourcing Profile', value: '-€22,510 M', desc: 'Complementary flow balance', share: 'Strategic Inbound Value', growth: 'Synergistic Exchange', type: 'balance' }
               ].map((card, idx) => (
                 <div key={idx} className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 rounded-[2rem] p-6 shadow-xl hover:-translate-y-1 transition-all duration-300 relative overflow-hidden flex flex-col justify-between">
                   <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-br from-primary/5 to-secondary/5 rounded-full blur-xl pointer-events-none" />
@@ -337,7 +337,7 @@ export default function ExploreTradeData() {
               <div className="flex gap-1.5 p-1 bg-slate-100 dark:bg-slate-800 rounded-xl">
                 {[
                   { id: 'trends', label: 'Inbound / Outbound' },
-                  { id: 'balance', label: 'Net Balance' },
+                  { id: 'balance', label: 'Net Integration' },
                   { id: 'total', label: activeTab === 'eu-india' ? 'Bilateral Volume' : 'Global Volume' }
                 ].map((btn) => (
                   <button
@@ -382,7 +382,7 @@ export default function ExploreTradeData() {
                         <th className="p-3.5 text-center">Period</th>
                         <th className="p-3.5 text-right">Imports (M EUR)</th>
                         <th className="p-3.5 text-right">YoY Growth (Imp)</th>
-                        <th className="p-3.5 text-right">Balance (M EUR)</th>
+                        <th className="p-3.5 text-right">Net Profile (M EUR)</th>
                         <th className="p-3.5 text-right">Total Trade (M EUR)</th>
                       </tr>
                     </thead>

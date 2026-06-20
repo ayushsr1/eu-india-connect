@@ -2,7 +2,7 @@ import TradeOverview from "../../components/sections/trade-and-economy/eu-india-
 import TradeFramework from "../../components/sections/trade-and-economy/eu-india-trade/TradeFramework";
 import SectorBreakdown from "../../components/sections/trade-and-economy/eu-india-trade/SectorBreakdown";
 import SupplyChains from "../../components/sections/trade-and-economy/eu-india-trade/SupplyChains";
-import SustainableTrade  from "../../components/sections/trade-and-economy/eu-india-trade/SustainableTrade";
+import SustainableTrade from "../../components/sections/trade-and-economy/eu-india-trade/SustainableTrade";
 import { Helmet } from "react-helmet-async";
 
 export default function EUIndiaTrade() {
@@ -21,7 +21,7 @@ export default function EUIndiaTrade() {
       </Helmet>
 
       <main className="w-full bg-surface dark:bg-slate-950">
-        
+
         {/* Trade Overview */}
         <section id="overview" className="section border-b border-border">
           <div className="section-container">

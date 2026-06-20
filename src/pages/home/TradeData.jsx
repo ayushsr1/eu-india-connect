@@ -1,7 +1,16 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Lightbulb, Euro, Globe2, TrendingUp, Shield, Rocket, Building2, Factory, Leaf, Anchor, Scale, Zap, Briefcase, GraduationCap, Users } from 'lucide-react';
 
 export default function TradeDataInsights() {
+
+  const [flippedCards, setFlippedCards] = useState({});
+
+  const toggleFlip = (id) => {
+    setFlippedCards((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
 const factsData = [
   {
@@ -109,14 +118,27 @@ const factsData = [
           {factsData.map((fact) => (
             <article 
               key={fact.id} 
-              className="w-full h-80 group [perspective:1000px] cursor-pointer"
+              className="w-full h-80 group [perspective:1000px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-3xl"
+              onClick={() => toggleFlip(fact.id)}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  toggleFlip(fact.id);
+                }
+              }}
+              tabIndex={0}
+              role="button"
+              aria-pressed={!!flippedCards[fact.id]}
             >
-              <div className="relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] group-hover:[transform:rotateY(180deg)] shadow-2xl rounded-3xl">
+              <div className={`relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] shadow-2xl rounded-3xl ${
+                flippedCards[fact.id] ? '[transform:rotateY(180deg)]' : ''
+              }`}>
                 
                 {/* FRONT FACE - Sleek Dark Glass UI */}
-                <div className="absolute inset-0 w-full h-full 
-                bg-white/5 backdrop-blur-xl border border-white/10 
-                rounded-3xl p-8 flex flex-col justify-between overflow-hidden">
+                <div 
+                  className="absolute inset-0 w-full h-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 flex flex-col justify-between overflow-hidden [backface-visibility:hidden]"
+                  aria-hidden={!!flippedCards[fact.id]}
+                >
 
                   {/* Top */}
                   <div className="flex justify-between items-start">
@@ -155,6 +177,7 @@ const factsData = [
                 {/* BACK FACE - Glowing Gradient Focus */}
                 <div 
                   className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br ${fact.color} border-b-4 rounded-3xl p-8 flex flex-col justify-between text-center`}
+                  aria-hidden={!flippedCards[fact.id]}
                 >
                   <div className="my-auto space-y-3">
                     <h4 className="text-2xl font-black text-white tracking-tighter">{fact.title}</h4>

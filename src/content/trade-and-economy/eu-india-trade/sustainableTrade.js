@@ -9,15 +9,6 @@ export const sustainableTrade = [
     impactLabel: "High Impact",
   },
   {
-    title: "Supply Chain Resilience",
-    description: "Developing secure critical minerals supply chains for the energy transition, early warning systems for APIs, and advancing bio-manufacturing.",
-    tag: "supply",
-    tagLabel: "Resilience",
-    heat: 75,
-    impact: "growing",
-    impactLabel: "Strategic",
-  },
-  {
     title: "Clean Energy & Climate",
     description: "Deepening the Clean Energy Partnership: Green Hydrogen Task Force, Wind Business Summit, e-mobility, and industrial decarbonisation.",
     tag: "climate",
@@ -25,6 +16,15 @@ export const sustainableTrade = [
     heat: 95,
     impact: "high",
     impactLabel: "Critical",
+  },
+  {
+    title: "Sustainable Supply Chains",
+    description: "Developing clean, resilient, and ethical supply chains, aligning ESG/environmental standards, and promoting green transport and logistics corridors.",
+    tag: "supply",
+    tagLabel: "Supply Chains",
+    heat: 75,
+    impact: "growing",
+    impactLabel: "Strategic",
   },
   {
     title: "Circular Economy",

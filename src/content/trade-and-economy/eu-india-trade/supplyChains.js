@@ -5,7 +5,7 @@ export const supplyChains = [
     sub: "Core Impact of the FTA",
     sector: "strategy",
     tagLabel: "De-Risking",
-    description: "The FTA acts as a catalyst for a 5–9% trade diversion away from China, permanently reorienting supply chains between two of the world’s largest democracies.",
+    description: "The FTA acts as a catalyst for deeper industrial integration and optimized logistics, permanently strengthening supply chain resilience between two of the world’s largest democracies.",
     actions: ["Supply Chain Shift", "Democratic Resilience"]
   },
   {
@@ -14,7 +14,7 @@ export const supplyChains = [
     sub: "Reducing Input Dependencies",
     sector: "manufacturing",
     tagLabel: "Manufacturing",
-    description: "With India reliant on Chinese inputs for electronics, APIs, and machinery, there is massive commercial space for European suppliers via FDI and SME support.",
+    description: "Addressing key input needs in electronics, APIs, and machinery creates massive commercial space for European suppliers and joint ventures.",
     actions: ["Electronics", "APIs", "Industrial Machinery"]
   },
   {

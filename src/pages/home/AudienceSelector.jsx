@@ -291,13 +291,11 @@ export default function AudienceSelector() {
           <div className="lg:col-span-4 bg-aura-gradient p-8 md:p-10 flex flex-col justify-center">
             <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Community &<br/>Resources Hub</h3>
             <p className="text-white/80 text-sm font-medium tracking-widest uppercase">Connect, learn, and grow</p>
-            <a
-              href="https://febi.co.in/"
-              target="_blank"
-              rel="noopener noreferrer"
+            <Link
+              to="/chambers"
               className="mt-8 bg-white text-slate-900 hover:bg-slate-100 py-3 px-6 rounded-xl text-sm font-bold uppercase tracking-widest text-center w-max transition-colors">
               Connect with FEBI
-            </a>
+            </Link>
           </div>
 
           {/* Links Grid */}
@@ -309,7 +307,7 @@ export default function AudienceSelector() {
                 { icon: '🌐', label: 'Career Corridor', sub: 'Talent Showcase', path: '/talent-and-innovation/premium-career-corridor' },
                 { icon: '🔬', label: 'Industrial Tech', sub: 'Airbus & Bosch R&D', path: '/talent-and-innovation/industrial-tech-innovation' },
                 { icon: '✈️', label: 'Talent & Mobility', sub: 'EU Blue Cards', path: '/talent-and-innovation/talent-and-mobility' },
-                { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/policy-briefs' }
+                { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/strategic-agenda' }
               ].map((link, i) => (
                 <li key={i}>
                   <Link to={link.path} className="block p-4 bg-white/5 rounded-xl border border-white/10 text-center hover:border-orange-500/50 hover:bg-white/10 transition-all group">

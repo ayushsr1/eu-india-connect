@@ -26,11 +26,11 @@ export const marketAccessData = {
 
   stats: [
     {
-      value: 180,
+      value: 120,
       prefix: "€",
       suffix: "B",
-      label: "Bilateral trade",
-      change: "EU–India goods & services trade",
+      label: "Bilateral Trade",
+      change: "Goods & services (approx. $136B USD)",
     },
     {
       value: 6000,

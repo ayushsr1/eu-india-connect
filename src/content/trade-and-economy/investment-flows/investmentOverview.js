@@ -1,5 +1,5 @@
 export const investmentOverview = {
-  headline: "€136.5BN",
+  headline: "$136.5BN",
   subhead: "Total EU–India trade in FY 2024-25 — EU is India's largest trading partner.",
   stats: [
     { num: "$100BN", label: "TEPA FDI Commitment", sub: "EFTA-India investment over 15 yrs" },

@@ -1,16 +1,8 @@
-import { Target, Lightbulb, Shield, Globe, Users } from "lucide-react";
+import { Target, Calendar, ClipboardCheck } from "lucide-react";
 
 export default function StrategicHero() {
-  const pillars = [
-    { title: "Prosperity & Sustainability", icon: Target, delay: "delay-100" },
-    { title: "Technology & Innovation", icon: Lightbulb, delay: "delay-200" },
-    { title: "Security & Defence", icon: Shield, delay: "delay-300" },
-    { title: "Connectivity & Global Issues", icon: Globe, delay: "delay-400" },
-    { title: "People-to-People", icon: Users, delay: "delay-500" }
-  ];
-
   return (
-    <section className="relative pt-32 pb-20 overflow-hidden bg-slate-950">
+    <section className="relative pt-32 pb-16 overflow-hidden bg-slate-950">
       <div className="absolute inset-0 bg-gradient-to-br from-blue-900/30 to-orange-900/20" />
       
       <div className="container mx-auto px-4 relative z-10 max-w-7xl text-center">
@@ -24,18 +16,83 @@ export default function StrategicHero() {
           The official framework guiding the geopolitical and economic cooperation between the European Union and India over the next decade.
         </p>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4">
-          {pillars.map((pillar, idx) => {
-            const Icon = pillar.icon;
-            return (
-              <div key={idx} className={`bg-white/5 backdrop-blur-md border border-white/10 rounded-2xl p-6 flex flex-col items-center hover:bg-white/10 transition-colors animate-fade-in-up ${pillar.delay} ${idx === 4 ? 'col-span-2 md:col-span-1' : ''}`}>
-                <Icon className="w-8 h-8 text-blue-400 mb-4" />
-                <h3 className="text-sm font-bold text-white uppercase tracking-wider text-center">{pillar.title}</h3>
-              </div>
-            );
-          })}
+        {/* Stats Summary */}
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-4xl mx-auto mb-16">
+          <div className="bg-slate-900/40 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 hover:border-blue-500/30 transition-all duration-300 flex flex-col items-center justify-center">
+            <Target className="w-6 h-6 text-blue-400 mb-2" />
+            <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-indigo-400 block mb-1">
+              5 Core Pillars
+            </span>
+            <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+              Strategic Areas
+            </span>
+          </div>
+
+          <div className="bg-slate-900/40 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 hover:border-orange-500/30 transition-all duration-300 flex flex-col items-center justify-center">
+            <Calendar className="w-6 h-6 text-orange-400 mb-2" />
+            <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-orange-400 to-amber-400 block mb-1">
+              Towards 2030
+            </span>
+            <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+              Roadmap Timeline
+            </span>
+          </div>
+
+          <div className="bg-slate-900/40 backdrop-blur-sm border border-slate-800 rounded-2xl p-6 hover:border-indigo-500/30 transition-all duration-300 flex flex-col items-center justify-center">
+            <ClipboardCheck className="w-6 h-6 text-indigo-400 mb-2" />
+            <span className="text-2xl font-black text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-purple-400 block mb-1">
+              Bilateral Steering
+            </span>
+            <span className="text-xs font-mono text-slate-400 uppercase tracking-wider">
+              Council Monitored
+            </span>
+          </div>
+        </div>
+
+        {/* Call to Actions */}
+        <div className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-16">
+          <a
+            href="#geopolitical-grid"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("geopolitical-grid")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="px-8 py-3.5 rounded-xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 text-white hover:from-blue-500 hover:to-indigo-500 hover:shadow-[0_10px_30px_rgba(29,78,216,0.3)] transition-all transform active:scale-95 text-xs font-black uppercase tracking-wider"
+          >
+            Explore Geopolitical Grid
+          </a>
+          <a
+            href="/framework-and-policy/policy-briefs"
+            className="px-8 py-3.5 rounded-xl font-bold bg-slate-900/80 border border-slate-800 text-slate-200 hover:bg-slate-800 hover:text-white transition-all text-xs font-black uppercase tracking-wider"
+          >
+            Read Policy Briefs
+          </a>
+        </div>
+
+        {/* Scroll Indicator */}
+        <div className="flex justify-center">
+          <a
+            href="#geopolitical-grid"
+            onClick={(e) => {
+              e.preventDefault();
+              document.getElementById("geopolitical-grid")?.scrollIntoView({ behavior: "smooth" });
+            }}
+            className="text-slate-500 hover:text-white transition-colors animate-bounce"
+            aria-label="Scroll Down"
+          >
+            <svg
+              className="w-6 h-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="2.5"
+              viewBox="0 0 24 24"
+            >
+              <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
+            </svg>
+          </a>
         </div>
       </div>
     </section>
   );
 }
+

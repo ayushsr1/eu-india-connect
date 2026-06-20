@@ -1,6 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import IndustrialTechHero from "../../components/sections/talent-and-innovation/industrial-tech-innovation/IndustrialTechHero";
 import StrategicDomains from "../../components/sections/talent-and-innovation/industrial-tech-innovation/StrategicDomains";
+import BilateralRDShowcase from "../../components/sections/talent-and-innovation/industrial-tech-innovation/BilateralRDShowcase";
 import TechProtection from "../../components/sections/talent-and-innovation/industrial-tech-innovation/TechProtection";
 
 export default function IndustrialTechInnovation() {
@@ -25,6 +26,7 @@ export default function IndustrialTechInnovation() {
       <main className="w-full bg-surface dark:bg-slate-950">
         <IndustrialTechHero />
         <StrategicDomains />
+        <BilateralRDShowcase />
         <TechProtection />
       </main>
     </>
