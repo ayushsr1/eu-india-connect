@@ -15,7 +15,7 @@ const SourceCard = ({ s, index, metric }) => {
   return (
     <div 
       ref={ref}
-      className="group relative p-6 bg-white dark:bg-slate-900 border border-border rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/50 cursor-pointer flex flex-col h-full"
+      className="group relative p-6 bg-white dark:bg-slate-900 border border-border rounded-2xl transition-all duration-300 hover:-translate-y-1 hover:shadow-lg hover:border-primary/50 cursor-pointer flex flex-col"
       onClick={() => setExpanded(!expanded)}
     >
       <div className="flex items-center justify-between mb-5">
@@ -126,7 +126,7 @@ export default function InvestmentSources() {
         </div>
 
         {/* Country Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 mb-20 items-start">
           {investmentSources.map((s, i) => (
             <SourceCard key={i} s={s} index={i} metric={metric} />
           ))}

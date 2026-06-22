@@ -107,15 +107,15 @@ export default function AudienceSelector() {
         {
           icon: '💼',
           title: 'Premium Career Corridor',
-          desc: 'Connecting top Indian tech leaders and engineers with major European employers in India like Capgemini and Bosch.',
+          desc: 'Connecting top Indian tech leaders and engineers with major European employers in India.',
           highlight: 'Corporate Talent Pipelines',
           stats: '3.7M Local Jobs Created'
         },
         {
           icon: '🔬',
           title: 'Industrial Tech & Innovation',
-          desc: 'Shaping next-generation R&D, TTC sovereign tech, and joint semiconductor initiatives with Airbus and Siemens.',
-          highlight: 'Airbus & Bosch Showcases',
+          desc: 'Shaping next-generation R&D, TTC sovereign tech, and joint semiconductor initiatives.',
+          highlight: 'Tech & R&D Initiatives',
           stats: 'Horizon Europe Grants'
         },
         {
@@ -174,6 +174,8 @@ export default function AudienceSelector() {
               <p className="text-slate-600 dark:text-slate-400 text-sm leading-relaxed font-medium flex-grow mb-6">
                 {item.desc}
               </p>
+
+
               
               {item.stats && (
                 <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">

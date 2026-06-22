@@ -240,7 +240,7 @@ export default function GoodsMarketAccess() {
           </div>
         </div>
         {/* Matrix Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:h-[730px] items-stretch">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* Sectors Side List Pane */}
           <div className="lg:col-span-4 bg-white dark:bg-slate-900 rounded-[2rem] border border-slate-200 dark:border-slate-800 p-6 shadow-xl lg:h-full flex flex-col justify-between">
@@ -251,7 +251,7 @@ export default function GoodsMarketAccess() {
                   {filteredData.length}
                 </span>
               </div>
-              <div className="flex-grow overflow-y-auto pr-1 space-y-3 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800 scrollbar-track-transparent">
+              <div className="flex-grow overflow-y-auto pr-1 space-y-3 scrollbar-thin scrollbar-thumb-slate-200 dark:scrollbar-thumb-slate-800 scrollbar-track-transparent max-h-[500px]">
                 {filteredData.length > 0 ? (
                   filteredData.map((sector) => {
                     const SectorIcon = sector.icon;

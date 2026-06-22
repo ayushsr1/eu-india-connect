@@ -164,7 +164,7 @@ export default function FDI() {
       </div>
 
       {/* 2. Interactive FDI Dashboard */}
-      <div className="mb-20">
+      <div className="mb-0">
         <div className="text-center mb-10">
           <span className="text-xs font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">
             Interactive Sector Analysis
@@ -241,7 +241,6 @@ export default function FDI() {
               <h4 className="font-extrabold text-lg tracking-tight">Receiving Indian States</h4>
             </div>
 
-            <div className="space-y-5">
               {selectedSector.indianStates.map((state, idx) => (
                 <div key={state.name} className="group">
                   <div className="flex justify-between items-end mb-2">
@@ -259,7 +258,6 @@ export default function FDI() {
                   </div>
                 </div>
               ))}
-            </div>
           </div>
 
           {/* Highlights & Projects Section */}
@@ -275,79 +273,6 @@ export default function FDI() {
             </div>
           </div>
         </div>
-      </div>
-
-      {/* 3. Corporate Expansion & Cooperation Priorities */}
-      <div className="mb-20">
-        <div className="text-center mb-10">
-          <span className="text-xs font-mono uppercase tracking-widest text-orange-500 font-bold block mb-2">
-            EU Enterprise Survey Insights
-          </span>
-          <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mt-2">
-            Expansion Priorities & Cooperation Focus Areas
-          </h3>
-          <p className="text-slate-500 dark:text-slate-400 text-sm max-w-xl mx-auto mt-2 font-medium">
-            Surveyed European firms in India highlight the following key sectors for investment expansion and collaborative R&D under the 2030 Roadmap:
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {collaborationAreas?.map((item, idx) => {
-            // Give each card a distinct gradient highlight or index accent
-            const colors = [
-              { border: "hover:border-blue-500/50", text: "text-blue-600 dark:text-blue-400", bar: "bg-blue-600" },
-              { border: "hover:border-emerald-500/50", text: "text-emerald-600 dark:text-emerald-400", bar: "bg-emerald-600" },
-              { border: "hover:border-violet-500/50", text: "text-violet-600 dark:text-violet-400", bar: "bg-violet-600" },
-              { border: "hover:border-amber-500/50", text: "text-amber-600 dark:text-amber-400", bar: "bg-amber-600" },
-              { border: "hover:border-cyan-500/50", text: "text-cyan-600 dark:text-cyan-400", bar: "bg-cyan-600" },
-              { border: "hover:border-rose-500/50", text: "text-rose-600 dark:text-rose-400", bar: "bg-rose-600" }
-            ];
-            const theme = colors[idx % colors.length];
-
-            return (
-              <div 
-                key={idx}
-                className={`group p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800/80 ${theme.border} transition-all duration-350 shadow-sm hover:shadow-md flex flex-col justify-between`}
-              >
-                <div>
-                  <div className="flex justify-between items-start mb-4">
-                    <span className="text-xs font-mono font-bold text-slate-400 dark:text-slate-550">
-                      AREA 0{idx + 1}
-                    </span>
-                    <span className={`text-2xl font-black ${theme.text}`}>
-                      {item.pct}%
-                    </span>
-                  </div>
-                  <h4 className="text-base font-extrabold text-slate-800 dark:text-white leading-snug mb-3">
-                    {item.label}
-                  </h4>
-                </div>
-                <div className="w-full mt-4">
-                  <div className="h-1.5 w-full bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                    <div 
-                      className={`h-full rounded-full ${theme.bar} opacity-80 group-hover:opacity-100 transition-all duration-1000`}
-                      style={{ width: `${item.pct}%` }}
-                    />
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-
-      {/* 4. Bottom Insights */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-slate-200 dark:border-slate-800">
-        {insights.map((ins, i) => (
-          <div key={i} className="text-center group p-6">
-            <div className="text-4xl font-extrabold text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500 mb-3">
-              {ins.num}
-            </div>
-            <div className="text-[13px] text-slate-500 dark:text-slate-400 font-bold leading-relaxed uppercase tracking-wider">
-              {ins.label}
-            </div>
-          </div>
-        ))}
       </div>
     </div>
   );

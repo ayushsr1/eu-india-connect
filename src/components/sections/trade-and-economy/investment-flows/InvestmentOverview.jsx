@@ -225,6 +225,11 @@ export default function InvestmentOverview() {
         "CETA offers duty-free access to 99% of India's exports to UK, covering nearly 100% trade value",
         "EU FDI stock €140Bn+ · 6,005+ EU companies · 3.7Mn direct jobs in India",
         "India–EFTA Desk: single-window for investors · Gateway to deeper engagement",
+      ],
+      metrics: [
+        { label: "FDI Stock", value: "€140Bn+" },
+        { label: "EU Companies", value: "6,005+" },
+        { label: "Direct Jobs", value: "3.7Mn" }
       ]
     },
     {
@@ -235,6 +240,11 @@ export default function InvestmentOverview() {
         "Global Gateway €300Bn by 2027 · 120 smart infra projects in NE India",
         "EU-India Wind Business Summit + Green Hydrogen Task Force",
         "Smart & Sustainable Urbanisation: city-to-city cooperation",
+      ],
+      metrics: [
+        { label: "Gateway Fund", value: "€300Bn" },
+        { label: "NE projects", value: "120+" },
+        { label: "Target", value: "Net Zero" }
       ]
     },
     {
@@ -245,6 +255,11 @@ export default function InvestmentOverview() {
         "EU-India Semiconductor MoU · EU Chips Act 2030 · India semiconductor market to reach $100-110Bn",
         "EU-India Startup Partnership: Innovation hubs · DPI · TTC · EBTC ",
         "Defense: ESIWA+ & EUNAVFOR · Cybersec · Space Dialogue ",
+      ],
+      metrics: [
+        { label: "Chip Target", value: "$110Bn" },
+        { label: "FDI Limit", value: "74%" },
+        { label: "Coop Hubs", value: "100+" }
       ]
     },
     {
@@ -255,6 +270,11 @@ export default function InvestmentOverview() {
         "€1Bn European Ocean Pact · Maritime Amrit Kaal Vision 2047",
         "Blue Raman submarine cable · Sustainable fisheries governance",
         "India-Middle East-Europe Corridor IMEC · Green shipping ecosystem",
+      ],
+      metrics: [
+        { label: "Ocean Pact", value: "€1.0Bn" },
+        { label: "Amrit Kaal", value: "2047" },
+        { label: "Corridor", value: "IMEC" }
       ]
     },
   ];
@@ -472,7 +492,7 @@ export default function InvestmentOverview() {
               </p>
 
               {/* Point highlights */}
-              <div className="space-y-4">
+              <div className="space-y-4 mb-8">
                 {pillars[activePillar].points.map((pt, i) => (
                   <div key={i} className="flex items-start gap-3.5 group/item">
                     <div className="mt-1 shrink-0 p-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors duration-200">
@@ -484,6 +504,22 @@ export default function InvestmentOverview() {
                   </div>
                 ))}
               </div>
+
+              {/* Extra visual metrics grid to fill space */}
+              {pillars[activePillar].metrics && (
+                <div className="grid grid-cols-3 gap-4 p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-100 dark:border-slate-800/65 shadow-inner">
+                  {pillars[activePillar].metrics.map((metric, idx) => (
+                    <div key={idx} className="text-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-150/40 dark:border-slate-800/40 shadow-sm">
+                      <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-450 tracking-tight">
+                        {metric.value}
+                      </div>
+                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">
+                        {metric.label}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
             </div>
 
             <div className="mt-8 pt-6 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between relative z-10">

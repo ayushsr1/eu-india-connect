@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 
 import StrategicHero from "../../components/sections/framework-and-policy/strategic-agenda/StrategicHero";
 import GeopoliticalStrategicGrid from "../../components/sections/framework-and-policy/strategic-agenda/GeopoliticalStrategicGrid";
-import ImplementationFramework from "../../components/sections/framework-and-policy/strategic-agenda/ImplementationFramework";
 import Multilateralism from "../../components/sections/framework-and-policy/strategic-agenda/Multilateralism";
 import ProsperityAndSustainability from "../../components/sections/framework-and-policy/strategic-agenda/ProsperityAndSustainability";
 import TechAndInnovation from "../../components/sections/framework-and-policy/strategic-agenda/TechAndInnovation";
@@ -38,7 +37,6 @@ export default function StrategicAgenda() {
         <TechAndInnovation />
         <SecurityAndConnectivity />
         <MigrationAndMobility />
-        <ImplementationFramework />
       </main>
     </>
   );

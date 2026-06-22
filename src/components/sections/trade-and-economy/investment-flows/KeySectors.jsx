@@ -106,7 +106,7 @@ export default function KeySectors() {
     <div className="w-full h-full">
 
       {/* 3. CSR Focus Areas Section */}
-      <div className=" border-t border-slate-100" ref={csrRef}>
+      <div ref={csrRef}>
         <div className="text-center mb-12">
           <span className="text-xs font-bold uppercase tracking-widest text-secondary">
             CSR Priorities · EU Firms in India

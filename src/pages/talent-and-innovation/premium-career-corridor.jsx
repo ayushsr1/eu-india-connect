@@ -1,7 +1,7 @@
 import { Helmet } from "react-helmet-async";
 import PeopleHero from "../../components/sections/talent-and-innovation/premium-career-corridor/PeopleHero";
-import Dimensions from "../../components/sections/talent-and-innovation/premium-career-corridor/Dimensions";
-import TalentOpportunitiesBoard from "../../components/sections/talent-and-innovation/premium-career-corridor/TalentOpportunitiesBoard";
+import TalentPipelines from "../../components/sections/talent-and-innovation/premium-career-corridor/TalentPipelines";
+import StrategicEnablers from "../../components/sections/talent-and-innovation/premium-career-corridor/StrategicEnablers";
 import PolicyArchitecture from "../../components/sections/talent-and-innovation/premium-career-corridor/PolicyArchitecture";
 import BottomLine from "../../components/sections/talent-and-innovation/premium-career-corridor/BottomLine";
 
@@ -26,8 +26,8 @@ export default function PremiumCareerCorridor() {
 
       <main className="w-full bg-surface dark:bg-slate-950">
         <PeopleHero />
-        <Dimensions />
-        <TalentOpportunitiesBoard />
+        <TalentPipelines />
+        <StrategicEnablers />
         <PolicyArchitecture />
         <BottomLine />
       </main>

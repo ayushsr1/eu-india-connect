@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { 
   Shield, 
   Cpu, 
@@ -10,7 +10,11 @@ import {
   ArrowUpRight,
   Search,
   Filter,
-  Check
+  Check,
+  X,
+  SlidersHorizontal,
+  ChevronRight,
+  Info
 } from "lucide-react";
 
 const policies = [
@@ -31,7 +35,7 @@ const policies = [
       "Launch integrated digital credential verification portal"
     ],
     desc: "Facilitates structured and legal movement of professionals, researchers, and students while countering irregular migration.",
-    icon: <UsersIcon className="w-5 h-5" />
+    icon: <UsersIcon className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
   },
   {
     id: 2,
@@ -50,7 +54,7 @@ const policies = [
       "Initiate joint funding calls for semi-conductor research projects"
     ],
     desc: "Spearheads strategic coordination on artificial intelligence, semiconductor value chains, and secure communications security.",
-    icon: <Cpu className="w-5 h-5" />
+    icon: <Cpu className="w-5 h-5 text-blue-500 dark:text-blue-400" />
   },
   {
     id: 3,
@@ -69,7 +73,7 @@ const policies = [
       "Establish bilateral green product certification council"
     ],
     desc: "Promotes circular business models, waste-to-energy conversion, and clean manufacturing standard alignment.",
-    icon: <Leaf className="w-5 h-5" />
+    icon: <Leaf className="w-5 h-5 text-emerald-505 dark:text-emerald-400" />
   },
   {
     id: 4,
@@ -88,7 +92,7 @@ const policies = [
       "Perform biennial defense staff talks in New Delhi"
     ],
     desc: "Secures critical sea lines of communication (SLOC) in the Indian Ocean region and improves maritime domain sharing protocols.",
-    icon: <Shield className="w-5 h-5" />
+    icon: <Shield className="w-5 h-5 text-indigo-500 dark:text-indigo-400" />
   },
   {
     id: 5,
@@ -107,7 +111,7 @@ const policies = [
       "Conclude feasibility assessments for undersea hydrogen pipelines"
     ],
     desc: "Fosters sustainable digital, transport, energy, and human connectivity links in support of the IMEC corridor roadmap.",
-    icon: <Scale className="w-5 h-5" />
+    icon: <Scale className="w-5 h-5 text-amber-500 dark:text-amber-400" />
   },
   {
     id: 6,
@@ -126,7 +130,7 @@ const policies = [
       "Finance mega-scale solar storage grids in Rajasthan and Gujarat"
     ],
     desc: "Decarbonizes electricity grids, advances offshore wind integration, and facilitates technical solar infrastructure.",
-    icon: <Leaf className="w-5 h-5" />
+    icon: <Leaf className="w-5 h-5 text-emerald-505 dark:text-emerald-400" />
   }
 ];
 
@@ -152,257 +156,385 @@ function UsersIcon(props) {
   );
 }
 
+const stages = [
+  { 
+    name: "Active Consultation", 
+    label: "Consultation",
+    color: "blue", 
+    border: "border-blue-500/20 dark:border-blue-500/10", 
+    text: "text-blue-600 dark:text-blue-400", 
+    bg: "bg-blue-50 dark:bg-blue-500/10",
+    barColor: "from-blue-500 to-cyan-400"
+  },
+  { 
+    name: "Negotiations Concluded", 
+    label: "Negotiated",
+    color: "amber", 
+    border: "border-amber-500/20 dark:border-amber-500/10", 
+    text: "text-amber-600 dark:text-amber-400", 
+    bg: "bg-amber-50 dark:bg-amber-500/10",
+    barColor: "from-amber-500 to-yellow-400"
+  },
+  { 
+    name: "Active Implementation", 
+    label: "Implementation",
+    color: "indigo", 
+    border: "border-indigo-500/20 dark:border-indigo-500/10", 
+    text: "text-indigo-600 dark:text-indigo-400", 
+    bg: "bg-indigo-50 dark:bg-indigo-500/10",
+    barColor: "from-indigo-500 to-purple-500"
+  },
+  { 
+    name: "Ratified / Implemented", 
+    label: "Ratified & Active",
+    color: "emerald", 
+    border: "border-emerald-500/20 dark:border-emerald-500/10", 
+    text: "text-emerald-600 dark:text-emerald-400", 
+    bg: "bg-emerald-50 dark:bg-emerald-500/10",
+    barColor: "from-emerald-500 to-teal-400"
+  }
+];
+
 export default function PolicyProgressMatrix() {
   const [searchQuery, setSearchQuery] = useState("");
   const [selectedSector, setSelectedSector] = useState("All");
-  const [selectedStatus, setSelectedStatus] = useState("All");
   const [selectedPolicy, setSelectedPolicy] = useState(policies[0]);
+  const [isDrawerOpen, setIsDrawerOpen] = useState(false);
 
-  // Filters setup
-  const sectors = ["All", "Green Transition & Climate", "Digital Connectivity & Tech", "Trade & Standards Integration", "Security & Maritime Defense"];
-  const statuses = ["All", "Ratified / Implemented", "Active Implementation", "Negotiations Concluded", "Active Consultation"];
+  // Close drawer on escape key
+  useEffect(() => {
+    const handleKeyDown = (e) => {
+      if (e.key === "Escape") {
+        setIsDrawerOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => window.removeEventListener("keydown", handleKeyDown);
+  }, []);
+
+  const sectors = [
+    "All", 
+    "Green Transition & Climate", 
+    "Digital Connectivity & Tech", 
+    "Trade & Standards Integration", 
+    "Security & Maritime Defense"
+  ];
 
   const filtered = policies.filter((item) => {
     const matchesSearch = 
       item.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       item.desc.toLowerCase().includes(searchQuery.toLowerCase());
     const matchesSector = selectedSector === "All" || item.sector === selectedSector;
-    const matchesStatus = selectedStatus === "All" || item.status === selectedStatus;
     
-    return matchesSearch && matchesSector && matchesStatus;
+    return matchesSearch && matchesSector;
   });
 
-  const getStatusColor = (status) => {
+  const getStatusBadgeStyles = (status) => {
     switch (status) {
       case "Ratified / Implemented":
-        return "bg-emerald-500/10 text-emerald-400 border-emerald-500/20";
+        return "bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-200 dark:border-emerald-500/20";
       case "Active Implementation":
-        return "bg-indigo-500/10 text-indigo-400 border-indigo-500/20";
+        return "bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 border-indigo-200 dark:border-indigo-500/20";
       case "Negotiations Concluded":
-        return "bg-amber-500/10 text-amber-400 border-amber-500/20";
+        return "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/20";
       case "Active Consultation":
-        return "bg-blue-500/10 text-blue-400 border-blue-500/20";
+        return "bg-blue-50 dark:bg-blue-500/10 text-blue-705 dark:text-blue-400 border-blue-200 dark:border-blue-500/20";
       default:
-        return "bg-slate-900 text-slate-400 border-slate-800";
+        return "bg-slate-100 dark:bg-slate-800 text-slate-650 dark:text-slate-400 border-slate-200 dark:border-slate-700";
     }
   };
 
   const getProgressGradient = (status) => {
-    switch (status) {
-      case "Ratified / Implemented":
-        return "from-emerald-500 to-teal-400";
-      case "Active Implementation":
-        return "from-indigo-500 to-purple-500";
-      case "Negotiations Concluded":
-        return "from-amber-500 to-yellow-400";
-      case "Active Consultation":
-        return "from-blue-500 to-indigo-400";
-      default:
-        return "from-slate-600 to-slate-500";
-    }
+    const stage = stages.find(s => s.name === status);
+    return stage ? stage.barColor : "from-slate-500 to-slate-400";
   };
 
   return (
-    <section className="section py-24 bg-slate-900 border-b border-slate-800 relative">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,_var(--tw-gradient-stops))] from-blue-950/20 via-transparent to-transparent pointer-events-none" />
-      
-      <div className="section-container max-w-7xl mx-auto px-4 relative z-10">
+    <section className="relative py-24 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-900">
+      <div className="absolute inset-0 bg-gradient-to-b from-slate-50/50 via-white to-white dark:from-slate-900/10 dark:via-slate-950 dark:to-slate-950 pointer-events-none" />
+      <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-[0.02] dark:opacity-[0.05] pointer-events-none" />
+
+      <div className="container mx-auto px-4 max-w-7xl relative z-10">
         
         {/* Section Header */}
         <div className="mb-16 text-center max-w-3xl mx-auto">
-          <span className="text-orange-500 font-bold tracking-widest uppercase text-xs mb-2 block font-mono">
+          <span className="text-orange-655 dark:text-orange-500 font-bold tracking-widest uppercase text-xs mb-2 block font-mono">
             Strategic Policy Dashboard
           </span>
-          <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
+          <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 tracking-tight">
             Policy Progress Matrix
           </h2>
-          <p className="text-lg text-slate-400 font-semibold leading-relaxed">
+          <p className="text-lg text-slate-600 dark:text-slate-400 font-medium leading-relaxed">
             Monitor bilateral implementation tracks, strategic partnerships, and technical dialog frameworks governing the Indo-European partnership.
           </p>
         </div>
 
-        {/* Filters and Matrix Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* Left Column: Filter and Policy List */}
-          <div className="lg:col-span-5 space-y-6">
-            
-            {/* Search and Filters box */}
-            <div className="bg-slate-950/60 border border-slate-850 rounded-2xl p-6 space-y-4">
-              
-              {/* Search */}
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-500" />
-                <input
-                  type="text"
-                  placeholder="Search frameworks..."
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-800 rounded-xl pl-9 pr-4 py-2 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-slate-700 transition-colors"
-                />
-              </div>
+        {/* Dashboard Actions/Filters bar */}
+        <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-850 rounded-2xl p-5 mb-10 flex flex-col md:flex-row gap-4 items-center justify-between shadow-sm dark:shadow-none">
+          <div className="flex items-center gap-3 w-full md:w-auto">
+            <SlidersHorizontal className="w-5 h-5 text-orange-505 shrink-0" />
+            <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200">
+              Pipeline Explorer
+            </span>
+            <span className="text-xs font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-md font-bold">
+              {filtered.length} Tracks
+            </span>
+          </div>
 
-              {/* Sector selector */}
-              <div>
-                <label className="text-[10px] font-mono font-bold text-slate-500 uppercase mb-1.5 block">
-                  Policy Sector
-                </label>
-                <select
-                  value={selectedSector}
-                  onChange={(e) => setSelectedSector(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-850 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-slate-700"
+          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto items-stretch sm:items-center">
+            {/* Search Input */}
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                placeholder="Search frameworks..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="w-full sm:w-60 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-4 py-2 text-xs text-slate-800 dark:text-white placeholder-slate-400 focus:outline-none focus:border-slate-400 dark:focus:border-slate-700 transition-colors shadow-sm dark:shadow-none"
+              />
+              {searchQuery && (
+                <button 
+                  onClick={() => setSearchQuery("")}
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 >
-                  {sectors.map((sec) => (
-                    <option key={sec} value={sec}>{sec}</option>
-                  ))}
-                </select>
-              </div>
-
-              {/* Status selector */}
-              <div>
-                <label className="text-[10px] font-mono font-bold text-slate-500 uppercase mb-1.5 block">
-                  Status
-                </label>
-                <select
-                  value={selectedStatus}
-                  onChange={(e) => setSelectedStatus(e.target.value)}
-                  className="w-full bg-slate-900 border border-slate-850 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-slate-700"
-                >
-                  {statuses.map((stat) => (
-                    <option key={stat} value={stat}>{stat}</option>
-                  ))}
-                </select>
-              </div>
-
-            </div>
-
-            {/* List of Policies */}
-            <div className="space-y-4 max-h-[480px] overflow-y-auto pr-2 scrollbar-thin scrollbar-thumb-slate-800 scrollbar-track-slate-950">
-              {filtered.map((item) => {
-                const isSelected = selectedPolicy.id === item.id;
-                return (
-                  <button
-                    key={item.id}
-                    onClick={() => setSelectedPolicy(item)}
-                    className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-start gap-4 ${
-                      isSelected 
-                        ? "bg-slate-950 border-slate-700 shadow-xl" 
-                        : "bg-slate-950/30 border-slate-850 hover:border-slate-800"
-                    }`}
-                  >
-                    {/* Progress Indicator Radial */}
-                    <div className="relative w-12 h-12 shrink-0 flex items-center justify-center bg-slate-900 border border-slate-850 rounded-xl">
-                      {item.icon}
-                      {/* Sub progress dot */}
-                      <span className="absolute -bottom-1 -right-1 text-[8px] font-mono font-black bg-indigo-500 text-white w-5 h-5 rounded-full flex items-center justify-center border-2 border-slate-950">
-                        {item.progress}%
-                      </span>
-                    </div>
-
-                    <div className="min-w-0">
-                      <div className="flex flex-wrap gap-1.5 mb-1.5">
-                        <span className={`text-[8px] font-black uppercase font-mono px-2 py-0.5 rounded border ${getStatusColor(item.status)}`}>
-                          {item.status}
-                        </span>
-                      </div>
-                      <h4 className="text-sm font-bold text-white leading-tight line-clamp-1 group-hover:text-indigo-400">
-                        {item.title}
-                      </h4>
-                      <p className="text-[11px] text-slate-500 mt-1 truncate">
-                        {item.sector}
-                      </p>
-                    </div>
-                  </button>
-                );
-              })}
-
-              {filtered.length === 0 && (
-                <div className="text-center p-8 bg-slate-950/20 border border-slate-850 rounded-2xl">
-                  <p className="text-xs text-slate-500 font-semibold">No policies match the selected criteria.</p>
-                </div>
+                  <X className="w-3 h-3" />
+                </button>
               )}
             </div>
 
+            {/* Sector Selector */}
+            <div className="relative">
+              <select
+                value={selectedSector}
+                onChange={(e) => setSelectedSector(e.target.value)}
+                className="w-full sm:w-56 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-800 dark:text-white focus:outline-none focus:border-slate-400 dark:focus:border-slate-700 transition-colors shadow-sm dark:shadow-none appearance-none pr-8"
+              >
+                {sectors.map((sec) => (
+                  <option key={sec} value={sec}>{sec === "All" ? "All Sectors" : sec}</option>
+                ))}
+              </select>
+              <Filter className="absolute right-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-slate-400 pointer-events-none" />
+            </div>
           </div>
+        </div>
 
-          {/* Right Column: Detailed Policy Preview Sheet */}
-          <div className="lg:col-span-7 bg-slate-950/60 border border-slate-850 rounded-3xl p-8 md:p-10 shadow-2xl relative overflow-hidden">
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-transparent to-transparent pointer-events-none" />
+        {/* Pipeline Board Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
+          {stages.map((stage) => {
+            const stagePolicies = filtered.filter((p) => p.status === stage.name);
             
-            {/* Header Details */}
-            <div className="border-b border-slate-850 pb-6 mb-6">
-              <div className="flex flex-wrap gap-2.5 items-center justify-between mb-4">
-                <span className="text-[10px] font-black uppercase font-mono tracking-widest bg-slate-900 text-slate-400 border border-slate-800 px-3 py-1 rounded-md">
-                  {selectedPolicy.sector}
-                </span>
-
-                <div className="flex items-center gap-2">
-                  <span className={`text-[10px] font-black uppercase font-mono tracking-widest border px-3 py-1 rounded-md ${getStatusColor(selectedPolicy.status)}`}>
-                    {selectedPolicy.status}
+            return (
+              <div 
+                key={stage.name}
+                className="flex flex-col rounded-2xl bg-slate-50/50 dark:bg-slate-900/20 border border-slate-200/60 dark:border-slate-850 p-4 min-h-[480px]"
+              >
+                {/* Stage Header */}
+                <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/80 dark:border-slate-850">
+                  <div className="flex items-center gap-2">
+                    <span className={`w-2 h-2 rounded-full bg-gradient-to-r ${stage.barColor}`} />
+                    <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
+                      {stage.label}
+                    </h3>
+                  </div>
+                  <span className="text-[10px] font-mono font-bold bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-850 px-2 py-0.5 rounded-full shadow-xs">
+                    {stagePolicies.length}
                   </span>
                 </div>
+
+                {/* Cards Deck */}
+                <div className="flex-1 space-y-3.5 overflow-y-auto max-h-[520px] pr-1">
+                  {stagePolicies.map((policy) => (
+                    <div
+                      key={policy.id}
+                      onClick={() => {
+                        setSelectedPolicy(policy);
+                        setIsDrawerOpen(true);
+                      }}
+                      className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-850 rounded-xl p-4 cursor-pointer hover:-translate-y-1 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-800 transition-all duration-300 relative overflow-hidden"
+                    >
+                      {/* Left color bar */}
+                      <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${stage.barColor}`} />
+
+                      <div className="pl-1">
+                        <span className="text-[9px] uppercase tracking-wider font-extrabold text-slate-400 dark:text-slate-500 block mb-1.5 truncate">
+                          {policy.sector}
+                        </span>
+                        
+                        <h4 className="text-sm font-bold text-slate-850 dark:text-slate-200 leading-snug line-clamp-2 group-hover:text-orange-505 dark:group-hover:text-orange-400 transition-colors mb-3">
+                          {policy.title}
+                        </h4>
+
+                        {/* Card Progress details */}
+                        <div className="space-y-1.5 mb-3">
+                          <div className="flex justify-between items-center text-[10px] font-mono text-slate-450 dark:text-slate-500">
+                            <span>Bilateral Progress</span>
+                            <span className="font-bold">{policy.progress}%</span>
+                          </div>
+                          <div className="w-full bg-slate-100 dark:bg-slate-800 h-1 rounded-full overflow-hidden">
+                            <div 
+                              className={`h-full bg-gradient-to-r ${stage.barColor}`}
+                              style={{ width: `${policy.progress}%` }}
+                            />
+                          </div>
+                        </div>
+
+                        {/* Quick counts */}
+                        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-850 text-[10px] text-slate-500 font-bold">
+                          <span className="flex items-center gap-1">
+                            <Check className="w-3.5 h-3.5 text-emerald-500" />
+                            {policy.milestones.length} Milestones
+                          </span>
+                          <span className="flex items-center gap-1">
+                            <Clock className="w-3 h-3 text-slate-400" />
+                            {policy.nextSteps.length} Steps
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  ))}
+
+                  {stagePolicies.length === 0 && (
+                    <div className="h-full min-h-[120px] border border-dashed border-slate-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center p-6 text-center bg-white/40 dark:bg-slate-900/10">
+                      <Info className="w-5 h-5 text-slate-350 dark:text-slate-600 mb-1.5" />
+                      <p className="text-[11px] text-slate-450 dark:text-slate-500 font-semibold leading-relaxed">
+                        No policy tracks
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {filtered.length === 0 && (
+          <div className="text-center py-16 bg-slate-50 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-850 rounded-2xl max-w-xl mx-auto mt-6">
+            <AlertCircle className="w-8 h-8 text-slate-400 mx-auto mb-3" />
+            <p className="text-sm text-slate-600 dark:text-slate-400 font-extrabold">
+              No policy tracks match the selected filters.
+            </p>
+            <button 
+              onClick={() => { setSearchQuery(""); setSelectedSector("All"); }}
+              className="mt-3.5 px-4 py-2 bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 rounded-lg text-xs font-bold transition-all"
+            >
+              Reset Filters
+            </button>
+          </div>
+        )}
+
+      </div>
+
+      {/* Slide-out Side Drawer Panel */}
+      <div 
+        className={`fixed inset-0 z-50 transition-opacity duration-300 pointer-events-none ${
+          isDrawerOpen ? "pointer-events-auto" : ""
+        }`}
+      >
+        {/* Backdrop overlay */}
+        <div 
+          className={`absolute inset-0 bg-slate-950/40 dark:bg-slate-950/60 backdrop-blur-xs transition-opacity duration-300 ${
+            isDrawerOpen ? "opacity-100" : "opacity-0"
+          }`}
+          onClick={() => setIsDrawerOpen(false)}
+        />
+
+        {/* Drawer panel */}
+        <div 
+          className={`absolute inset-y-0 right-0 w-full max-w-lg bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 shadow-2xl p-6 md:p-8 flex flex-col justify-between transform transition-transform duration-300 ease-in-out ${
+            isDrawerOpen ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          {/* Scrollable details */}
+          <div className="overflow-y-auto flex-1 pr-1.5 scrollbar-thin">
+            
+            {/* Header controls */}
+            <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
+              <div className="flex flex-wrap gap-2 items-center">
+                <span className="text-[9px] font-black uppercase font-mono tracking-widest bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-450 px-2.5 py-1 rounded-md">
+                  {selectedPolicy?.sector}
+                </span>
+                <span className={`text-[9px] font-black uppercase font-mono tracking-widest border px-2.5 py-0.5 rounded-md ${getStatusBadgeStyles(selectedPolicy?.status)}`}>
+                  {selectedPolicy?.status}
+                </span>
               </div>
 
-              <h3 className="text-2xl md:text-3xl font-black text-white tracking-tight leading-tight">
-                {selectedPolicy.title}
-              </h3>
-              
-              <p className="text-sm text-slate-400 leading-relaxed font-semibold mt-4">
-                {selectedPolicy.desc}
-              </p>
+              <button 
+                onClick={() => setIsDrawerOpen(false)}
+                className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-850 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-xs"
+                aria-label="Close panel"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
 
-            {/* Progress Gauge */}
+            {/* Policy General Content */}
             <div className="mb-8">
-              <div className="flex justify-between items-center mb-2">
-                <span className="text-xs font-mono font-bold text-slate-500 uppercase">
-                  Bilateral Track Progress
-                </span>
-                <span className="text-xs font-mono font-black text-indigo-400">
-                  {selectedPolicy.progress}% Complete
-                </span>
+              <div className="flex items-center gap-3 mb-4">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-950 flex items-center justify-center border border-slate-100 dark:border-slate-850">
+                  {selectedPolicy?.icon}
+                </div>
+                <h3 className="text-xl md:text-2xl font-black text-slate-905 dark:text-white tracking-tight leading-snug">
+                  {selectedPolicy?.title}
+                </h3>
               </div>
-              <div className="w-full bg-slate-900 h-2 rounded-full overflow-hidden border border-slate-850">
-                <div 
-                  className={`h-full bg-gradient-to-r ${getProgressGradient(selectedPolicy.status)} transition-all duration-700`}
-                  style={{ width: `${selectedPolicy.progress}%` }}
-                />
+
+              <div className="bg-slate-50 dark:bg-slate-950/40 p-4 rounded-xl border border-slate-100 dark:border-slate-850 mb-6">
+                <p className="text-xs md:text-sm text-slate-600 dark:text-slate-350 leading-relaxed font-semibold">
+                  {selectedPolicy?.desc}
+                </p>
+              </div>
+
+              {/* Progress Slider Display */}
+              <div className="space-y-2 bg-slate-50/50 dark:bg-slate-900/30 p-4 rounded-xl border border-slate-150 dark:border-slate-850">
+                <div className="flex justify-between items-center">
+                  <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
+                    Bilateral Track Progress
+                  </span>
+                  <span className="text-xs font-mono font-black text-orange-655 dark:text-orange-400">
+                    {selectedPolicy?.progress}% Complete
+                  </span>
+                </div>
+                <div className="w-full bg-slate-200 dark:bg-slate-800 h-2.5 rounded-full overflow-hidden border border-slate-300 dark:border-slate-700 shadow-xs">
+                  <div 
+                    className={`h-full bg-gradient-to-r ${getProgressGradient(selectedPolicy?.status)} transition-all duration-705`}
+                    style={{ width: `${selectedPolicy?.progress}%` }}
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Stakeholders */}
+            {/* Steering Stakeholders */}
             <div className="mb-8">
-              <span className="text-xs font-mono font-bold text-slate-500 uppercase mb-3 block">
+              <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider mb-2.5 block">
                 Primary Steering Agencies & Stakeholders
               </span>
-              <div className="flex flex-wrap gap-2.5">
-                {selectedPolicy.stakeholders.map((s, idx) => (
+              <div className="flex flex-wrap gap-2">
+                {selectedPolicy?.stakeholders.map((s, idx) => (
                   <span 
                     key={idx}
-                    className="text-xs font-bold bg-slate-900 border border-slate-850 text-slate-300 px-3.5 py-1.5 rounded-xl flex items-center gap-1.5"
+                    className="text-xs font-bold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs"
                   >
-                    <span className="w-1.5 h-1.5 rounded-full bg-indigo-500" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
                     {s}
                   </span>
                 ))}
               </div>
             </div>
 
-            {/* Milestones and Next Steps Grid */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 pt-6 border-t border-slate-850/60">
-              
-              {/* Milestones Achieved */}
+            {/* Milestones and Steps Grid */}
+            <div className="space-y-6 pt-6 border-t border-slate-100 dark:border-slate-800">
+              {/* Completed Milestones */}
               <div>
-                <span className="text-xs font-mono font-bold text-slate-500 uppercase mb-4 block">
+                <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider mb-3 block">
                   Completed Milestones
                 </span>
-                <ul className="space-y-3">
-                  {selectedPolicy.milestones.map((m, idx) => (
+                <ul className="space-y-2.5">
+                  {selectedPolicy?.milestones.map((m, idx) => (
                     <li key={idx} className="flex gap-2.5 items-start">
-                      <div className="w-4 h-4 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
-                        <Check className="w-2.5 h-2.5" />
+                      <div className="w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-250 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                        <Check className="w-3 h-3" />
                       </div>
-                      <span className="text-xs text-slate-300 font-semibold leading-relaxed">
+                      <span className="text-xs text-slate-650 dark:text-slate-300 font-semibold leading-relaxed">
                         {m}
                       </span>
                     </li>
@@ -410,44 +542,48 @@ export default function PolicyProgressMatrix() {
                 </ul>
               </div>
 
-              {/* Immediate Next Steps */}
+              {/* Immediate Steps */}
               <div>
-                <span className="text-xs font-mono font-bold text-slate-500 uppercase mb-4 block">
+                <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider mb-3 block">
                   Immediate Roadmap Steps
                 </span>
-                <ul className="space-y-3">
-                  {selectedPolicy.nextSteps.map((n, idx) => (
+                <ul className="space-y-2.5">
+                  {selectedPolicy?.nextSteps.map((n, idx) => (
                     <li key={idx} className="flex gap-2.5 items-start">
-                      <div className="w-4 h-4 rounded-full bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 text-orange-655 dark:text-orange-405 flex items-center justify-center shrink-0 mt-0.5">
                         <Clock className="w-2.5 h-2.5" />
                       </div>
-                      <span className="text-xs text-slate-300 font-semibold leading-relaxed">
+                      <span className="text-xs text-slate-650 dark:text-slate-300 font-semibold leading-relaxed">
                         {n}
                       </span>
                     </li>
                   ))}
                 </ul>
               </div>
-
-            </div>
-
-            {/* Footer Action buttons */}
-            <div className="flex justify-end gap-3 mt-8 pt-6 border-t border-slate-850/60">
-              <a 
-                href="https://www.eeas.europa.eu/eeas/eu-india-relations_en" 
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white hover:bg-slate-800 transition-colors text-xs font-black uppercase tracking-wider"
-              >
-                <span>Official EEAS Brief</span>
-                <ArrowUpRight className="w-3.5 h-3.5 text-indigo-400" />
-              </a>
             </div>
 
           </div>
 
-        </div>
+          {/* Action buttons footer */}
+          <div className="flex items-center gap-3 pt-6 border-t border-slate-100 dark:border-slate-800 mt-6 shrink-0">
+            <a 
+              href="https://www.eeas.europa.eu/eeas/eu-india-relations_en" 
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex-1 flex items-center justify-center gap-1.5 px-5 py-3 rounded-xl bg-slate-900 dark:bg-slate-950 border border-slate-800 text-white hover:bg-slate-800 dark:hover:bg-slate-900 transition-colors text-xs font-black uppercase tracking-wider text-center"
+            >
+              <span>Official EEAS Brief</span>
+              <ArrowUpRight className="w-3.5 h-3.5 text-indigo-400" />
+            </a>
+            <button
+              onClick={() => setIsDrawerOpen(false)}
+              className="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-850 hover:bg-slate-50 dark:hover:bg-slate-950 text-slate-700 dark:text-slate-300 transition-colors text-xs font-bold uppercase tracking-wider"
+            >
+              Close
+            </button>
+          </div>
 
+        </div>
       </div>
     </section>
   );
