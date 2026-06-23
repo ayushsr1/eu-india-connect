@@ -74,7 +74,7 @@ export default function TradeFramework() {
                 className={`px-6 py-2.5 rounded-full text-sm font-bold transition-all duration-200 cursor-pointer
                   ${isActive
                     ? "bg-blue-600 text-white shadow-md ring-2 ring-blue-200 dark:ring-blue-900/40 ring-offset-2 dark:ring-offset-slate-950"
-                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-250 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
+                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white"
                   }`}
               >
                 {f} & Committees
@@ -126,16 +126,16 @@ export default function TradeFramework() {
                 {/* Accordion Content */}
                 <div
                   className={`transition-all duration-300 ease-in-out overflow-hidden
-                    ${isOpen ? "max-h-[1000px] border-t border-slate-150 dark:border-slate-800" : "max-h-0"}`}
+                    ${isOpen ? "max-h-[1000px] border-t border-slate-100 dark:border-slate-800" : "max-h-0"}`}
                 >
                   <div className="p-6 bg-slate-50/50 dark:bg-slate-950/20 space-y-6">
                     
                     {/* Executive Description */}
                     <div>
-                      <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-slate-400 dark:text-slate-550 block mb-1">
+                      <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-slate-400 dark:text-slate-500 block mb-1">
                         Executive Mandate
                       </span>
-                      <p className="text-slate-700 dark:text-slate-350 text-base leading-relaxed">
+                      <p className="text-slate-700 dark:text-slate-300 text-base leading-relaxed">
                         {item.description}
                       </p>
                     </div>
@@ -145,7 +145,7 @@ export default function TradeFramework() {
                       <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-800 shadow-2xs flex gap-3">
                         <Building2 size={20} className="text-blue-500 shrink-0 mt-0.5" />
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-slate-400 dark:text-slate-550 block">
+                          <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-slate-400 dark:text-slate-500 block">
                             Oversight Agency
                           </span>
                           <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 block mt-0.5">
@@ -157,7 +157,7 @@ export default function TradeFramework() {
                       <div className="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-100 dark:border-slate-800 shadow-2xs flex gap-3">
                         <Calendar size={20} className="text-blue-500 shrink-0 mt-0.5" />
                         <div>
-                          <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-slate-400 dark:text-slate-550 block">
+                          <span className="text-[10px] font-bold uppercase tracking-wider font-mono text-slate-400 dark:text-slate-500 block">
                             Session Frequency & Status
                           </span>
                           <span className="text-sm font-semibold text-slate-800 dark:text-slate-200 block mt-0.5">
@@ -180,7 +180,7 @@ export default function TradeFramework() {
                         </div>
                         <ul className="space-y-2.5">
                           {item.strategicObjectives.map((obj, idx) => (
-                            <li key={idx} className="flex gap-2.5 items-start text-sm text-slate-600 dark:text-slate-450 leading-relaxed">
+                            <li key={idx} className="flex gap-2.5 items-start text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
                               <span className="w-1.5 h-1.5 rounded-full bg-blue-500 shrink-0 mt-2" />
                               <span>{obj}</span>
                             </li>
@@ -199,11 +199,11 @@ export default function TradeFramework() {
                         <div className="space-y-3">
                           {item.workingGroups.map((group, idx) => (
                             <div key={idx} className="bg-white dark:bg-slate-900 p-3.5 rounded-xl border border-slate-100 dark:border-slate-800 shadow-2xs">
-                              <h6 className="text-sm font-extrabold text-slate-805 dark:text-slate-200 flex items-center gap-1.5">
+                              <h6 className="text-sm font-extrabold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                 <span className="w-1 h-3 rounded-full bg-blue-600 dark:bg-blue-500" />
                                 {group.name}
                               </h6>
-                              <p className="text-xs text-slate-500 dark:text-slate-450 mt-1 leading-relaxed pl-2.5">
+                              <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 leading-relaxed pl-2.5">
                                 {group.description}
                               </p>
                             </div>

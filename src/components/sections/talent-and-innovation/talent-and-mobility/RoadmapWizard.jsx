@@ -83,7 +83,7 @@ export default function RoadmapWizard({ profilesData }) {
           <h2 className="text-3xl md:text-5xl font-black text-white tracking-tight">
             Mobility Roadmap Wizard
           </h2>
-          <p className="text-slate-405 mt-3 max-w-xl mx-auto text-sm md:text-base font-semibold text-slate-400">
+          <p className="text-slate-400 mt-3 max-w-xl mx-auto text-sm md:text-base font-semibold text-slate-400">
             Select your profile to explore custom Schengen/Blue Card visa pathways, active grants, and plan your journey to the EU.
           </p>
         </div>
@@ -100,7 +100,7 @@ export default function RoadmapWizard({ profilesData }) {
                 className={`flex flex-col items-center justify-center p-6 rounded-2xl border text-center transition-all duration-300 ${
                   isActive 
                     ? `${pColors.btnActive} shadow-xl shadow-slate-950/50 ring-4 ${pColors.ring}` 
-                    : `border-slate-800 bg-slate-950/60 text-slate-400 hover:bg-slate-850 hover:text-white ${pColors.btnHover}`
+                    : `border-slate-800 bg-slate-950/60 text-slate-400 hover:bg-slate-800 hover:text-white ${pColors.btnHover}`
                 }`}
               >
                 <div className={`p-3 rounded-xl mb-3 ${isActive ? 'bg-white/10 text-white' : 'bg-slate-900 text-slate-400'} transition-colors`}>

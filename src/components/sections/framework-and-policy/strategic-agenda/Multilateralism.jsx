@@ -2,14 +2,14 @@ import { Scale, Globe2, HeartHandshake } from "lucide-react";
 
 export default function Multilateralism() {
   return (
-    <section className="py-16 bg-white dark:bg-slate-950 text-slate-900 dark:text-white relative overflow-hidden border-b border-slate-200 dark:border-slate-850">
+    <section className="py-16 bg-white dark:bg-slate-950 text-slate-900 dark:text-white relative overflow-hidden border-b border-slate-200 dark:border-slate-800">
       <div className="absolute inset-0 bg-[url('/grid-pattern.svg')] opacity-5 dark:opacity-10" />
       
       <div className="container mx-auto px-4 max-w-7xl relative z-10">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           <div className="lg:w-1/3">
             <h2 className="text-3xl md:text-4xl font-extrabold mb-4 leading-tight">
-              Safeguarding the <span className="text-orange-605 dark:text-orange-400">Rules-Based Order</span>
+              Safeguarding the <span className="text-orange-600 dark:text-orange-400">Rules-Based Order</span>
             </h2>
             <p className="text-slate-600 dark:text-blue-200 font-medium">
               The foundational values underpinning the entire strategic agenda.

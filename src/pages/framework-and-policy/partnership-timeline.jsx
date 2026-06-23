@@ -280,7 +280,7 @@ export default function FullPartnershipTimeline() {
                     className={`text-left p-4 rounded-2xl border transition-all duration-300 relative overflow-hidden ${
                       isActive 
                         ? "bg-slate-950 border-slate-700 shadow-xl ring-2 ring-indigo-500/20" 
-                        : "bg-slate-950/40 border-slate-850 hover:border-slate-800"
+                        : "bg-slate-950/40 border-slate-800 hover:border-slate-800"
                     }`}
                   >
                     <div className={`absolute top-0 left-0 w-full h-1 bg-gradient-to-r ${era.color} opacity-80`} />
@@ -296,7 +296,7 @@ export default function FullPartnershipTimeline() {
             </div>
 
             {/* Slider Track Control */}
-            <div className="bg-slate-950/40 border border-slate-850 rounded-[2rem] p-6 md:p-8 mb-12 shadow-md relative">
+            <div className="bg-slate-950/40 border border-slate-800 rounded-[2rem] p-6 md:p-8 mb-12 shadow-md relative">
               
               {/* Timeline Horizontal Line & Dots */}
               <div className="relative mb-8 pt-4 pb-2">
@@ -349,7 +349,7 @@ export default function FullPartnershipTimeline() {
                 <div className="flex items-center gap-2">
                   <button
                     onClick={() => setIsPlaying(!isPlaying)}
-                    className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-850 border border-slate-800 text-white transition-colors"
+                    className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-white transition-colors"
                     title={isPlaying ? "Pause Slideshow" : "Play Slideshow"}
                   >
                     {isPlaying ? <Pause className="w-4 h-4 text-orange-500" /> : <Play className="w-4 h-4 text-emerald-500" />}
@@ -362,7 +362,7 @@ export default function FullPartnershipTimeline() {
                 <div className="flex items-center gap-3">
                   <button
                     onClick={handlePrev}
-                    className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+                    className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronLeft className="w-5 h-5" />
                   </button>
@@ -371,7 +371,7 @@ export default function FullPartnershipTimeline() {
                   </span>
                   <button
                     onClick={handleNext}
-                    className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-850 border border-slate-800 text-slate-300 hover:text-white transition-colors"
+                    className="p-2.5 rounded-full bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-300 hover:text-white transition-colors"
                   >
                     <ChevronRight className="w-5 h-5" />
                   </button>
@@ -384,7 +384,7 @@ export default function FullPartnershipTimeline() {
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
               
               {/* Year Visual Display */}
-              <div className="lg:col-span-4 bg-slate-950/60 border border-slate-850 rounded-[2rem] p-8 flex flex-col justify-between items-center text-center relative overflow-hidden">
+              <div className="lg:col-span-4 bg-slate-950/60 border border-slate-800 rounded-[2rem] p-8 flex flex-col justify-between items-center text-center relative overflow-hidden">
                 <div className="absolute inset-0 bg-gradient-to-b from-indigo-500/5 to-transparent pointer-events-none" />
                 <div className="text-[9px] font-mono font-black uppercase text-indigo-400 tracking-widest mb-4">
                   Focused Milestone
@@ -408,7 +408,7 @@ export default function FullPartnershipTimeline() {
               </div>
 
               {/* Card Detail Content */}
-              <div className="lg:col-span-8 bg-slate-950/60 border border-slate-850 rounded-[2rem] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
+              <div className="lg:col-span-8 bg-slate-950/60 border border-slate-800 rounded-[2rem] p-8 md:p-10 flex flex-col justify-between relative overflow-hidden">
                 {activeEvent.highlight && (
                   <div className="absolute top-0 right-0 bg-gradient-to-l from-orange-500/10 to-transparent w-48 h-full pointer-events-none" />
                 )}
@@ -496,11 +496,11 @@ export default function FullPartnershipTimeline() {
                     <div className={`w-full md:w-1/2 pl-18 md:pl-0 ${
                       index % 2 === 0 ? "md:pr-16 text-left md:text-right" : "md:pl-16 text-left"
                     }`}>
-                      <div className={`p-6 md:p-8 rounded-[2rem] bg-slate-950/40 border border-slate-850/80 hover:border-slate-700 transition-all duration-300 ${
+                      <div className={`p-6 md:p-8 rounded-[2rem] bg-slate-950/40 border border-slate-800/80 hover:border-slate-700 transition-all duration-300 ${
                         event.highlight ? "border-orange-500/20 bg-orange-950/5" : ""
                       }`}>
                         <span className={`inline-block px-3.5 py-1.5 rounded-lg text-[10px] font-black uppercase tracking-widest mb-4 ${
-                          event.highlight ? "bg-orange-500 text-white" : "bg-slate-900 text-indigo-400 border border-slate-850"
+                          event.highlight ? "bg-orange-500 text-white" : "bg-slate-900 text-indigo-400 border border-slate-800"
                         }`}>
                           {event.year}
                         </span>

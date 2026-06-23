@@ -44,22 +44,22 @@ export default function PolicyArchitecture() {
         <div className="max-w-3xl mb-20">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-10 h-10 rounded-full bg-blue-100 dark:bg-blue-900/40 flex items-center justify-center">
-              <Building2 className="w-5 h-5 text-blue-600 dark:text-blue-450" />
+              <Building2 className="w-5 h-5 text-blue-600 dark:text-blue-400" />
             </div>
-            <span className="text-blue-600 dark:text-blue-450 font-bold tracking-widest uppercase text-xs">
+            <span className="text-blue-600 dark:text-blue-400 font-bold tracking-widest uppercase text-xs">
               Governance & Frameworks
             </span>
           </div>
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight tracking-tight">
             {policyLayers.title}
           </h2>
-          <p className="text-base md:text-lg text-slate-655 dark:text-slate-400">
+          <p className="text-base md:text-lg text-slate-600 dark:text-slate-400">
             {policyLayers.subtitle}
           </p>
         </div>
 
-        {/* Clean Side-by-Side Tier List */}
-        <div className="space-y-12">
+        {/* Clean 4-Column Tier Card Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 items-stretch">
           {policyLayers.layers.map((layer, i) => {
             const meta = TIER_METADATA[layer.level] || { icon: Compass, desc: "" };
             const Icon = meta.icon;
@@ -67,55 +67,55 @@ export default function PolicyArchitecture() {
             return (
               <div 
                 key={i} 
-                className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start p-8 md:p-10 bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 rounded-[2.5rem] shadow-sm hover:shadow-md transition-all duration-300 relative group"
+                className="flex flex-col h-full bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-[2rem] shadow-sm hover:shadow-xl hover:border-slate-300 dark:hover:border-slate-700 transition-all duration-300 relative group overflow-hidden"
               >
-                {/* Decorative corner tag with corresponding color */}
+                {/* Top border colored tag */}
                 <div 
-                  className="absolute top-0 left-12 w-16 h-1 rounded-b-full transition-all duration-300"
+                  className="w-full h-1.5 transition-all duration-300"
                   style={{ backgroundColor: layer.color }}
                 />
 
-                {/* Left/Main Column: Tier Info (4 cols) */}
-                <div className="lg:col-span-4 space-y-4">
-                  <div className="flex items-center gap-4">
-                    {/* Beautiful Icon Container aligned next to the title */}
-                    <div 
-                      className="w-12 h-12 rounded-2xl flex items-center justify-center border shadow-sm flex-shrink-0"
-                      style={{ 
-                        borderColor: layer.color + '44', 
-                        backgroundColor: layer.color + '11' 
-                      }}
-                    >
-                      <Icon className="w-5 h-5" style={{ color: layer.color }} />
+                <div className="p-6 flex-grow flex flex-col justify-between">
+                  {/* Top Header section */}
+                  <div className="space-y-4 flex-grow">
+                    {/* Centered / Aligned Icon Container with glowing background */}
+                    <div className="flex justify-center mt-2">
+                      <div 
+                        className="w-14 h-14 rounded-2xl flex items-center justify-center border shadow-inner transition-transform group-hover:scale-110 duration-300"
+                        style={{ 
+                          borderColor: layer.color + '44', 
+                          backgroundColor: layer.color + '15',
+                          boxShadow: `0 0 20px ${layer.color}15`
+                        }}
+                      >
+                        <Icon className="w-6 h-6" style={{ color: layer.color }} />
+                      </div>
                     </div>
 
-                    <div>
-                      <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
+                    <div className="text-center space-y-1">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">
                         Tier {i + 1}
                       </span>
-                      <h3 className="text-lg font-extrabold text-slate-900 dark:text-white leading-tight">
+                      <h3 className="text-base font-black text-slate-900 dark:text-white leading-tight">
                         {layer.level}
                       </h3>
                     </div>
-                  </div>
-                  
-                  <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed max-w-sm">
-                    {meta.desc}
-                  </p>
-                </div>
 
-                {/* Right/Second Column: Items Sub-grid (8 cols) */}
-                <div className="lg:col-span-8 lg:border-l lg:border-slate-100 lg:dark:border-slate-900 lg:pl-8">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    {layer.items.map((item, idx) => (
-                      <div key={idx} className="flex gap-2.5 text-xs text-slate-600 dark:text-slate-350 items-start">
-                        <ArrowRight className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 transition-transform group-hover:translate-x-0.5" style={{ color: layer.color }} />
-                        <span className="leading-relaxed">{item}</span>
-                      </div>
-                    ))}
+                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed text-center max-w-xs mx-auto pb-4 border-b border-slate-100 dark:border-slate-900">
+                      {meta.desc}
+                    </p>
+
+                    {/* Items List */}
+                    <div className="pt-4 space-y-3">
+                      {layer.items.map((item, idx) => (
+                        <div key={idx} className="flex gap-2 text-xs text-slate-600 dark:text-slate-300 items-start leading-relaxed">
+                          <ArrowRight className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 transition-transform group-hover:translate-x-0.5" style={{ color: layer.color }} />
+                          <span>{item}</span>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </div>
-
               </div>
             );
           })}

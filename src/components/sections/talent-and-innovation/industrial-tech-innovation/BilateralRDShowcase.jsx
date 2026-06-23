@@ -192,7 +192,7 @@ export default function BilateralRDShowcase() {
               </h3>
 
               {/* Project Summary */}
-              <div className="bg-slate-900/50 border border-slate-850 rounded-2xl p-6 mb-8">
+              <div className="bg-slate-900/50 border border-slate-800 rounded-2xl p-6 mb-8">
                 <span className="text-[10px] font-mono font-extrabold uppercase text-orange-500 tracking-wider mb-2 block">
                   Executive Brief
                 </span>
@@ -210,7 +210,7 @@ export default function BilateralRDShowcase() {
 
                 <div className="grid grid-cols-1 gap-4">
                   {selectedCollab.techDetails.map((item, idx) => (
-                    <div key={idx} className="bg-slate-905 border border-slate-900 rounded-xl p-5 hover:border-slate-850 transition-colors">
+                    <div key={idx} className="bg-slate-900 border border-slate-900 rounded-xl p-5 hover:border-slate-800 transition-colors">
                       <h5 className="text-sm font-extrabold text-white flex items-center gap-2 mb-1.5">
                         <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: selectedCollab.accent }} />
                         {item.label}
@@ -225,7 +225,7 @@ export default function BilateralRDShowcase() {
 
               {/* Funding & Labs */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-                <div className="bg-slate-905 border border-slate-900 rounded-xl p-5">
+                <div className="bg-slate-900 border border-slate-900 rounded-xl p-5">
                   <span className="text-[10px] font-mono font-extrabold uppercase text-slate-500 tracking-wider flex items-center gap-1.5 mb-2">
                     <DollarSign className="w-4 h-4 text-emerald-500" />
                     Funding & Support
@@ -235,7 +235,7 @@ export default function BilateralRDShowcase() {
                   </p>
                 </div>
 
-                <div className="bg-slate-905 border border-slate-900 rounded-xl p-5">
+                <div className="bg-slate-900 border border-slate-900 rounded-xl p-5">
                   <span className="text-[10px] font-mono font-extrabold uppercase text-slate-500 tracking-wider flex items-center gap-1.5 mb-2">
                     <Building className="w-4 h-4 text-blue-500" />
                     Collaborative Labs

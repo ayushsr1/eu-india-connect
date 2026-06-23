@@ -1,6 +1,6 @@
 import { Laptop, BriefcaseBusiness, Activity, BookOpen } from "lucide-react";
 
-export default function ServicesMarketAccess() {
+export default function ServicesMarketAccess({ isEmbedded = false }) {
   const services = [
     {
       title: "IT & ITeS",
@@ -28,6 +28,39 @@ export default function ServicesMarketAccess() {
     }
   ];
 
+  const content = (
+    <div className="grid md:grid-cols-2 gap-6">
+      {services.map((service, idx) => {
+        const Icon = service.icon;
+        return (
+          <div 
+            key={idx} 
+            className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-8 hover:bg-slate-50 dark:hover:bg-slate-900/80 hover:border-orange-300 dark:hover:border-orange-500/20 transition-all duration-300 group shadow-md hover:shadow-lg flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-orange-500/10 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
+                  <Icon className="w-6 h-6" />
+                </div>
+                <div>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white leading-tight">{service.title}</h3>
+                  <div className="text-sm font-extrabold text-blue-600 dark:text-blue-400 uppercase tracking-wider mt-0.5">{service.stats}</div>
+                </div>
+              </div>
+              <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
+                {service.desc}
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+
+  if (isEmbedded) {
+    return <div className="w-full">{content}</div>;
+  }
+
   return (
     <section id="services" className="py-20 bg-slate-900 relative overflow-hidden">
       <div className="absolute inset-0 bg-aura-gradient opacity-10" />
@@ -42,27 +75,7 @@ export default function ServicesMarketAccess() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
-          {services.map((service, idx) => {
-            const Icon = service.icon;
-            return (
-              <div key={idx} className="bg-white/5 border border-white/10 backdrop-blur-md rounded-2xl p-8 hover:bg-white/10 transition-colors group">
-                <div className="flex items-center gap-4 mb-4">
-                  <div className="w-12 h-12 rounded-xl bg-orange-500/20 text-orange-400 flex items-center justify-center shrink-0 group-hover:scale-110 transition-transform">
-                    <Icon className="w-6 h-6" />
-                  </div>
-                  <div>
-                    <h3 className="text-2xl font-bold text-white">{service.title}</h3>
-                    <div className="text-sm font-bold text-blue-400 uppercase tracking-wider">{service.stats}</div>
-                  </div>
-                </div>
-                <p className="text-slate-300 leading-relaxed">
-                  {service.desc}
-                </p>
-              </div>
-            );
-          })}
-        </div>
+        {content}
       </div>
     </section>
   );

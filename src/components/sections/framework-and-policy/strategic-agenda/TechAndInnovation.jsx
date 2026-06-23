@@ -9,7 +9,7 @@ export default function TechAndInnovation() {
   ];
 
   return (
-    <section className="py-20 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-850">
+    <section className="py-20 bg-white dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="text-center mb-16">
           <span className="text-sm font-bold tracking-widest uppercase text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-600 dark:from-blue-400 dark:to-orange-400 mb-4 block">
@@ -44,7 +44,7 @@ export default function TechAndInnovation() {
               {hubs.map((hub, idx) => {
                 const Icon = hub.icon;
                 return (
-                  <div key={idx} className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 rounded-xl p-4 flex items-center gap-3 shadow-sm dark:shadow-none">
+                  <div key={idx} className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex items-center gap-3 shadow-sm dark:shadow-none">
                     <div className="w-10 h-10 rounded-lg bg-orange-100 dark:bg-orange-500/20 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0">
                       <Icon className="w-5 h-5" />
                     </div>

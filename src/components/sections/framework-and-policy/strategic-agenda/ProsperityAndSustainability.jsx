@@ -35,33 +35,33 @@ export default function ProsperityAndSustainability() {
               Strengthening the bilateral Macroeconomic Dialogue with a focus on mitigating risks in critical supply chains.
             </p>
             
-            <div className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 p-6 rounded-2xl flex gap-4 shadow-sm dark:shadow-none">
+            <div className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex gap-4 shadow-sm dark:shadow-none">
               <Stethoscope className="w-8 h-8 text-blue-600 dark:text-blue-400 shrink-0" />
               <div>
                 <h4 className="font-bold text-slate-900 dark:text-white mb-1">Active Pharmaceutical Ingredients</h4>
-                <p className="text-sm text-slate-600 dark:text-slate-405 leading-relaxed font-semibold">Deepening collaboration on early warning systems to prevent API shortages.</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-semibold">Deepening collaboration on early warning systems to prevent API shortages.</p>
               </div>
             </div>
             
-            <div className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 p-6 rounded-2xl flex gap-4 shadow-sm dark:shadow-none">
+            <div className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex gap-4 shadow-sm dark:shadow-none">
               <ShieldAlert className="w-8 h-8 text-orange-500 shrink-0" />
               <div>
                 <h4 className="font-bold text-slate-900 dark:text-white mb-1">Agrifood Contingency</h4>
-                <p className="text-sm text-slate-600 dark:text-slate-405 leading-relaxed font-semibold">Joint reflection papers on contingency planning for global agrifood supply chain disruptions.</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-semibold">Joint reflection papers on contingency planning for global agrifood supply chain disruptions.</p>
               </div>
             </div>
             
-            <div className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-850 p-6 rounded-2xl flex gap-4 shadow-sm dark:shadow-none">
+            <div className="bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 p-6 rounded-2xl flex gap-4 shadow-sm dark:shadow-none">
               <FlaskConical className="w-8 h-8 text-green-600 dark:text-green-400 shrink-0" />
               <div>
                 <h4 className="font-bold text-slate-900 dark:text-white mb-1">Bio-Manufacturing</h4>
-                <p className="text-sm text-slate-600 dark:text-slate-405 leading-relaxed font-semibold">Advancing biotechnology capabilities to secure next-generation manufacturing resilience.</p>
+                <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-semibold">Advancing biotechnology capabilities to secure next-generation manufacturing resilience.</p>
               </div>
             </div>
           </div>
 
           {/* Clean Transition Grid */}
-          <div className="aura-card bg-white dark:bg-slate-950 p-8 rounded-3xl text-slate-900 dark:text-white border border-slate-200 dark:border-slate-850 shadow-sm dark:shadow-none">
+          <div className="aura-card bg-white dark:bg-slate-950 p-8 rounded-3xl text-slate-900 dark:text-white border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none">
             <h3 className="text-2xl font-bold mb-2 text-slate-900 dark:text-white">Advancing the Clean Transition</h3>
             <p className="text-slate-500 dark:text-slate-400 mb-8 text-sm">Scaling up climate action in light of national circumstances.</p>
             

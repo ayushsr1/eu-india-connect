@@ -6,7 +6,7 @@ export default function SecurityAndConnectivity() {
       <div className="container mx-auto px-4 max-w-7xl">
         <div className="grid md:grid-cols-2 gap-8">
           {/* Security & Defence */}
-          <div className="bg-white dark:bg-slate-950 rounded-3xl p-10 border border-slate-200 dark:border-slate-850 shadow-sm dark:shadow-none">
+          <div className="bg-white dark:bg-slate-950 rounded-3xl p-10 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none">
             <span className="text-sm font-bold tracking-widest uppercase text-blue-600 dark:text-blue-400 mb-4 block">
               Pillar 03
             </span>
@@ -31,7 +31,7 @@ export default function SecurityAndConnectivity() {
           </div>
 
           {/* Connectivity & Global Issues */}
-          <div className="bg-white dark:bg-slate-950 rounded-3xl p-10 border border-slate-200 dark:border-slate-850 shadow-sm dark:shadow-none">
+          <div className="bg-white dark:bg-slate-950 rounded-3xl p-10 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-none">
             <span className="text-sm font-bold tracking-widest uppercase text-orange-600 dark:text-orange-400 mb-4 block">
               Pillar 04
             </span>

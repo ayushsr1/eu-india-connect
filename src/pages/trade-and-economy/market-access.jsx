@@ -4,9 +4,7 @@ import { Helmet } from "react-helmet-async";
 
 import MarketAccessHero from "../../components/sections/trade-and-economy/market-access/MarketAccessHero";
 import StrategicPartnership from "../../components/sections/trade-and-economy/market-access/StrategicPartnership";
-import GoodsMarketAccess from "../../components/sections/trade-and-economy/market-access/GoodsMarketAccess";
-import ServicesMarketAccess from "../../components/sections/trade-and-economy/market-access/ServicesMarketAccess";
-import TradeAgreements from "../../components/sections/trade-and-economy/market-access/TradeAgreements";
+import MarketAccessHub from "../../components/sections/trade-and-economy/market-access/MarketAccessHub";
 import InnovationAndTech from "../../components/sections/trade-and-economy/market-access/InnovationAndTech";
 import EducationAndMobility from "../../components/sections/trade-and-economy/market-access/EducationAndMobility";
 import InvestmentAndExport from "../../components/sections/trade-and-economy/market-access/InvestmentAndExport";
@@ -25,9 +23,7 @@ export default function MarketAccess() {
       <main className="bg-white min-h-screen">
         <MarketAccessHero />
         <StrategicPartnership />
-        <GoodsMarketAccess />
-        <ServicesMarketAccess />
-        <TradeAgreements />
+        <MarketAccessHub />
         <InnovationAndTech />
         <EducationAndMobility />
         <InvestmentAndExport />

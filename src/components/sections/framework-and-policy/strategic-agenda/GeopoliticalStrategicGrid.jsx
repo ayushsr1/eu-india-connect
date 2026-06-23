@@ -177,7 +177,7 @@ export default function GeopoliticalStrategicGrid() {
       case "negotiations":
         return "bg-amber-50 text-amber-700 border-amber-200 dark:bg-amber-500/10 dark:text-amber-400 dark:border-amber-500/20";
       default:
-        return "bg-slate-100 text-slate-700 border-slate-205 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700";
+        return "bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700";
     }
   };
 
@@ -259,7 +259,7 @@ export default function GeopoliticalStrategicGrid() {
                         <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-1">
                           Strategic Pillar
                         </span>
-                        <h3 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-orange-605 dark:group-hover:text-orange-400 transition-colors">
+                        <h3 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight leading-snug group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
                           {pillar.title}
                         </h3>
                       </div>
@@ -284,7 +284,7 @@ export default function GeopoliticalStrategicGrid() {
                           </span>
                           <div className="grid grid-cols-1 gap-3">
                             {pillar.targets.map((tgt, idx) => (
-                              <div key={idx} className="bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-850 p-3 rounded-xl flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-800 transition-colors">
+                              <div key={idx} className="bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-3 rounded-xl flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-800 transition-colors">
                                 <span className="text-[10px] md:text-xs font-mono font-bold text-slate-500 uppercase tracking-wider block">
                                   {tgt.label}
                                 </span>
@@ -306,7 +306,7 @@ export default function GeopoliticalStrategicGrid() {
                             {pillar.underway.map((prog, idx) => (
                               <li 
                                 key={idx} 
-                                className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-slate-900/40 border border-slate-205 dark:border-slate-850 hover:border-slate-300 dark:hover:border-slate-800 transition-colors"
+                                className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-800 transition-colors"
                               >
                                 <span className="text-xs md:text-sm text-slate-700 dark:text-slate-300 font-bold leading-normal">
                                   {prog.name}
@@ -329,7 +329,7 @@ export default function GeopoliticalStrategicGrid() {
                           </span>
                           <div className="grid grid-cols-3 gap-3">
                             {pillar.targets.map((tgt, idx) => (
-                              <div key={idx} className="bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-850 p-3 rounded-xl flex flex-col justify-between hover:border-slate-350 dark:hover:border-slate-800 transition-colors">
+                              <div key={idx} className="bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 p-3 rounded-xl flex flex-col justify-between hover:border-slate-300 dark:hover:border-slate-800 transition-colors">
                                 <span className="text-[10px] md:text-xs font-mono font-bold text-slate-500 uppercase tracking-wider block">
                                   {tgt.label}
                                 </span>
@@ -351,7 +351,7 @@ export default function GeopoliticalStrategicGrid() {
                             {pillar.underway.map((prog, idx) => (
                               <li 
                                 key={idx} 
-                                className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-slate-900/40 border border-slate-205 dark:border-slate-850 hover:border-slate-300 dark:hover:border-slate-800 transition-colors"
+                                className="flex items-center justify-between gap-3 p-3 rounded-xl bg-slate-50/50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-800 transition-colors"
                               >
                                 <span className="text-xs md:text-sm text-slate-700 dark:text-slate-300 font-bold leading-normal">
                                   {prog.name}
@@ -380,7 +380,7 @@ export default function GeopoliticalStrategicGrid() {
                     <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 leading-relaxed font-semibold mb-3">
                       {pillar.connectivityTracker.desc}
                     </p>
-                    <div className="w-full bg-slate-100 dark:bg-slate-950 h-1.5 rounded-full overflow-hidden border border-slate-200 dark:border-slate-850">
+                    <div className="w-full bg-slate-100 dark:bg-slate-950 h-1.5 rounded-full overflow-hidden border border-slate-200 dark:border-slate-800">
                       <div 
                         className={`h-full bg-gradient-to-r ${pillar.progressBarGradient} transition-all duration-700`} 
                         style={{ width: `${pillar.connectivityTracker.pct}%` }}
@@ -404,7 +404,7 @@ export default function GeopoliticalStrategicGrid() {
               <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-widest block mb-1">
                 Verification Audit Status
               </span>
-              <p className="text-sm text-slate-600 dark:text-slate-355 font-semibold leading-relaxed">
+              <p className="text-sm text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
                 Geopolitical Roadmap benchmarks and co-financed programs are actively monitored by the EU-India Steering Council.
               </p>
             </div>
@@ -414,7 +414,7 @@ export default function GeopoliticalStrategicGrid() {
             href="https://www.eeas.europa.eu/eeas/eu-india-relations_en" 
             target="_blank"
             rel="noopener noreferrer"
-            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-850 text-slate-850 dark:text-white hover:bg-slate-250 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors text-xs font-extrabold uppercase tracking-wider shrink-0"
+            className="flex items-center gap-2 px-6 py-3 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-white hover:bg-slate-200 dark:hover:bg-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-colors text-xs font-extrabold uppercase tracking-wider shrink-0"
           >
             <span>Read 2030 Joint Roadmap PDF</span>
             <ArrowUpRight className="w-4 h-4 text-orange-600 dark:text-orange-400" />

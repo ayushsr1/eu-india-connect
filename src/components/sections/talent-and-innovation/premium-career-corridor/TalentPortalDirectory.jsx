@@ -174,7 +174,7 @@ export default function TalentPortalDirectory() {
           </div>
         ) : (
           <div className="text-center py-16 bg-slate-50 rounded-3xl border border-slate-100">
-            <Globe className="w-12 h-12 text-slate-350 mx-auto mb-4 animate-bounce" />
+            <Globe className="w-12 h-12 text-slate-300 mx-auto mb-4 animate-bounce" />
             <h3 className="text-lg font-bold text-slate-700">No tools found</h3>
             <p className="text-sm text-slate-400 mt-1">Try resetting your search query or category filter.</p>
           </div>

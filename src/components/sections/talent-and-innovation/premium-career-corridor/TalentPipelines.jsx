@@ -116,7 +116,7 @@ export default function TalentPipelines() {
                 className={`text-left p-6 rounded-2xl border transition-all duration-300 relative group flex flex-col justify-between h-[180px] ${
                   isSelected
                     ? "bg-white dark:bg-slate-950 shadow-lg scale-102"
-                    : "bg-white/60 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-slate-350 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-950"
+                    : "bg-white/60 dark:bg-slate-950/40 border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 hover:bg-white dark:hover:bg-slate-950"
                 }`}
                 style={{
                   borderColor: isSelected ? dimData.accent : undefined
@@ -164,7 +164,7 @@ export default function TalentPipelines() {
         </div>
 
         {/* Detail Panel */}
-        <div className="bg-white dark:bg-slate-950 rounded-[2.5rem] border border-slate-200/60 dark:border-slate-850/80 shadow-xl overflow-hidden relative p-8 md:p-12 transition-all duration-300">
+        <div className="bg-white dark:bg-slate-950 rounded-[2.5rem] border border-slate-200/60 dark:border-slate-800/80 shadow-xl overflow-hidden relative p-8 md:p-12 transition-all duration-300">
           {/* Accent Glow */}
           <div 
             className="absolute top-0 right-0 w-[450px] h-[450px] rounded-full blur-3xl opacity-[0.06] transition-opacity duration-700 pointer-events-none"
@@ -194,7 +194,7 @@ export default function TalentPipelines() {
                   {activeDim.subhead}
                 </p>
                 
-                <p className="text-slate-600 dark:text-slate-350 text-base leading-relaxed mb-8">
+                <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
                   {activeDim.body}
                 </p>
               </div>
@@ -281,7 +281,7 @@ export default function TalentPipelines() {
                   {activeDim.mechanisms.map((m, i) => (
                     <li key={i} className="flex gap-3 text-sm transition-all duration-300 items-start">
                       <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: activeDim.accent }} />
-                      <span className="leading-relaxed text-slate-650 dark:text-slate-350">
+                      <span className="leading-relaxed text-slate-600 dark:text-slate-300">
                         {m}
                       </span>
                     </li>

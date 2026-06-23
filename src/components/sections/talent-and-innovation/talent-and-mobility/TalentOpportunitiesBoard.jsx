@@ -187,7 +187,7 @@ export default function TalentOpportunitiesBoard() {
                   <FileText className="w-3.5 h-3.5 text-slate-500 shrink-0 mt-0.5" />
                   <div>
                     <span className="text-[9px] font-mono font-extrabold uppercase text-slate-500 block">Treaty Foundation</span>
-                    <span className="text-[10px] font-bold text-slate-450 leading-tight block text-slate-400">{item.basis}</span>
+                    <span className="text-[10px] font-bold text-slate-400 leading-tight block text-slate-400">{item.basis}</span>
                   </div>
                 </div>
 

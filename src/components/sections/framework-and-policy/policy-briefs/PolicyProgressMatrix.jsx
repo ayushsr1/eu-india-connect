@@ -73,7 +73,7 @@ const policies = [
       "Establish bilateral green product certification council"
     ],
     desc: "Promotes circular business models, waste-to-energy conversion, and clean manufacturing standard alignment.",
-    icon: <Leaf className="w-5 h-5 text-emerald-505 dark:text-emerald-400" />
+    icon: <Leaf className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
   },
   {
     id: 4,
@@ -130,7 +130,7 @@ const policies = [
       "Finance mega-scale solar storage grids in Rajasthan and Gujarat"
     ],
     desc: "Decarbonizes electricity grids, advances offshore wind integration, and facilitates technical solar infrastructure.",
-    icon: <Leaf className="w-5 h-5 text-emerald-505 dark:text-emerald-400" />
+    icon: <Leaf className="w-5 h-5 text-emerald-500 dark:text-emerald-400" />
   }
 ];
 
@@ -238,9 +238,9 @@ export default function PolicyProgressMatrix() {
       case "Negotiations Concluded":
         return "bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-200 dark:border-amber-500/20";
       case "Active Consultation":
-        return "bg-blue-50 dark:bg-blue-500/10 text-blue-705 dark:text-blue-400 border-blue-200 dark:border-blue-500/20";
+        return "bg-blue-50 dark:bg-blue-500/10 text-blue-700 dark:text-blue-400 border-blue-200 dark:border-blue-500/20";
       default:
-        return "bg-slate-100 dark:bg-slate-800 text-slate-650 dark:text-slate-400 border-slate-200 dark:border-slate-700";
+        return "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700";
     }
   };
 
@@ -258,7 +258,7 @@ export default function PolicyProgressMatrix() {
         
         {/* Section Header */}
         <div className="mb-16 text-center max-w-3xl mx-auto">
-          <span className="text-orange-655 dark:text-orange-500 font-bold tracking-widest uppercase text-xs mb-2 block font-mono">
+          <span className="text-orange-600 dark:text-orange-500 font-bold tracking-widest uppercase text-xs mb-2 block font-mono">
             Strategic Policy Dashboard
           </span>
           <h2 className="text-4xl md:text-5xl font-black text-slate-900 dark:text-white mb-6 tracking-tight">
@@ -270,9 +270,9 @@ export default function PolicyProgressMatrix() {
         </div>
 
         {/* Dashboard Actions/Filters bar */}
-        <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-850 rounded-2xl p-5 mb-10 flex flex-col md:flex-row gap-4 items-center justify-between shadow-sm dark:shadow-none">
+        <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 mb-10 flex flex-col md:flex-row gap-4 items-center justify-between shadow-sm dark:shadow-none">
           <div className="flex items-center gap-3 w-full md:w-auto">
-            <SlidersHorizontal className="w-5 h-5 text-orange-505 shrink-0" />
+            <SlidersHorizontal className="w-5 h-5 text-orange-500 shrink-0" />
             <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200">
               Pipeline Explorer
             </span>
@@ -326,17 +326,17 @@ export default function PolicyProgressMatrix() {
             return (
               <div 
                 key={stage.name}
-                className="flex flex-col rounded-2xl bg-slate-50/50 dark:bg-slate-900/20 border border-slate-200/60 dark:border-slate-850 p-4 min-h-[480px]"
+                className="flex flex-col rounded-2xl bg-slate-50/50 dark:bg-slate-900/20 border border-slate-200/60 dark:border-slate-800 p-4 min-h-[480px]"
               >
                 {/* Stage Header */}
-                <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/80 dark:border-slate-850">
+                <div className="flex items-center justify-between pb-3.5 mb-4 border-b border-slate-200/80 dark:border-slate-800">
                   <div className="flex items-center gap-2">
                     <span className={`w-2 h-2 rounded-full bg-gradient-to-r ${stage.barColor}`} />
                     <h3 className="text-sm font-extrabold text-slate-900 dark:text-white">
                       {stage.label}
                     </h3>
                   </div>
-                  <span className="text-[10px] font-mono font-bold bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-850 px-2 py-0.5 rounded-full shadow-xs">
+                  <span className="text-[10px] font-mono font-bold bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-800 px-2 py-0.5 rounded-full shadow-xs">
                     {stagePolicies.length}
                   </span>
                 </div>
@@ -350,7 +350,7 @@ export default function PolicyProgressMatrix() {
                         setSelectedPolicy(policy);
                         setIsDrawerOpen(true);
                       }}
-                      className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-850 rounded-xl p-4 cursor-pointer hover:-translate-y-1 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-800 transition-all duration-300 relative overflow-hidden"
+                      className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 cursor-pointer hover:-translate-y-1 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-800 transition-all duration-300 relative overflow-hidden"
                     >
                       {/* Left color bar */}
                       <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${stage.barColor}`} />
@@ -360,13 +360,13 @@ export default function PolicyProgressMatrix() {
                           {policy.sector}
                         </span>
                         
-                        <h4 className="text-sm font-bold text-slate-850 dark:text-slate-200 leading-snug line-clamp-2 group-hover:text-orange-505 dark:group-hover:text-orange-400 transition-colors mb-3">
+                        <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 leading-snug line-clamp-2 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors mb-3">
                           {policy.title}
                         </h4>
 
                         {/* Card Progress details */}
                         <div className="space-y-1.5 mb-3">
-                          <div className="flex justify-between items-center text-[10px] font-mono text-slate-450 dark:text-slate-500">
+                          <div className="flex justify-between items-center text-[10px] font-mono text-slate-400 dark:text-slate-500">
                             <span>Bilateral Progress</span>
                             <span className="font-bold">{policy.progress}%</span>
                           </div>
@@ -379,7 +379,7 @@ export default function PolicyProgressMatrix() {
                         </div>
 
                         {/* Quick counts */}
-                        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-850 text-[10px] text-slate-500 font-bold">
+                        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 font-bold">
                           <span className="flex items-center gap-1">
                             <Check className="w-3.5 h-3.5 text-emerald-500" />
                             {policy.milestones.length} Milestones
@@ -395,8 +395,8 @@ export default function PolicyProgressMatrix() {
 
                   {stagePolicies.length === 0 && (
                     <div className="h-full min-h-[120px] border border-dashed border-slate-200 dark:border-slate-800 rounded-xl flex flex-col items-center justify-center p-6 text-center bg-white/40 dark:bg-slate-900/10">
-                      <Info className="w-5 h-5 text-slate-350 dark:text-slate-600 mb-1.5" />
-                      <p className="text-[11px] text-slate-450 dark:text-slate-500 font-semibold leading-relaxed">
+                      <Info className="w-5 h-5 text-slate-300 dark:text-slate-600 mb-1.5" />
+                      <p className="text-[11px] text-slate-400 dark:text-slate-500 font-semibold leading-relaxed">
                         No policy tracks
                       </p>
                     </div>
@@ -408,7 +408,7 @@ export default function PolicyProgressMatrix() {
         </div>
 
         {filtered.length === 0 && (
-          <div className="text-center py-16 bg-slate-50 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-850 rounded-2xl max-w-xl mx-auto mt-6">
+          <div className="text-center py-16 bg-slate-50 dark:bg-slate-900/20 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl mx-auto mt-6">
             <AlertCircle className="w-8 h-8 text-slate-400 mx-auto mb-3" />
             <p className="text-sm text-slate-600 dark:text-slate-400 font-extrabold">
               No policy tracks match the selected filters.
@@ -450,7 +450,7 @@ export default function PolicyProgressMatrix() {
             {/* Header controls */}
             <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-5 mb-6">
               <div className="flex flex-wrap gap-2 items-center">
-                <span className="text-[9px] font-black uppercase font-mono tracking-widest bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-450 px-2.5 py-1 rounded-md">
+                <span className="text-[9px] font-black uppercase font-mono tracking-widest bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2.5 py-1 rounded-md">
                   {selectedPolicy?.sector}
                 </span>
                 <span className={`text-[9px] font-black uppercase font-mono tracking-widest border px-2.5 py-0.5 rounded-md ${getStatusBadgeStyles(selectedPolicy?.status)}`}>
@@ -460,7 +460,7 @@ export default function PolicyProgressMatrix() {
 
               <button 
                 onClick={() => setIsDrawerOpen(false)}
-                className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-850 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-xs"
+                className="w-8 h-8 rounded-full border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-400 hover:text-slate-600 dark:hover:text-white hover:border-slate-300 dark:hover:border-slate-700 transition-colors shadow-xs"
                 aria-label="Close panel"
               >
                 <X className="w-4 h-4" />
@@ -470,27 +470,27 @@ export default function PolicyProgressMatrix() {
             {/* Policy General Content */}
             <div className="mb-8">
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-950 flex items-center justify-center border border-slate-100 dark:border-slate-850">
+                <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-950 flex items-center justify-center border border-slate-100 dark:border-slate-800">
                   {selectedPolicy?.icon}
                 </div>
-                <h3 className="text-xl md:text-2xl font-black text-slate-905 dark:text-white tracking-tight leading-snug">
+                <h3 className="text-xl md:text-2xl font-black text-slate-900 dark:text-white tracking-tight leading-snug">
                   {selectedPolicy?.title}
                 </h3>
               </div>
 
-              <div className="bg-slate-50 dark:bg-slate-950/40 p-4 rounded-xl border border-slate-100 dark:border-slate-850 mb-6">
-                <p className="text-xs md:text-sm text-slate-600 dark:text-slate-350 leading-relaxed font-semibold">
+              <div className="bg-slate-50 dark:bg-slate-950/40 p-4 rounded-xl border border-slate-100 dark:border-slate-800 mb-6">
+                <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-semibold">
                   {selectedPolicy?.desc}
                 </p>
               </div>
 
               {/* Progress Slider Display */}
-              <div className="space-y-2 bg-slate-50/50 dark:bg-slate-900/30 p-4 rounded-xl border border-slate-150 dark:border-slate-850">
+              <div className="space-y-2 bg-slate-50/50 dark:bg-slate-900/30 p-4 rounded-xl border border-slate-100 dark:border-slate-800">
                 <div className="flex justify-between items-center">
                   <span className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-wider">
                     Bilateral Track Progress
                   </span>
-                  <span className="text-xs font-mono font-black text-orange-655 dark:text-orange-400">
+                  <span className="text-xs font-mono font-black text-orange-600 dark:text-orange-400">
                     {selectedPolicy?.progress}% Complete
                   </span>
                 </div>
@@ -505,14 +505,14 @@ export default function PolicyProgressMatrix() {
 
             {/* Steering Stakeholders */}
             <div className="mb-8">
-              <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider mb-2.5 block">
+              <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-2.5 block">
                 Primary Steering Agencies & Stakeholders
               </span>
               <div className="flex flex-wrap gap-2">
                 {selectedPolicy?.stakeholders.map((s, idx) => (
                   <span 
                     key={idx}
-                    className="text-xs font-bold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-850 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs"
+                    className="text-xs font-bold bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs"
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-orange-500" />
                     {s}
@@ -525,16 +525,16 @@ export default function PolicyProgressMatrix() {
             <div className="space-y-6 pt-6 border-t border-slate-100 dark:border-slate-800">
               {/* Completed Milestones */}
               <div>
-                <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider mb-3 block">
+                <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block">
                   Completed Milestones
                 </span>
                 <ul className="space-y-2.5">
                   {selectedPolicy?.milestones.map((m, idx) => (
                     <li key={idx} className="flex gap-2.5 items-start">
-                      <div className="w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-250 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0 mt-0.5">
                         <Check className="w-3 h-3" />
                       </div>
-                      <span className="text-xs text-slate-650 dark:text-slate-300 font-semibold leading-relaxed">
+                      <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
                         {m}
                       </span>
                     </li>
@@ -544,16 +544,16 @@ export default function PolicyProgressMatrix() {
 
               {/* Immediate Steps */}
               <div>
-                <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-550 uppercase tracking-wider mb-3 block">
+                <span className="text-[10px] font-mono font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider mb-3 block">
                   Immediate Roadmap Steps
                 </span>
                 <ul className="space-y-2.5">
                   {selectedPolicy?.nextSteps.map((n, idx) => (
                     <li key={idx} className="flex gap-2.5 items-start">
-                      <div className="w-5 h-5 rounded-full bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 text-orange-655 dark:text-orange-405 flex items-center justify-center shrink-0 mt-0.5">
+                      <div className="w-5 h-5 rounded-full bg-orange-50 dark:bg-orange-500/10 border border-orange-200 dark:border-orange-500/20 text-orange-600 dark:text-orange-400 flex items-center justify-center shrink-0 mt-0.5">
                         <Clock className="w-2.5 h-2.5" />
                       </div>
-                      <span className="text-xs text-slate-650 dark:text-slate-300 font-semibold leading-relaxed">
+                      <span className="text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">
                         {n}
                       </span>
                     </li>
@@ -577,7 +577,7 @@ export default function PolicyProgressMatrix() {
             </a>
             <button
               onClick={() => setIsDrawerOpen(false)}
-              className="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-850 hover:bg-slate-50 dark:hover:bg-slate-950 text-slate-700 dark:text-slate-300 transition-colors text-xs font-bold uppercase tracking-wider"
+              className="px-5 py-3 rounded-xl border border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-950 text-slate-700 dark:text-slate-300 transition-colors text-xs font-bold uppercase tracking-wider"
             >
               Close
             </button>

@@ -34,17 +34,17 @@ export default function Legal() {
           <div className="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-[0_8px_30px_rgba(0,0,0,0.015)] space-y-16">
             
             {/* Notice for Researchers and Corridor Partners */}
-            <div className="pb-12 border-b border-slate-155 dark:border-slate-850 space-y-6">
+            <div className="pb-12 border-b border-slate-100 dark:border-slate-800 space-y-6">
               <div className="p-6 bg-slate-50 dark:bg-slate-800/30 border border-slate-200/50 dark:border-slate-800/60 rounded-2xl flex items-start gap-4">
                 <AlertCircle className="w-5 h-5 text-slate-500 dark:text-slate-400 shrink-0 mt-0.5" />
                 <div>
-                  <h4 className="text-sm font-bold text-slate-800 dark:text-slate-205 tracking-tight">
+                  <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200 tracking-tight">
                     Notice for Researchers and Corridor Partners
                   </h4>
-                  <p className="text-xs text-slate-650 dark:text-slate-400 mt-2 leading-relaxed">
+                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed">
                     EU–India Connect is a trade policy portal operated under the registered trade name <strong>DIALEKTIKA</strong> (GSTIN: 09GBKPS8993F1ZL).
                   </p>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-450 mt-3 font-bold uppercase tracking-wider">
+                  <p className="text-[10px] text-slate-500 dark:text-slate-400 mt-3 font-bold uppercase tracking-wider">
                     Last Updated: June 2026
                   </p>
                 </div>

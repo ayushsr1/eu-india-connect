@@ -389,7 +389,7 @@ export default function ExploreTradeData() {
                     <tbody className="divide-y divide-slate-200 dark:divide-slate-800 text-slate-700 dark:text-slate-300">
                       {activeData.map((d, index) => (
                         <tr key={index} className="hover:bg-slate-100/50 dark:hover:bg-white/[0.02] transition-colors">
-                          <td className="p-3.5 text-center font-extrabold text-slate-900 dark:text-white bg-slate-101/20 dark:bg-slate-950/20 text-sm sm:text-base">{d.year}</td>
+                          <td className="p-3.5 text-center font-extrabold text-slate-900 dark:text-white bg-slate-100/20 dark:bg-slate-950/20 text-sm sm:text-base">{d.year}</td>
                           <td className="p-3.5 text-right font-extrabold text-slate-900 dark:text-slate-100 text-sm sm:text-base">€{d.imports.toLocaleString()}</td>
                           <td className={`p-3.5 text-right font-extrabold text-sm sm:text-base ${d.impGrowth === null ? 'text-slate-400' : d.impGrowth >= 0 ? 'text-emerald-600 dark:text-emerald-500' : 'text-rose-600 dark:text-rose-500'}`}>
                             {d.impGrowth === null ? '—' : `${d.impGrowth}%`}
@@ -397,7 +397,7 @@ export default function ExploreTradeData() {
                           <td className={`p-3.5 text-right font-black text-sm sm:text-base ${d.balance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-orange-600 dark:text-orange-500'}`}>
                             €{d.balance.toLocaleString()}
                           </td>
-                          <td className="p-3.5 text-right font-black text-slate-900 dark:text-white bg-slate-101/20 dark:bg-slate-950/20 text-sm sm:text-base">€{d.total.toLocaleString()}</td>
+                          <td className="p-3.5 text-right font-black text-slate-900 dark:text-white bg-slate-100/20 dark:bg-slate-950/20 text-sm sm:text-base">€{d.total.toLocaleString()}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -476,7 +476,7 @@ export default function ExploreTradeData() {
                             </div>
                             
                             <div className="flex-1 space-y-1.5 text-center">
-                              <span className="text-xs sm:text-sm font-bold text-slate-850 dark:text-slate-350 block leading-tight">{item.name}</span>
+                              <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-300 block leading-tight">{item.name}</span>
                               <div className="h-2 bg-slate-200 dark:bg-slate-900 rounded-full flex overflow-hidden">
                                 <div className="h-full bg-primary rounded-l-full animate-pulse" style={{ width: `${impRatio}%` }} />
                                 {expRatio > 0 && (
@@ -502,7 +502,7 @@ export default function ExploreTradeData() {
                       })}
                     </div>
                     
-                    <div className="flex justify-between items-center text-[9px] uppercase font-extrabold tracking-widest pt-2 border-t border-slate-100 dark:border-slate-855">
+                    <div className="flex justify-between items-center text-[9px] uppercase font-extrabold tracking-widest pt-2 border-t border-slate-100 dark:border-slate-800">
                       <span className="text-primary">◀ Imports from India</span>
                       <span className="text-secondary">Exports to India ▶</span>
                     </div>
@@ -541,7 +541,7 @@ export default function ExploreTradeData() {
                             </div>
                             
                             <div className="flex-1 space-y-1.5 text-center">
-                              <span className="text-xs sm:text-sm font-bold text-slate-855 dark:text-slate-345 block leading-tight">{item.name}</span>
+                              <span className="text-xs sm:text-sm font-bold text-slate-800 dark:text-slate-300 block leading-tight">{item.name}</span>
                               <div className="h-2 bg-slate-200 dark:bg-slate-900 rounded-full flex overflow-hidden">
                                 <div className="h-full bg-primary rounded-l-full animate-pulse" style={{ width: `${impRatio}%` }} />
                                 {expRatio > 0 && (
@@ -567,7 +567,7 @@ export default function ExploreTradeData() {
                       })}
                     </div>
 
-                    <div className="flex justify-between items-center text-[9px] uppercase font-extrabold tracking-widest pt-2 border-t border-slate-100 dark:border-slate-855">
+                    <div className="flex justify-between items-center text-[9px] uppercase font-extrabold tracking-widest pt-2 border-t border-slate-100 dark:border-slate-800">
                       <span className="text-primary">◀ Imports from India</span>
                       <span className="text-secondary">Exports to India ▶</span>
                     </div>

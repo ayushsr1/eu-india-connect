@@ -578,7 +578,7 @@ export default function BusinessChambersNetwork() {
                     href={window.location.hostname.includes("euindiaconnect.com") ? "https://sustainability.euindiaconnect.com" : "/pillars/sustainability"}
                     target="_blank" 
                     rel="noopener noreferrer"
-                    className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-650 hover:to-amber-550 hover:shadow-[0_0_20px_rgba(249,115,22,0.5)] text-white text-[10px] font-extrabold uppercase tracking-widest py-4 rounded-xl flex items-center justify-center gap-2 transition-all"
+                    className="w-full bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-500 hover:shadow-[0_0_20px_rgba(249,115,22,0.5)] text-white text-[10px] font-extrabold uppercase tracking-widest py-4 rounded-xl flex items-center justify-center gap-2 transition-all"
                   >
                     <span>{selectedChamber.id === 7 ? "Launch Sweden-India Bilateral Portal" : "Launch Sustainability Corridor"}</span>
                     <ExternalLink className="w-3.5 h-3.5" />

@@ -17,7 +17,7 @@ export default function Rules() {
             <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-64 h-64 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
             
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300 text-[11px] font-bold tracking-[0.15em] uppercase mb-4 border border-slate-200/60 dark:border-slate-700/50">
-              <Scale className="w-3.5 h-3.5 text-slate-550 dark:text-slate-400" />
+              <Scale className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
               Community Guidelines
             </div>
             

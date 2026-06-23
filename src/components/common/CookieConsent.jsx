@@ -110,7 +110,7 @@ export default function CookieConsent() {
           </div>
           <button
             onClick={handleDeclineAll}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-650 hover:bg-slate-50 transition-all active:scale-90"
+            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-all active:scale-90"
             aria-label="Dismiss banner"
           >
             <X className="w-5 h-5" />
@@ -131,7 +131,7 @@ export default function CookieConsent() {
                 <Lock className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
                   Strictly Necessary
                   <span className="text-[9px] bg-slate-200/80 text-slate-600 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Required</span>
                 </h4>
@@ -156,7 +156,7 @@ export default function CookieConsent() {
                 <UserCheck className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
                   Personalization & Feeds
                   <span className="text-[9px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
                 </h4>
@@ -183,11 +183,11 @@ export default function CookieConsent() {
           {/* Analytics */}
           <div className="flex items-start justify-between gap-4 pt-4 border-t border-slate-200/40">
             <div className="flex items-start gap-3">
-              <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-orange-550 mt-0.5 shrink-0">
+              <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-orange-500 mt-0.5 shrink-0">
                 <Activity className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
                   Performance & Analytics
                   <span className="text-[9px] bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
                 </h4>
@@ -218,7 +218,7 @@ export default function CookieConsent() {
                 <Database className="w-4 h-4" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-slate-850 flex items-center gap-2">
+                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
                   Simulation & Tools State
                   <span className="text-[9px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
                 </h4>

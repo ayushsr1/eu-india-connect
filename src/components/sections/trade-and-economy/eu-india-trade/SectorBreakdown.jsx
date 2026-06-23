@@ -89,7 +89,7 @@ export default function SectorBreakdown() {
   const isBlue = currentIndex % 2 === 0;
   const themeColor = isBlue ? "text-blue-600 dark:text-blue-400" : "text-orange-500 dark:text-orange-400";
   const themeBg = isBlue ? "bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400" : "bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400";
-  const themeBorder = isBlue ? "border-blue-200 dark:border-blue-800" : "border-orange-200 dark:border-orange-850";
+  const themeBorder = isBlue ? "border-blue-200 dark:border-blue-800" : "border-orange-200 dark:border-orange-800";
   
   return (
     <div className="w-full h-full text-slate-900 dark:text-white">

@@ -164,7 +164,7 @@ const SECTOR_METADATA = {
     priorityIndex: 85,
     sparklinePoints: [20, 35, 50, 72, 88, 110],
     colorClass: "text-indigo-600 dark:text-indigo-400",
-    bgClass: "bg-indigo-50 dark:bg-indigo-950/40 border-indigo-150 dark:border-indigo-900/40",
+    bgClass: "bg-indigo-50 dark:bg-indigo-950/40 border-indigo-100 dark:border-indigo-900/40",
     barColor: "bg-indigo-500",
     glowColor: "group-hover:shadow-indigo-500/10"
   },
@@ -174,7 +174,7 @@ const SECTOR_METADATA = {
     priorityIndex: 75,
     sparklinePoints: [30, 42, 50, 60, 68, 74],
     colorClass: "text-rose-600 dark:text-rose-400",
-    bgClass: "bg-rose-50 dark:bg-rose-950/40 border-rose-150 dark:border-rose-900/40",
+    bgClass: "bg-rose-50 dark:bg-rose-950/40 border-rose-100 dark:border-rose-900/40",
     barColor: "bg-rose-500",
     glowColor: "group-hover:shadow-rose-500/10"
   },
@@ -184,7 +184,7 @@ const SECTOR_METADATA = {
     priorityIndex: 60,
     sparklinePoints: [10, 22, 38, 52, 78, 100],
     colorClass: "text-sky-600 dark:text-sky-400",
-    bgClass: "bg-sky-50 dark:bg-sky-950/40 border-sky-150 dark:border-sky-900/40",
+    bgClass: "bg-sky-50 dark:bg-sky-950/40 border-sky-100 dark:border-sky-900/40",
     barColor: "bg-sky-500",
     glowColor: "group-hover:shadow-sky-500/10"
   },
@@ -194,7 +194,7 @@ const SECTOR_METADATA = {
     priorityIndex: 90,
     sparklinePoints: [40, 58, 72, 88, 110, 130],
     colorClass: "text-emerald-600 dark:text-emerald-400",
-    bgClass: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-150 dark:border-emerald-900/40",
+    bgClass: "bg-emerald-50 dark:bg-emerald-950/40 border-emerald-100 dark:border-emerald-900/40",
     barColor: "bg-emerald-500",
     glowColor: "group-hover:shadow-emerald-500/10"
   },
@@ -204,7 +204,7 @@ const SECTOR_METADATA = {
     priorityIndex: 80,
     sparklinePoints: [15, 32, 48, 65, 82, 102],
     colorClass: "text-amber-600 dark:text-amber-400",
-    bgClass: "bg-amber-50 dark:bg-amber-950/40 border-amber-150 dark:border-amber-900/40",
+    bgClass: "bg-amber-50 dark:bg-amber-950/40 border-amber-100 dark:border-amber-900/40",
     barColor: "bg-amber-500",
     glowColor: "group-hover:shadow-amber-500/10"
   }
@@ -509,8 +509,8 @@ export default function InvestmentOverview() {
               {pillars[activePillar].metrics && (
                 <div className="grid grid-cols-3 gap-4 p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-100 dark:border-slate-800/65 shadow-inner">
                   {pillars[activePillar].metrics.map((metric, idx) => (
-                    <div key={idx} className="text-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-150/40 dark:border-slate-800/40 shadow-sm">
-                      <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-450 tracking-tight">
+                    <div key={idx} className="text-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-100/40 dark:border-slate-800/40 shadow-sm">
+                      <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400 tracking-tight">
                         {metric.value}
                       </div>
                       <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">
@@ -595,7 +595,7 @@ export default function InvestmentOverview() {
                           {meta.priorityIndex}%
                         </span>
                       </div>
-                      <div className="w-full h-2 bg-slate-200/50 dark:bg-slate-850 rounded-full overflow-hidden">
+                      <div className="w-full h-2 bg-slate-200/50 dark:bg-slate-800 rounded-full overflow-hidden">
                         <div 
                           className={`h-full ${meta.barColor} rounded-full transition-all duration-1000`}
                           style={{ width: `${meta.priorityIndex}%` }}
@@ -609,7 +609,7 @@ export default function InvestmentOverview() {
                         <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest font-mono">
                           Growth Trajectory
                         </span>
-                        <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-550 mt-0.5">
+                        <span className="text-[9px] font-semibold text-slate-400 dark:text-slate-500 mt-0.5">
                           Relative Proj. Trend
                         </span>
                       </div>
@@ -624,7 +624,7 @@ export default function InvestmentOverview() {
                     {badges.map((badge, idx) => (
                       <span 
                         key={idx} 
-                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-450 border border-slate-100 dark:border-slate-800/40 group-hover:border-blue-500/20 group-hover:bg-blue-50/10 dark:group-hover:bg-blue-950/10 transition-all"
+                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-400 border border-slate-100 dark:border-slate-800/40 group-hover:border-blue-500/20 group-hover:bg-blue-50/10 dark:group-hover:bg-blue-950/10 transition-all"
                       >
                         <span className={`w-1.5 h-1.5 rounded-full ${meta.colorClass} bg-current opacity-70`} />
                         {badge}

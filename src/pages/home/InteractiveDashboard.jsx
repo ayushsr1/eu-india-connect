@@ -808,7 +808,7 @@ export default function InteractiveDashboard() {
               </div>
 
               {/* Explanatory summary */}
-              <p className="text-sm text-slate-650 dark:text-slate-350 leading-relaxed font-medium">
+              <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
                 {metricDetails[selectedMetric.id]?.description}
               </p>
 
@@ -907,7 +907,7 @@ export default function InteractiveDashboard() {
                       { area: 'Digital Systems & Connectivity', share: 25, color: 'bg-orange-500' }
                     ].map((item, i) => (
                       <div key={i} className="space-y-0.5">
-                        <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-350">
+                        <div className="flex justify-between text-xs font-bold text-slate-700 dark:text-slate-300">
                           <span>{item.area}</span>
                           <span className="font-black text-slate-800 dark:text-white">{item.share}%</span>
                         </div>

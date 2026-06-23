@@ -78,7 +78,7 @@ export default function FrameworkCooperation({ frameworkSections }) {
                 >
                   <div className="flex items-center gap-4">
                     <div className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-colors ${
-                      isActive ? styles.iconBg : 'bg-slate-100 text-slate-450 border border-slate-200'
+                      isActive ? styles.iconBg : 'bg-slate-100 text-slate-400 border border-slate-200'
                     }`}>
                       {icons[section.title] || <Globe className="w-5 h-5" />}
                     </div>
@@ -90,7 +90,7 @@ export default function FrameworkCooperation({ frameworkSections }) {
                     </div>
                   </div>
                   <ChevronRight className={`w-4 h-4 transition-transform duration-300 ${
-                    isActive ? `${styles.text} translate-x-1` : 'text-slate-350 opacity-0 group-hover:opacity-100'
+                    isActive ? `${styles.text} translate-x-1` : 'text-slate-300 opacity-0 group-hover:opacity-100'
                   }`} />
                 </button>
               );

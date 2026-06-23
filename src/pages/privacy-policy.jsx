@@ -39,7 +39,7 @@ export default function PrivacyPolicy() {
           <div className="bg-white dark:bg-slate-900 border border-slate-200/60 dark:border-slate-800 rounded-[2.5rem] p-8 sm:p-12 md:p-16 shadow-[0_8px_30px_rgba(0,0,0,0.015)] space-y-16">
             
             {/* GDPR Compliance & Cookie Policy Banner Reset */}
-            <div className="pb-12 border-b border-slate-150 dark:border-slate-850 space-y-6">
+            <div className="pb-12 border-b border-slate-100 dark:border-slate-800 space-y-6">
               <div className="text-[11px] font-bold text-primary dark:text-accent uppercase tracking-[0.2em]">
                 Overview
               </div>
@@ -61,7 +61,7 @@ export default function PrivacyPolicy() {
                 </div>
                 <button
                   onClick={handleResetCookies}
-                  className="px-4 py-2.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-805 hover:bg-slate-50 dark:hover:bg-slate-750 border border-slate-200 dark:border-slate-700 shadow-sm rounded-xl transition-all active:scale-98 shrink-0 self-start sm:self-center uppercase tracking-wider"
+                  className="px-4 py-2.5 text-[11px] font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 shadow-sm rounded-xl transition-all active:scale-98 shrink-0 self-start sm:self-center uppercase tracking-wider"
                 >
                   Reset Cookie Preferences
                 </button>

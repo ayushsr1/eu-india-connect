@@ -19,15 +19,15 @@ export default function FocusAreas() {
                 </div>
                 <h3 className="text-xl font-bold text-slate-900">Equal Opportunity</h3>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-slate-350 group-hover:text-blue-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-blue-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </div>
             
             <ul className="space-y-4">
-              <li className="flex gap-3 text-slate-650 font-semibold text-sm leading-relaxed text-slate-600">
+              <li className="flex gap-3 text-slate-600 font-semibold text-sm leading-relaxed text-slate-600">
                 <span className="text-blue-500 font-bold">•</span>
                 Promote equal opportunities for women and men across all mobility pillars, ensuring fair recruitment pathways.
               </li>
-              <li className="flex gap-3 text-slate-650 font-semibold text-sm leading-relaxed text-slate-600">
+              <li className="flex gap-3 text-slate-600 font-semibold text-sm leading-relaxed text-slate-600">
                 <span className="text-blue-500 font-bold">•</span>
                 Ensure women have equal access to research, innovation, technology pathways, and higher education skills programmes.
               </li>
@@ -46,15 +46,15 @@ export default function FocusAreas() {
                 </div>
                 <h3 className="text-xl font-bold text-slate-900">Sustainable Tourism</h3>
               </div>
-              <ArrowUpRight className="w-4 h-4 text-slate-350 group-hover:text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
+              <ArrowUpRight className="w-4 h-4 text-slate-300 group-hover:text-orange-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all" />
             </div>
             
             <ul className="space-y-4">
-              <li className="flex gap-3 text-slate-650 font-semibold text-sm leading-relaxed text-slate-600">
+              <li className="flex gap-3 text-slate-600 font-semibold text-sm leading-relaxed text-slate-600">
                 <span className="text-orange-500 font-bold">•</span>
                 Strengthen two-way sustainable tourism cooperation to promote mutual understanding and economic links.
               </li>
-              <li className="flex gap-3 text-slate-650 font-semibold text-sm leading-relaxed text-slate-600">
+              <li className="flex gap-3 text-slate-600 font-semibold text-sm leading-relaxed text-slate-600">
                 <span className="text-orange-500 font-bold">•</span>
                 Share best practices in tourism management, community-based lodging, and environmental protection.
               </li>
