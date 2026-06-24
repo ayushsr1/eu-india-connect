@@ -35,6 +35,23 @@ export default async function handler(req, res) {
     res.status(200).json({ success: true, message: 'Subscribed successfully!' });
   } catch (error) {
     console.error('Brevo API Error:', error);
-    res.status(500).json({ error: 'Failed to subscribe. Please try again.' });
+    const isUnauthorized = error.statusCode === 401 || (error.body && error.body.code === 'unauthorized');
+    
+    // In development mode, mock success so developers aren't blocked by IP restrictions
+    if (isUnauthorized && (process.env.NODE_ENV === 'development' || process.env.VITE_USER_NODE_ENV === 'development')) {
+      console.warn('\n⚠️ [Brevo Warning] Local IP address is not authorized in Brevo. Falling back to mock success in development mode.');
+      console.warn('To fix this permanently, authorize your IP at: https://app.brevo.com/security/authorised_ips\n');
+      return res.status(200).json({ 
+        success: true, 
+        message: 'Subscribed (Mock Mode - local IP unauthorized in Brevo).' 
+      });
+    }
+
+    if (isUnauthorized) {
+      return res.status(401).json({
+        error: `Brevo Unauthorized IP: Please authorize your server/local IP in Brevo settings: https://app.brevo.com/security/authorised_ips`
+      });
+    }
+    res.status(500).json({ error: error.message || 'Failed to subscribe. Please try again.' });
   }
 }

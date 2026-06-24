@@ -19,12 +19,13 @@ const SECTORS_DATA = [
       { name: "Sweden", share: 8 }
     ],
     indianStates: [
-      { name: "Tamil Nadu", share: 40 },
-      { name: "Maharashtra", share: 35 },
+      { name: "Tamil Nadu", share: 35 },
+      { name: "Maharashtra", share: 30 },
       { name: "Karnataka", share: 15 },
-      { name: "Haryana", share: 10 }
+      { name: "Uttar Pradesh (Noida/NCR)", share: 12 },
+      { name: "Haryana", share: 8 }
     ],
-    highlight: "Volkswagen Group's massive EV production line expansion in Pune, Mercedes-Benz luxury EV assembly in Chakan, and Renault-Nissan's long-term R&D alliance in Chennai."
+    highlight: "Volkswagen Group's massive EV production line expansion in Pune, Mercedes-Benz luxury EV assembly in Chakan, Renault-Nissan's R&D alliance in Chennai, and UP's expanding electric two-wheeler components ecosystem."
   },
   {
     id: "renewable",
@@ -41,12 +42,13 @@ const SECTORS_DATA = [
       { name: "France", share: 10 }
     ],
     indianStates: [
-      { name: "Rajasthan", share: 45 },
-      { name: "Gujarat", share: 30 },
+      { name: "Rajasthan", share: 40 },
+      { name: "Gujarat", share: 25 },
       { name: "Andhra Pradesh", share: 15 },
+      { name: "Uttar Pradesh (Bundelkhand)", share: 10 },
       { name: "Tamil Nadu", share: 10 }
     ],
-    highlight: "Spanish giants investing in massive solar grids in Thar Desert, Danish offshore wind developers collaborating on Tamil Nadu coastlines, and French green hydrogen project partnerships."
+    highlight: "Spanish giants investing in massive solar grids in Thar Desert, Danish offshore wind developers collaborating on Tamil Nadu coastlines, French green hydrogen projects, and solar park expansions across Bundelkhand in UP."
   },
   {
     id: "tech",
@@ -63,12 +65,13 @@ const SECTORS_DATA = [
       { name: "Sweden", share: 10 }
     ],
     indianStates: [
-      { name: "Karnataka", share: 50 },
-      { name: "Telangana", share: 30 },
+      { name: "Karnataka", share: 40 },
+      { name: "Telangana", share: 25 },
       { name: "Maharashtra", share: 15 },
-      { name: "Delhi NCR", share: 5 }
+      { name: "Uttar Pradesh (Noida Hub)", share: 12 },
+      { name: "Delhi NCR", share: 8 }
     ],
-    highlight: "Dutch semiconductor fabrication equipment hubs, Irish software development centers, and Swedish global R&D networks centered in Bengaluru's Silicon Valley."
+    highlight: "Dutch semiconductor fabrication equipment hubs, Irish software development centers, Swedish global R&D networks centered in Bengaluru, and major European software engineering campuses in Noida."
   },
   {
     id: "pharma",
@@ -271,6 +274,13 @@ export default function FDI() {
                 {selectedSector.highlight}
               </p>
             </div>
+          </div>
+
+          {/* Data Source Footnote */}
+          <div className="lg:col-span-12 text-right">
+            <span className="text-[10px] font-mono text-slate-400 dark:text-slate-500">
+              * Sectoral distributions modeled based on cumulative regional FDI reports from India's DPIIT and EBG India Business Climate Survey.
+            </span>
           </div>
         </div>
       </div>

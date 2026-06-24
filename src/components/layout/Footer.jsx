@@ -67,18 +67,19 @@ export default function Footer() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email }),
       });
+      const data = await response.json().catch(() => ({}));
       if (response.ok) {
         setStatus("success");
-        setMessage("Subscribed successfully!");
+        setMessage(data.message || "Subscribed successfully!");
         setEmail("");
       } else {
-        throw new Error("Subscription failed");
+        throw new Error(data.error || "Subscription failed");
       }
     } catch (error) {
       setStatus("error");
       setMessage(error.message);
     }
-    setTimeout(() => setStatus("idle"), 3000);
+    setTimeout(() => setStatus("idle"), 5000);
   };
 
   return (
