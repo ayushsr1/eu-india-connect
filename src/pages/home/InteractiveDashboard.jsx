@@ -2,8 +2,7 @@ import React, { useState, useEffect } from 'react';
 import {
   Bar,
   Doughnut,
-  Line,
-  Pie
+  Line
 } from 'react-chartjs-2';
 import {
   Chart as ChartJS,
@@ -44,6 +43,7 @@ import {
   Gem,
   Package,
   ChevronRight,
+  ChevronDown,
   Clock,
   CheckCircle2,
   Target,
@@ -76,6 +76,7 @@ export default function InteractiveDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
+  const [activeAccordion, setActiveAccordion] = useState('collaboration');
 
   // Deep-dive detail mappings for the 6 stats cards
   const metricDetails = {
@@ -226,6 +227,15 @@ export default function InteractiveDashboard() {
     { name: "Market Expansion and trade", percentage: 38, color: "#fdba74" }
   ];
 
+  // Expected FTA Benefits
+  const expectedFtaBenefits = [
+    { name: "Enhanced Investment Opportunities", percentage: 75 },
+    { name: "Improved Market Access", percentage: 68 },
+    { name: "Improved Sourcing/Supply Chain Integration", percentage: 60 },
+    { name: "Greater Ease of Compliance", percentage: 52 },
+    { name: "Increased Export Opportunities", percentage: 48 }
+  ];
+
   // EU Exports to India
   const euExportsComposition = {
     labels: ["Machinery & electrical equipment", "Aircraft", "medical equipment", "Plastics", "Precious stones & metals", "Chemicals"],
@@ -279,12 +289,71 @@ export default function InteractiveDashboard() {
     }
   };
 
+  // Center text plugin for doughnut charts
+  const centerTextPlugin = {
+    id: 'centerText',
+    beforeDraw(chart) {
+      const { ctx, width, height } = chart;
+      const meta = chart.getDatasetMeta(0);
+      if (!meta.data[0]) return;
+      const centerX = (chart.chartArea.left + chart.chartArea.right) / 2;
+      const centerY = (chart.chartArea.top + chart.chartArea.bottom) / 2;
+      ctx.save();
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      const total = chart.data.datasets[0].data.reduce((a, b) => a + b, 0);
+      ctx.font = 'bold 28px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#0f172a';
+      ctx.fillText(`${total.toFixed(1)}%`, centerX, centerY - 8);
+      ctx.font = '600 11px Inter, system-ui, sans-serif';
+      ctx.fillStyle = '#94a3b8';
+      ctx.fillText('TOTAL SHARE', centerX, centerY + 16);
+      ctx.restore();
+    }
+  };
+
   const doughnutOptions = {
     responsive: true,
     maintainAspectRatio: false,
+    cutout: '62%',
     plugins: {
-      legend: { position: 'bottom', labels: { font: { size: 11 } } },
-      tooltip: { backgroundColor: '#1f2937' }
+      legend: {
+        position: 'bottom',
+        labels: {
+          font: { size: 12, weight: '600', family: 'Inter, system-ui, sans-serif' },
+          color: '#475569',
+          padding: 16,
+          usePointStyle: true,
+          pointStyle: 'rectRounded',
+          pointStyleWidth: 14,
+        }
+      },
+      tooltip: {
+        backgroundColor: '#0f172a',
+        titleColor: '#f8fafc',
+        bodyColor: '#e2e8f0',
+        titleFont: { size: 13, weight: 'bold' },
+        bodyFont: { size: 12 },
+        padding: 14,
+        cornerRadius: 12,
+        displayColors: true,
+        boxWidth: 10,
+        boxHeight: 10,
+        boxPadding: 4,
+        callbacks: {
+          label: function(context) {
+            return ` ${context.label}: ${context.parsed}%`;
+          }
+        }
+      }
+    },
+    elements: {
+      arc: {
+        borderWidth: 3,
+        borderColor: '#ffffff',
+        hoverBorderColor: '#ffffff',
+        hoverBorderWidth: 4,
+      }
     }
   };
 
@@ -405,80 +474,172 @@ export default function InteractiveDashboard() {
         {activeTab === 'overview' && (
           <div className="space-y-12 animate-fade-in">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
-                <header className="flex items-center gap-4 mb-10">
-                  <div className="p-3 bg-primary/10 rounded-2xl text-primary">
-                    <Package className="w-6 h-6" />
+              <article className="group bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-blue-800 via-blue-500 to-blue-300" />
+                <header className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 bg-primary/10 rounded-2xl text-primary group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                      <Package className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">EU Exports to India</h3>
+                      <p className="text-xs text-slate-400 font-semibold mt-0.5">Composition by Product Category</p>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">EU Exports to India</h3>
+                  {/* <span className="text-[10px] font-bold text-primary uppercase tracking-widest bg-primary/5 px-3 py-1.5 rounded-lg">2024</span> */}
                 </header>
-                <div className="h-72">
-                  <Pie
+                <div className="h-80">
+                  <Doughnut
                     data={{
                       labels: euExportsComposition.labels,
                       datasets: [{
                         data: euExportsComposition.values,
-                        backgroundColor: ['#1e40af', '#ea580c', '#2563eb', '#f97316', '#3b82f6', '#fb923c'],
-                        borderWidth: 0,
-                        hoverOffset: 20
+                        backgroundColor: ['#1e3a8a', '#ea580c', '#2563eb', '#f97316', '#60a5fa', '#fdba74'],
+                        hoverBackgroundColor: ['#1e40af', '#dc2626', '#3b82f6', '#fb923c', '#93c5fd', '#fed7aa'],
+                        borderWidth: 3,
+                        borderColor: '#ffffff',
+                        hoverOffset: 18,
+                        borderRadius: 4,
+                        spacing: 2
                       }]
                     }}
                     options={doughnutOptions}
+                    plugins={[centerTextPlugin]}
                   />
+                </div>
+                <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                    <span className="text-xs font-bold text-slate-500">Top: Machinery & Electrical</span>
+                  </div>
+                  <span className="text-lg font-black text-primary tracking-tight">21.7%</span>
                 </div>
               </article>
 
-              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
-                <header className="flex items-center gap-4 mb-10">
-                  <div className="p-3 bg-secondary/10 rounded-2xl text-secondary">
-                    <Package className="w-6 h-6" />
+              <article className="group bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl hover:shadow-2xl transition-all duration-500 relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-orange-700 via-orange-500 to-orange-300" />
+                <header className="flex items-center justify-between mb-8">
+                  <div className="flex items-center gap-4">
+                    <div className="p-3 bg-secondary/10 rounded-2xl text-secondary group-hover:bg-secondary group-hover:text-white transition-all duration-300">
+                      <Package className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold text-slate-900 dark:text-white tracking-tight">India Exports to EU</h3>
+                      <p className="text-xs text-slate-400 font-semibold mt-0.5">Composition by Product Category</p>
+                    </div>
                   </div>
-                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">India Exports to EU</h3>
+                  {/* <span className="text-[10px] font-bold text-secondary uppercase tracking-widest bg-secondary/5 px-3 py-1.5 rounded-lg">2024</span> */}
                 </header>
-                <div className="h-72">
-                  <Pie
+                <div className="h-80">
+                  <Doughnut
                     data={{
                       labels: indiaExportsComposition.labels,
                       datasets: [{
                         data: indiaExportsComposition.values,
-                        backgroundColor: ['#ea580c', '#1d4ed8', '#f97316', '#2563eb', '#fb923c', '#3b82f6'],
-                        borderWidth: 0,
-                        hoverOffset: 20
+                        backgroundColor: ['#9a3412', '#1e3a8a', '#ea580c', '#2563eb', '#fb923c', '#60a5fa'],
+                        hoverBackgroundColor: ['#c2410c', '#1e40af', '#f97316', '#3b82f6', '#fdba74', '#93c5fd'],
+                        borderWidth: 3,
+                        borderColor: '#ffffff',
+                        hoverOffset: 18,
+                        borderRadius: 4,
+                        spacing: 2
                       }]
                     }}
                     options={doughnutOptions}
+                    plugins={[centerTextPlugin]}
                   />
+                </div>
+                <div className="mt-6 pt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                  <div className="flex items-center gap-2">
+                    <div className="w-2 h-2 rounded-full bg-secondary animate-pulse" />
+                    <span className="text-xs font-bold text-slate-500">Top: Mineral Fuels</span>
+                  </div>
+                  <span className="text-lg font-black text-secondary tracking-tight">24.0%</span>
                 </div>
               </article>
             </div>
 
             <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
-              <header className="flex items-center gap-4 mb-12">
-                <div className="p-3 bg-primary/10 rounded-2xl text-primary">
-                  <Sparkles className="w-6 h-6" />
-                </div>
-                <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Future Collaboration Areas</h3>
-                <span className="ml-auto text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Analysis</span>
-              </header>
-              
-              <div className="space-y-10">
-                {collaborationAreas.map((area, idx) => (
-                  <div key={idx} className="group">
-                    <div className="flex justify-between items-center mb-4">
-                      <span className="text-base font-bold text-slate-700 dark:text-slate-300">{area.name}</span>
-                      <span className="text-lg font-bold text-primary">{area.percentage}%</span>
-                    </div>
-                    <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
-                      <div
-                        className="h-full rounded-full bg-primary group-hover:bg-secondary transition-all duration-1000 ease-out"
-                        style={{ width: `${area.percentage}%` }}
-                      />
-                    </div>
-                  </div>
-                ))}
+              {/* Accordion Toggle Buttons */}
+              <div className="flex flex-col sm:flex-row gap-3 mb-10">
+                <button
+                  onClick={() => setActiveAccordion('collaboration')}
+                  className={`flex-1 flex items-center justify-between gap-3 px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 border ${
+                    activeAccordion === 'collaboration'
+                      ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20'
+                      : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border-border hover:border-primary/30 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <Sparkles className="w-5 h-5" />
+                    Future Collaboration Areas
+                  </span>
+                  <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${activeAccordion === 'collaboration' ? 'rotate-180' : ''}`} />
+                </button>
+                <button
+                  onClick={() => setActiveAccordion('ftaBenefits')}
+                  className={`flex-1 flex items-center justify-between gap-3 px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 border ${
+                    activeAccordion === 'ftaBenefits'
+                      ? 'bg-secondary text-white border-secondary shadow-lg shadow-secondary/20'
+                      : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border-border hover:border-secondary/30 hover:text-slate-900 dark:hover:text-white'
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    <Target className="w-5 h-5" />
+                    Expected FTA Benefits
+                  </span>
+                  <ChevronDown className={`w-5 h-5 transition-transform duration-300 ${activeAccordion === 'ftaBenefits' ? 'rotate-180' : ''}`} />
+                </button>
               </div>
-              
-              <div className="mt-12 p-8 bg-slate-50 dark:bg-slate-800/50 rounded-3xl border border-primary/10 relative overflow-hidden">
+
+              {/* Future Collaboration Areas Panel */}
+              <div className={`transition-all duration-500 ease-in-out overflow-hidden ${activeAccordion === 'collaboration' ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'}`}>
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-lg">FEBI Analysis</span>
+                </div>
+                <div className="space-y-8">
+                  {collaborationAreas.map((area, idx) => (
+                    <div key={idx} className="group">
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="text-base font-bold text-slate-700 dark:text-slate-300">{area.name}</span>
+                        <span className="text-lg font-bold text-primary">{area.percentage}%</span>
+                      </div>
+                      <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-primary to-blue-400 group-hover:from-secondary group-hover:to-orange-400 transition-all duration-1000 ease-out"
+                          style={{ width: `${area.percentage}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Expected FTA Benefits Panel */}
+              <div className={`transition-all duration-500 ease-in-out overflow-hidden ${activeAccordion === 'ftaBenefits' ? 'max-h-[800px] opacity-100' : 'max-h-0 opacity-0'}`}>
+                <div className="flex items-center justify-between mb-8">
+                  <span className="text-[10px] font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest bg-orange-50 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 px-3 py-1.5 rounded-lg">FEBI Survey Data</span>
+                </div>
+                <div className="space-y-8">
+                  {expectedFtaBenefits.map((benefit, idx) => (
+                    <div key={idx} className="group">
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="text-base font-bold text-slate-700 dark:text-slate-300">{benefit.name}</span>
+                        <span className="text-lg font-bold text-secondary">{benefit.percentage}%</span>
+                      </div>
+                      <div className="h-3 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                        <div
+                          className="h-full rounded-full bg-gradient-to-r from-secondary to-orange-400 group-hover:from-primary group-hover:to-blue-400 transition-all duration-1000 ease-out"
+                          style={{ width: `${benefit.percentage}%` }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Critical Insight */}
+              <div className="mt-10 p-8 bg-slate-50 dark:bg-slate-800/50 rounded-3xl border border-primary/10 relative overflow-hidden">
                 <div className="absolute top-0 right-0 p-4 text-primary/10"><Lightbulb className="w-16 h-16" /></div>
                 <div className="relative z-10 flex items-start gap-6">
                   <div className="p-3 bg-primary text-white rounded-xl shadow-lg"><Zap className="w-5 h-5" /></div>
