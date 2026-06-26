@@ -123,15 +123,15 @@ export default function CookieConsent() {
         </p>
 
         {/* Options Stack */}
-        <div className="space-y-4 mb-7 bg-slate-50/60 border border-slate-100 p-5 rounded-2xl">
+        <div className="space-y-4 mb-7 bg-slate-50/60 border border-slate-100 p-4 sm:p-5 rounded-2xl overflow-hidden">
           {/* Necessary */}
-          <div className="flex items-start justify-between gap-4">
-            <div className="flex items-start gap-3">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex items-start gap-3 min-w-0">
               <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-slate-500 mt-0.5 shrink-0">
                 <Lock className="w-4 h-4" />
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-slate-800 flex flex-wrap items-center gap-1.5">
                   Strictly Necessary
                   <span className="text-[9px] bg-slate-200/80 text-slate-600 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Required</span>
                 </h4>
@@ -143,20 +143,20 @@ export default function CookieConsent() {
             <button
               type="button"
               disabled
-              className="relative inline-flex items-center h-6 rounded-full w-11 bg-aura-gradient opacity-60 cursor-not-allowed shrink-0"
+              className="relative inline-flex items-center h-6 rounded-full w-11 bg-aura-gradient opacity-60 cursor-not-allowed shrink-0 mt-0.5"
             >
               <span className="inline-block w-4 h-4 transform translate-x-6 bg-white rounded-full shadow-sm" />
             </button>
           </div>
 
           {/* Personalization */}
-          <div className="flex items-start justify-between gap-4 pt-4 border-t border-slate-200/40">
-            <div className="flex items-start gap-3">
+          <div className="flex items-start justify-between gap-3 pt-4 border-t border-slate-200/40">
+            <div className="flex items-start gap-3 min-w-0">
               <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-blue-500 mt-0.5 shrink-0">
                 <UserCheck className="w-4 h-4" />
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-slate-800 flex flex-wrap items-center gap-1.5">
                   Personalization & Feeds
                   <span className="text-[9px] bg-blue-50 text-blue-700 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
                 </h4>
@@ -168,7 +168,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => togglePreference("diplomatic")}
-              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 ${
+              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 mt-0.5 ${
                 preferences.diplomatic ? "bg-aura-gradient" : "bg-slate-200"
               }`}
             >
@@ -181,13 +181,13 @@ export default function CookieConsent() {
           </div>
 
           {/* Analytics */}
-          <div className="flex items-start justify-between gap-4 pt-4 border-t border-slate-200/40">
-            <div className="flex items-start gap-3">
+          <div className="flex items-start justify-between gap-3 pt-4 border-t border-slate-200/40">
+            <div className="flex items-start gap-3 min-w-0">
               <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-orange-500 mt-0.5 shrink-0">
                 <Activity className="w-4 h-4" />
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-slate-800 flex flex-wrap items-center gap-1.5">
                   Performance & Analytics
                   <span className="text-[9px] bg-orange-50 text-orange-600 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
                 </h4>
@@ -199,7 +199,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => togglePreference("analytics")}
-              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 ${
+              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 mt-0.5 ${
                 preferences.analytics ? "bg-aura-gradient" : "bg-slate-200"
               }`}
             >
@@ -212,13 +212,13 @@ export default function CookieConsent() {
           </div>
 
           {/* Cache */}
-          <div className="flex items-start justify-between gap-4 pt-4 border-t border-slate-200/40">
-            <div className="flex items-start gap-3">
+          <div className="flex items-start justify-between gap-3 pt-4 border-t border-slate-200/40">
+            <div className="flex items-start gap-3 min-w-0">
               <div className="p-2 bg-white border border-slate-200/50 rounded-xl text-indigo-500 mt-0.5 shrink-0">
                 <Database className="w-4 h-4" />
               </div>
-              <div>
-                <h4 className="text-sm font-bold text-slate-800 flex items-center gap-2">
+              <div className="min-w-0">
+                <h4 className="text-sm font-bold text-slate-800 flex flex-wrap items-center gap-1.5">
                   Simulation & Tools State
                   <span className="text-[9px] bg-indigo-50 text-indigo-700 px-2 py-0.5 rounded-full font-extrabold uppercase tracking-wider">Recommended</span>
                 </h4>
@@ -230,7 +230,7 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => togglePreference("cache")}
-              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 ${
+              className={`relative inline-flex items-center h-6 rounded-full w-11 transition-colors duration-300 focus:outline-none shrink-0 mt-0.5 ${
                 preferences.cache ? "bg-aura-gradient" : "bg-slate-200"
               }`}
             >
