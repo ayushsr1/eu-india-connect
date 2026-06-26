@@ -85,9 +85,9 @@ export default function CookieConsent() {
   if (!isVisible || consentGiven) return null;
 
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-center justify-center p-4 animate-fadeIn">
+    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
       <div 
-        className="bg-white border border-slate-200/80 rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] max-w-2xl w-full p-6 sm:p-8 relative overflow-hidden transition-all duration-300"
+        className="bg-white border border-slate-200/80 rounded-t-[2rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] max-w-2xl w-full p-5 sm:p-8 relative overflow-hidden max-h-[92vh] overflow-y-auto transition-all duration-300"
         role="dialog"
         aria-label="Cookie consent settings banner"
       >
@@ -110,7 +110,7 @@ export default function CookieConsent() {
           </div>
           <button
             onClick={handleDeclineAll}
-            className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-50 transition-all active:scale-90"
+            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all active:scale-90 shrink-0"
             aria-label="Dismiss banner"
           >
             <X className="w-5 h-5" />

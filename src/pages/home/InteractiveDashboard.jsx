@@ -341,7 +341,7 @@ export default function InteractiveDashboard() {
         boxHeight: 10,
         boxPadding: 4,
         callbacks: {
-          label: function(context) {
+          label: function (context) {
             return ` ${context.label}: ${context.parsed}%`;
           }
         }
@@ -364,7 +364,7 @@ export default function InteractiveDashboard() {
         <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-orange-900/20 pointer-events-none" />
         <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
         <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-secondary/5 to-transparent pointer-events-none" />
-        
+
         <div className="relative z-10 px-8 md:px-16 py-16 md:py-24">
           <div className="flex flex-wrap items-center gap-3 mb-8">
             <span className="bg-primary text-white px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg">
@@ -374,18 +374,18 @@ export default function InteractiveDashboard() {
               Strategic Insights
             </span>
           </div>
-          
+
           <h2 className="text-4xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-tight">
             EU-India Trade &<br />
             <span className="text-secondary">FTA Impact</span> Dashboard
           </h2>
-          
+
           <p className="text-lg md:text-xl text-slate-300 max-w-2xl mb-12 font-medium leading-relaxed opacity-90">
             Analysing the definitive partnership in global trade, green innovation, and long-term economic security.
           </p>
-          
+
           <div className="flex flex-wrap gap-5">
-            <a 
+            <a
               href="https://febi.co.in/assets/febi-image/Febi_Business_Sentiments_Survey_2026.pdf"
               target="_blank"
               rel="noopener noreferrer"
@@ -564,11 +564,10 @@ export default function InteractiveDashboard() {
               <div className="flex flex-col sm:flex-row gap-3 mb-10">
                 <button
                   onClick={() => setActiveAccordion('collaboration')}
-                  className={`flex-1 flex items-center justify-between gap-3 px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 border ${
-                    activeAccordion === 'collaboration'
-                      ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20'
-                      : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border-border hover:border-primary/30 hover:text-slate-900 dark:hover:text-white'
-                  }`}
+                  className={`flex-1 flex items-center justify-between gap-3 px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 border ${activeAccordion === 'collaboration'
+                    ? 'bg-primary text-white border-primary shadow-lg shadow-primary/20'
+                    : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border-border hover:border-primary/30 hover:text-slate-900 dark:hover:text-white'
+                    }`}
                 >
                   <span className="flex items-center gap-3">
                     <Sparkles className="w-5 h-5" />
@@ -578,11 +577,10 @@ export default function InteractiveDashboard() {
                 </button>
                 <button
                   onClick={() => setActiveAccordion('ftaBenefits')}
-                  className={`flex-1 flex items-center justify-between gap-3 px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 border ${
-                    activeAccordion === 'ftaBenefits'
-                      ? 'bg-secondary text-white border-secondary shadow-lg shadow-secondary/20'
-                      : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border-border hover:border-secondary/30 hover:text-slate-900 dark:hover:text-white'
-                  }`}
+                  className={`flex-1 flex items-center justify-between gap-3 px-6 py-4 rounded-2xl font-bold text-base transition-all duration-300 border ${activeAccordion === 'ftaBenefits'
+                    ? 'bg-secondary text-white border-secondary shadow-lg shadow-secondary/20'
+                    : 'bg-slate-50 dark:bg-slate-800/50 text-slate-600 dark:text-slate-400 border-border hover:border-secondary/30 hover:text-slate-900 dark:hover:text-white'
+                    }`}
                 >
                   <span className="flex items-center gap-3">
                     <Target className="w-5 h-5" />
@@ -644,7 +642,7 @@ export default function InteractiveDashboard() {
                 <div className="relative z-10 flex items-start gap-6">
                   <div className="p-3 bg-primary text-white rounded-xl shadow-lg"><Zap className="w-5 h-5" /></div>
                   <p className="text-base text-slate-600 dark:text-slate-400 font-semibold leading-relaxed">
-                    <span className="text-slate-900 dark:text-white font-bold block mb-1">Critical Insight:</span> 
+                    <span className="text-slate-900 dark:text-white font-bold block mb-1">Critical Insight:</span>
                     Manufacturing remains the strategic core of EU-India ties. However, the shift towards green hydrogen, circular economy models, and AI governance is accelerating, creating new high-value investment corridors for 2026.
                   </p>
                 </div>
@@ -656,7 +654,7 @@ export default function InteractiveDashboard() {
         {/* INVESTMENT TAB */}
         {activeTab === 'investment' && (
           <div className="space-y-12 animate-fade-in">
-             <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
+            <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
               <header className="flex items-center gap-4 mb-12">
                 <div className="p-3 bg-primary/10 rounded-2xl text-primary">
                   <TrendingUp className="w-6 h-6" />
@@ -669,7 +667,7 @@ export default function InteractiveDashboard() {
                   <div key={idx} className="group">
                     <div className="flex justify-between items-center mb-4">
                       <span className="text-base font-bold text-slate-700 dark:text-slate-300 flex items-center gap-3">
-                        <span className="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg group-hover:scale-110 transition-transform">{driver.icon}</span> 
+                        <span className="p-2 bg-slate-100 dark:bg-slate-800 rounded-lg group-hover:scale-110 transition-transform">{driver.icon}</span>
                         {driver.label}
                       </span>
                       <span className="text-lg font-bold text-primary">{driver.percentage}%</span>
@@ -686,47 +684,47 @@ export default function InteractiveDashboard() {
             </article>
 
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
-                 <header className="flex items-center gap-4 mb-10">
-                    <div className="p-3 bg-secondary/10 rounded-2xl text-secondary"><Euro className="w-6 h-6" /></div>
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Planned Investment Scale</h3>
-                 </header>
-                 <div className="space-y-8">
-                    {investmentPlans.map((plan, idx) => (
-                      <div key={idx}>
-                        <div className="flex justify-between items-center mb-3">
-                           <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{plan.range}</span>
-                           <span className="text-base font-bold text-secondary">{plan.percentage}%</span>
-                        </div>
-                        <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
-                           <div className="h-full bg-secondary rounded-full" style={{ width: `${plan.percentage}%` }} />
-                        </div>
-                        <div className="text-[10px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest mt-2">{plan.description}</div>
+              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
+                <header className="flex items-center gap-4 mb-10">
+                  <div className="p-3 bg-secondary/10 rounded-2xl text-secondary"><Euro className="w-6 h-6" /></div>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Planned Investment Scale</h3>
+                </header>
+                <div className="space-y-8">
+                  {investmentPlans.map((plan, idx) => (
+                    <div key={idx}>
+                      <div className="flex justify-between items-center mb-3">
+                        <span className="text-sm font-bold text-slate-700 dark:text-slate-300">{plan.range}</span>
+                        <span className="text-base font-bold text-secondary">{plan.percentage}%</span>
                       </div>
-                    ))}
-                 </div>
-               </article>
+                      <div className="h-2 bg-slate-100 dark:bg-slate-800 rounded-full">
+                        <div className="h-full bg-secondary rounded-full" style={{ width: `${plan.percentage}%` }} />
+                      </div>
+                      <div className="text-[10px] text-slate-600 dark:text-slate-400 font-bold uppercase tracking-widest mt-2">{plan.description}</div>
+                    </div>
+                  ))}
+                </div>
+              </article>
 
-               <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
-                 <header className="flex items-center gap-4 mb-10">
-                    <div className="p-3 bg-primary/10 rounded-2xl text-primary"><Users className="w-6 h-6" /></div>
-                    <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Employment Impact</h3>
-                 </header>
-                 <div className="h-72">
-                    <Doughnut
-                      data={{
-                        labels: employmentImpact.map(e => e.range),
-                        datasets: [{
-                          data: employmentImpact.map(e => e.percentage),
-                          backgroundColor: ['#1e40af', '#ea580c', '#3b82f6', '#f97316'],
-                          borderWidth: 0,
-                          hoverOffset: 20
-                        }]
-                      }}
-                      options={doughnutOptions}
-                    />
-                 </div>
-               </article>
+              <article className="bg-white dark:bg-slate-900 border border-border rounded-[2.5rem] p-6 sm:p-10 shadow-xl">
+                <header className="flex items-center gap-4 mb-10">
+                  <div className="p-3 bg-primary/10 rounded-2xl text-primary"><Users className="w-6 h-6" /></div>
+                  <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Employment Impact</h3>
+                </header>
+                <div className="h-72">
+                  <Doughnut
+                    data={{
+                      labels: employmentImpact.map(e => e.range),
+                      datasets: [{
+                        data: employmentImpact.map(e => e.percentage),
+                        backgroundColor: ['#1e40af', '#ea580c', '#3b82f6', '#f97316'],
+                        borderWidth: 0,
+                        hoverOffset: 20
+                      }]
+                    }}
+                    options={doughnutOptions}
+                  />
+                </div>
+              </article>
             </div>
           </div>
         )}
@@ -743,12 +741,12 @@ export default function InteractiveDashboard() {
                   <h3 className="text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Sector Tariff Elimination</h3>
                 </div>
                 <div className="flex items-center gap-4">
-                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
-                     <div className="w-3 h-3 bg-secondary rounded-full" /> Current
-                   </div>
-                   <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
-                     <div className="w-3 h-3 bg-primary rounded-full" /> Post-FTA
-                   </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                    <div className="w-3 h-3 bg-secondary rounded-full" /> Current
+                  </div>
+                  <div className="flex items-center gap-2 text-xs font-bold text-slate-500 uppercase tracking-widest">
+                    <div className="w-3 h-3 bg-primary rounded-full" /> Post-FTA
+                  </div>
                 </div>
               </header>
               <div className="h-[300px] sm:h-[450px]">
@@ -767,27 +765,27 @@ export default function InteractiveDashboard() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
               {[
-                { 
-                  percentage: tariffEliminationData.immediate.percentage, 
-                  label: 'Immediate Zero Duty', 
-                  desc: tariffEliminationData.immediate.value, 
-                  color: 'primary', 
+                {
+                  percentage: tariffEliminationData.immediate.percentage,
+                  label: 'Immediate Zero Duty',
+                  desc: tariffEliminationData.immediate.value,
+                  color: 'primary',
                   icon: '⚡',
                   tags: tariffEliminationData.immediate.sectors.map(s => `#${s}`).join('')
                 },
-                { 
-                  percentage: tariffEliminationData.phased3_5years.percentage, 
-                  label: 'Phased over 3-5 Years', 
-                  desc: tariffEliminationData.phased3_5years.value, 
-                  color: 'secondary', 
+                {
+                  percentage: tariffEliminationData.phased3_5years.percentage,
+                  label: 'Phased over 3-5 Years',
+                  desc: tariffEliminationData.phased3_5years.value,
+                  color: 'secondary',
                   icon: '⏳',
                   tags: tariffEliminationData.phased3_5years.sectors.map(s => `#${s}`).join('')
                 },
-                { 
-                  percentage: tariffEliminationData.preferential.percentage, 
-                  label: 'Preferential Access', 
-                  desc: tariffEliminationData.preferential.value, 
-                  color: 'slate-900', 
+                {
+                  percentage: tariffEliminationData.preferential.percentage,
+                  label: 'Preferential Access',
+                  desc: tariffEliminationData.preferential.value,
+                  color: 'slate-900',
                   icon: '🎯',
                   tags: tariffEliminationData.preferential.sectors.map(s => `#${s}`).join('')
                 }
@@ -805,23 +803,23 @@ export default function InteractiveDashboard() {
             </div>
 
             <section className="bg-slate-900 rounded-[2.5rem] p-6 sm:p-12 text-white relative overflow-hidden">
-               <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
-               <h3 className="text-2xl font-bold mb-10 tracking-tight flex items-center gap-3">
-                 <Rocket className="text-secondary w-6 h-6" /> Massive Market Opportunity 2030
-               </h3>
-               <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-12">
-                 {[
-                   { val: '7.3% GDP', label: 'Projected Growth' },
-                   { val: '$7.3 T', label: 'Economy by 2030' },
-                   { val: '2x FDI', label: 'Stock Surge' },
-                   { val: '+60%', label: 'Trade Growth' }
-                 ].map((stat, i) => (
-                   <div key={i}>
-                     <div className="text-4xl font-bold text-secondary mb-2">{stat.val}</div>
-                     <div className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">{stat.label}</div>
-                   </div>
-                 ))}
-               </div>
+              <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-white/5 to-transparent pointer-events-none" />
+              <h3 className="text-2xl font-bold mb-10 tracking-tight flex items-center gap-3">
+                <Rocket className="text-secondary w-6 h-6" /> Massive Market Opportunity 2030
+              </h3>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 sm:gap-12">
+                {[
+                  { val: '7.3% GDP', label: 'Projected Growth' },
+                  { val: '$7.3 T', label: 'Economy by 2030' },
+                  { val: '2x FDI', label: 'Stock Surge' },
+                  { val: '+60%', label: 'Trade Growth' }
+                ].map((stat, i) => (
+                  <div key={i}>
+                    <div className="text-4xl font-bold text-secondary mb-2">{stat.val}</div>
+                    <div className="text-[10px] font-bold text-white/50 uppercase tracking-[0.2em]">{stat.label}</div>
+                  </div>
+                ))}
+              </div>
             </section>
           </div>
         )}
@@ -892,9 +890,8 @@ export default function InteractiveDashboard() {
               <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-4">
                 {strategicPillars.map((pillar, idx) => (
                   <div key={idx} className="group p-6 sm:p-8 bg-slate-50 dark:bg-slate-800/50 rounded-2xl border border-border hover:border-primary/50 transition-all text-center">
-                    <div className={`w-14 h-14 mx-auto mb-6 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-3 ${
-                      pillar.color === 'orange' ? 'bg-secondary text-white' : 'bg-primary text-white'
-                    }`}>
+                    <div className={`w-14 h-14 mx-auto mb-6 rounded-2xl flex items-center justify-center shadow-lg transition-transform group-hover:scale-110 group-hover:rotate-3 ${pillar.color === 'orange' ? 'bg-secondary text-white' : 'bg-primary text-white'
+                      }`}>
                       {pillar.icon}
                     </div>
                     <div className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-tight leading-tight">{pillar.name}</div>
@@ -922,12 +919,12 @@ export default function InteractiveDashboard() {
 
       {/* Deep-Dive Interactive Insights Modal Overlay */}
       {selectedMetric && (
-        <div 
+        <div
           onClick={() => setSelectedMetric(null)}
           className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-md animate-fade-in"
         >
           {/* Modal Container */}
-          <div 
+          <div
             onClick={(e) => e.stopPropagation()}
             className="relative bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl md:rounded-[2.5rem] w-full max-w-lg overflow-hidden shadow-2xl p-5 sm:p-8 flex flex-col justify-between max-h-[90vh] md:max-h-[85vh] animate-scale-up"
           >
@@ -937,7 +934,7 @@ export default function InteractiveDashboard() {
             <div className="absolute -bottom-24 -right-24 w-48 h-48 bg-secondary/10 rounded-full blur-3xl pointer-events-none" />
 
             {/* Close Button Capsule */}
-            <button 
+            <button
               onClick={() => setSelectedMetric(null)}
               className="absolute top-4 right-4 sm:top-6 sm:right-6 p-2 rounded-full bg-slate-100 hover:bg-secondary hover:text-white dark:bg-slate-800 dark:hover:bg-secondary text-slate-500 dark:text-slate-400 transition-all shadow-sm z-[50]"
               aria-label="Close details"
@@ -1084,7 +1081,7 @@ export default function InteractiveDashboard() {
 
             {/* Footer Actions */}
             <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-100 dark:border-slate-800 mt-6 relative z-10">
-              <a 
+              <a
                 href="https://febi.co.in/assets/febi-image/Febi_Business_Sentiments_Survey_2026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
@@ -1093,7 +1090,7 @@ export default function InteractiveDashboard() {
                 <Download className="w-3.5 h-3.5" />
                 Download Sentiment Survey
               </a>
-              <button 
+              <button
                 onClick={() => setSelectedMetric(null)}
                 className="flex-1 sm:flex-none border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 text-slate-700 dark:text-slate-300 py-3 px-6 rounded-xl font-bold uppercase tracking-widest text-xs transition-all"
               >
