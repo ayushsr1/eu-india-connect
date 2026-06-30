@@ -12,93 +12,93 @@ export default function TradeDataInsights() {
     }));
   };
 
-const factsData = [
-  {
-    id: "EIB",
-    title: "EIB Investment",
-    category: "Finance",
-    icon: <Euro className="w-8 h-8" />,
-    color: "from-primary to-slate-900 border-secondary",
-    front: "EIB",
-    back: "The European Investment Bank, under the EU’s Global Gateway strategy, is scaling multi-billion euro investments across renewable energy, urban transport, and digital infrastructure—driving India's green and digital transformation"
-  },
+  const factsData = [
+    {
+      id: "EIB",
+      title: "EIB Investment",
+      category: "Finance",
+      icon: <Euro className="w-8 h-8" />,
+      color: "from-primary to-slate-900 border-secondary",
+      front: "EIB",
+      back: "The European Investment Bank, under the EU’s Global Gateway strategy, is scaling multi-billion euro investments across renewable energy, urban transport, and digital infrastructure—driving India's green and digital transformation"
+    },
 
-  {
-    id: "EFTA",
-    title: "EFTA $100B Deal",
-    category: "Agreements",
-    icon: <Globe2 className="w-8 h-8" />,
-    color: "from-secondary to-slate-800 border-primary",
-    front: "TEPA & CETA",
-    back: "In 2024, India signed a landmark Trade and Economic Partnership Agreement (TEPA) with EFTA countries, bringing $100 Billion in guaranteed FDI and 1 million jobs over 15 years."
-  },
+    {
+      id: "EFTA",
+      title: "EFTA $100B Deal",
+      category: "Agreements",
+      icon: <Globe2 className="w-8 h-8" />,
+      color: "from-secondary to-slate-800 border-primary",
+      front: "TEPA & CETA",
+      back: "In 2024, India signed a landmark Trade and Economic Partnership Agreement (TEPA) with EFTA countries, bringing $100 Billion in guaranteed FDI and 1 million jobs over 15 years."
+    },
 
-  {
-    id: "TTC",
-    title: "Trade & Tech Council",
-    category: "Technology",
-    icon: <Rocket className="w-8 h-8" />,
-    color: "from-secondary to-slate-900 border-primary",
-    front: "TTC",
-    back: "The Trade and Technology Council anchors collaboration in AI, semiconductors, and secure supply chains—positioning India as a critical partner in shaping resilient global tech ecosystems"
-  },
+    {
+      id: "TTC",
+      title: "Trade & Tech Council",
+      category: "Technology",
+      icon: <Rocket className="w-8 h-8" />,
+      color: "from-secondary to-slate-900 border-primary",
+      front: "TTC",
+      back: "The Trade and Technology Council anchors collaboration in AI, semiconductors, and secure supply chains—positioning India as a critical partner in shaping resilient global tech ecosystems"
+    },
 
-  {
-    id: "FEBI",
-    title: "FEBI Leadership",
-    category: "Institutions",
-    icon: <Building2 className="w-8 h-8" />,
-    color: "from-primary to-slate-800 border-secondary",
-    front: "FEBI",
-    back: "FEBI acts as the definitive apex chamber for the 6,000+ European companies operating in India, bridging the massive EU-India policy gap."
-  },
+    {
+      id: "FEBI",
+      title: "FEBI Leadership",
+      category: "Institutions",
+      icon: <Building2 className="w-8 h-8" />,
+      color: "from-primary to-slate-800 border-secondary",
+      front: "FEBI",
+      back: "FEBI acts as the definitive apex chamber for the 6,000+ European companies operating in India, bridging the massive EU-India policy gap."
+    },
 
-  {
-    id: "Defense",
-    title: "Security Partnership",
-    category: "Defence",
-    icon: <Shield className="w-8 h-8" />,
-    color: "from-primary to-slate-950 border-secondary",
-    front: "ESIWA+",
-    back: "A formal Security and Defence Partnership is expanding cooperation in maritime security, cyber threats, and defence industry collaboration reflecting rising geopolitical alignment"
-  },
+    {
+      id: "Defense",
+      title: "Security Partnership",
+      category: "Defence",
+      icon: <Shield className="w-8 h-8" />,
+      color: "from-primary to-slate-950 border-secondary",
+      front: "ESIWA+",
+      back: "A formal Security and Defence Partnership is expanding cooperation in maritime security, cyber threats, and defence industry collaboration reflecting rising geopolitical alignment"
+    },
 
-  {
-  id: "GI",
-  title: "IP & GI Framework",
-  category: "Trade",
-  icon: <Scale className="w-8 h-8" />,
-  color: "from-secondary to-slate-700 border-primary",
-  front: "IP & GI", 
-  back: "The agreement provides a high level of protection and enforcement of Intellectual Property Rights, and a Geographical Indications deal to protect iconic products"
-},
+    {
+      id: "GI",
+      title: "IP & GI Framework",
+      category: "Trade",
+      icon: <Scale className="w-8 h-8" />,
+      color: "from-secondary to-slate-700 border-primary",
+      front: "IP & GI",
+      back: "The agreement provides a high level of protection and enforcement of Intellectual Property Rights, and a Geographical Indications deal to protect iconic products"
+    },
 
-  {
-    id: "Women",
-    title: "Skills & Mobility",
-    category: "Social",
-    icon: <Users className="w-8 h-8" />,
-    color: "from-primary to-slate-950 border-secondary",
-    front: "ICT",
-    back: "Over 800,000 Indians live in the EU, with expanding pathways through Erasmus+, research programs, and skilled mobility frameworks—deepening people-to-people ties"
-  },
+    {
+      id: "Women",
+      title: "Skills & Mobility",
+      category: "Social",
+      icon: <Users className="w-8 h-8" />,
+      color: "from-primary to-slate-950 border-secondary",
+      front: "ICT",
+      back: "Over 800,000 Indians live in the EU, with expanding pathways through Erasmus+, research programs, and skilled mobility frameworks—deepening people-to-people ties"
+    },
 
-  {
-    id: "Green Hydrogen",
-    title: "Clean Energy",
-    category: "Energy",
-    icon: <GraduationCap className="w-8 h-8" />,
-    color: "from-primary to-slate-900 border-secondary",
-    front: "CBAM",
-    back: "EU offering technical support to help Indian industry decarbonize, through a €500 million financial package"
-  }
-];
+    {
+      id: "Green Hydrogen",
+      title: "Clean Energy",
+      category: "Energy",
+      icon: <GraduationCap className="w-8 h-8" />,
+      color: "from-primary to-slate-900 border-secondary",
+      front: "CBAM",
+      back: "EU offering technical support to help Indian industry decarbonize, through a €500 million financial package"
+    }
+  ];
 
   return (
-    <section aria-labelledby="trade-facts-title" className="w-full bg-[#06080F] border-t border-white/5 overflow-hidden py-24 relative shadow-2xl">
+    <section aria-labelledby="trade-facts-title" className="w-full bg-slate-800 border-t border-white/5 overflow-hidden py-24 relative shadow-2xl">
       <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 opacity-50" />
       <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 opacity-60" />
-      
+
       <div className="section-container relative z-10">
         <header className="text-center mb-16 px-4">
           <div className="inline-flex items-center gap-2 bg-gradient-to-r from-primary/20 to-secondary/20 text-secondary px-6 py-2 rounded-full font-bold uppercase tracking-widest text-[11px] mb-8 border border-white/10 backdrop-blur-md shadow-2xl">
@@ -116,8 +116,8 @@ const factsData = [
         {/* FACT GRID - CSS 3D FLIP */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {factsData.map((fact) => (
-            <article 
-              key={fact.id} 
+            <article
+              key={fact.id}
               className="w-full h-80 group [perspective:1000px] cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded-3xl"
               onClick={() => toggleFlip(fact.id)}
               onKeyDown={(e) => {
@@ -130,12 +130,11 @@ const factsData = [
               role="button"
               aria-pressed={!!flippedCards[fact.id]}
             >
-              <div className={`relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] shadow-2xl rounded-3xl ${
-                flippedCards[fact.id] ? '[transform:rotateY(180deg)]' : ''
-              }`}>
-                
+              <div className={`relative w-full h-full transition-transform duration-700 [transform-style:preserve-3d] shadow-2xl rounded-3xl ${flippedCards[fact.id] ? '[transform:rotateY(180deg)]' : ''
+                }`}>
+
                 {/* FRONT FACE - Sleek Dark Glass UI */}
-                <div 
+                <div
                   className="absolute inset-0 w-full h-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 flex flex-col justify-between overflow-hidden [backface-visibility:hidden]"
                   aria-hidden={!!flippedCards[fact.id]}
                 >
@@ -163,7 +162,7 @@ const factsData = [
                       </span>
                       {fact.back}
                     </p>
-                    
+
                     <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[9px] uppercase tracking-widest font-extrabold text-slate-500">
                       <span>Milestone</span>
                       <span className="flex items-center gap-1 bg-white/10 dark:bg-white/5 text-[9px] text-secondary group-hover:text-primary group-hover:bg-primary/20 px-2.5 py-1 rounded-full border border-white/10 transition-all">
@@ -172,10 +171,10 @@ const factsData = [
                     </div>
                   </div>
 
-                </div>                
+                </div>
 
                 {/* BACK FACE - Glowing Gradient Focus */}
-                <div 
+                <div
                   className={`absolute inset-0 w-full h-full [backface-visibility:hidden] [transform:rotateY(180deg)] bg-gradient-to-br ${fact.color} border-b-4 rounded-3xl p-8 flex flex-col justify-between text-center`}
                   aria-hidden={!flippedCards[fact.id]}
                 >
