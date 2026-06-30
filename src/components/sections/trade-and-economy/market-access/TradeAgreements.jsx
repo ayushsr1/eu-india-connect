@@ -33,27 +33,25 @@ export default function TradeAgreements({ isEmbedded = false }) {
       {agreements.map((agr, idx) => {
         const Icon = agr.icon;
         return (
-          <div 
-            key={idx} 
+          <div
+            key={idx}
             className="aura-card bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-8 rounded-3xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between shadow-md hover:shadow-lg"
           >
             <div>
               <div className="flex justify-between items-start mb-6">
-                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${
-                  agr.color === 'blue' ? 'bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400' :
-                  agr.color === 'orange' ? 'bg-orange-50 dark:bg-orange-950/20 text-orange-600 dark:text-orange-400' :
-                  'bg-green-50 dark:bg-green-950/20 text-green-600 dark:text-green-400'
-                }`}>
+                <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${agr.color === 'blue' ? 'bg-blue-50 dark:bg-blue-950/20 text-blue-600 dark:text-blue-400' :
+                    agr.color === 'orange' ? 'bg-orange-50 dark:bg-orange-950/20 text-orange-600 dark:text-orange-400' :
+                      'bg-green-50 dark:bg-green-950/20 text-green-600 dark:text-green-400'
+                  }`}>
                   <Icon className="w-7 h-7" />
                 </div>
-                <span className={`px-3 py-1 rounded-full text-xs font-bold ${
-                  agr.status === 'Signed' ? 'bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800' :
-                  'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
-                }`}>
+                <span className={`px-3 py-1 rounded-full text-xs font-bold ${agr.status === 'Signed' ? 'bg-green-50 dark:bg-green-950/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800' :
+                    'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400'
+                  }`}>
                   {agr.status}
                 </span>
               </div>
-              
+
               <h3 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">{agr.name}</h3>
               <div className="text-sm font-extrabold text-orange-600 dark:text-orange-400 tracking-wide uppercase mb-4">{agr.stats}</div>
               <p className="text-slate-600 dark:text-slate-300 leading-relaxed font-medium">

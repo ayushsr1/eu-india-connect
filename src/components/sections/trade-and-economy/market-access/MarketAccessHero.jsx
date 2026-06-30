@@ -1,10 +1,10 @@
-import { ArrowDown, BarChart3, Car, Globe } from "lucide-react";
+import { ArrowDown, BarChart3, Building2, Globe } from "lucide-react";
 
 export default function MarketAccessHero() {
   const stats = [
-    { label: "Bilateral Trade Value", value: "USD 56B", icon: BarChart3 },
-    { label: "Automotive Market", value: "4M+ Vehicles", icon: Car },
-    { label: "Tariff-Free Access", value: "99%+", icon: Globe },
+    { label: "Bilateral Trade", value: "$136B+", icon: BarChart3 },
+    { label: "EU Firms in India", value: "6,000+", icon: Building2 },
+    { label: "Projected FTA Tariff Cuts", value: "90%+", icon: Globe },
   ];
 
   return (
@@ -14,14 +14,14 @@ export default function MarketAccessHero() {
       <div className="container mx-auto px-4 relative z-10 max-w-7xl">
         <div className="text-center max-w-4xl mx-auto mb-16">
           <span className="text-orange-500 font-bold tracking-widest uppercase text-sm mb-4 block">
-            EU-India Comprehensive Agreement
+            EU-India Comprehensive Economic Area
           </span>
           <h1 className="text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight">
-            <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 to-orange-400">99%+ Market Access</span><br/>
-            for Indian Exports
+            Strategic Market Access &amp;<br/>
+            Bilateral Cooperation
           </h1>
           <p className="text-xl text-slate-300 max-w-2xl mx-auto">
-            Unprecedented integration across goods, services, and talent, opening the European market to India's most critical high-growth sectors.
+            Explore key trade corridors, market entry frameworks, and parallel negotiation tracks shaping the economic partnership between the EU and India.
           </p>
         </div>
 
@@ -40,13 +40,13 @@ export default function MarketAccessHero() {
 
         <div className="flex flex-wrap justify-center gap-4">
           <a href="#goods" className="aura-btn inline-flex items-center gap-2">
-            Goods Market Access <ArrowDown className="w-4 h-4" />
+            Trade in Goods <ArrowDown className="w-4 h-4" />
           </a>
           <a href="#services" className="px-6 py-3 rounded-full bg-white/10 text-white font-bold hover:bg-white/20 transition-colors inline-flex items-center gap-2">
-            Services & IT <ArrowDown className="w-4 h-4" />
+            Trade in Services <ArrowDown className="w-4 h-4" />
           </a>
           <a href="#agreements" className="px-6 py-3 rounded-full bg-white/10 text-white font-bold hover:bg-white/20 transition-colors inline-flex items-center gap-2">
-            Trade Agreements <ArrowDown className="w-4 h-4" />
+            Bilateral Agreements <ArrowDown className="w-4 h-4" />
           </a>
         </div>
       </div>

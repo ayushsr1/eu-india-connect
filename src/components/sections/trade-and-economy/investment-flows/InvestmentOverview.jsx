@@ -294,6 +294,78 @@ export default function InvestmentOverview() {
     }
   };
 
+  const renderPillarDetails = (pillar, i, isMobile = false) => {
+    const ActiveIcon = pillar.icon;
+    return (
+      <div 
+        id={isMobile ? `pillar-details-card-${i}` : undefined}
+        className={`bg-white dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/85 overflow-hidden shadow-sm relative transition-all duration-300
+        ${isMobile 
+          ? "w-full mt-3 p-5 rounded-2xl border-l-[3px] border-l-blue-500 bg-slate-50/50 dark:bg-slate-950/20" 
+          : "hidden lg:flex lg:col-span-7 rounded-3xl p-6 sm:p-8 flex flex-col justify-between"
+        }`}
+      >
+        {DOTTED_GRID}
+        
+        <div className="relative z-10">
+          <div className="flex items-center justify-between mb-4">
+            <span className="text-[10px] font-bold uppercase tracking-widest font-mono text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 rounded-md">
+              Cooperation Area Details
+            </span>
+            <ActiveIcon className="text-blue-600 dark:text-blue-400 opacity-20" size={isMobile ? 24 : 32} />
+          </div>
+
+          <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white mb-2 tracking-tight">
+            {pillar.title}
+          </h3>
+          <p className="text-xs sm:text-sm font-semibold text-slate-500 dark:text-slate-400 mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-800/60">
+            {pillar.subtitle}
+          </p>
+
+          {/* Point highlights */}
+          <div className="space-y-4 mb-6 sm:mb-8">
+            {pillar.points.map((pt, idx) => (
+              <div key={idx} className="flex items-start gap-3.5 group/item">
+                <div className="mt-1 shrink-0 p-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors duration-200">
+                  <CheckCircle2 size={15} />
+                </div>
+                <p className="text-sm sm:text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed font-semibold transition-colors duration-200">
+                  {pt}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Extra visual metrics grid to fill space */}
+          {pillar.metrics && (
+            <div className="grid grid-cols-3 gap-1.5 xs:gap-3 p-1.5 xs:p-3 sm:p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-100 dark:border-slate-800/65 shadow-inner">
+              {pillar.metrics.map((metric, idx) => (
+                <div key={idx} className="flex flex-col items-center justify-center text-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-100/40 dark:border-slate-800/40 shadow-sm gap-1 min-w-0">
+                  <div className="text-xs xs:text-sm sm:text-xl md:text-2xl font-black text-blue-600 dark:text-blue-400 tracking-tight leading-none truncate w-full">
+                    {metric.value}
+                  </div>
+                  <div className="text-[8px] xs:text-[9px] sm:text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider sm:tracking-widest leading-tight line-clamp-2">
+                    {metric.label}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+
+        <div className="mt-6 pt-4 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between relative z-10">
+          <div className="text-[10px] sm:text-xs font-semibold text-slate-400 dark:text-slate-500">
+            Targeting 2030 Agenda Integration
+          </div>
+          <div className="text-[10px] sm:text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1">
+            Explore Global Gateway Details Below
+            <ArrowRight size={12} className="animate-pulse" />
+          </div>
+        </div>
+      </div>
+    );
+  };
+
   return (
     <div className="w-full h-full text-slate-800 dark:text-slate-100">
       
@@ -435,103 +507,79 @@ export default function InvestmentOverview() {
               const Icon = pillar.icon;
               const isActive = activePillar === i;
               return (
-                <button
-                  key={i}
-                  onClick={() => setActivePillar(i)}
-                  className={`w-full text-left p-6 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center gap-5 relative overflow-hidden group
-                    ${isActive 
-                      ? "bg-blue-600/95 text-white border-blue-500 shadow-md shadow-blue-500/10 scale-[1.01]" 
-                      : "bg-white dark:bg-slate-900/60 border-slate-200/60 dark:border-slate-800/85 hover:border-blue-500/50 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300"
-                    }`}
-                >
-                  {isActive && (
-                    <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-yellow-400" />
-                  )}
-                  <div className={`p-3 rounded-xl shrink-0 transition-colors
-                    ${isActive 
-                      ? "bg-white/10 text-white" 
-                      : "bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 group-hover:bg-blue-100/50 dark:group-hover:bg-slate-700"
-                    }`}
+                <div key={i} id={`pillar-btn-wrapper-${i}`} className="w-full">
+                  <button
+                    onClick={() => {
+                      const isNew = activePillar !== i;
+                      
+                      if (isNew) {
+                        let targetY = window.scrollY;
+                        const el = document.getElementById(`pillar-btn-wrapper-${i}`);
+                        if (el) {
+                          const currentTop = el.getBoundingClientRect().top + window.scrollY;
+                          targetY = currentTop - 90; // offset for sticky header
+
+                          if (activePillar !== null && activePillar < i) {
+                            const activeEl = document.getElementById(`pillar-details-card-${activePillar}`);
+                            if (activeEl) {
+                              targetY -= activeEl.offsetHeight;
+                            }
+                          }
+                        }
+
+                        setActivePillar(i);
+
+                        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                          window.scrollTo({ top: targetY, behavior: 'smooth' });
+                        }
+                      } else {
+                        if (typeof window !== 'undefined' && window.innerWidth < 1024) {
+                          setActivePillar(null);
+                        }
+                      }
+                    }}
+                    className={`w-full text-left p-6 rounded-2xl border transition-all duration-300 cursor-pointer flex items-center gap-5 relative overflow-hidden group
+                      ${isActive 
+                        ? "bg-blue-600/95 text-white border-blue-500 shadow-md shadow-blue-500/10 scale-[1.01]" 
+                        : "bg-white dark:bg-slate-900/60 border-slate-200/60 dark:border-slate-800/85 hover:border-blue-500/50 hover:bg-slate-50/50 dark:hover:bg-slate-800/50 text-slate-700 dark:text-slate-300"
+                      }`}
                   >
-                    <Icon size={22} />
+                    {isActive && (
+                      <div className="absolute left-0 top-0 bottom-0 w-1.5 bg-yellow-400" />
+                    )}
+                    <div className={`p-3 rounded-xl shrink-0 transition-colors
+                      ${isActive 
+                        ? "bg-white/10 text-white" 
+                        : "bg-blue-50 dark:bg-slate-800 text-blue-600 dark:text-blue-400 group-hover:bg-blue-100/50 dark:group-hover:bg-slate-700"
+                      }`}
+                    >
+                      <Icon size={22} />
+                    </div>
+                    <div className="grow">
+                      <h4 className="font-extrabold text-lg tracking-tight leading-tight mb-1">
+                        {pillar.title}
+                      </h4>
+                      <p className={`text-xs sm:text-sm font-semibold leading-normal ${isActive ? "text-blue-100" : "text-slate-500 dark:text-slate-400"}`}>
+                        {pillar.subtitle}
+                      </p>
+                    </div>
+                    <ChevronRight size={18} className={`shrink-0 transition-transform ${isActive ? "text-white translate-x-1 rotate-90 lg:rotate-0" : "text-slate-400 group-hover:translate-x-1"}`} />
+                  </button>
+
+                  {/* Mobile Accordion details panel */}
+                  <div
+                    className={`transition-all duration-300 ease-in-out lg:hidden
+                      ${isActive ? "max-h-[5000px] overflow-visible" : "max-h-0 overflow-hidden"}`}
+                  >
+                    {isActive && renderPillarDetails(pillar, i, true)}
                   </div>
-                  <div className="grow">
-                    <h4 className="font-extrabold text-lg tracking-tight leading-tight mb-1">
-                      {pillar.title}
-                    </h4>
-                    <p className={`text-xs sm:text-sm font-semibold leading-normal ${isActive ? "text-blue-100" : "text-slate-500 dark:text-slate-400"}`}>
-                      {pillar.subtitle}
-                    </p>
-                  </div>
-                  <ChevronRight size={18} className={`shrink-0 transition-transform ${isActive ? "text-white translate-x-1" : "text-slate-400 group-hover:translate-x-1"}`} />
-                </button>
+                </div>
               );
             })}
           </div>
 
-          {/* Right panel: Active Pillar Details Screen */}
-          <div className="lg:col-span-7 bg-white dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/85 rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-sm">
-            {DOTTED_GRID}
-            
-            <div className="relative z-10">
-              <div className="flex items-center justify-between mb-4">
-                <span className="text-[10px] font-bold uppercase tracking-widest font-mono text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-950/40 px-2.5 py-1 rounded-md">
-                  Cooperation Area Details
-                </span>
-                {(() => {
-                  const ActiveIcon = pillars[activePillar].icon;
-                  return <ActiveIcon className="text-blue-600 dark:text-blue-400 opacity-20" size={32} />;
-                })()}
-              </div>
-
-              <h3 className="text-2xl font-black text-slate-900 dark:text-white mb-2 tracking-tight">
-                {pillars[activePillar].title}
-              </h3>
-              <p className="text-sm font-semibold text-slate-500 dark:text-slate-400 mb-6 pb-4 border-b border-slate-200/60 dark:border-slate-800/60">
-                {pillars[activePillar].subtitle}
-              </p>
-
-              {/* Point highlights */}
-              <div className="space-y-4 mb-8">
-                {pillars[activePillar].points.map((pt, i) => (
-                  <div key={i} className="flex items-start gap-3.5 group/item">
-                    <div className="mt-1 shrink-0 p-0.5 rounded-full bg-blue-50 dark:bg-blue-950 text-blue-600 dark:text-blue-400 group-hover/item:bg-blue-600 group-hover/item:text-white transition-colors duration-200">
-                      <CheckCircle2 size={15} />
-                    </div>
-                    <p className="text-[15px] text-slate-700 dark:text-slate-300 leading-relaxed font-semibold transition-colors duration-200">
-                      {pt}
-                    </p>
-                  </div>
-                ))}
-              </div>
-
-              {/* Extra visual metrics grid to fill space */}
-              {pillars[activePillar].metrics && (
-                <div className="grid grid-cols-3 gap-4 p-4 bg-slate-50 dark:bg-slate-950/40 rounded-2xl border border-slate-100 dark:border-slate-800/65 shadow-inner">
-                  {pillars[activePillar].metrics.map((metric, idx) => (
-                    <div key={idx} className="text-center p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-100/40 dark:border-slate-800/40 shadow-sm">
-                      <div className="text-xl sm:text-2xl font-black text-blue-600 dark:text-blue-400 tracking-tight">
-                        {metric.value}
-                      </div>
-                      <div className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest mt-1">
-                        {metric.label}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              )}
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-slate-200/60 dark:border-slate-800/60 flex items-center justify-between relative z-10">
-              <div className="text-xs font-semibold text-slate-400 dark:text-slate-500">
-                Targeting 2030 Agenda Integration
-              </div>
-              <div className="text-xs font-bold text-blue-600 dark:text-blue-400 flex items-center gap-1">
-                Explore Global Gateway Details Below
-                <ArrowRight size={14} className="animate-pulse" />
-              </div>
-            </div>
-          </div>
+          {/* Right panel: Active Pillar Details Screen (Desktop Only) */}
+          {renderPillarDetails(pillars[activePillar !== null ? activePillar : 0], activePillar !== null ? activePillar : 0, false)}
 
         </div>
       </div>
@@ -564,7 +612,7 @@ export default function InvestmentOverview() {
                 
                 <div>
                   {/* Top sector header with icon and metric */}
-                  <div className="flex items-start justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-800/50">
+                  <div className="flex flex-col gap-3 mb-4 pb-3 border-b border-slate-100 dark:border-slate-800/50">
                     <div className="flex items-center gap-3">
                       <div className={`p-2.5 rounded-xl ${meta.bgClass} ${meta.colorClass} transition-colors duration-350 shrink-0`}>
                         <Icon size={22} className="transition-transform duration-500 group-hover:rotate-12" />
@@ -573,13 +621,14 @@ export default function InvestmentOverview() {
                         {s.name}
                       </div>
                     </div>
-                    <div className="text-right shrink-0">
-                      <div className={`text-xl font-black ${meta.colorClass} tracking-tight`}>
-                        {meta.metric}
-                      </div>
-                      <div className="text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                    
+                    <div className="flex items-center justify-between gap-2 bg-slate-50/85 dark:bg-slate-950/45 px-3 py-2 rounded-xl border border-slate-200/60 dark:border-slate-800/50">
+                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                         {meta.metricLabel}
-                      </div>
+                      </span>
+                      <span className={`text-sm sm:text-base font-black ${meta.colorClass} tracking-tight leading-none shrink-0`}>
+                        {meta.metric}
+                      </span>
                     </div>
                   </div>
 

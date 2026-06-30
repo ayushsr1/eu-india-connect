@@ -5,7 +5,7 @@ import ServicesMarketAccess from "./ServicesMarketAccess";
 import TradeAgreements from "./TradeAgreements";
 
 const stepResources = [
-  // Goods Market Access Resources
+  // Trade in Goods Resources
   [
     {
       title: "CBI Market Information Centre",
@@ -38,7 +38,7 @@ const stepResources = [
       desc: "The leading B2B marketplace in the DACH region (Germany, Austria, Switzerland) for commercial buyers and suppliers.",
     },
   ],
-  // Services & Digital Trade Resources
+  // Trade in Services Resources
   [
     {
       title: "Confederation of Indian Industry",
@@ -53,8 +53,20 @@ const stepResources = [
       desc: "Official platform designed to address trade issues, expedite clearances, and resolve hurdles for EU businesses active in India.",
     },
   ],
-  // Interlocking Agreements Resources
+  // Bilateral Agreements Resources
   [
+    {
+      title: "EC Trade: EU-India Relations",
+      url: "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india_en",
+      type: "Official Policy Page",
+      desc: "Official portal of the European Commission detailing the status of EU-India trade negotiations, bilateral agreements, and trade statistics.",
+    },
+    {
+      title: "Ministry of Commerce & Industry: India-EU Trade",
+      url: "https://commerce.gov.in/",
+      type: "Government Portal",
+      desc: "Official site of India's Ministry of Commerce and Industry providing updates on trade policies, negotiations, and bilateral cooperation.",
+    },
     {
       title: "Opportunity Hub EU",
       url: "https://opportunityhub.eu/",
@@ -70,35 +82,41 @@ export default function MarketAccessHub() {
   const steps = [
     {
       id: "goods",
-      title: "Goods Market Access",
-      subtitle: "Tariff & Compliance Matrix",
+      title: "Trade in Goods",
+      subtitle: "Tariffs, Standards & Industrial Sectors",
+      badge: "8 Sectors Profiled",
       icon: BookOpen,
       color: "from-blue-500 to-indigo-600",
       textColor: "text-blue-500",
       bgColor: "bg-blue-500/10",
       borderColor: "border-blue-500",
+      activeBorderColor: "border-blue-600 dark:border-blue-500",
       component: GoodsMarketAccess,
     },
     {
       id: "services",
-      title: "Services & Digital Trade",
-      subtitle: "Mobility & Tech Integration",
+      title: "Trade in Services",
+      subtitle: "IT, Digital Trade & Mobility",
+      badge: "4 Segments Profiled",
       icon: Laptop,
       color: "from-orange-500 to-red-600",
       textColor: "text-orange-500",
       bgColor: "bg-orange-500/10",
       borderColor: "border-orange-500",
+      activeBorderColor: "border-orange-600 dark:border-orange-500",
       component: ServicesMarketAccess,
     },
     {
       id: "agreements",
-      title: "Interlocking Agreements",
-      subtitle: "FTA & Strategic Blocs",
+      title: "Bilateral Agreements",
+      subtitle: "Bilateral FTAs, Investment & GI Pacts",
+      badge: "3 Negotiation Tracks",
       icon: Shield,
       color: "from-emerald-500 to-teal-600",
       textColor: "text-emerald-500",
       bgColor: "bg-emerald-500/10",
       borderColor: "border-emerald-500",
+      activeBorderColor: "border-emerald-600 dark:border-emerald-500",
       component: TradeAgreements,
     },
   ];
@@ -124,26 +142,6 @@ export default function MarketAccessHub() {
     setActiveStep(index);
     const stepId = steps[index].id;
     window.history.pushState(null, null, `#${stepId}`);
-  };
-
-  const handleNext = () => {
-    if (activeStep < steps.length - 1) {
-      handleStepChange(activeStep + 1);
-      const element = document.getElementById("market-access-hub");
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
-  };
-
-  const handleBack = () => {
-    if (activeStep > 0) {
-      handleStepChange(activeStep - 1);
-      const element = document.getElementById("market-access-hub");
-      if (element) {
-        element.scrollIntoView({ behavior: "smooth" });
-      }
-    }
   };
 
   const ActiveComponent = steps[activeStep].component;
@@ -174,69 +172,40 @@ export default function MarketAccessHub() {
             Bilateral <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500">Market Access</span> Hub
           </h2>
           <p className="text-slate-600 dark:text-slate-400 max-w-3xl mx-auto text-base md:text-lg font-medium">
-            Explore tariffs, non-tariff barriers, digital mobility, and strategic trade pacts at your own pace.
+            Explore the three key pillars of the economic partnership. Select a category below to view detailed sectoral profiles, regulatory certifications, and trade frameworks.
           </p>
         </div>
 
-        {/* Stepper Progress bar & Indicators */}
-        <div className="max-w-5xl mx-auto mb-16">
-          {/* Progress track */}
-          <div className="relative mb-6 hidden md:block">
-            <div className="absolute top-1/2 left-0 right-0 h-1 bg-slate-200 dark:bg-slate-800 -translate-y-1/2 rounded-full" />
-            <div 
-              className="absolute top-1/2 left-0 h-1 bg-gradient-to-r from-blue-500 via-orange-500 to-emerald-500 -translate-y-1/2 rounded-full transition-all duration-500" 
-              style={{ width: `${(activeStep / (steps.length - 1)) * 100}%` }}
-            />
-          </div>
-
-          {/* Steps Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
+        {/* Pillars Switcher Segmented Control */}
+        <div className="max-w-4xl mx-auto mb-12 px-2">
+          <div className="bg-slate-100/70 dark:bg-slate-900/60 p-1.5 rounded-2xl md:rounded-full border border-slate-200/50 dark:border-slate-800/80 grid grid-cols-1 md:grid-cols-3 gap-1.5 md:gap-2 shadow-inner backdrop-blur-sm">
             {steps.map((step, idx) => {
               const Icon = step.icon;
               const isActive = activeStep === idx;
-              const isCompleted = activeStep > idx;
 
               return (
                 <button
                   key={step.id}
                   onClick={() => handleStepChange(idx)}
-                  className={`w-full text-left p-5 rounded-2xl border transition-all duration-300 flex items-center gap-4 relative group ${
-                    isActive 
-                      ? "bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 shadow-lg scale-[1.02]" 
-                      : "bg-white/40 dark:bg-slate-900/30 border-slate-200/60 dark:border-slate-800/40 hover:bg-white dark:hover:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700"
-                  }`}
+                  className={`relative flex items-center justify-center gap-3 px-5 py-3.5 rounded-xl md:rounded-full font-bold text-sm md:text-base transition-all duration-300 cursor-pointer select-none group
+                    ${isActive 
+                      ? "bg-white dark:bg-slate-800 text-slate-900 dark:text-white shadow-md border border-slate-200/40 dark:border-slate-700/40" 
+                      : "text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-250 hover:bg-white/40 dark:hover:bg-slate-800/30"
+                    }`}
                 >
-                  {/* Step counter / state bubble */}
-                  <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300 ${
+                  <div className={`p-2 rounded-xl transition-colors duration-300 ${
                     isActive 
-                      ? `bg-gradient-to-r ${step.color} text-white shadow-md shadow-orange-500/10` 
-                      : isCompleted
-                      ? "bg-slate-900 dark:bg-white text-white dark:text-slate-950" 
-                      : "bg-slate-100 dark:bg-slate-800 text-slate-400"
+                      ? `${step.bgColor} ${step.textColor}` 
+                      : "bg-slate-200/40 dark:bg-slate-850/40 text-slate-400 dark:text-slate-550 group-hover:text-slate-600 dark:group-hover:text-slate-300"
                   }`}>
-                    {isCompleted ? (
-                      <span className="text-sm font-extrabold font-mono">✓</span>
-                    ) : (
-                      <Icon className="w-5 h-5" />
-                    )}
+                    <Icon className="w-4 h-4 md:w-5 h-5" />
                   </div>
-
-                  <div>
-                    <div className="text-[10px] font-bold uppercase tracking-wider text-slate-400 dark:text-slate-500">
-                      Step {idx + 1} of {steps.length}
-                    </div>
-                    <h4 className="font-extrabold text-sm text-slate-900 dark:text-white leading-tight mt-0.5">
-                      {step.title}
-                    </h4>
-                    <span className="text-[11px] text-slate-500 dark:text-slate-400 font-semibold block mt-0.5">
-                      {step.subtitle}
+                  <div className="flex flex-col items-start text-left">
+                    <span className="leading-tight">{step.title}</span>
+                    <span className="text-[10px] text-slate-400 dark:text-slate-500 font-semibold leading-none mt-0.5 hidden md:block font-mono">
+                      {step.badge}
                     </span>
                   </div>
-
-                  {/* Active bottom highlight bar */}
-                  {isActive && (
-                    <div className={`absolute bottom-0 left-0 right-0 h-1 rounded-b-2xl bg-gradient-to-r ${step.color}`} />
-                  )}
                 </button>
               );
             })}
@@ -244,22 +213,22 @@ export default function MarketAccessHub() {
         </div>
 
         {/* Embedded Content Panel */}
-        <div className="min-h-[500px] mb-12 transition-all duration-500">
+        <div className="min-h-[500px] mb-16 transition-all duration-500">
           <ActiveComponent isEmbedded={true} />
         </div>
 
         {/* Contextual Resources Section */}
-        <div className="max-w-5xl mx-auto mt-12 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 md:p-8 shadow-sm">
+        <div className="max-w-5xl mx-auto bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-[2rem] p-6 md:p-8 shadow-sm">
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-100 dark:border-slate-800">
             <div>
               <span className="text-xs font-mono uppercase tracking-widest text-orange-500 font-bold block mb-1">
                 Bilateral Trade Enablement
               </span>
               <h3 className="text-xl md:text-2xl font-extrabold text-slate-900 dark:text-white">
-                B2B Directories & Matchmaking Portals
+                Official Directories & Actionable Resources
               </h3>
               <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-medium">
-                Actionable resource desks and official business intelligence databases for EU-India trade.
+                Official business desks, matchmakers, and regulatory databases corresponding to the selected pillar.
               </p>
             </div>
             <div className="flex items-center gap-2 text-xs font-bold text-slate-400">
@@ -298,42 +267,6 @@ export default function MarketAccessHub() {
               </a>
             ))}
           </div>
-        </div>
-
-        {/* Navigation Footbar */}
-        <div className="max-w-5xl mx-auto flex items-center justify-between border-t border-slate-200 dark:border-slate-800 pt-8 mt-12">
-          {/* Back button */}
-          <button
-            onClick={handleBack}
-            disabled={activeStep === 0}
-            className={`flex items-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-sm transition-all ${
-              activeStep === 0
-                ? "text-slate-300 dark:text-slate-800 cursor-not-allowed"
-                : "text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-900"
-            }`}
-          >
-            <ArrowLeft className="w-4 h-4" />
-            <span>Previous Step</span>
-          </button>
-
-          {/* Current Progress bubble */}
-          <div className="text-xs font-mono font-bold text-slate-400 dark:text-slate-500 tracking-wider">
-            {activeStep + 1} / {steps.length} • {Math.round(((activeStep + 1) / steps.length) * 100)}% COMPLETE
-          </div>
-
-          {/* Next/Finish button */}
-          <button
-            onClick={handleNext}
-            disabled={activeStep === steps.length - 1}
-            className={`flex items-center gap-2 px-6 py-3.5 rounded-2xl font-bold text-sm transition-all ${
-              activeStep === steps.length - 1
-                ? "bg-slate-100 dark:bg-slate-900 text-slate-400 dark:text-slate-600 cursor-not-allowed"
-                : "bg-slate-950 dark:bg-white text-white dark:text-slate-950 hover:opacity-90 hover:scale-[1.02] shadow-md"
-            }`}
-          >
-            <span>{activeStep === steps.length - 1 ? "Completed" : "Next Step"}</span>
-            <ArrowRight className="w-4 h-4" />
-          </button>
         </div>
 
       </div>
