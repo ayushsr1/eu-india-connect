@@ -1,9 +1,10 @@
 import { useState, useEffect } from "react";
-import { Cookie, ShieldCheck, Lock, UserCheck, Activity, Database, X } from "lucide-react";
+import { Cookie, ShieldCheck, Lock, UserCheck, Activity, Database } from "lucide-react";
 import { initializeGA } from "../../content/analytics";
 
 export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
   const [consentGiven, setConsentGiven] = useState(null);
   const [preferences, setPreferences] = useState({
     necessary: true,
@@ -41,6 +42,7 @@ export default function CookieConsent() {
     localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     setConsentGiven("accepted");
     setIsVisible(false);
+    setIsMinimized(false);
     initializeGA();
   };
 
@@ -55,6 +57,7 @@ export default function CookieConsent() {
     localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     setConsentGiven("declined");
     setIsVisible(false);
+    setIsMinimized(false);
   };
 
   const handleSaveCustomSettings = () => {
@@ -68,6 +71,7 @@ export default function CookieConsent() {
     localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     setConsentGiven("custom");
     setIsVisible(false);
+    setIsMinimized(false);
     
     if (preferences.analytics) {
       initializeGA();
@@ -84,12 +88,54 @@ export default function CookieConsent() {
 
   if (!isVisible || consentGiven) return null;
 
+  if (isMinimized) {
+    return (
+      <div
+        className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-[9998] max-w-sm sm:max-w-md bg-white/95 dark:bg-slate-900/95 border-2 border-blue-500/30 dark:border-blue-500/50 backdrop-blur-md rounded-xl sm:rounded-2xl shadow-[0_15px_40px_rgba(30,41,59,0.2)] p-3 sm:p-5 animate-fadeIn transition-all duration-300 flex items-center sm:items-start gap-3 sm:gap-4"
+      >
+        <div className="relative p-2 sm:p-3 bg-blue-500/10 text-blue-600 rounded-lg sm:rounded-xl shrink-0">
+          <Cookie className="w-5 h-5 sm:w-6 h-6 text-blue-600 dark:text-blue-400 transition-transform duration-700 hover:rotate-180" />
+          <span className="absolute -top-0.5 -right-0.5 flex h-2.5 w-2.5 sm:h-3 sm:w-3">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2.5 w-2.5 sm:h-3 sm:w-3 bg-blue-500"></span>
+          </span>
+        </div>
+        <div className="flex-1 min-w-0">
+          <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-tight mb-0.5 sm:mb-1">
+            Cookie Preferences
+          </h4>
+          <p className="hidden sm:block text-xs text-slate-500 dark:text-slate-400 font-medium mb-3 leading-snug">
+            Help us personalize your EU-India diplomatic portal experience.
+          </p>
+          <div className="flex gap-2 mt-1 sm:mt-0">
+            <button
+              onClick={() => setIsMinimized(false)}
+              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-md sm:rounded-lg shadow-sm transition-all duration-200"
+            >
+              Open Options
+            </button>
+            <button
+              onClick={handleAcceptAll}
+              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md sm:rounded-lg transition-all duration-200"
+            >
+              Accept All
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
   return (
-    <div className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn">
+    <div 
+      className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fadeIn"
+      onClick={() => setIsMinimized(true)}
+    >
       <div 
         className="bg-white border border-slate-200/80 rounded-t-[2rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] max-w-2xl w-full p-5 sm:p-8 relative overflow-hidden max-h-[92vh] overflow-y-auto transition-all duration-300"
         role="dialog"
         aria-label="Cookie consent settings banner"
+        onClick={(e) => e.stopPropagation()}
       >
         {/* Background Decorative Blur */}
         <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
@@ -108,13 +154,6 @@ export default function CookieConsent() {
               <p className="text-xs font-bold tracking-widest uppercase mt-0.5 aura-text">EU-India Connect</p>
             </div>
           </div>
-          <button
-            onClick={handleDeclineAll}
-            className="p-2.5 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition-all active:scale-90 shrink-0"
-            aria-label="Dismiss banner"
-          >
-            <X className="w-5 h-5" />
-          </button>
         </div>
 
         {/* Introduction Text */}
