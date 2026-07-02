@@ -15,10 +15,10 @@ export default function PeopleHero() {
         <h1 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-white mb-6 tracking-tight leading-tight max-w-5xl mx-auto break-words animate-fade-in-up delay-100 whitespace-pre-line">
           {title}
         </h1>
-        <p className="text-xl text-slate-300 max-w-3xl mx-auto mb-4 animate-fade-in-up delay-200">
+        <p className="text-xl text-slate-200 max-w-3xl mx-auto mb-4 animate-fade-in-up delay-200">
           {subtitle}
         </p>
-        <p className="text-sm text-slate-500 max-w-2xl mx-auto mb-16 animate-fade-in-up delay-300">
+        <p className="text-sm text-slate-400 max-w-2xl mx-auto mb-16 animate-fade-in-up delay-300">
           {byline}
         </p>
 
@@ -31,12 +31,12 @@ export default function PeopleHero() {
               <div className="text-sm font-bold uppercase tracking-wider text-white mb-1">
                 {headline.label}
               </div>
-              <div className="text-xs text-slate-400 font-mono">
+              <div className="text-xs text-slate-300 font-mono">
                 {headline.context}
               </div>
             </div>
             <div className="md:col-span-2">
-              <p className="text-slate-300 leading-relaxed text-lg">
+              <p className="text-slate-200 leading-relaxed text-lg">
                 {headline.detail}
               </p>
             </div>

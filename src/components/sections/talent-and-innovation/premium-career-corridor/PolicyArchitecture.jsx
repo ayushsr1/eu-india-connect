@@ -53,7 +53,7 @@ export default function PolicyArchitecture() {
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-6 leading-tight tracking-tight">
             {policyLayers.title}
           </h2>
-          <p className="text-base md:text-lg text-slate-600 dark:text-slate-400">
+          <p className="text-base md:text-lg text-slate-700 dark:text-slate-300">
             {policyLayers.subtitle}
           </p>
         </div>
@@ -93,7 +93,7 @@ export default function PolicyArchitecture() {
                     </div>
 
                     <div className="text-center space-y-1">
-                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-400 block">
+                      <span className="text-[10px] font-black uppercase tracking-widest text-slate-500 dark:text-slate-400 block">
                         Tier {i + 1}
                       </span>
                       <h3 className="text-base font-black text-slate-900 dark:text-white leading-tight">
@@ -101,14 +101,14 @@ export default function PolicyArchitecture() {
                       </h3>
                     </div>
 
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed text-center max-w-xs mx-auto pb-4 border-b border-slate-100 dark:border-slate-900">
+                    <p className="text-xs text-slate-650 dark:text-slate-355 leading-relaxed text-center max-w-xs mx-auto pb-4 border-b border-slate-100 dark:border-slate-900">
                       {meta.desc}
                     </p>
 
                     {/* Items List */}
                     <div className="pt-4 space-y-3">
                       {layer.items.map((item, idx) => (
-                        <div key={idx} className="flex gap-2 text-xs text-slate-600 dark:text-slate-300 items-start leading-relaxed">
+                        <div key={idx} className="flex gap-2 text-xs text-slate-800 dark:text-slate-200 items-start leading-relaxed">
                           <ArrowRight className="w-3.5 h-3.5 mt-0.5 flex-shrink-0 transition-transform group-hover:translate-x-0.5" style={{ color: layer.color }} />
                           <span>{item}</span>
                         </div>

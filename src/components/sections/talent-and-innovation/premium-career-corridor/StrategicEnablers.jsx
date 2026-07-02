@@ -66,7 +66,7 @@ export default function StrategicEnablers() {
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight">
             Strategic Synergy Networks
           </h2>
-          <p className="text-base md:text-lg text-slate-600 dark:text-slate-400">
+          <p className="text-base md:text-lg text-slate-700 dark:text-slate-300">
             The institutional structures, policy think-tanks, business chambers, and sub-national agreements driving bilateral implementation on the ground.
           </p>
         </div>
@@ -77,14 +77,14 @@ export default function StrategicEnablers() {
           {/* Left Panel: 2x2 Network Node Matrix */}
           <div className="lg:col-span-5 flex flex-col justify-between space-y-6">
             <div className="space-y-4">
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 text-xs font-bold text-slate-500 mb-2">
-                <Compass className="w-3.5 h-3.5 text-slate-400" />
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-900 text-xs font-bold text-slate-700 dark:text-slate-300 mb-2">
+                <Compass className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                 Select Policy Quadrant
               </div>
               <h3 className="text-2xl font-black text-slate-900 dark:text-white tracking-tight">
                 Policy & Engagement Nodes
               </h3>
-              <p className="text-sm text-slate-500 leading-relaxed mb-6">
+              <p className="text-sm text-slate-700 dark:text-slate-300 leading-relaxed mb-6">
                 Click a quadrant to inspect active Track 1.5 dialogue series, trade councils, or subnational provincial initiatives.
               </p>
             </div>
@@ -120,20 +120,20 @@ export default function StrategicEnablers() {
                     </div>
 
                     <div>
-                      <span className="text-[9px] font-bold uppercase tracking-widest text-slate-400 block mb-1">
+                      <span className="text-[9px] font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400 block mb-1">
                         {node.tag}
                       </span>
                       <h4 className="font-extrabold text-base text-slate-900 dark:text-white mb-2 leading-tight group-hover:text-primary transition-colors">
                         {node.title}
                       </h4>
-                      <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                      <p className="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                         {node.short}
                       </p>
                     </div>
 
                     {/* Bottom strip indicating selection */}
                     <div className="mt-6 pt-4 border-t border-slate-100 dark:border-slate-900 flex items-center justify-between w-full">
-                      <span className="text-[10px] font-bold text-slate-400">Alignment</span>
+                      <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400">Alignment</span>
                       <span className="text-xs font-black text-slate-800 dark:text-slate-200">
                         {node.alignVal}%
                       </span>
@@ -150,7 +150,7 @@ export default function StrategicEnablers() {
               {/* Header inside intelligence console */}
               <div className="flex items-center justify-between pb-6 border-b border-slate-200 dark:border-slate-800/80 mb-6">
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-1">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block mb-1">
                     Selected Node Active Framework
                   </span>
                   <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
@@ -159,7 +159,7 @@ export default function StrategicEnablers() {
                   </h3>
                 </div>
                 <div>
-                  <span className="text-xs font-black px-4 py-1.5 rounded-full border bg-white dark:bg-slate-950 flex items-center gap-1.5 shadow-sm text-slate-700" style={{ borderColor: activeDim.accent }}>
+                  <span className="text-xs font-black px-4 py-1.5 rounded-full border bg-white dark:bg-slate-950 flex items-center gap-1.5 shadow-sm text-slate-900 dark:text-slate-100" style={{ borderColor: activeDim.accent }}>
                     <ShieldCheck className="w-4 h-4" style={{ color: activeDim.accent }} />
                     {activeNodeInfo.tag}
                   </span>
@@ -170,21 +170,21 @@ export default function StrategicEnablers() {
               <h4 className="text-2xl font-black text-slate-900 dark:text-white mb-2 leading-tight">
                 {activeDim.headline}
               </h4>
-              <p className="text-sm font-semibold text-slate-600 dark:text-slate-400 mb-4 uppercase tracking-wide">
+              <p className="text-sm font-semibold text-slate-850 dark:text-orange-400 mb-4 uppercase tracking-wide">
                 {activeDim.subhead}
               </p>
-              <p className="text-slate-600 dark:text-slate-300 text-sm leading-relaxed mb-8">
+              <p className="text-slate-800 dark:text-slate-200 text-sm leading-relaxed mb-8">
                 {activeDim.body}
               </p>
 
               {/* Bilateral Mechanisms List */}
               <div className="bg-white dark:bg-slate-950 rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-sm">
-                <h5 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-500 mb-4 block">
+                <h5 className="text-[11px] font-extrabold uppercase tracking-widest text-slate-700 dark:text-slate-300 mb-4 block">
                   Bilateral Forums & Frameworks
                 </h5>
                 <ul className="space-y-3.5 max-h-[220px] overflow-y-auto pr-2 custom-scrollbar">
                   {activeDim.mechanisms.map((mech, i) => (
-                    <li key={i} className="flex gap-3 text-xs items-start leading-relaxed text-slate-600 dark:text-slate-300">
+                    <li key={i} className="flex gap-3 text-xs items-start leading-relaxed text-slate-800 dark:text-slate-200">
                       <CheckCircle2 className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: activeDim.accent }} />
                       <span>{mech}</span>
                     </li>
@@ -201,10 +201,10 @@ export default function StrategicEnablers() {
                     <span className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white block mb-0.5">
                       {st.val}
                     </span>
-                    <span className="text-[10px] font-bold text-slate-400 block mb-0.5">
+                    <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 block mb-0.5">
                       {st.label}
                     </span>
-                    <span className="text-[9px] font-semibold text-slate-500 block leading-tight">
+                    <span className="text-[9px] font-semibold text-slate-700 dark:text-slate-400 block leading-tight">
                       {st.sub}
                     </span>
                   </div>
@@ -212,13 +212,13 @@ export default function StrategicEnablers() {
               </div>
 
               {activeDim.quotes && activeDim.quotes[0] && (
-                <div className="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-100 dark:border-slate-800/60 text-xs italic text-slate-600 dark:text-slate-300 flex gap-3">
-                  <span className="text-2xl text-slate-300 dark:text-slate-700 leading-none">“</span>
+                <div className="p-4 rounded-2xl bg-white dark:bg-slate-950 border border-slate-150 dark:border-slate-800/60 text-xs italic text-slate-800 dark:text-slate-200 flex gap-3">
+                  <span className="text-2xl text-slate-400 dark:text-slate-650 leading-none">“</span>
                   <div>
-                    <p className="mb-1">
+                    <p className="mb-1 leading-relaxed">
                       {activeDim.quotes[0].text}
                     </p>
-                    <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-400 not-italic">
+                    <span className="text-[9px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400 not-italic">
                       — {activeDim.quotes[0].source}
                     </span>
                   </div>

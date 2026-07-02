@@ -269,15 +269,17 @@ export default function PolicyProgressMatrix() {
           </p>
         </div>
 
-        {/* Dashboard Actions/Filters bar */}
         <div className="bg-slate-50 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-5 mb-10 flex flex-col md:flex-row gap-4 items-center justify-between shadow-sm dark:shadow-none">
-          <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
             <SlidersHorizontal className="w-5 h-5 text-orange-500 shrink-0" />
             <span className="text-sm font-extrabold text-slate-800 dark:text-slate-200">
               Pipeline Explorer
             </span>
             <span className="text-xs font-mono bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 px-2 py-0.5 rounded-md font-bold">
               {filtered.length} Tracks
+            </span>
+            <span className="inline-flex items-center gap-1 text-[11px] text-blue-600 dark:text-blue-400 font-bold bg-blue-500/10 dark:bg-blue-400/10 px-2 py-0.5 rounded-md shadow-xs animate-pulse">
+              💡 Click any card to inspect milestones & next steps
             </span>
           </div>
 
@@ -350,7 +352,7 @@ export default function PolicyProgressMatrix() {
                         setSelectedPolicy(policy);
                         setIsDrawerOpen(true);
                       }}
-                      className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 cursor-pointer hover:-translate-y-1 hover:shadow-md hover:border-slate-300 dark:hover:border-slate-800 transition-all duration-300 relative overflow-hidden"
+                      className="group bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 cursor-pointer hover:-translate-y-1 hover:shadow-md hover:border-blue-500/50 dark:hover:border-blue-500/50 transition-all duration-300 relative overflow-hidden"
                     >
                       {/* Left color bar */}
                       <div className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${stage.barColor}`} />
@@ -378,15 +380,18 @@ export default function PolicyProgressMatrix() {
                           </div>
                         </div>
 
-                        {/* Quick counts */}
-                        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 font-bold">
+                        {/* Quick counts & interactive CTA */}
+                        <div className="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800 text-[10px] text-slate-500 font-bold transition-all duration-200">
                           <span className="flex items-center gap-1">
                             <Check className="w-3.5 h-3.5 text-emerald-500" />
                             {policy.milestones.length} Milestones
                           </span>
-                          <span className="flex items-center gap-1">
+                          <span className="flex items-center gap-1 group-hover:hidden transition-all duration-200">
                             <Clock className="w-3 h-3 text-slate-400" />
                             {policy.nextSteps.length} Steps
+                          </span>
+                          <span className="hidden group-hover:flex items-center gap-0.5 text-blue-600 dark:text-blue-400 font-extrabold animate-pulse">
+                            View Details <ChevronRight className="w-3 h-3 group-hover:translate-x-0.5 transition-transform duration-200" />
                           </span>
                         </div>
                       </div>

@@ -97,7 +97,7 @@ export default function TalentPipelines() {
           <h2 className="text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white mb-4 tracking-tight animate-fade-in-up delay-100">
             Talent & Research Pipelines
           </h2>
-          <p className="text-base md:text-lg text-slate-600 dark:text-slate-400 animate-fade-in-up delay-200">
+          <p className="text-base md:text-lg text-slate-700 dark:text-slate-300 animate-fade-in-up delay-200">
             Choose a professional profile to explore active visa regimes, academic credits, research networks, and treaty-guaranteed mobility pathways.
           </p>
         </div>
@@ -142,7 +142,7 @@ export default function TalentPipelines() {
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-0.5">
+                  <span className="text-[10px] font-bold text-slate-500 dark:text-slate-400 uppercase tracking-widest block mb-0.5">
                     {p.sub}
                   </span>
                   <h3 className="font-extrabold text-sm text-slate-900 dark:text-white leading-tight">
@@ -154,7 +154,7 @@ export default function TalentPipelines() {
                   <span className="text-[10px] font-extrabold text-slate-800 dark:text-slate-200">
                     {p.statLabel}
                   </span>
-                  <span className="text-[9px] font-semibold text-slate-400">
+                  <span className="text-[9px] font-semibold text-slate-600 dark:text-slate-400">
                     {p.metricText}
                   </span>
                 </div>
@@ -181,7 +181,7 @@ export default function TalentPipelines() {
               <div>
                 <div className="flex items-center gap-3 mb-6">
                   <span className="w-8 h-1 rounded-full" style={{ backgroundColor: activeDim.accent }} />
-                  <span className="text-xs font-bold uppercase tracking-widest text-slate-500 dark:text-slate-400">
+                  <span className="text-xs font-bold uppercase tracking-widest text-slate-600 dark:text-slate-300">
                     {activeDim.band} Framework
                   </span>
                 </div>
@@ -190,29 +190,29 @@ export default function TalentPipelines() {
                   {activeDim.headline}
                 </h3>
                 
-                <p className="text-sm font-semibold text-orange-600 dark:text-orange-400 mb-6 uppercase tracking-wide leading-relaxed">
+                <p className="text-sm font-bold text-orange-600 dark:text-orange-400 mb-6 uppercase tracking-wide leading-relaxed">
                   {activeDim.subhead}
                 </p>
                 
-                <p className="text-slate-600 dark:text-slate-300 text-base leading-relaxed mb-8">
+                <p className="text-slate-800 dark:text-slate-200 text-base leading-relaxed mb-8">
                   {activeDim.body}
                 </p>
               </div>
 
               <div>
                 {/* Visual Connectivity Gauge */}
-                <div className="mb-6 bg-slate-50 dark:bg-slate-900/50 border border-slate-100 dark:border-white/5 rounded-3xl p-5 shadow-sm">
+                <div className="mb-6 bg-slate-50 dark:bg-slate-900/50 border border-slate-200 dark:border-white/5 rounded-3xl p-5 shadow-sm">
                   <div className="flex justify-between items-center mb-2">
                     <div>
-                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-500 dark:text-slate-400 block mb-0.5">
+                      <span className="text-[10px] font-extrabold uppercase tracking-widest text-slate-600 dark:text-slate-300 block mb-0.5">
                         Mobility Strength Index
                       </span>
-                      <span className="text-xs font-bold text-slate-800 dark:text-slate-200">
+                      <span className="text-xs font-bold text-slate-900 dark:text-white">
                         {activeProfileInfo.strengthLabel}
                       </span>
                     </div>
                     <div className="text-right">
-                      <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+                      <span className="text-[10px] font-extrabold px-2.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200">
                         {activeProfileInfo.strengthTier}
                       </span>
                     </div>
@@ -227,22 +227,22 @@ export default function TalentPipelines() {
                     />
                   </div>
                   <div className="flex justify-between items-center mt-2">
-                    <span className="text-[9px] font-bold text-slate-400">Inception</span>
+                    <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">Inception</span>
                     <span className="text-[10px] font-extrabold flex items-center gap-1" style={{ color: activeDim.accent }}>
                       <TrendingUp className="w-3.5 h-3.5" />
                       {activeProfileInfo.strengthVal}% Connectivity Score
                     </span>
-                    <span className="text-[9px] font-bold text-slate-400">Fully Integrated</span>
+                    <span className="text-[9px] font-bold text-slate-500 dark:text-slate-400">Fully Integrated</span>
                   </div>
                 </div>
 
                 {/* Quote Block */}
                 {activeDim.quotes && activeDim.quotes[0] && (
                   <blockquote className="border-l-4 pl-5 py-1 rounded-r-2xl bg-slate-50 dark:bg-slate-900/40" style={{ borderColor: activeDim.accent }}>
-                    <p className="text-slate-700 dark:text-slate-300 italic mb-2 text-xs font-medium">
+                    <p className="text-slate-800 dark:text-slate-200 italic mb-2 text-xs font-medium">
                       "{activeDim.quotes[0].text}"
                     </p>
-                    <footer className="text-[9px] font-bold uppercase tracking-wider text-slate-500">
+                    <footer className="text-[9px] font-bold uppercase tracking-wider text-slate-600 dark:text-slate-400">
                       — {activeDim.quotes[0].source}
                     </footer>
                   </blockquote>
@@ -256,14 +256,14 @@ export default function TalentPipelines() {
               {/* Stats Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {activeDim.stats.map((stat, i) => (
-                  <div key={i} className="bg-slate-50/60 dark:bg-slate-900/40 border border-slate-100 dark:border-white/5 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
+                  <div key={i} className="bg-slate-50/60 dark:bg-slate-900/40 border border-slate-200/60 dark:border-white/5 rounded-2xl p-5 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300">
                     <div className="text-3xl font-extrabold mb-1" style={{ color: activeDim.accent }}>
                       {stat.val}
                     </div>
-                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200 mb-1 leading-snug">
+                    <div className="text-[10px] font-extrabold uppercase tracking-wider text-slate-900 dark:text-slate-100 mb-1 leading-snug">
                       {stat.label}
                     </div>
-                    <div className="text-[9px] font-medium text-slate-500 dark:text-slate-400">
+                    <div className="text-[9px] font-medium text-slate-700 dark:text-slate-300">
                       {stat.sub}
                     </div>
                   </div>
@@ -271,7 +271,7 @@ export default function TalentPipelines() {
               </div>
 
               {/* Policy Mechanisms Box */}
-              <div className="bg-slate-50 dark:bg-slate-900/40 rounded-[2rem] p-6 md:p-8 border border-slate-100 dark:border-slate-800">
+              <div className="bg-slate-50 dark:bg-slate-900/40 rounded-[2rem] p-6 md:p-8 border border-slate-200 dark:border-slate-800">
                 <h4 className="text-sm font-bold uppercase text-slate-900 dark:text-white mb-6 flex items-center gap-3">
                   <ActiveIcon className="w-5 h-5" style={{ color: activeDim.accent }} /> 
                   Bilateral Program Initiatives
@@ -281,7 +281,7 @@ export default function TalentPipelines() {
                   {activeDim.mechanisms.map((m, i) => (
                     <li key={i} className="flex gap-3 text-sm transition-all duration-300 items-start">
                       <CheckCircle2 className="w-4 h-4 mt-0.5 flex-shrink-0" style={{ color: activeDim.accent }} />
-                      <span className="leading-relaxed text-slate-600 dark:text-slate-300">
+                      <span className="leading-relaxed text-slate-800 dark:text-slate-250">
                         {m}
                       </span>
                     </li>

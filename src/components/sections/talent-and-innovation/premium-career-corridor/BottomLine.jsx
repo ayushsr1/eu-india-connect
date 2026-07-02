@@ -13,13 +13,13 @@ export default function BottomLine() {
           {bottomLine.headline}
         </h2>
         
-        <p className="text-xl md:text-2xl text-slate-300 leading-relaxed font-light mb-12">
+        <p className="text-xl md:text-2xl text-slate-200 leading-relaxed font-light mb-12">
           {bottomLine.body}
         </p>
 
         <div className="flex items-center justify-center gap-4">
           <span className="w-16 h-px bg-gradient-to-r from-transparent to-blue-500" />
-          <span className="text-xs font-mono uppercase tracking-[0.3em] text-slate-400">
+          <span className="text-xs font-mono uppercase tracking-[0.3em] text-slate-300">
             Research · Study · Work · Create · Heal
           </span>
           <span className="w-16 h-px bg-gradient-to-l from-transparent to-orange-500" />
