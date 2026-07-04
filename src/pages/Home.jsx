@@ -23,6 +23,7 @@ export default function Home() {
           content="Explore EU-India trade, FTA impact, investment drivers, and economic insights."
         />
         <link rel="canonical" href="https://euindiaconnect.com/" />
+        <link rel="preload" as="image" href="/assets/carousel_1.webp" fetchpriority="high" />
       </Helmet>
 
       <section>
