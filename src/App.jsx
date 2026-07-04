@@ -51,7 +51,7 @@ export default function App() {
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
           <Route path="/fta-2026" element={<FTA2026 />} />
-          <Route path="/tradeData" element={<TradeDataInsights />} />
+          <Route path="/tradedata" element={<TradeDataInsights />} />
           <Route path="/chambers" element={<BusinessChambersNetwork />} />
 
           {/* Economic Integration */}

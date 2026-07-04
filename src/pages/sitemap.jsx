@@ -17,7 +17,7 @@ const SITEMAP_LINKS = [
       { name: "Investment Flows", path: "/trade-and-economy/investment-flows" },
       { name: "Market Access", path: "/trade-and-economy/market-access" },
       { name: "Explore Trade Data", path: "/explore-trade-data" },
-      { name: "Trade Data Insights", path: "/tradeData" },
+      { name: "Trade Data Insights", path: "/tradedata" },
       { name: "FTA 2026 Roadmap", path: "/fta-2026" },
       { name: "Business Chambers Network", path: "/chambers" },
     ]
