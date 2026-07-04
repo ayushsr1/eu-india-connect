@@ -2,6 +2,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Download, FileText, Globe, Zap, Shield, TrendingUp } from 'lucide-react';
+import { Helmet } from "react-helmet-async";
 
 export default function FTA2026() {
   const [activeTab, setActiveTab] = useState('overview');
@@ -17,9 +18,26 @@ export default function FTA2026() {
   ];
 
   return (
-    <article className="w-full bg-surface">
-      {/* Hero Header */}
-      <header className="relative bg-slate-900 overflow-hidden rounded-[2.5rem] mb-12 shadow-2xl">
+    <>
+      <Helmet>
+        <title>Historic FTA 2026 | EU-India Connect</title>
+        <meta
+          name="description"
+          content="Explore the historic free trade agreement of 2026 between the EU and India. Access official releases, tariff schedules, sustainability commitments, and downloads."
+        />
+        <meta property="og:title" content="Historic Free Trade Agreement 2026 | EU-India Connect" />
+        <meta
+          property="og:description"
+          content="Official updates, tariff schedules, agri-food frameworks, and download links for the EU-India FTA 2026."
+        />
+        <meta property="og:type" content="article" />
+        <meta property="og:url" content="https://euindiaconnect.com/fta-2026" />
+        <link rel="canonical" href="https://euindiaconnect.com/fta-2026" />
+      </Helmet>
+
+      <article className="w-full bg-surface">
+        {/* Hero Header */}
+        <header className="relative bg-slate-900 overflow-hidden rounded-[2.5rem] mb-12 shadow-2xl">
         <div className="absolute inset-0 bg-gradient-to-br from-primary/20 via-transparent to-secondary/10 pointer-events-none" />
         
         <div className="relative z-10 px-8 md:px-16 py-20 md:py-28 text-center">
@@ -151,5 +169,6 @@ export default function FTA2026() {
         )}
       </section>
     </article>
+  </>
   );
 }

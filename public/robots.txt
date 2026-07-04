@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://euindiaconnect.com
+Sitemap: https://euindiaconnect.com/sitemap.xml
