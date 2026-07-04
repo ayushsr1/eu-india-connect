@@ -12,6 +12,7 @@ export default function PrivacyPolicy() {
       <Helmet>
         <title>Privacy Policy | EU-India Connect</title>
         <meta name="description" content="Privacy Policy for EU-India Connect." />
+        <link rel="canonical" href="https://euindiaconnect.com/privacy-policy" />
       </Helmet>
 
       <div className="w-full bg-slate-50/50 dark:bg-slate-950 py-16 md:py-24 min-h-screen">

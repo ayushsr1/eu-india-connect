@@ -163,6 +163,7 @@ export default function TalentMobility() {
           name="description"
           content="Explore the EU-India Talent & Mobility framework, encompassing talent corridors, education, visa access, and skills mobility."
         />
+        <link rel="canonical" href="https://euindiaconnect.com/talent-and-innovation/talent-and-mobility" />
       </Helmet>
 
       {/* Hero & Overview */}

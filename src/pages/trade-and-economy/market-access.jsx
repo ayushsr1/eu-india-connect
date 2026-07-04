@@ -18,6 +18,7 @@ export default function MarketAccess() {
           name="description"
           content="Comprehensive breakdown of EU-India market access, covering goods, services, mobility, innovation, and strategic partnerships."
         />
+        <link rel="canonical" href="https://euindiaconnect.com/trade-and-economy/market-access" />
       </Helmet>
 
       <main className="bg-white min-h-screen">

@@ -199,6 +199,7 @@ export default function PillarDashboard({ pillar: propPillar }) {
       <Helmet>
         <title>{data.metaTitle}</title>
         <meta name="description" content={data.metaDesc} />
+        <link rel="canonical" href={`https://euindiaconnect.com/pillars/${activePillarId}`} />
       </Helmet>
 
       {/* BACKGROUND GRAPHICS */}

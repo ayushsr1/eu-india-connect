@@ -7,6 +7,7 @@ export default function Rules() {
       <Helmet>
         <title>Community Rules | EU-India Connect</title>
         <meta name="description" content="Community guidelines and rules for engaging with EU-India Connect." />
+        <link rel="canonical" href="https://euindiaconnect.com/rules" />
       </Helmet>
 
       <div className="w-full bg-slate-50/50 dark:bg-slate-950 py-16 md:py-24 min-h-screen">

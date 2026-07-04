@@ -65,6 +65,7 @@ export default function Sitemap() {
       <Helmet>
         <title>Sitemap | EU-India Connect</title>
         <meta name="description" content="Sitemap and directory for EU-India Connect." />
+        <link rel="canonical" href="https://euindiaconnect.com/sitemap" />
       </Helmet>
 
       <div className="flex flex-col w-full overflow-hidden">

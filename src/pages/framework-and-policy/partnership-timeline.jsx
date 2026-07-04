@@ -213,6 +213,7 @@ export default function FullPartnershipTimeline() {
           name="description"
           content="Explore the interactive EU–India partnership timeline highlighting key milestones, agreements, and developments from 1962 to the historic FTA."
         />
+        <link rel="canonical" href="https://euindiaconnect.com/framework-and-policy/partnership-timeline" />
       </Helmet>
 
       {/* Hero Section */}

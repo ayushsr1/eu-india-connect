@@ -7,6 +7,7 @@ export default function Legal() {
       <Helmet>
         <title>Legal Notice | EU-India Connect</title>
         <meta name="description" content="Legal and regulatory information for EU-India Connect." />
+        <link rel="canonical" href="https://euindiaconnect.com/legal" />
       </Helmet>
 
       <div className="w-full bg-slate-50/50 dark:bg-slate-950 py-16 md:py-24 min-h-screen">
