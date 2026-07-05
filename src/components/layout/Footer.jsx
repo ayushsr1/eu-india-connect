@@ -93,8 +93,8 @@ function LinkedInFollowButton({ companyId }) {
   }, [companyId]);
 
   return (
-    <div ref={containerRef} className="min-h-[46px] flex items-center mt-5">
-      <script type="IN/FollowCompany" data-id={companyId} data-counter="bottom"></script>
+    <div ref={containerRef} className="min-h-[36px] flex items-center scale-110 origin-left">
+      <script type="IN/FollowCompany" data-id={companyId} data-counter="right"></script>
     </div>
   );
 }
@@ -249,7 +249,10 @@ export default function Footer() {
             </form>
 
             {/* LinkedIn Follow Company Widget */}
-            <div className="pt-2">
+            <div className="pt-4 border-t border-slate-800/80 mt-6 space-y-2">
+              <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider">
+                Follow Us
+              </span>
               <LinkedInFollowButton companyId="118084012" />
             </div>
           </div>
