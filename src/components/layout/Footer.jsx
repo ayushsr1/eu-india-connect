@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Facebook, Linkedin, Youtube, Mail, Instagram } from "lucide-react";
 
 const XIcon = ({ size = 18, className = "" }) => (
@@ -46,6 +46,58 @@ const FOOTER_SECTIONS = [
     ],
   },
 ];
+
+// LinkedIn Follow Company component
+function LinkedInFollowButton({ companyId }) {
+  const containerRef = useRef(null);
+
+  useEffect(() => {
+    let script = document.querySelector('script[src="https://platform.linkedin.com/in.js"]');
+    
+    const initializeWidget = () => {
+      if (window.IN && window.IN.parse) {
+        window.IN.parse(containerRef.current);
+      }
+    };
+
+    if (!script) {
+      script = document.createElement("script");
+      script.src = "https://platform.linkedin.com/in.js";
+      script.type = "text/javascript";
+      script.async = true;
+      script.defer = true;
+      script.text = "lang: en_US";
+      script.onload = initializeWidget;
+      document.head.appendChild(script);
+    } else {
+      if (window.IN) {
+        initializeWidget();
+      } else {
+        script.addEventListener("load", initializeWidget);
+      }
+    }
+
+    const intervalId = setInterval(() => {
+      if (window.IN && window.IN.parse) {
+        window.IN.parse(containerRef.current);
+        clearInterval(intervalId);
+      }
+    }, 1000);
+
+    return () => {
+      clearInterval(intervalId);
+      if (script) {
+        script.removeEventListener("load", initializeWidget);
+      }
+    };
+  }, [companyId]);
+
+  return (
+    <div ref={containerRef} className="min-h-[46px] flex items-center mt-5">
+      <script type="IN/FollowCompany" data-id={companyId} data-counter="bottom"></script>
+    </div>
+  );
+}
 
 export default function Footer() {
   const [email, setEmail] = useState("");
@@ -132,6 +184,9 @@ export default function Footer() {
                   <BlueskyIcon size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
               </div>
+
+              {/* LinkedIn Follow Company Widget */}
+              <LinkedInFollowButton companyId="118084012" />
             </div>
           </div>
 
