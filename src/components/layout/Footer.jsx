@@ -184,9 +184,6 @@ export default function Footer() {
                   <BlueskyIcon size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
               </div>
-
-              {/* LinkedIn Follow Company Widget */}
-              <LinkedInFollowButton companyId="118084012" />
             </div>
           </div>
 
@@ -250,6 +247,11 @@ export default function Footer() {
                 </p>
               )}
             </form>
+
+            {/* LinkedIn Follow Company Widget */}
+            <div className="pt-2">
+              <LinkedInFollowButton companyId="118084012" />
+            </div>
           </div>
         </div>
       </section>
