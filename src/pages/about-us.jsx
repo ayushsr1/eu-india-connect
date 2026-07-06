@@ -6,7 +6,7 @@ export default function AboutUs() {
   return (
     <>
       <Helmet>
-        <title>About EU-India Connect | Policy & Trade Analysis</title>
+        <title>About Us | EU-India Connect</title>
         <meta
           name="description"
           content="Learn about EU-India Connect, a policy-focused platform analyzing trade, technology, and strategic partnership."
