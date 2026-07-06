@@ -90,10 +90,21 @@ async function prerender() {
   console.log(`🔎 Found ${routes.length} routes to prerender:`, routes);
 
   const server = await startServer();
-  const browser = await puppeteer.launch({
-    headless: true,
-    args: ["--no-sandbox", "--disable-setuid-sandbox"],
-  });
+  let browser;
+  try {
+    browser = await puppeteer.launch({
+      headless: true,
+      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+    });
+  } catch (launchErr) {
+    console.warn("\n⚠️ Puppeteer failed to launch (likely missing system libraries in the build container, e.g., Vercel).");
+    console.warn("⚠️ Skipping static pre-rendering. The site will deploy as a fully functional client-side Single-Page Application (SPA).");
+    console.warn("Original launch error:", launchErr.message);
+    server.close(() => {
+      console.log("🏁 Closed preview server. Build proceeding successfully.");
+    });
+    return;
+  }
 
   for (const route of routes) {
     console.log(`🌐 Prerendering ${route}...`);
