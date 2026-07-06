@@ -6,6 +6,7 @@ import TradeDataInsights from "../pages/home/TradeData";
 import { Helmet } from "react-helmet-async";
 import { getPillarFromHostname } from "../utils/subdomain";
 import PillarDashboard from "./pillars/PillarDashboard";
+import carousel1 from "../assets/images/carousel_1.webp";
 
 export default function Home() {
   const activePillar = getPillarFromHostname();
@@ -17,13 +18,13 @@ export default function Home() {
   return (
     <>
       <Helmet>
-        <title>EU-India Dashboard | Trade & FTA Insights</title>
+        <title>EU-India Connect | Trade & FTA Insights Dashboard</title>
         <meta
           name="description"
           content="Explore EU-India trade, FTA impact, investment drivers, and economic insights."
         />
         <link rel="canonical" href="https://euindiaconnect.com/" />
-        <link rel="preload" as="image" href="/assets/carousel_1.webp" fetchpriority="high" />
+        <link rel="preload" as="image" href={carousel1} fetchpriority="high" />
       </Helmet>
 
       <section>

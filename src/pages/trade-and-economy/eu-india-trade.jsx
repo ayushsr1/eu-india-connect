@@ -9,7 +9,7 @@ export default function EUIndiaTrade() {
   return (
     <>
       <Helmet>
-        <title>EU–India Trade Relations | Strategic Partnership 2026</title>
+        <title>Trade Relations & FTA | EU-India Connect</title>
         <meta
           name="description"
           content="Comprehensive analysis of EU–India trade relations, including sectoral breakdown, supply chain resilience, and sustainable trade frameworks."

@@ -208,7 +208,7 @@ export default function FullPartnershipTimeline() {
   return (
     <>
       <Helmet>
-        <title>EU–India Partnership Timeline | Historical Journey</title>
+        <title>Partnership Timeline | EU-India Connect</title>
         <meta
           name="description"
           content="Explore the interactive EU–India partnership timeline highlighting key milestones, agreements, and developments from 1962 to the historic FTA."

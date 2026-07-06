@@ -6,7 +6,7 @@ export default function PolicyBriefs() {
   return (
     <>
       <Helmet>
-        <title>EU–India Policy Briefs | Trade, Digital & Strategic Insights</title>
+        <title>Policy Briefs | EU-India Connect</title>
         <meta
           name="description"
           content="Explore EU–India policy briefs covering trade and investment, digital and technology, and strategic and geopolitical cooperation."

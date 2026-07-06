@@ -3,7 +3,7 @@ export const pillarConfig = {
     id: "sustainability",
     title: "Sustainability & Green Transition Corridor",
     subtitle: "Sweden • Denmark • Finland Gateway",
-    metaTitle: "Sustainability Corridor | EU-India Green Transition Hub",
+    metaTitle: "Sustainability Corridor | EU-India Connect",
     metaDesc: "Explore the green strategic partnership between the EU and India. Access initiatives in green steel, offshore wind, LeadIT 3.0, clean energy policies, and regulatory tools.",
     theme: {
       accent: "emerald",
@@ -177,7 +177,7 @@ export const pillarConfig = {
     id: "tech",
     title: "Technology & Trusted Connectivity Corridor",
     subtitle: "AI • 6G • Quantum • Secure Networks",
-    metaTitle: "Technology Corridor | EU-India Connectivity Hub",
+    metaTitle: "Technology Corridor | EU-India Connect",
     metaDesc: "Discover the high-tech collaboration between Europe and India. Explore projects in Artificial Intelligence, 6G development, quantum computing, and secure digital architecture.",
     theme: {
       accent: "cyan",
@@ -331,7 +331,7 @@ export const pillarConfig = {
     id: "security",
     title: "Strategic Security & Defense Corridor",
     subtitle: "Cyber Security • Maritime Security • Supply Chain Resiliency",
-    metaTitle: "Security Corridor | EU-India Strategic Partnership",
+    metaTitle: "Security Corridor | EU-India Connect",
     metaDesc: "Explore cooperation in cybersecurity, maritime safety, critical minerals supply chains, and Indo-Pacific geopolitics between the EU and India.",
     theme: {
       accent: "amber",
@@ -485,7 +485,7 @@ export const pillarConfig = {
     id: "people",
     title: "People-to-People & Mobility Corridor",
     subtitle: "Talent Mobility • Academic Exchange • Visa Simplification",
-    metaTitle: "People & Mobility | Skilled Migration & Travel Corridor",
+    metaTitle: "People & Mobility | EU-India Connect",
     metaDesc: "Learn about the simplified migration processes, visa updates, transit exemptions, and academic exchange programs driving talent mobility between the EU and India.",
     theme: {
       accent: "fuchsia",
@@ -712,7 +712,7 @@ export const pillarConfig = {
     id: "global",
     title: "Global Connectivity & Trade Integration",
     subtitle: "FTA Negotiations • Macroeconomic Alignment • Strategic Corridors",
-    metaTitle: "Global Connectivity | EU-India FTA & Macroeconomy",
+    metaTitle: "Global Connectivity | EU-India Connect",
     metaDesc: "Stay updated on the ongoing EU-India Free Trade Agreement negotiations, macroeconomic policies, supply chain alignments, and international corridor initiatives.",
     theme: {
       accent: "indigo",

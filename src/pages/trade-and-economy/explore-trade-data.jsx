@@ -221,7 +221,7 @@ export default function ExploreTradeData() {
   return (
     <>
       <Helmet>
-        <title>EU-India Explore Trade Data | High-Fidelity Report</title>
+        <title>Explore Trade Data | EU-India Connect</title>
         <meta
           name="description"
           content="Official trade report dashboard between European Union and India. Interactive data representations including imports, exports, and commodity statistics."

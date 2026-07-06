@@ -13,7 +13,7 @@ export default function MarketAccess() {
   return (
     <>
       <Helmet>
-        <title>Market Access & Agreements | EU-India Forum</title>
+        <title>Market Access & Agreements | EU-India Connect</title>
         <meta
           name="description"
           content="Comprehensive breakdown of EU-India market access, covering goods, services, mobility, innovation, and strategic partnerships."

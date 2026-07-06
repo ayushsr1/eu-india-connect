@@ -98,7 +98,7 @@ export default function TradeDataInsights() {
   return (
     <>
       <Helmet>
-        <title>EU–India Trade Insights & Milestones | Strategic Pillars</title>
+        <title>Bilateral Pillars & Milestones | EU-India Connect</title>
         <meta
           name="description"
           content="Explore bilateral trade statistics, key milestones, commercial cooperation, and financial investments between the EU and India."

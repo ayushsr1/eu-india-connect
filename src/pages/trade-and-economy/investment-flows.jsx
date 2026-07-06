@@ -9,7 +9,7 @@ export default function InvestmentFlows() {
   return (
     <>
       <Helmet>
-        <title>EU–India Investment Flows | Global Gateway & FDI</title>
+        <title>Investment Flows | EU-India Connect</title>
         <meta
           name="description"
           content="Analyse EU–India investment flows, foreign direct investment (FDI), key sectors, and Global Gateway initiatives shaping economic cooperation."

@@ -212,13 +212,13 @@ export const partnershipTimeline = {
       title: "FTA Implementation Begins",
       category: "Execution",
       audience: ["business", "talent", "policy"],
-      summary: "The FTA enters its implementation phase. This forum exists to bridge the gap between signed agreements and real business utilization — turning policy into prosperity.",
+      summary: "The FTA enters its implementation phase. This platform exists to bridge the gap between signed agreements and real business utilization — turning policy into prosperity.",
       stats: [
         { val: "NOW", label: "Phase" },
         { val: "You", label: "Are Here" },
       ],
-      detail: "EU-India Forum Activated",
-      tags: ["Implementation", "Forum", "Active"],
+      detail: "EU-India Connect Activated",
+      tags: ["Implementation", "Connect", "Active"],
     },
   ],
 

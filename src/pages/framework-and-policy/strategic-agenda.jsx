@@ -13,7 +13,7 @@ export default function StrategicAgenda() {
   return (
     <>
       <Helmet>
-        <title>EU–India Strategic Agenda | Connectivity, Innovation & Growth</title>
+        <title>Strategic Agenda | EU-India Connect</title>
         <meta
           name="description"
           content="Explore the EU–India Strategic Agenda covering prosperity, technology innovation, connectivity, and long-term policy cooperation."
