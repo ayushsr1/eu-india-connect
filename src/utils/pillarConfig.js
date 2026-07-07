@@ -221,6 +221,20 @@ export const pillarConfig = {
           office: "Embassy of France, New Delhi",
           highlight: "Spearheading Indo-French science collaborations in high-tech digital zones."
         }
+      },
+      czechia: {
+        name: "Czechia",
+        flag: "🇨🇿",
+        capital: "Prague",
+        focus: "AI Hub Collaboration & Industrial Tech",
+        stats: "Indo-Czech DeepTech Initiative",
+        highlight: "Fostering partnerships in industrial automation, secure software, and the MICARC Indo-Czech AI research institute.",
+        ambassador: {
+          name: "Josef Hrubec",
+          role: "Director of CzechTrade Bengaluru",
+          office: "CzechTrade Office, Bengaluru",
+          highlight: "Connecting Czech AI and industrial engineering firms with Indian technology conglomerates."
+        }
       }
     },
     tradeFigures: {
@@ -324,6 +338,18 @@ export const pillarConfig = {
         desc: "Sweden's innovation agency funding collaborative R&D projects in AI and ICT.",
         url: "https://www.vinnova.se/en/",
         category: "Funding & R&D"
+      },
+      {
+        name: "Czech Association of AI",
+        desc: "Prominent industry association connecting the Czech AI ecosystem, startups, and researchers.",
+        url: "https://www.asociace.ai/",
+        category: "AI & Innovation Hubs"
+      },
+      {
+        name: "CzechTrade India Office",
+        desc: "Official trade promotion portal for establishing partnerships with Czech engineering and tech firms.",
+        url: "https://www.czechtradeoffices.com/en/in",
+        category: "Trade Advisory"
       }
     ]
   },
