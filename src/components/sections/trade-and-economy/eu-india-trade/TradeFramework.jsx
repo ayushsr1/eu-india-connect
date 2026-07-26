@@ -233,24 +233,23 @@ export default function TradeFramework() {
         {/* Section Heading */}
         <div className="text-center mb-16">
           <span className="text-xs font-mono font-bold uppercase tracking-widest text-primary bg-primary/10 px-4 py-1.5 rounded-full dark:bg-blue-950/50 dark:text-blue-300">
-            Institutional Architecture
+            Actionable B2B Architecture
           </span>
           <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mt-6 mb-6 tracking-tight">
-            EU–India Strategic Framework
+            EU–India Trade & Regulatory Framework
           </h2>
           <p className="text-slate-600 dark:text-slate-400 text-lg max-w-3xl mx-auto leading-relaxed">
-            Bilateral cooperation is governed by a multi-tiered architecture that spans high-level 
-            summit guidance, ministerial mechanisms, and specialized joint working groups.
+            Practical mechanisms, bilateral chambers of commerce, and single-window entry portals connecting European and Indian enterprises with state-level investment support.
           </p>
         </div>
 
         {/* Committees Explorer Header */}
         <div className="text-center mb-8">
           <h3 className="text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white mb-2">
-            Governance & Joint Committees
+            Trade Desks, Chambers & Regulatory Committees
           </h3>
           <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xl mx-auto">
-            Select a theme to explore active dialogues, ministerial oversight bodies, and working groups.
+            Select a theme to explore bilateral chambers, single-window desks, visa portals, and regulatory bodies.
           </p>
         </div>
 

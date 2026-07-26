@@ -35,20 +35,20 @@ export const tradeFramework = [
     ]
   },
   {
-    title: "Think Tanks & Strategic Dialogue",
-    description: "Builds structured collaboration between academic institutions and think tanks through Track 1.5 dialogues and research partnerships.",
+    title: "European Chambers & Trade Facilitators",
+    description: "Connects European and Indian SMEs directly to single-window landing desks, bilateral trade chambers, and state investment agencies for immediate market access.",
     tag: "policy",
     pillLabel: "Policy",
-    oversight: "European External Action Service (EEAS) & Indian Ministry of External Affairs (MEA)",
-    frequency: "Continuous dialogue, culminating in the annual EU-India Think Tank Forum",
+    oversight: "Invest India, EBG India, CzechTrade, Business Sweden, IFCCI & AHK German Chambers",
+    frequency: "Continuous trade desk support and quarterly B2B matchmaking summits",
     strategicObjectives: [
-      "Foster independent, data-driven policy recommendations for geopolitical and economic integration.",
-      "Execute joint research on Indo-Pacific maritime security, cybersecurity standards, and critical raw materials diversification.",
-      "Bridge the dialogue gap between academic research, corporate strategy, and legislative drafting."
+      "Provide single-window market entry guidance and industrial land allocation for EU SMEs expanding to India.",
+      "Facilitate joint ventures and technology transfers in high-precision manufacturing, green energy, and IT.",
+      "Streamline local regulatory compliance, customs clearances, and state-level subsidy access."
     ],
     workingGroups: [
-      { name: "EU-India Think Tank Network (EUITTN)", description: "Coordinates research consortiums and publishes white papers on FTA and maritime cooperation." },
-      { name: "Track 1.5 Strategic Roundtables", description: "Brings together senior diplomats, security analysts, and business leaders to discuss sensitive geopolitical issues." }
+      { name: "Bilateral Chamber Network", description: "Direct business matching between Indian exporters and European industrial buyers." },
+      { name: "Single-Window Expansion Desk", description: "Guides foreign direct investment through fast-track state investment boards (Invest UP, MIDC, Gujarat iNDEXTb)." }
     ]
   },
 
