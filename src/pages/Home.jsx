@@ -3,7 +3,7 @@ import AudienceSelector from "../pages/home/AudienceSelector";
 import ImpactSnapshot from "../pages/home/ImpactSnapshot";
 import InteractiveDashboard from "../pages/home/InteractiveDashboard";
 import TradeDataInsights from "../pages/home/TradeData";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/common/SEO";
 import { getPillarFromHostname } from "../utils/subdomain";
 import PillarDashboard from "./pillars/PillarDashboard";
 import carousel1 from "../assets/images/carousel_1.webp";
@@ -17,15 +17,14 @@ export default function Home() {
 
   return (
     <>
-      <Helmet>
-        <title>EU-India Connect | Trade & FTA Insights Dashboard</title>
-        <meta
-          name="description"
-          content="Explore EU-India trade, FTA impact, investment drivers, and economic insights."
-        />
-        <link rel="canonical" href="https://euindiaconnect.com/" />
+      <SEO
+        title="EU-India Connect"
+        description="Explore EU-India trade, FTA impact, investment drivers, and economic insights."
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
         <link rel="preload" as="image" href={carousel1} fetchpriority="high" />
-      </Helmet>
+      </SEO>
 
       <section>
         <HeroCarousel />

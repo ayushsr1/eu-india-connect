@@ -1,22 +1,16 @@
 import { Card, CardTitle, CardBody } from "../components/ui/Card";
 import { Grid } from "../components/ui/Grid";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/common/SEO";
 
 export default function AboutUs() {
   return (
     <>
-      <Helmet>
-        <title>About Us | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Learn about EU-India Connect, a policy-focused platform analyzing trade, technology, and strategic partnership."
-        />
-        <meta property="og:title" content="About EU–India Connect" />
-        <meta property="og:description" content="Policy platform analysing EU–India relations" />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content="https://euindiaconnect.com/about-us" />
-        <link rel="canonical" href="https://euindiaconnect.com/about-us" />
-      </Helmet>
+      <SEO
+        title="About Us"
+        description="Learn about EU-India Connect, a policy-focused platform analyzing trade, technology, and strategic partnership."
+        canonical="https://euindiaconnect.com/about-us"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      />
 
       <div className="flex flex-col w-full overflow-hidden">
         {/* HERO */}
