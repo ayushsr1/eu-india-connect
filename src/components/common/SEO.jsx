@@ -32,7 +32,6 @@ if (import.meta.env.DEV) {
       <title>{pageTitle}</title>
       <meta name="description" content={pageDescription} />
       <meta name="robots" content={noindex ? "noindex, nofollow" : "index, follow"} />
-      <meta property="og:locale" content="en" />
       <meta property="og:type" content="website" />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDescription} />
