@@ -196,11 +196,14 @@ export default function PillarDashboard({ pillar: propPillar }) {
 
   return (
     <div className="min-h-screen bg-surface dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased pb-20 selection:bg-orange-500 selection:text-slate-900 pt-12">
-      <Helmet>
-        <title>{data.metaTitle}</title>
-        <meta name="description" content={data.metaDesc} />
-        <link rel="canonical" href={`https://euindiaconnect.com/pillars/${activePillarId}`} />
-      </Helmet>
+      <SEO
+        title="EU-India Sustainability, Green Hydrogen & Clean Tech"
+        description="Explore EU-India green partnerships. Track renewable energy transitions, climate policy alignments, circular economy frameworks, and clean-tech corridors"
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
+        <link rel="preload" as="image" href={carousel1} fetchpriority="high" />
+      </SEO>
 
       {/* BACKGROUND GRAPHICS */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none z-0">

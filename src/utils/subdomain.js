@@ -1,6 +1,5 @@
 export function getPillarFromHostname() {
   if (typeof window === "undefined") return null;
-  const hostname = window.location.hostname;
   
   const pillars = ["sustainability", "tech", "security", "people", "global"];
   

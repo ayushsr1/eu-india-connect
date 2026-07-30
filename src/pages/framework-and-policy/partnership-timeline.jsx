@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/common/SEO';
 import { 
   Calendar, 
   Briefcase,
@@ -207,14 +207,14 @@ export default function FullPartnershipTimeline() {
 
   return (
     <>
-      <Helmet>
-        <title>Partnership Timeline | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Explore the interactive EU–India partnership timeline highlighting key milestones, agreements, and developments from 1962 to the historic FTA."
-        />
-        <link rel="canonical" href="https://euindiaconnect.com/framework-and-policy/partnership-timeline" />
-      </Helmet>
+      <SEO
+        title="EU-India Bilateral Partnership Timeline & Key Milestones"
+        description="Track the historical timeline of EU-India relations. From 1962 diplomatic origins and 2004 strategic updates to the landmark 2026 Free Trade Agreement"
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
+        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
+      </SEO>
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 bg-slate-950 overflow-hidden border-b border-slate-900">

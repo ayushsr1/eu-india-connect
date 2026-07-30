@@ -18,8 +18,8 @@ export default function Home() {
   return (
     <>
       <SEO
-        title="EU-India Connect"
-        description="Explore EU-India trade, FTA impact, investment drivers, and economic insights."
+        title="Europe–India Trade, Policy & Innovation"
+        description="Independent platform covering EU–India trade, policy, innovation, research, technology, education and strategic partnerships."
         canonical="https://euindiaconnect.com/"
         image="https://euindiaconnect.com/images/social/og-image.webp"
       >

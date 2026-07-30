@@ -1,5 +1,5 @@
 import React from 'react';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/common/SEO';
 import { Globe, Briefcase, GraduationCap, ShieldCheck } from 'lucide-react';
 
 // Sections
@@ -157,14 +157,14 @@ const frameworkSections = [
 export default function TalentMobility() {
   return (
     <>
-      <Helmet>
-        <title>Talent & Mobility | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Explore the EU-India Talent & Mobility framework, encompassing talent corridors, education, visa access, and skills mobility."
-        />
-        <link rel="canonical" href="https://euindiaconnect.com/talent-and-innovation/talent-and-mobility" />
-      </Helmet>
+      <SEO
+        title="EU-India Professional Mobility, Talent Flows & Visa Policy"
+        description="Navigate legal pathways under the EU-India Mobility Framework. Explore skills benchmarking, Blue Card rules, and immigration pipelines for global talent"
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
+        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
+      </SEO>
 
       {/* Hero & Overview */}
       <MobilityOverview stats={stats} />

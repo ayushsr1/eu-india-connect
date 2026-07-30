@@ -6,8 +6,8 @@ export default function PolicyBriefs() {
   return (
     <>
       <SEO
-        title="Policy Briefs"
-        description="Explore EU–India policy briefs covering trade and investment, digital and technology, and strategic cooperation."
+        title="EU-India Policy Briefs, Trade Roadmap & Commitments"
+        description="Access expert policy briefs on EU-India regulatory frameworks, EIB climate investments, digital commerce rules, and bilateral trade commitments"
         canonical="https://euindiaconnect.com/framework-and-policy/policy-briefs"
       />
 

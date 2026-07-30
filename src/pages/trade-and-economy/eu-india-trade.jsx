@@ -5,22 +5,20 @@ import SupplyChains from "../../components/sections/trade-and-economy/eu-india-t
 import SustainableTrade from "../../components/sections/trade-and-economy/eu-india-trade/SustainableTrade";
 import MarketEntryChecklist from "../../components/sections/trade-and-economy/eu-india-trade/MarketEntryChecklist";
 import TradeBodiesDirectory from "../../components/sections/trade-and-economy/eu-india-trade/TradeBodiesDirectory";
-import { Helmet } from "react-helmet-async";
+import SEO from "../../components/common/SEO";
 
 export default function EUIndiaTrade() {
   return (
     <>
-      <Helmet>
-        <title>EU–India Trade Relations 2026: FTA Status, Sector Opportunities & Market Entry Guide</title>
-        <meta
-          name="description"
-          content="Explore EU–India trade relations: FTA 2026 status, top sector opportunities (automotive, pharma, tech), step-by-step market entry guide for EU companies in India, and a directory of European chambers of commerce in India."
-        />
-        <link
-          rel="canonical"
-          href="https://euindiaconnect.com/trade-and-economy/eu-india-trade"
-        />
-      </Helmet>
+
+      <SEO
+        title="EU-India Trade Data, Policy & Market Intelligence"
+        description="Explore EU-India trade relations: FTA post-negotiation updates, market entry guidelines, and a complete directory of European chambers of commerce in India"
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
+        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
+      </SEO>
 
       <main className="w-full bg-surface dark:bg-slate-950">
 

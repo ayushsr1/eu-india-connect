@@ -10,8 +10,11 @@ export default function SEO({
   children,
   noindex = false,
 }) {
-const pageTitle = title ? `${title} | ${siteName}` : siteName;
-
+const pageTitle =
+  title && title !== siteName
+    ? `${title} | ${siteName}`
+    : siteName;
+    
 const pageDescription =
   description ??
   "Explore EU-India trade, investment, policy developments, and market intelligence.";

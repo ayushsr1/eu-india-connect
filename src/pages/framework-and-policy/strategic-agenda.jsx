@@ -1,5 +1,5 @@
 import React from "react";
-import { Helmet } from "react-helmet-async";
+import SEO from "../../components/common/SEO";
 
 import StrategicHero from "../../components/sections/framework-and-policy/strategic-agenda/StrategicHero";
 import GeopoliticalStrategicGrid from "../../components/sections/framework-and-policy/strategic-agenda/GeopoliticalStrategicGrid";
@@ -12,22 +12,14 @@ import MigrationAndMobility from "../../components/sections/framework-and-policy
 export default function StrategicAgenda() {
   return (
     <>
-      <Helmet>
-        <title>Strategic Agenda | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Explore the EU–India Strategic Agenda covering prosperity, technology innovation, connectivity, and long-term policy cooperation."
-        />
-        <link
-          rel="canonical"
-          href="https://euindiaconnect.com/framework-and-policy/strategic-agenda"
-        />
-        <meta property="og:title" content="EU–India Strategic Agenda" />
-        <meta
-          property="og:description"
-          content="Insights into EU–India cooperation on innovation, connectivity, and strategic growth."
-        />
-      </Helmet>
+      <SEO
+        title="EU-India Strategic Agenda, Policy Frameworks & Roadmap"
+        description="Analyze the bilateral EU-India Strategic Partnership, multi-sector policy frameworks, geopolitical alignments, and long-term economic cooperation goals"
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
+        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
+      </SEO>
 
       <main className="bg-surface dark:bg-slate-950 min-h-screen">
         <StrategicHero />

@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
-import { Helmet } from "react-helmet-async";
 
+import SEO from "../../components/common/SEO";
 import MarketAccessHero from "../../components/sections/trade-and-economy/market-access/MarketAccessHero";
 import StrategicPartnership from "../../components/sections/trade-and-economy/market-access/StrategicPartnership";
 import MarketAccessHub from "../../components/sections/trade-and-economy/market-access/MarketAccessHub";
@@ -12,14 +12,14 @@ import InvestmentAndExport from "../../components/sections/trade-and-economy/mar
 export default function MarketAccess() {
   return (
     <>
-      <Helmet>
-        <title>Market Access & Agreements | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Comprehensive breakdown of EU-India market access, covering goods, services, mobility, innovation, and strategic partnerships."
-        />
-        <link rel="canonical" href="https://euindiaconnect.com/trade-and-economy/market-access" />
-      </Helmet>
+      <SEO
+        title="EU-India Market Access, Trade Barriers & Regulations"
+        description="Navigate import tariffs, compliance standards, and regulatory barriers in India. Access cross-border market entry frameworks for EU enterprise."
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
+        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
+      </SEO>
 
       <main className="bg-white min-h-screen">
         <MarketAccessHero />

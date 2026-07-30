@@ -3,22 +3,19 @@ import GlobalGateway from "../../components/sections/trade-and-economy/investmen
 import InvestmentSources from "../../components/sections/trade-and-economy/investment-flows/InvestmentSources";
 import FDI from "../../components/sections/trade-and-economy/investment-flows/FDI";
 import KeySectors from "../../components/sections/trade-and-economy/investment-flows/KeySectors";
-import { Helmet } from "react-helmet-async";
+import SEO from "../../components/common/SEO";
 
 export default function InvestmentFlows() {
   return (
     <>
-      <Helmet>
-        <title>Investment Flows | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Analyse EU–India investment flows, foreign direct investment (FDI), key sectors, and Global Gateway initiatives shaping economic cooperation."
-        />
-        <link
-          rel="canonical"
-          href="https://euindiaconnect.com/trade-and-economy/investment-flows"
-        />
-      </Helmet>
+      <SEO
+        title="EU-India Foreign Direct Investment (FDI) & Capital Flows"
+        description="Track EU investment stock in India, cumulative FDI inflows, top investing EU member states, and key growth sectors under the Free Trade Agreement"
+        canonical="https://euindiaconnect.com/"
+        image="https://euindiaconnect.com/images/social/og-image.webp"
+      >
+        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
+      </SEO>
 
       <main className="w-full bg-surface dark:bg-slate-950">
         

@@ -6,8 +6,8 @@ export default function AboutUs() {
   return (
     <>
       <SEO
-        title="About Us"
-        description="Learn about EU-India Connect, a policy-focused platform analyzing trade, technology, and strategic partnership."
+        title="About Us | EU-India Connect Policy & Trade Intelligence"
+        description="Discover our mission. EU-India Connect is an independent platform delivering data-driven analysis on the bilateral Free Trade Agreement and strategic pillars"
         canonical="https://euindiaconnect.com/about-us"
         image="https://euindiaconnect.com/images/social/og-image.webp"
       />
@@ -25,7 +25,7 @@ export default function AboutUs() {
               and India across trade, technology, security, climate and connectivity.
             </p>
           </div>
-        </section>
+        </section>j
 
         {/* MISSION */}
         <section className="section bg-white">
