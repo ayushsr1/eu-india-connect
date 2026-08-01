@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 export default function SEO({
   title,
   description,
-  image = "https://euindiaconnect.com/logo.png",
   url = "https://euindiaconnect.com/",
   canonical,
   siteName = "EU-India Connect",
@@ -38,13 +37,11 @@ if (import.meta.env.DEV) {
       <meta property="og:type" content="website" />
       <meta property="og:title" content={pageTitle} />
       <meta property="og:description" content={pageDescription} />
-      <meta property="og:image" content={image} />
       <meta property="og:url" content={pageUrl} />
       <meta property="og:site_name" content={siteName} />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={pageTitle} />
       <meta name="twitter:description" content={pageDescription} />
-      <meta name="twitter:image" content={image} />
       <meta name="twitter:url" content={pageUrl} />
       <link rel="canonical" href={pageUrl} />
       {children}
