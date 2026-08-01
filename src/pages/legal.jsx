@@ -4,12 +4,12 @@ import { FileText, AlertCircle } from "lucide-react";
 export default function Legal() {
   return (
     <>
-      <Helmet>
-        <title>Legal Notice | EU-India Connect</title>
-        <meta name="description" content="Legal and regulatory information for EU-India Connect." />
-        <link rel="canonical" href="https://euindiaconnect.com/legal" />
-      </Helmet>
-
+      <SEO
+        title="Legal Notice | EU-India Connect"
+        description = "Legal and regulatory information for EU-India Connect."
+        canonical ="https://euindiaconnect.com/legal"
+        />
+           
       <div className="w-full bg-slate-50/50 dark:bg-slate-950 py-16 md:py-24 min-h-screen">
         <div className="container mx-auto px-4 max-w-4xl">
           

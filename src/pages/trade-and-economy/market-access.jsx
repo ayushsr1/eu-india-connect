@@ -15,11 +15,8 @@ export default function MarketAccess() {
       <SEO
         title="EU-India Market Access, Trade Barriers & Regulations"
         description="Navigate import tariffs, compliance standards, and regulatory barriers in India. Access cross-border market entry frameworks for EU enterprise."
-        canonical="https://euindiaconnect.com/"
-        image="https://euindiaconnect.com/images/social/og-image.webp"
-      >
-        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
-      </SEO>
+        canonical="https://euindiaconnect.com/trade-and-economy/market-access"        
+      />
 
       <main className="bg-white min-h-screen">
         <MarketAccessHero />

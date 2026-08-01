@@ -210,11 +210,8 @@ export default function FullPartnershipTimeline() {
       <SEO
         title="EU-India Bilateral Partnership Timeline & Key Milestones"
         description="Track the historical timeline of EU-India relations. From 1962 diplomatic origins and 2004 strategic updates to the landmark 2026 Free Trade Agreement"
-        canonical="https://euindiaconnect.com/"
-        image="https://euindiaconnect.com/images/social/og-image.webp"
-      >
-        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
-      </SEO>
+        canonical="https://euindiaconnect.com/framework-and-policy/partnership-timeline"
+      />
 
       {/* Hero Section */}
       <section className="relative pt-32 pb-20 bg-slate-950 overflow-hidden border-b border-slate-900">

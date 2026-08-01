@@ -160,11 +160,8 @@ export default function TalentMobility() {
       <SEO
         title="EU-India Professional Mobility, Talent Flows & Visa Policy"
         description="Navigate legal pathways under the EU-India Mobility Framework. Explore skills benchmarking, Blue Card rules, and immigration pipelines for global talent"
-        canonical="https://euindiaconnect.com/"
-        image="https://euindiaconnect.com/images/social/og-image.webp"
-      >
-        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
-      </SEO>
+        canonical="https://euindiaconnect.com/talent-and-innovation/talent-and-mobility"
+      />
 
       {/* Hero & Overview */}
       <MobilityOverview stats={stats} />

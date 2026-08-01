@@ -11,12 +11,8 @@ export default function InvestmentFlows() {
       <SEO
         title="EU-India Foreign Direct Investment (FDI) & Capital Flows"
         description="Track EU investment stock in India, cumulative FDI inflows, top investing EU member states, and key growth sectors under the Free Trade Agreement"
-        canonical="https://euindiaconnect.com/"
-        image="https://euindiaconnect.com/images/social/og-image.webp"
-      >
-        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
-      </SEO>
-
+        canonical="https://euindiaconnect.com/trade-and-economy/investment-flows"
+      />
       <main className="w-full bg-surface dark:bg-slate-950">
         
         {/* Overview */}

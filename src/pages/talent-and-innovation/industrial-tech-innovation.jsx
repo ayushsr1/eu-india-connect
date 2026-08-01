@@ -10,11 +10,8 @@ export default function IndustrialTechInnovation() {
       <SEO
         title="EU-India Industrial Tech Innovation & Joint R&D Hub"
         description="Accelerate Industry 4.0 partnerships. Track EU-India joint research initiatives, manufacturing technology corridors, and tech startup venture scaling"
-        canonical="https://euindiaconnect.com/"
-        image="https://euindiaconnect.com/images/social/og-image.webp"
-      >
-        <link rel="preload" as="image" href="https://euindiaconnect.com/images/social/og-image.webp" fetchpriority="high" />
-      </SEO>
+        canonical="https://euindiaconnect.com/talent-and-innovation/industrial-tech-innovation"
+      />
 
       <main className="w-full bg-surface dark:bg-slate-950">
         <IndustrialTechHero />

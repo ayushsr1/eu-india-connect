@@ -9,7 +9,6 @@ export default function AboutUs() {
         title="About Us | EU-India Connect Policy & Trade Intelligence"
         description="Discover our mission. EU-India Connect is an independent platform delivering data-driven analysis on the bilateral Free Trade Agreement and strategic pillars"
         canonical="https://euindiaconnect.com/about-us"
-        image="https://euindiaconnect.com/images/social/og-image.webp"
       />
 
       <div className="flex flex-col w-full overflow-hidden">

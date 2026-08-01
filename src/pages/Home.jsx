@@ -21,7 +21,6 @@ export default function Home() {
         title="Europe–India Trade, Policy & Innovation"
         description="Independent platform covering EU–India trade, policy, innovation, research, technology, education and strategic partnerships."
         canonical="https://euindiaconnect.com/"
-        image="https://euindiaconnect.com/images/social/og-image.webp"
       >
         <link rel="preload" as="image" href={carousel1} fetchpriority="high" />
       </SEO>
