@@ -4,6 +4,7 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import BackToTop from "./components/common/BackToTop";
 import CookieConsent from "./components/common/CookieConsent";
+import Chatbot from "./components/Chatbot";
 import { trackPageView } from "./content/analytics";
 
 export default function Layout() {
@@ -75,6 +76,7 @@ export default function Layout() {
       <main id="main-content" className="flex-1 w-full">
         <Outlet />
       </main>
+      <Chatbot />
       <Footer />
     </div>
   );
