@@ -2,7 +2,8 @@ import fs from "fs";
 import path from "path";
 import http from "http";
 import { fileURLToPath } from "url";
-import puppeteer from "puppeteer";
+import puppeteer from "puppeteer-core";
+import chromium from "@sparticuz/chromium";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -92,12 +93,17 @@ async function prerender() {
   const server = await startServer();
   let browser;
   try {
+    // Optional configuration for local development vs Vercel
+    const executablePath = await chromium.executablePath();
+
     browser = await puppeteer.launch({
-      headless: true,
-      args: ["--no-sandbox", "--disable-setuid-sandbox"],
+      args: chromium.args,
+      defaultViewport: chromium.defaultViewport,
+      executablePath: executablePath,
+      headless: chromium.headless,
     });
   } catch (launchErr) {
-    console.warn("\n⚠️ Puppeteer failed to launch (likely missing system libraries in the build container, e.g., Vercel).");
+    console.warn("\n⚠️ Puppeteer failed to launch.");
     console.warn("⚠️ Skipping static pre-rendering. The site will deploy as a fully functional client-side Single-Page Application (SPA).");
     console.warn("Original launch error:", launchErr.message);
     server.close(() => {
