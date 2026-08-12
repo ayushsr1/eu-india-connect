@@ -2,10 +2,21 @@ import { useState, useEffect } from "react";
 import { Cookie, ShieldCheck, Lock, UserCheck, Activity, Database } from "lucide-react";
 import { initializeGA } from "../../content/analytics";
 
+const getStoredConsent = () => {
+  if (typeof window === "undefined") return null;
+  try {
+    const savedConsent = localStorage.getItem("eu-india-cookie-consent");
+    if (!savedConsent) return null;
+    return JSON.parse(savedConsent).status;
+  } catch (error) {
+    return null;
+  }
+};
+
 export default function CookieConsent() {
   const [isVisible, setIsVisible] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [consentGiven, setConsentGiven] = useState(null);
+  const [consentGiven, setConsentGiven] = useState(getStoredConsent);
   const [preferences, setPreferences] = useState({
     necessary: true,
     diplomatic: false,
@@ -14,22 +25,23 @@ export default function CookieConsent() {
   });
 
   useEffect(() => {
-    // Check if consent has already been recorded
-    const savedConsent = localStorage.getItem("eu-india-cookie-consent");
-    if (savedConsent) {
-      const parsed = JSON.parse(savedConsent);
-      setConsentGiven(parsed.status);
-      if (parsed.analytics) {
-        initializeGA();
+    if (consentGiven) {
+      const savedConsent = localStorage.getItem("eu-india-cookie-consent");
+      if (savedConsent) {
+        const parsed = JSON.parse(savedConsent);
+        if (parsed.analytics) {
+          initializeGA();
+        }
       }
-    } else {
-      // Delay displaying the banner by 1.2 seconds for a premium entry transition
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 1200);
-      return () => clearTimeout(timer);
+      return;
     }
-  }, []);
+
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 1200);
+
+    return () => clearTimeout(timer);
+  }, [consentGiven]);
 
   const handleAcceptAll = () => {
     const consentObject = { 
