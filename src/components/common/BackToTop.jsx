@@ -21,7 +21,7 @@ export default function BackToTop() {
     <button
       onClick={scrollToTop}
       aria-label="Back to top"
-      className={`fixed bottom-6 right-6 z-[999] p-3.5 rounded-full shadow-2xl transition-all duration-500 hover:scale-110 active:scale-95 ${
+      className={`fixed bottom-6 right-6 z-10 p-3.5 rounded-full shadow-2xl transition-all duration-500 hover:scale-110 active:scale-95 ${
         // Using 'bg-accent' keeps it tied to your central brand config
         visible 
           ? 'opacity-100 translate-y-0 bg-accent text-white' 
