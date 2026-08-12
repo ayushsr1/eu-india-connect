@@ -174,7 +174,7 @@ export default function CookieConsent() {
   return (
     <div 
       className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={handleDismiss}
+      onClick={() => setIsMinimized(true)}
     >
       <div 
         className="bg-white border border-slate-200/80 rounded-t-[2rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] max-w-2xl w-full p-5 sm:p-8 relative overflow-hidden max-h-[92vh] overflow-y-auto"
@@ -203,7 +203,7 @@ export default function CookieConsent() {
           {/* Explicit Close Button added here */}
           <button
             type="button"
-            onClick={handleDismiss}
+            onClick={() => setIsMinimized(true)}
             className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all"
             aria-label="Minimize consent banner"
           >
