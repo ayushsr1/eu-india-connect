@@ -7,7 +7,7 @@ const getStoredConsent = () => {
   try {
     const savedConsent = localStorage.getItem("eu-india-cookie-consent");
     if (!savedConsent) return null;
-    return JSON.parse(savedConsent).status;
+    return JSON.parse(savedConsent);
   } catch (error) {
     return null;
   }
@@ -17,7 +17,11 @@ export default function CookieConsent() {
   const [isMounted, setIsMounted] = useState(false);
   const [isVisible, setIsVisible] = useState(false);
   const [isMinimized, setIsMinimized] = useState(false);
-  const [consentGiven, setConsentGiven] = useState(null);
+  const [isDismissed, setIsDismissed] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(() => {
+    const stored = typeof window !== "undefined" ? getStoredConsent() : null;
+    return stored?.status ?? null;
+  });
   const [preferences, setPreferences] = useState({
     necessary: true,
     diplomatic: false,
@@ -28,28 +32,32 @@ export default function CookieConsent() {
   // Handle client-side initialization safely to prevent hydration/flash bugs
   useEffect(() => {
     setIsMounted(true);
+
     const stored = getStoredConsent();
     if (stored) {
-      setConsentGiven(stored);
-      if (stored === "accepted" || stored === "custom") {
-        try {
-          const parsed = JSON.parse(localStorage.getItem("eu-india-cookie-consent"));
-          if (parsed?.analytics) {
-            initializeGA();
-          }
-        } catch (e) {
-          // ignore parsing error
-        }
+      setConsentGiven(stored.status);
+      if (stored.analytics) {
+        initializeGA();
       }
-    } else {
-      const timer = setTimeout(() => {
-        setIsVisible(true);
-      }, 1000);
-      return () => clearTimeout(timer);
+      if (stored.status === "custom") {
+        setPreferences((prev) => ({
+          ...prev,
+          diplomatic: stored.diplomatic ?? prev.diplomatic,
+          analytics: stored.analytics ?? prev.analytics,
+          cache: stored.cache ?? prev.cache,
+        }));
+      }
+      return;
     }
+
+    const timer = setTimeout(() => {
+      setIsVisible(true);
+    }, 1000);
+
+    return () => clearTimeout(timer);
   }, []);
 
-  if (!isMounted || consentGiven !== null) return null;
+  if (!isMounted || consentGiven !== null || isDismissed) return null;
 
   const handleAcceptAll = () => {
     const consentObject = { 
@@ -84,6 +92,12 @@ export default function CookieConsent() {
     setIsMinimized(false);
   };
 
+  const handleDismiss = () => {
+    setIsDismissed(true);
+    setIsVisible(false);
+    setIsMinimized(false);
+  };
+
   const handleSaveCustomSettings = () => {
     const consentObject = { 
       status: "custom", 
@@ -110,6 +124,12 @@ export default function CookieConsent() {
       ...prev,
       [key]: !prev[key]
     }));
+  };
+
+  const handleDismiss = () => {
+    setIsDismissed(true);
+    setIsVisible(false);
+    setIsMinimized(false);
   };
 
   if (!isVisible) return null;
@@ -143,6 +163,13 @@ export default function CookieConsent() {
             >
               Accept All
             </button>
+            <button
+              type="button"
+              onClick={handleDismiss}
+              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md sm:rounded-lg transition-all"
+            >
+              Dismiss
+            </button>
           </div>
         </div>
       </div>
@@ -153,7 +180,7 @@ export default function CookieConsent() {
   return (
     <div 
       className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4"
-      onClick={() => setIsMinimized(true)}
+      onClick={handleDismiss}
     >
       <div 
         className="bg-white border border-slate-200/80 rounded-t-[2rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] max-w-2xl w-full p-5 sm:p-8 relative overflow-hidden max-h-[92vh] overflow-y-auto"
@@ -182,7 +209,7 @@ export default function CookieConsent() {
           {/* Explicit Close Button added here */}
           <button
             type="button"
-            onClick={() => setIsMinimized(true)}
+            onClick={handleDismiss}
             className="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-xl transition-all"
             aria-label="Minimize consent banner"
           >
