@@ -126,12 +126,6 @@ export default function CookieConsent() {
     }));
   };
 
-  const handleDismiss = () => {
-    setIsDismissed(true);
-    setIsVisible(false);
-    setIsMinimized(false);
-  };
-
   if (!isVisible) return null;
 
   // Minimized Floating Widget
