@@ -3,6 +3,8 @@ import { useParams, useLocation } from "react-router-dom";
 import { Helmet } from "react-helmet-async";
 import { pillarConfig } from "../../utils/pillarConfig";
 import notionData from "../../content/notionData.json";
+import SEO from "../../components/common/SEO";
+import carousel1 from "../../assets/images/carousel_1.webp";
 import { 
   TrendingUp, Globe, Shield, Zap, Users, Search, 
   ArrowRight, BookOpen, AlertCircle, HelpCircle, 
