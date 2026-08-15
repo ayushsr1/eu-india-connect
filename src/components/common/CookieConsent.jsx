@@ -13,47 +13,47 @@ const getStoredConsent = () => {
   }
 };
 
-export default function CookieConsent() {
-  const [isMounted, setIsMounted] = useState(false);
-  const [isVisible, setIsVisible] = useState(true);
-  const [isMinimized, setIsMinimized] = useState(false);
-  const [isDismissed, setIsDismissed] = useState(false);
-  const [consentGiven, setConsentGiven] = useState(() => {
-    const stored = typeof window !== "undefined" ? getStoredConsent() : null;
-    return stored?.status ?? null;
-  });
-  const [preferences, setPreferences] = useState({
-    necessary: true,
-    diplomatic: false,
-    analytics: false,
-    cache: false,
-  });
+  export default function CookieConsent() {
+    const [isMounted, setIsMounted] = useState(false);
+    const [consentGiven, setConsentGiven] = useState(null); // Always null initially
+    const [isVisible, setIsVisible] = useState(true);
+    const [isDismissed, setIsDismissed] = useState(false);
+    const [isMinimized, setIsMinimized] = useState(false);
+    const [preferences, setPreferences] = useState({
+      necessary: true,
+      diplomatic: false,
+      analytics: false,
+      cache: false,
+    });
 
-  // Handle client-side initialization safely to prevent hydration/flash bugs
-  useEffect(() => {
-    setIsMounted(true);
+    useEffect(() => {
+      setIsMounted(true);
 
-    const stored = getStoredConsent();
-    if (stored) {
-      setConsentGiven(stored.status);
-      setIsVisible(false);
-      if (stored.analytics) {
-        initializeGA();
+      const stored = getStoredConsent();
+      if (stored) {
+        setConsentGiven(stored.status);
+        setIsVisible(false);
+
+        if (stored.analytics) initializeGA();
+
+        if (stored.status === "custom") {
+          setPreferences((prev) => ({
+            ...prev,
+            diplomatic: stored.diplomatic ?? prev.diplomatic,
+            analytics: stored.analytics ?? prev.analytics,
+            cache: stored.cache ?? prev.cache,
+          }));
+        }
       }
-      if (stored.status === "custom") {
-        setPreferences((prev) => ({
-          ...prev,
-          diplomatic: stored.diplomatic ?? prev.diplomatic,
-          analytics: stored.analytics ?? prev.analytics,
-          cache: stored.cache ?? prev.cache,
-        }));
-      }
-      return;
-    }
+    }, []);
 
-  }, []);
+    // CRITICAL: Block everything until after mount
+    if (!isMounted) return null;
 
-  if (!isMounted || consentGiven !== null || isDismissed) return null;
+    // Now safely hide if user already consented
+    if (consentGiven !== null || isDismissed) return null;
+
+    if (!isVisible) return null;
 
   const handleAcceptAll = () => {
     const consentObject = { 
