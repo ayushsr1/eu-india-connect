@@ -22,7 +22,7 @@ export default function Home() {
         description="Independent platform covering EU–India trade, policy, innovation, research, technology, education and strategic partnerships."
         canonical="https://euindiaconnect.com/"
       >
-        <link rel="preload" as="image" href={carousel1} fetchpriority="high" />
+        <link rel="preload" as="image" href={carousel1} fetchPriority="high" />
       </SEO>
 
       <section>

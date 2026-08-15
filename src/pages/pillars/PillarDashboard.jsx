@@ -204,7 +204,7 @@ export default function PillarDashboard({ pillar: propPillar }) {
         canonical="https://euindiaconnect.com/"
         image="https://euindiaconnect.com/images/social/og-image.webp"
       >
-        <link rel="preload" as="image" href={carousel1} fetchpriority="high" />
+        <link rel="preload" as="image" href={carousel1} fetchPriority="high" />
       </SEO>
 
       {/* BACKGROUND GRAPHICS */}

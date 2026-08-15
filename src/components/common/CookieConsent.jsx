@@ -15,7 +15,7 @@ const getStoredConsent = () => {
 
 export default function CookieConsent() {
   const [isMounted, setIsMounted] = useState(false);
-  const [isVisible, setIsVisible] = useState(false);
+  const [isVisible, setIsVisible] = useState(true);
   const [isMinimized, setIsMinimized] = useState(false);
   const [isDismissed, setIsDismissed] = useState(false);
   const [consentGiven, setConsentGiven] = useState(() => {
@@ -36,6 +36,7 @@ export default function CookieConsent() {
     const stored = getStoredConsent();
     if (stored) {
       setConsentGiven(stored.status);
+      setIsVisible(false);
       if (stored.analytics) {
         initializeGA();
       }
@@ -50,11 +51,6 @@ export default function CookieConsent() {
       return;
     }
 
-    const timer = setTimeout(() => {
-      setIsVisible(true);
-    }, 1000);
-
-    return () => clearTimeout(timer);
   }, []);
 
   if (!isMounted || consentGiven !== null || isDismissed) return null;
@@ -131,7 +127,7 @@ export default function CookieConsent() {
   // Minimized Floating Widget
   if (isMinimized) {
     return (
-      <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-[9998] max-w-sm sm:max-w-md bg-white/95 dark:bg-slate-900/95 border-2 border-blue-500/30 dark:border-blue-500/50 backdrop-blur-md rounded-xl sm:rounded-2xl shadow-[0_15px_40px_rgba(30,41,59,0.2)] p-3 sm:p-5 flex items-center sm:items-start gap-3 sm:gap-4">
+      <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-[9998] max-w-sm sm:max-w-md bg-white/95 dark:bg-slate-900/95 border-2 border-blue-500/30 dark:border-blue-500/50 backdrop-blur-md rounded-xl sm:rounded-2xl shadow-[0_15px_40px_rgba(30,41,59,0.2)] p-3 sm:p-5 flex items-center sm:items-start gap-3 sm:gap-4 touch-manipulation">
         <div className="relative p-2 sm:p-3 bg-blue-500/10 text-blue-600 rounded-lg sm:rounded-xl shrink-0">
           <Cookie className="w-5 h-5 sm:w-6 h-6 text-blue-600 dark:text-blue-400" />
         </div>
@@ -146,21 +142,21 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={() => setIsMinimized(false)}
-              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-md sm:rounded-lg shadow-sm transition-all"
+              className="px-3 py-2 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-md sm:rounded-lg shadow-sm transition-all"
             >
               Open Options
             </button>
             <button
               type="button"
               onClick={handleAcceptAll}
-              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md sm:rounded-lg transition-all"
+              className="px-3 py-2 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md sm:rounded-lg transition-all"
             >
               Accept All
             </button>
             <button
               type="button"
               onClick={handleDismiss}
-              className="px-2.5 py-1 sm:px-3.5 sm:py-1.5 text-[10px] sm:text-xs font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md sm:rounded-lg transition-all"
+              className="px-3 py-2 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md sm:rounded-lg transition-all"
             >
               Dismiss
             </button>
@@ -175,16 +171,17 @@ export default function CookieConsent() {
     <div 
       className="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[9999] flex items-end sm:items-center justify-center p-0 sm:p-4"
       onClick={() => setIsMinimized(true)}
+      aria-live="polite"
     >
       <div 
-        className="bg-white border border-slate-200/80 rounded-t-[2rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] max-w-2xl w-full p-5 sm:p-8 relative overflow-hidden max-h-[92vh] overflow-y-auto"
+        className="bg-white border border-slate-200/80 rounded-t-[2rem] sm:rounded-[2rem] shadow-[0_30px_70px_rgba(15,23,42,0.25)] w-full max-w-md sm:max-w-2xl mx-auto p-4 sm:p-8 relative overflow-hidden max-h-[85dvh] overflow-y-auto touch-manipulation"
         role="dialog"
         aria-label="Cookie consent settings banner"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Background Decorative Blur */}
-        <div className="absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
+        {/* Background Decorative Blur (hidden on small screens) */}
+        <div className="hidden sm:block absolute top-0 right-0 w-48 h-48 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />
+        <div className="hidden sm:block absolute bottom-0 left-0 w-48 h-48 bg-orange-500/10 rounded-full blur-3xl pointer-events-none" />
 
         {/* Header with Close Button */}
         <div className="flex items-start justify-between gap-4 mb-5 pb-4 border-b border-slate-100 relative">
@@ -343,23 +340,32 @@ export default function CookieConsent() {
             <button
               type="button"
               onClick={handleSaveCustomSettings}
-              className="flex-1 px-5 py-3.5 text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all text-center"
+              className="flex-1 px-5 py-3.5 text-base sm:text-sm font-bold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl transition-all text-center"
             >
               Save Custom Choices
             </button>
-            <button
-              type="button"
-              onClick={handleAcceptAll}
-              className="flex-[2] px-6 py-3.5 text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition-all text-center"
-            >
-              Accept All & Enable Experience
-            </button>
+            <div className="relative flex-[2]">
+              <button
+                type="button"
+                onClick={handleAcceptAll}
+                className="w-full px-6 py-3.5 text-base sm:text-sm font-bold text-white bg-blue-600 hover:bg-blue-700 rounded-xl shadow-md transition-all text-center relative overflow-visible"
+              >
+                Accept All & Enable Experience
+              </button>
+              {/* Attention indicator: pulsing dot until user makes a choice */}
+              {consentGiven === null && (
+                <span className="absolute -top-2 -right-2 flex pointer-events-none">
+                  <span className="animate-ping inline-flex h-3 w-3 rounded-full bg-amber-400 opacity-60"></span>
+                  <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500 shadow-lg"></span>
+                </span>
+              )}
+            </div>
           </div>
           
           <button
             type="button"
             onClick={handleDeclineAll}
-            className="text-xs font-semibold text-slate-400 hover:text-slate-500 hover:underline text-center pt-2 transition-all"
+            className="text-sm sm:text-xs font-semibold text-slate-400 hover:text-slate-500 hover:underline text-center pt-2 transition-all"
           >
             Decline All Optional Cookies (Limited Experience)
           </button>
