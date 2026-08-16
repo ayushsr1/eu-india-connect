@@ -20,14 +20,7 @@ const getStoredConsent = () => {
     return stored ? stored.status : null;
   });
 
-  // 2. Default visibility based on whether consent already exists
-  const [isVisible, setIsVisible] = useState(() => {
-    const stored = getStoredConsent();
-    return stored ? false : true; // If stored exists, hide it immediately!
-  });
-
-  const [isDismissed, setIsDismissed] = useState(false);
-  const [isMinimized, setIsMinimized] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(() => !getStoredConsent());
   
   // Initialize preferences conditionally based on storage
   const [preferences, setPreferences] = useState(() => {
@@ -48,8 +41,7 @@ const getStoredConsent = () => {
     }
   }, []);
 
-  // 4. Clean up render blockers
-  if (consentGiven !== null || isDismissed || !isVisible) return null;
+  if (consentGiven !== null) return null;
   
   const handleAcceptAll = () => {
     const consentObject = { 
@@ -63,7 +55,6 @@ const getStoredConsent = () => {
       localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     } catch (e) {}
     setConsentGiven("accepted");
-    setIsVisible(false);
     setIsMinimized(false);
     initializeGA();
   };
@@ -80,14 +71,11 @@ const getStoredConsent = () => {
       localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     } catch (e) {}
     setConsentGiven("declined");
-    setIsVisible(false);
     setIsMinimized(false);
   };
 
   const handleDismiss = () => {
-    setIsDismissed(true);
-    setIsVisible(false);
-    setIsMinimized(false);
+    setIsMinimized(true);
   };
 
   const handleSaveCustomSettings = () => {
@@ -102,7 +90,6 @@ const getStoredConsent = () => {
       localStorage.setItem("eu-india-cookie-consent", JSON.stringify(consentObject));
     } catch (e) {}
     setConsentGiven("custom");
-    setIsVisible(false);
     setIsMinimized(false);
     
     if (preferences.analytics) {
@@ -118,14 +105,16 @@ const getStoredConsent = () => {
     }));
   };
 
-  if (!isVisible) return null;
-
   // Minimized Floating Widget
   if (isMinimized) {
     return (
       <div className="fixed bottom-4 right-4 left-4 sm:left-auto sm:bottom-6 sm:right-6 z-[9998] max-w-sm sm:max-w-md bg-white/95 dark:bg-slate-900/95 border-2 border-blue-500/30 dark:border-blue-500/50 backdrop-blur-md rounded-xl sm:rounded-2xl shadow-[0_15px_40px_rgba(30,41,59,0.2)] p-3 sm:p-5 flex items-center sm:items-start gap-3 sm:gap-4 touch-manipulation">
         <div className="relative p-2 sm:p-3 bg-blue-500/10 text-blue-600 rounded-lg sm:rounded-xl shrink-0">
-          <Cookie className="w-5 h-5 sm:w-6 h-6 text-blue-600 dark:text-blue-400" />
+          <Cookie className="w-5 h-5 sm:w-6 sm:h-6 text-blue-600 dark:text-blue-400" />
+          <span className="absolute -top-1 -right-1 flex h-3 w-3">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-amber-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500 shadow-lg"></span>
+          </span>
         </div>
         <div className="flex-1 min-w-0">
           <h4 className="text-xs sm:text-sm font-black text-slate-900 dark:text-white leading-tight mb-0.5 sm:mb-1">
@@ -148,13 +137,6 @@ const getStoredConsent = () => {
               className="px-3 py-2 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 rounded-md sm:rounded-lg transition-all"
             >
               Accept All
-            </button>
-            <button
-              type="button"
-              onClick={handleDismiss}
-              className="px-3 py-2 sm:px-3.5 sm:py-1.5 text-xs sm:text-sm font-bold text-slate-600 bg-slate-100 hover:bg-slate-200 rounded-md sm:rounded-lg transition-all"
-            >
-              Dismiss
             </button>
           </div>
         </div>
@@ -350,7 +332,7 @@ const getStoredConsent = () => {
               </button>
               {/* Attention indicator: pulsing dot until user makes a choice */}
               {consentGiven === null && (
-                <span className="absolute -top-2 -right-2 flex pointer-events-none">
+                <span className="absolute -top-2 -right-2 flex pointer-events-none" title="Waiting for cookie choice">
                   <span className="animate-ping inline-flex h-3 w-3 rounded-full bg-amber-400 opacity-60"></span>
                   <span className="relative inline-flex rounded-full h-3 w-3 bg-amber-500 shadow-lg"></span>
                 </span>
