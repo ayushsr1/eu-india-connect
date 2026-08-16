@@ -358,14 +358,20 @@ export default function InteractiveDashboard() {
     }
   };
 
-    // 2. ADD THIS FETCH HOOK RIGHT UNDER THE STATES:
+  console.log("InteractiveDashboard component mounted. Active tab:", activeTab);
+
   useEffect(() => {
     const fetchMetricsFromStrapi = async () => {
+      console.log("Attempting to fetch metrics from Strapi API...");
       try {
-      const baseUrl = import.meta.env.VITE_STRAPI_URL;
-      const apiToken = import.meta.env.VITE_STRAPI_TOKEN;
-
-      if (!baseUrl || !apiToken) return;
+        const baseUrl = import.meta.env.VITE_STRAPI_URL;
+        const apiToken = import.meta.env.VITE_STRAPI_TOKEN;
+        console.log("Fetching metrics from Strapi API:", baseUrl, apiToken);
+        
+        if (!baseUrl || !apiToken) {
+          console.warn("Missing environment variables inside production/local config!");
+          return;
+        }
 
         const response = await fetch(
           `${baseUrl}/api/metrics`, 
@@ -376,38 +382,36 @@ export default function InteractiveDashboard() {
             },
           }
         );
+        console.log("Strapi API response status:", response.status);
+        const json = await response.json();
         
-      const json = await response.json();
-      
-      if (json && json.data) {
-        const formattedMetrics = {};
-        
-        json.data.forEach((item, index) => {
-          // 1. Strapi v5 flat structure: read fields directly from the item!
-          const category = item.category;
-          const description = item.description;
+        if (json && json.data) {
+          const formattedMetrics = {};
+          
+          json.data.forEach((item, index) => {
+            const category = item.category;
+            const description = item.description;
+            const positionKey = index + 1; 
 
-          // 2. Map this entry using index + 1 (1, 2, 3...) 
-          // This maps your items perfectly in the order they arrived, 
-          // bypassing the database gaps entirely!
-          const positionKey = index + 1; 
+            formattedMetrics[positionKey] = {
+              category: category,
+              description: description,
+            };
+          });
 
-          formattedMetrics[positionKey] = {
-            category: category,
-            description: description,
-          };
-        });
-
-        console.log("SUCCESSFULLY FORMATTED OBJECT:", formattedMetrics);
-        setMetricDetails(formattedMetrics);
+          console.log("SUCCESSFULLY FORMATTED OBJECT:", formattedMetrics);
+          setMetricDetails(formattedMetrics);
+        }
+      } catch (error) {
+        console.error("Failed to connect to Strapi API:", error);
       }
-    } catch (error) {
-      console.error("Failed to connect to Strapi API:", error);
-    }
-  };
+    }; // <── THIS CLOSES THE ASYNC FUNCTION CORRECTLY NOW
 
-    fetchMetricsFromStrapi();
-  }, []); // Empty array means this runs exactly once when the dashboard loads
+    fetchMetricsFromStrapi(); // <── NOW THIS LINE CAN ACTUALLY RUN!
+  }, []);
+
+
+  console.log("Metric details state updated:", metricDetails);
 
 
 
