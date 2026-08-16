@@ -404,6 +404,7 @@ export default function InteractiveDashboard() {
     } catch (error) {
       console.error("Failed to connect to Strapi API:", error);
     }
+  };
 
     fetchMetricsFromStrapi();
   }, []); // Empty array means this runs exactly once when the dashboard loads
