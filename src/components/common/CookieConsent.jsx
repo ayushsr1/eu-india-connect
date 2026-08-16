@@ -14,47 +14,43 @@ const getStoredConsent = () => {
 };
 
   export default function CookieConsent() {
-    const [isMounted, setIsMounted] = useState(false);
-    const [consentGiven, setConsentGiven] = useState(null); // Always null initially
-    const [isVisible, setIsVisible] = useState(true);
-    const [isDismissed, setIsDismissed] = useState(false);
-    const [isMinimized, setIsMinimized] = useState(false);
-    const [preferences, setPreferences] = useState({
+  // 1. Synchronously check localStorage immediately on initialization
+  const [consentGiven, setConsentGiven] = useState(() => {
+    const stored = getStoredConsent();
+    return stored ? stored.status : null;
+  });
+
+  // 2. Default visibility based on whether consent already exists
+  const [isVisible, setIsVisible] = useState(() => {
+    const stored = getStoredConsent();
+    return stored ? false : true; // If stored exists, hide it immediately!
+  });
+
+  const [isDismissed, setIsDismissed] = useState(false);
+  const [isMinimized, setIsMinimized] = useState(false);
+  
+  // Initialize preferences conditionally based on storage
+  const [preferences, setPreferences] = useState(() => {
+    const stored = getStoredConsent();
+    return {
       necessary: true,
-      diplomatic: false,
-      analytics: false,
-      cache: false,
-    });
+      diplomatic: stored?.status === "custom" ? (stored.diplomatic ?? false) : false,
+      analytics: stored?.status === "custom" ? (stored.analytics ?? false) : false,
+      cache: stored?.status === "custom" ? (stored.cache ?? false) : false,
+    };
+  });
 
-    useEffect(() => {
-      setIsMounted(true);
+  // 3. Keep useEffect ONLY for side-effects like initializing Google Analytics
+  useEffect(() => {
+    const stored = getStoredConsent();
+    if (stored && stored.analytics) {
+      initializeGA();
+    }
+  }, []);
 
-      const stored = getStoredConsent();
-      if (stored) {
-        setConsentGiven(stored.status);
-        setIsVisible(false);
-
-        if (stored.analytics) initializeGA();
-
-        if (stored.status === "custom") {
-          setPreferences((prev) => ({
-            ...prev,
-            diplomatic: stored.diplomatic ?? prev.diplomatic,
-            analytics: stored.analytics ?? prev.analytics,
-            cache: stored.cache ?? prev.cache,
-          }));
-        }
-      }
-    }, []);
-
-    // CRITICAL: Block everything until after mount
-    if (!isMounted) return null;
-
-    // Now safely hide if user already consented
-    if (consentGiven !== null || isDismissed) return null;
-
-    if (!isVisible) return null;
-
+  // 4. Clean up render blockers
+  if (consentGiven !== null || isDismissed || !isVisible) return null;
+  
   const handleAcceptAll = () => {
     const consentObject = { 
       status: "accepted", 
