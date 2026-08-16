@@ -77,34 +77,35 @@ export default function InteractiveDashboard() {
   const [selectedMetric, setSelectedMetric] = useState(null);
   const [isAnimating, setIsAnimating] = useState(false);
   const [activeAccordion, setActiveAccordion] = useState('collaboration');
+  const [metricDetails, setMetricDetails] = useState({});
 
   // Deep-dive detail mappings for the 6 stats cards
-  const metricDetails = {
-    1: {
-      category: "Investment & Expansion",
-      description: "European companies are signaling a major surge in investments as confidence in India’s high-growth economy peaks. 35% of surveyed European enterprises plan new investments exceeding €50 million over the next 5 years. This capital injection will primarily power advanced manufacturing plants, green tech R&D, and engineering centers, showing a massive commitment to localization and strategic partnership.",
-    },
-    2: {
-      category: "Human Capital & Employment",
-      description: "The prospective EU-India Free Trade Agreement (FTA) is widely recognized as a major catalyst for human capital development. 78% of surveyed firms project that tariff reductions, simplified customs, and standardized regulatory environments will immediately lead to significant job creation inside their Indian operations.",
-    },
-    3: {
-      category: "Job Localization",
-      description: "High-volume direct employment is a central pillar of EU-India corporate collaboration. 21% of major European MNCs are preparing to recruit over 1,000 additional workers in India, driven by local product assembly facilities, global capability centers, and deep-tech engineering integrations.",
-    },
-    4: {
-      category: "Bilateral Trade & Capital",
-      description: "The European Union remains one of India's largest and most consistent sources of Foreign Direct Investment. The current FDI stock stands at a monumental €140 Billion, representing a massive 100% increase over the past decade, heavily concentrated in critical engineering, chemicals, transport, and service sectors.",
-    },
-    5: {
-      category: "Corporate Integration",
-      description: "Over 6,000 European companies are fully integrated into India's economic fabric. These enterprises employ over 1.5 million people directly and 5 million indirectly, demonstrating a robust, long-term commitment to localization, skills transfer, and local community development.",
-    },
-    6: {
-      category: "Sustainable Development",
-      description: "Under the EU's Global Gateway framework, €15 Billion is mobilized specifically for India's clean energy grid, sustainable transport systems (such as high-speed metropolitan metro networks), and digital connectivity infrastructure to power a greener future.",
-    }
-  };
+  // const metricDetails = {
+  //   1: {
+  //     category: "Investment & Expansion",
+  //     description: "European companies are signaling a major surge in investments as confidence in India’s high-growth economy peaks. 35% of surveyed European enterprises plan new investments exceeding €50 million over the next 5 years. This capital injection will primarily power advanced manufacturing plants, green tech R&D, and engineering centers, showing a massive commitment to localization and strategic partnership.",
+  //   },
+  //   2: {
+  //     category: "Human Capital & Employment",
+  //     description: "The prospective EU-India Free Trade Agreement (FTA) is widely recognized as a major catalyst for human capital development. 78% of surveyed firms project that tariff reductions, simplified customs, and standardized regulatory environments will immediately lead to significant job creation inside their Indian operations.",
+  //   },
+  //   3: {
+  //     category: "Job Localization",
+  //     description: "High-volume direct employment is a central pillar of EU-India corporate collaboration. 21% of major European MNCs are preparing to recruit over 1,000 additional workers in India, driven by local product assembly facilities, global capability centers, and deep-tech engineering integrations.",
+  //   },
+  //   4: {
+  //     category: "Bilateral Trade & Capital",
+  //     description: "The European Union remains one of India's largest and most consistent sources of Foreign Direct Investment. The current FDI stock stands at a monumental €140 Billion, representing a massive 100% increase over the past decade, heavily concentrated in critical engineering, chemicals, transport, and service sectors.",
+  //   },
+  //   5: {
+  //     category: "Corporate Integration",
+  //     description: "Over 6,000 European companies are fully integrated into India's economic fabric. These enterprises employ over 1.5 million people directly and 5 million indirectly, demonstrating a robust, long-term commitment to localization, skills transfer, and local community development.",
+  //   },
+  //   6: {
+  //     category: "Sustainable Development",
+  //     description: "Under the EU's Global Gateway framework, €15 Billion is mobilized specifically for India's clean energy grid, sustainable transport systems (such as high-speed metropolitan metro networks), and digital connectivity infrastructure to power a greener future.",
+  //   }
+  // };
 
   // ============ REAL DATA FROM FEBI SURVEY 2026 ============
 
@@ -356,6 +357,57 @@ export default function InteractiveDashboard() {
       }
     }
   };
+
+    // 2. ADD THIS FETCH HOOK RIGHT UNDER THE STATES:
+  useEffect(() => {
+    const fetchMetricsFromStrapi = async () => {
+      try {
+        const apiToken = ""; 
+        
+        const response = await fetch(
+          `http://localhost:1337/api/metrics`, 
+          {
+            headers: {
+              Authorization: `Bearer ${apiToken}`,
+              "Content-Type": "application/json",
+            },
+          }
+        );
+        
+      const json = await response.json();
+      
+      if (json && json.data) {
+        const formattedMetrics = {};
+        
+        json.data.forEach((item, index) => {
+          // 1. Strapi v5 flat structure: read fields directly from the item!
+          const category = item.category;
+          const description = item.description;
+
+          // 2. Map this entry using index + 1 (1, 2, 3...) 
+          // This maps your items perfectly in the order they arrived, 
+          // bypassing the database gaps entirely!
+          const positionKey = index + 1; 
+
+          formattedMetrics[positionKey] = {
+            category: category,
+            description: description,
+          };
+        });
+
+        console.log("SUCCESSFULLY FORMATTED OBJECT:", formattedMetrics);
+        setMetricDetails(formattedMetrics);
+      }
+    } catch (error) {
+      console.error("Failed to connect to Strapi API:", error);
+    }
+  };
+
+    fetchMetricsFromStrapi();
+  }, []); // Empty array means this runs exactly once when the dashboard loads
+
+
+
 
   return (
     <div className="w-full h-full">
@@ -951,7 +1003,7 @@ export default function InteractiveDashboard() {
                   {selectedMetric.icon}
                 </span>
                 <span className="text-[10px] font-black uppercase text-slate-400 dark:text-slate-500 tracking-widest">
-                  {metricDetails[selectedMetric.id]?.category || "Executive Insight"}
+                  {metricDetails[selectedMetric.id]?.category}
                 </span>
               </div>
 
