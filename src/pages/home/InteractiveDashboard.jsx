@@ -362,10 +362,13 @@ export default function InteractiveDashboard() {
   useEffect(() => {
     const fetchMetricsFromStrapi = async () => {
       try {
-        const apiToken = ""; 
-        
+      const baseUrl = import.meta.env.VITE_STRAPI_URL;
+      const apiToken = import.meta.env.VITE_STRAPI_TOKEN;
+
+      if (!baseUrl || !apiToken) return;
+
         const response = await fetch(
-          `http://localhost:1337/api/metrics`, 
+          `${baseUrl}/api/metrics`, 
           {
             headers: {
               Authorization: `Bearer ${apiToken}`,
@@ -401,7 +404,6 @@ export default function InteractiveDashboard() {
     } catch (error) {
       console.error("Failed to connect to Strapi API:", error);
     }
-  };
 
     fetchMetricsFromStrapi();
   }, []); // Empty array means this runs exactly once when the dashboard loads
