@@ -11,7 +11,9 @@ export default function SEO({
 }) {
 const pageTitle =
   title && title !== siteName
-    ? `${title} | ${siteName}`
+    ? title.endsWith(`| ${siteName}`)
+      ? title
+      : `${title} | ${siteName}`
     : siteName;
     
 const pageDescription =

@@ -49,7 +49,7 @@ export default function Home() {
         </section>
 
         <div id="trade-data">
-          <TradeDataInsights />
+          <TradeDataInsights includeSeo={false} />
         </div>
 
       </div>

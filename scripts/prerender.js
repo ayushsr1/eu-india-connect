@@ -11,6 +11,7 @@ const __dirname = path.dirname(__filename);
 const PORT = 8080;
 const DIST_DIR = path.join(__dirname, "../dist");
 const SITEMAP_PATH = path.join(__dirname, "../public/sitemap.xml");
+const APP_SHELL = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf-8");
 
 // 1. Get all routes from sitemap.xml
 function getRoutes() {
@@ -50,7 +51,9 @@ function startServer() {
 
     // SPA routing fallback
     if (!fs.existsSync(filePath)) {
-      filePath = path.join(DIST_DIR, "index.html");
+      res.writeHead(200, { "Content-Type": "text/html" });
+      res.end(APP_SHELL);
+      return;
     }
 
     let ext = path.extname(filePath);
@@ -129,6 +132,13 @@ async function prerender() {
       await new Promise((r) => setTimeout(r, 500));
 
       const html = await page.evaluate(() => {
+        // Keep the fallback title for client-side loads, but omit it from prerendered pages.
+        document.querySelectorAll("title").forEach((title) => {
+          if (title.textContent === "EU India Connect") {
+            title.remove();
+          }
+        });
+
         // Return full document HTML
         return document.documentElement.outerHTML;
       });

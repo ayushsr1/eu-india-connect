@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { Lightbulb, Euro, Globe2, TrendingUp, Shield, Rocket, Building2, Factory, Leaf, Anchor, Scale, Zap, Briefcase, GraduationCap, Users } from 'lucide-react';
 
-export default function TradeDataInsights() {
+export default function TradeDataInsights({ includeSeo = true }) {
 
   const [flippedCards, setFlippedCards] = useState({});
 
@@ -97,14 +97,16 @@ export default function TradeDataInsights() {
 
   return (
     <>
-      <Helmet>
-        <title>Bilateral Pillars & Milestones | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Explore bilateral trade statistics, key milestones, commercial cooperation, and financial investments between the EU and India."
-        />
-        <link rel="canonical" href="https://euindiaconnect.com/tradedata" />
-      </Helmet>
+      {includeSeo && (
+        <Helmet>
+          <title>Bilateral Pillars & Milestones | EU-India Connect</title>
+          <meta
+            name="description"
+            content="Explore bilateral trade statistics, key milestones, commercial cooperation, and financial investments between the EU and India."
+          />
+          <link rel="canonical" href="https://euindiaconnect.com/tradedata" />
+        </Helmet>
+      )}
       <section aria-labelledby="trade-facts-title" className="w-full bg-slate-800 border-t border-white/5 overflow-hidden py-24 relative shadow-2xl">
         <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 opacity-50" />
         <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 opacity-60" />
