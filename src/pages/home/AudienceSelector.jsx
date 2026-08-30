@@ -308,7 +308,7 @@ export default function AudienceSelector() {
               {[
                 { icon: '🌐', label: 'Career Corridor', sub: 'Talent Showcase', path: '/talent-and-innovation/premium-career-corridor' },
                 { icon: '🔬', label: 'Industrial Tech', sub: 'Airbus & Bosch R&D', path: '/talent-and-innovation/industrial-tech-innovation' },
-                { icon: '✈️', label: 'Talent & Mobility', sub: 'EU Blue Cards', path: '/talent-and-innovation/talent-and-mobility' },
+                { icon: '✈️', label: 'EU Culture & Heritage', sub: 'Historical Artifacts', path: '/misc/european-culture-and-heritage' },
                 { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/strategic-agenda' }
               ].map((link, i) => (
                 <li key={i}>

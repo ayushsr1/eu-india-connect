@@ -1,5 +1,5 @@
 import { useState, useRef, useEffect } from 'react';
-import { MessageSquare, X, Send, Bot, User } from 'lucide-react';
+import { MessageSquare, X, Send, Bot, User, Sparkles } from 'lucide-react';
 
 export default function Chatbot() {
   const [isOpen, setIsOpen] = useState(false);
@@ -63,13 +63,26 @@ export default function Chatbot() {
   return (
     <>
       {/* Floating Chat Button */}
-      <button
-        onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 p-4 bg-primary text-white rounded-full shadow-lg hover:bg-primary/90 transition-all z-50 flex items-center justify-center ${isOpen ? 'scale-0' : 'scale-100'}`}
-        aria-label="Open Chat"
-      >
-        <MessageSquare className="w-6 h-6" />
-      </button>
+      <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 origin-bottom-right ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}>
+        {/* Tooltip hint that bounces slightly */}
+        <div className="absolute -top-12 right-0 bg-white text-primary text-sm font-bold px-3 py-1.5 rounded-lg shadow-lg border border-gray-100 whitespace-nowrap animate-bounce flex items-center gap-1">
+          Chat with AI! <Sparkles className="w-3 h-3 text-yellow-500" />
+          {/* Arrow pointing down */}
+          <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white transform rotate-45 border-r border-b border-gray-100"></div>
+        </div>
+        
+        <button
+          onClick={() => setIsOpen(true)}
+          className="relative group p-4 bg-gradient-to-r from-primary to-blue-600 text-white rounded-full shadow-[0_0_20px_rgba(37,99,235,0.4)] hover:shadow-[0_0_25px_rgba(37,99,235,0.6)] hover:scale-105 transition-all flex items-center justify-center"
+          aria-label="Open Chat"
+        >
+          {/* Pulsing ring effect behind button */}
+          <div className="absolute inset-0 rounded-full bg-primary animate-ping opacity-20"></div>
+          
+          <MessageSquare className="w-6 h-6 relative z-10 group-hover:rotate-12 transition-transform" />
+          <div className="absolute top-0 right-0 w-3.5 h-3.5 bg-green-500 border-2 border-white rounded-full z-20"></div>
+        </button>
+      </div>
 
       {/* Chat Window */}
       <div 
@@ -77,14 +90,31 @@ export default function Chatbot() {
         style={{ height: '500px', maxHeight: '80vh' }}
       >
         {/* Header */}
-        <div className="bg-primary text-white p-4 flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <Bot className="w-5 h-5" />
-            <h3 className="font-semibold text-lg">AI Assistant</h3>
+        <div className="relative bg-gradient-to-r from-primary to-blue-700 text-white p-5 flex justify-between items-center overflow-hidden shrink-0 shadow-md">
+          {/* Animated background shapes for eye-catching effect */}
+          <div className="absolute top-0 right-0 -mr-8 -mt-8 w-24 h-24 rounded-full bg-white/10 blur-xl animate-pulse"></div>
+          <div className="absolute bottom-0 left-0 -ml-8 -mb-8 w-24 h-24 rounded-full bg-white/10 blur-xl animate-pulse" style={{ animationDelay: '1s' }}></div>
+          
+          <div className="flex items-center gap-3 relative z-10">
+            <div className="relative">
+              <div className="absolute inset-0 bg-white/30 blur-md rounded-full animate-pulse"></div>
+              <div className="p-1.5 bg-white/20 rounded-lg backdrop-blur-sm border border-white/30 relative z-10">
+                <Bot className="w-5 h-5" />
+              </div>
+            </div>
+            <div>
+              <h3 className="font-bold text-lg leading-tight flex items-center gap-1.5">
+                AI Assistant <Sparkles className="w-4 h-4 text-yellow-300 animate-pulse" />
+              </h3>
+              <div className="flex items-center gap-1.5 mt-0.5">
+                <div className="w-1.5 h-1.5 bg-green-400 rounded-full animate-pulse"></div>
+                <p className="text-xs text-white/90 font-medium tracking-wide">Online & ready to help</p>
+              </div>
+            </div>
           </div>
           <button 
             onClick={() => setIsOpen(false)}
-            className="text-white/80 hover:text-white transition-colors"
+            className="text-white/80 hover:text-white hover:bg-white/20 p-1.5 rounded-full transition-colors relative z-10"
           >
             <X className="w-5 h-5" />
           </button>
