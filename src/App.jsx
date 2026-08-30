@@ -1,52 +1,39 @@
-import { useEffect } from "react";
-import { BrowserRouter, Routes, Route, useLocation, useNavigate } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
 import Home from "./pages/Home";
-import AboutUs from "./pages/about-us";
-import ContactUs from "./pages/contact-us";
-import PrivacyPolicy from "./pages/privacy-policy";
-import Legal from "./pages/legal";
-import Rules from "./pages/rules";
-import Sitemap from "./pages/sitemap";
-import FTA2026 from "./pages/home/Fta-2026";
+import AboutUs from "./pages/AboutUs";
+import ContactUs from "./pages/ContactUs";
+import PrivacyPolicy from "./pages/PrivacyPolicy";
+import Legal from "./pages/Legal";
+import Rules from "./pages/Rules";
+import Sitemap from "./pages/Sitemap";
+import FTA2026 from "./pages/home/Fta2026";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
 import PillarDashboard from "./pages/pillars/PillarDashboard";
 
 
 // Economic Integration
-import EUIndiaTrade from "./pages/trade-and-economy/eu-india-trade";
-import InvestmentFlows from "./pages/trade-and-economy/investment-flows";
-import MarketAccess from "./pages/trade-and-economy/market-access";
-import ExploreTradeData from "./pages/trade-and-economy/explore-trade-data";
+import EUIndiaTrade from "./pages/trade-and-economy/EUIndiaTrade";
+import InvestmentFlows from "./pages/trade-and-economy/InvestmentFlows";
+import MarketAccess from "./pages/trade-and-economy/MarketAccess";
+
+import ExploreTradeData from "./pages/trade-and-economy/ExploreTradeData";
 
 // framework-and-policy
-import PartnershipTimeline from "./pages/framework-and-policy/partnership-timeline";
-import PolicyBriefs from "./pages/framework-and-policy/policy-briefs";
-import StrategicAgenda from "./pages/framework-and-policy/strategic-agenda";
+import PartnershipTimeline from "./pages/framework-and-policy/PartnershipTimeline";
+import PolicyBriefs from "./pages/framework-and-policy/PolicyBriefs";
+import StrategicAgenda from "./pages/framework-and-policy/StrategicAgenda";
 
 // Talent Mobility
-import TalentMobility from "./pages/talent-and-innovation/talent-and-mobility";
-import PremiumCareerCorridor from "./pages/talent-and-innovation/premium-career-corridor";
-import IndustrialTechInnovation from "./pages/talent-and-innovation/industrial-tech-innovation";
+import TalentMobility from "./pages/talent-and-innovation/TalentMobility";
+import PremiumCareerCorridor from "./pages/talent-and-innovation/PremiumCareerCorridor";
+import IndustrialTechInnovation from "./pages/talent-and-innovation/IndustrialTechInnovation";
 
-function EnforceLowercase() {
-  const location = useLocation();
-  const navigate = useNavigate();
-
-  useEffect(() => {
-    if (location.pathname !== location.pathname.toLowerCase()) {
-      navigate(location.pathname.toLowerCase() + location.search + location.hash, { replace: true });
-    }
-  }, [location, navigate]);
-
-  return null;
-}
 
 export default function App() {
   return (
     <BrowserRouter>
-      <EnforceLowercase />
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
