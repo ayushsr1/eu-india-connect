@@ -6,7 +6,7 @@ export default function SEO({
   url = "https://euindiaconnect.com/",
   canonical,
   ogType = "website",
-  ogImage = "https://euindiaconnect.com/images/logo.webp", 
+  ogImage = "https://euindiaconnect.com/images/social/og-image.png", 
   siteName = "EU-India Connect",
   children,
   noindex = false,
