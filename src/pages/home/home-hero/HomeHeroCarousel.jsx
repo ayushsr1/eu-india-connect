@@ -115,7 +115,7 @@ export default function HomeHeroCarousel() {
                     {benefits[current].stat}
                   </div>
                   <div>
-                    <div className="font-bold text-white text-sm leading-tight">
+                    <div className="font-extrabold text-blue-400 text-sm uppercase tracking-tight">
                       {benefits[current].title}
                     </div>
                     <div className="text-xs text-slate-400 line-clamp-1 mt-1">
@@ -147,8 +147,10 @@ export default function HomeHeroCarousel() {
                         {b.stat}
                       </div>
                       <div>
-                        <div className="font-black text-white text-sm uppercase tracking-tight">{b.title}</div>
-                        <div className="text-xs text-slate-400 font-medium mt-1">{b.desc}</div>
+                        <div className={`font-black text-sm sm:text-base uppercase tracking-tight transition-colors ${current === i ? "text-blue-800 drop-shadow-sm" : "text-blue-800 hover:text-blue-800"}`}>
+                          {b.title}
+                        </div>
+                        <div className="text-sm text-blue-50 font-normal mt-1">{b.desc}</div>
                       </div>
                     </button>
                   ))}

@@ -118,7 +118,7 @@ export default function AudienceSelector() {
           highlight: 'Tech & R&D Initiatives',
           stats: 'Horizon Europe Grants'
         },
-        {
+       {
           icon: '📅',
           title: 'Strategic Forum & Briefings',
           desc: 'Curated policy roundtables, digital business webinars, and high-level corporate event networking opportunities.',
@@ -152,8 +152,8 @@ export default function AudienceSelector() {
       </dl>
 
       <ul className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        {content.cards.map((item, idx) => (
-          <li key={idx} className="h-full">
+        {content.cards.map((item, idx) => {
+          const cardContent = (
             <article
               className="group bg-white dark:bg-slate-900 rounded-3xl border border-border p-6 transition-all duration-500 hover:shadow-[0_20px_50px_rgba(37,99,235,0.1)] hover:border-primary/30 hover:-translate-y-2 flex flex-col h-full relative overflow-hidden"
             >
@@ -175,8 +175,6 @@ export default function AudienceSelector() {
                 {item.desc}
               </p>
 
-
-              
               {item.stats && (
                 <div className="mt-auto pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
                   <span className="text-[10px] font-bold text-slate-400 uppercase tracking-widest line-clamp-1">
@@ -188,8 +186,20 @@ export default function AudienceSelector() {
                 </div>
               )}
             </article>
-          </li>
-        ))}
+          );
+
+          return (
+            <li key={idx} className="h-full">
+              {item.path ? (
+                <Link to={item.path} className="block h-full cursor-pointer focus:outline-none">
+                  {cardContent}
+                </Link>
+              ) : (
+                cardContent
+              )}
+            </li>
+          );
+        })}
       </ul>
     </div>
   );
@@ -306,7 +316,7 @@ export default function AudienceSelector() {
             {/* Quick Links */}
             <ul className="grid grid-cols-2 gap-4">
               {[
-                { icon: '🌐', label: 'Career Corridor', sub: 'Talent Showcase', path: '/talent-and-innovation/premium-career-corridor' },
+                { icon: '💶', label: 'EU Funding & Tenders', sub: 'Grants & Tenders', path: '/eu-funding-and-tenders' },
                 { icon: '🔬', label: 'Industrial Tech', sub: 'Airbus & Bosch R&D', path: '/talent-and-innovation/industrial-tech-innovation' },
                 { icon: '✈️', label: 'EU Culture & Heritage', sub: 'Historical Artifacts', path: '/misc/european-culture-and-heritage' },
                 { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/strategic-agenda' }

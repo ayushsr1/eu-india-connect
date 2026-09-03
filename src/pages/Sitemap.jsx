@@ -36,6 +36,7 @@ const SITEMAP_LINKS = [
       { name: "Talent & Mobility", path: "/talent-and-innovation/talent-and-mobility" },
       { name: "Industrial Tech & Innovation", path: "/talent-and-innovation/industrial-tech-innovation" },
       { name: "Premium Career Corridor", path: "/talent-and-innovation/premium-career-corridor" },
+      { name: "EU Funding & Tenders", path: "/eu-funding-and-tenders" },
     ]
   },
   {

@@ -29,6 +29,7 @@ import StrategicAgenda from "./pages/framework-and-policy/StrategicAgenda";
 import TalentMobility from "./pages/talent-and-innovation/TalentMobility";
 import PremiumCareerCorridor from "./pages/talent-and-innovation/PremiumCareerCorridor";
 import IndustrialTechInnovation from "./pages/talent-and-innovation/IndustrialTechInnovation";
+import EUFundingTenders from "./pages/talent-and-innovation/EUFundingTenders";
 import EUCultureAndHeritage from "./pages/misc/EUCultureAndHeritage";
 
 
@@ -57,6 +58,7 @@ export default function App() {
           <Route path="/talent-and-innovation/talent-and-mobility" element={<TalentMobility />} />
           <Route path="/talent-and-innovation/industrial-tech-innovation" element={<IndustrialTechInnovation />} />
           <Route path="/talent-and-innovation/premium-career-corridor" element={<PremiumCareerCorridor />} />
+          <Route path="/eu-funding-and-tenders" element={<EUFundingTenders />} />
 
           {/* Strategic Pillars */}
           <Route path="/pillars/:pillarId" element={<PillarDashboard />} />
