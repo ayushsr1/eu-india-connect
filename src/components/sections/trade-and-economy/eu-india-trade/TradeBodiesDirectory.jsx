@@ -1,8 +1,10 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { tradeBodies } from "../../../../content/trade-and-economy/eu-india-trade/marketEntry";
-import { ExternalLink, MapPin, Building2, Search } from "lucide-react";
+import { ExternalLink, MapPin, Building2, Search, ChevronLeft, ChevronRight } from "lucide-react";
 
-const TYPE_FILTERS = ["All", "Bilateral Chamber", "Trade Promotion", "Investment Agency", "EU Advocacy"];
+const PAGE_SIZE = 8;
+
+const TYPE_FILTERS = ["All", "Bilateral Chamber", "Trade Promotion", "Investment Agency", "Innovation Agency", "Regional Trade Agencies", "EU Advocacy"];
 
 const COLOR_BADGE = {
   slate:  "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700",
@@ -12,6 +14,9 @@ const COLOR_BADGE = {
   indigo: "bg-indigo-50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 border-indigo-200 dark:border-indigo-800",
   orange: "bg-orange-50 dark:bg-orange-950/40 text-orange-700 dark:text-orange-300 border-orange-200 dark:border-orange-800",
   purple: "bg-purple-50 dark:bg-purple-950/40 text-purple-700 dark:text-purple-300 border-purple-200 dark:border-purple-800",
+  teal:   "bg-teal-50 dark:bg-teal-950/40 text-teal-700 dark:text-teal-300 border-teal-200 dark:border-teal-800",
+  yellow: "bg-yellow-50 dark:bg-yellow-950/40 text-yellow-700 dark:text-yellow-300 border-yellow-200 dark:border-yellow-800",
+  emerald:"bg-emerald-50 dark:bg-emerald-950/40 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800",
 };
 
 const COLOR_ACCENT = {
@@ -22,6 +27,9 @@ const COLOR_ACCENT = {
   indigo: "bg-indigo-600",
   orange: "bg-orange-500",
   purple: "bg-purple-600",
+  teal:   "bg-teal-600",
+  yellow: "bg-yellow-500",
+  emerald:"bg-emerald-600",
 };
 
 const COLOR_HIGHLIGHT = {
@@ -32,12 +40,16 @@ const COLOR_HIGHLIGHT = {
   indigo: "border-indigo-400 bg-indigo-50 dark:bg-indigo-950/20",
   orange: "border-orange-400 bg-orange-50 dark:bg-orange-950/20",
   purple: "border-purple-400 bg-purple-50 dark:bg-purple-950/20",
+  teal:   "border-teal-400 bg-teal-50 dark:bg-teal-950/20",
+  yellow: "border-yellow-400 bg-yellow-50 dark:bg-yellow-950/20",
+  emerald:"border-emerald-400 bg-emerald-50 dark:bg-emerald-950/20",
 };
 
 export default function TradeBodiesDirectory() {
   const [activeFilter, setActiveFilter] = useState("All");
   const [search, setSearch] = useState("");
   const [expanded, setExpanded] = useState(null);
+  const [page, setPage] = useState(1);
 
   const filtered = tradeBodies.filter((b) => {
     const matchType = activeFilter === "All" || b.type === activeFilter;
@@ -51,6 +63,12 @@ export default function TradeBodiesDirectory() {
     return matchType && matchSearch;
   });
 
+  const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+  const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
+
+  // Reset to page 1 whenever filter or search changes
+  useEffect(() => { setPage(1); setExpanded(null); }, [activeFilter, search]);
+
   return (
     <div className="w-full text-slate-900 dark:text-white">
 
@@ -60,7 +78,7 @@ export default function TradeBodiesDirectory() {
           Who Can Help You
         </span>
         <h2 className="text-3xl md:text-5xl font-extrabold text-slate-900 dark:text-white mt-3 mb-4 tracking-tight">
-          European Chambers &{" "}
+          EU Consulate General &{" "}
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500">
             Trade Bodies in India
           </span>
@@ -106,18 +124,18 @@ export default function TradeBodiesDirectory() {
       {/* Count */}
       <div className="max-w-6xl mx-auto mb-6">
         <span className="text-xs font-mono text-slate-400 dark:text-slate-500">
-          Showing {filtered.length} of {tradeBodies.length} organisations
+          Showing {filtered.length === 0 ? 0 : (page - 1) * PAGE_SIZE + 1}–{Math.min(page * PAGE_SIZE, filtered.length)} of {filtered.length} organisations
         </span>
       </div>
 
       {/* Directory Grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5">
+      <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-5 items-start">
         {filtered.length === 0 ? (
           <div className="md:col-span-2 text-center py-16 text-slate-400 dark:text-slate-500 text-sm font-medium">
             No organisations match your search. Try a different keyword.
           </div>
         ) : (
-          filtered.map((body) => {
+          paginated.map((body) => {
             const isOpen = expanded === body.id;
             return (
               <div
@@ -202,21 +220,39 @@ export default function TradeBodiesDirectory() {
                     </div>
 
                     {/* CTA */}
-                    <div className="flex items-center justify-between">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2">
                       <div className="flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
                         <Building2 size={12} />
                         <span>{body.offices.join(" · ")}</span>
                       </div>
-                      <a
-                        href={body.website}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white transition-all hover:opacity-90 hover:shadow-md ${COLOR_ACCENT[body.color]}`}
-                        onClick={(e) => e.stopPropagation()}
-                      >
-                        Visit Website
-                        <ExternalLink size={12} />
-                      </a>
+                      <div className="flex flex-wrap gap-2">
+                        {body.websites ? (
+                          body.websites.map((link, idx) => (
+                            <a
+                              key={idx}
+                              href={link.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white transition-all hover:opacity-90 hover:shadow-md ${COLOR_ACCENT[body.color]}`}
+                              onClick={(e) => e.stopPropagation()}
+                            >
+                              {link.name}
+                              <ExternalLink size={12} />
+                            </a>
+                          ))
+                        ) : (
+                          <a
+                            href={body.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-white transition-all hover:opacity-90 hover:shadow-md ${COLOR_ACCENT[body.color]}`}
+                            onClick={(e) => e.stopPropagation()}
+                          >
+                            Visit Website
+                            <ExternalLink size={12} />
+                          </a>
+                        )}
+                      </div>
                     </div>
 
                   </div>
@@ -227,6 +263,45 @@ export default function TradeBodiesDirectory() {
           })
         )}
       </div>
+
+      {/* Pagination */}
+      {totalPages > 1 && (
+        <div className="max-w-6xl mx-auto mt-10 flex items-center justify-center gap-2">
+          <button
+            onClick={() => { setPage((p) => Math.max(1, p - 1)); setExpanded(null); }}
+            disabled={page === 1}
+            className="flex items-center gap-1 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-600 cursor-pointer"
+          >
+            <ChevronLeft size={14} />
+            Prev
+          </button>
+
+          <div className="flex items-center gap-1">
+            {Array.from({ length: totalPages }, (_, i) => i + 1).map((p) => (
+              <button
+                key={p}
+                onClick={() => { setPage(p); setExpanded(null); }}
+                className={`w-9 h-9 rounded-xl text-xs font-bold border transition-all duration-200 cursor-pointer ${
+                  p === page
+                    ? "bg-blue-600 text-white border-transparent shadow-md"
+                    : "bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-400 border-slate-200 dark:border-slate-700 hover:border-blue-400 hover:text-blue-600"
+                }`}
+              >
+                {p}
+              </button>
+            ))}
+          </div>
+
+          <button
+            onClick={() => { setPage((p) => Math.min(totalPages, p + 1)); setExpanded(null); }}
+            disabled={page === totalPages}
+            className="flex items-center gap-1 px-4 py-2 rounded-xl border text-xs font-bold transition-all duration-200 disabled:opacity-30 disabled:cursor-not-allowed bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-blue-400 hover:text-blue-600 cursor-pointer"
+          >
+            Next
+            <ChevronRight size={14} />
+          </button>
+        </div>
+      )}
 
       {/* Footer Note */}
       <div className="max-w-6xl mx-auto mt-8 text-center">

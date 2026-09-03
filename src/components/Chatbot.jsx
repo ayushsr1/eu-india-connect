@@ -66,7 +66,7 @@ export default function Chatbot() {
       <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 origin-bottom-right ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}>
         {/* Tooltip hint that bounces slightly */}
         <div className="absolute -top-12 right-0 bg-white text-primary text-sm font-bold px-3 py-1.5 rounded-lg shadow-lg border border-gray-100 whitespace-nowrap animate-bounce flex items-center gap-1">
-          Chat with AI! <Sparkles className="w-3 h-3 text-yellow-500" />
+          Connect with EU-India AI! <Sparkles className="w-3 h-3 text-yellow-500" />
           {/* Arrow pointing down */}
           <div className="absolute -bottom-1.5 right-6 w-3 h-3 bg-white transform rotate-45 border-r border-b border-gray-100"></div>
         </div>

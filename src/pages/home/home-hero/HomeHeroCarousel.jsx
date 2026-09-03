@@ -150,7 +150,7 @@ export default function HomeHeroCarousel() {
                         <div className={`font-black text-sm sm:text-base uppercase tracking-tight transition-colors ${current === i ? "text-blue-800 drop-shadow-sm" : "text-blue-800 hover:text-blue-800"}`}>
                           {b.title}
                         </div>
-                        <div className="text-sm text-blue-50 font-normal mt-1">{b.desc}</div>
+                        <div className="text-sm font-bold text-blue-50 mt-1">{b.desc}</div>
                       </div>
                     </button>
                   ))}
