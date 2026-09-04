@@ -1,210 +1,473 @@
 export const tradeFramework = [
-  // Policy
+  // PROSPERITY & SUSTAINABILITY
   {
-    title: "Visa Digitalisation & Mobility Reform",
-    description: "Modernises Schengen visa procedures through digitalisation while strengthening fraud prevention and document verification systems.",
-    tag: "policy",
-    pillLabel: "Policy",
-    oversight: "EU Directorate-General for Migration and Home Affairs (DG HOME) & Indian Ministry of External Affairs (MEA)",
-    frequency: "Annual consular dialogues and Joint Working Group on Consular Affairs",
+    title: "EU-India Trade & Investment",
+    description:
+      "Strengthens bilateral trade, investment, customs cooperation, financial services, and implementation of the EU-India Free Trade Agreement.",
+    tag: "trade",
+    pillLabel: "Trade",
+    oversight:
+      "European Commission DG TRADE & Government of India Ministry of Commerce and Industry",
+    frequency: "Ongoing bilateral engagement",
     strategicObjectives: [
-      "Transition to fully digital Schengen visa applications, eliminating physical document handling by 2026/2027.",
-      "Facilitate faster processing times for business travellers, academic scholars, and skilled tech talents.",
-      "Enhance real-time biometric and fraud prevention databases between EU and Indian border authorities."
+      "Implement the EU-India Free Trade Agreement.",
+      "Conclude the EU-India Investment Protection Agreement.",
+      "Conclude the EU-India Agreement on Geographical Indications.",
+      "Deepen EU-India customs cooperation and financial regulatory cooperation.",
+      "Scale up Team Europe Global Gateway investments in and with India."
     ],
     workingGroups: [
-      { name: "Joint Consular Committee", description: "Addresses operational visa issues, consular protection, and travel facilitation." },
-      { name: "Migration & Mobility Dialogues", description: "Aligns national policy changes, legal channels, and combatting document fraud." }
-    ]
-  },
-  {
-    title: "Recognition & Vocational Integration",
-    description: "Facilitates recognition of qualifications, joint academic programmes, and vocational excellence partnerships across EU and India.",
-    tag: "policy",
-    pillLabel: "Policy",
-    oversight: "EU DG Education, Youth, Sport and Culture (DG EAC) & Indian Ministry of Skill Development and Entrepreneurship (MSDE)",
-    frequency: "Bi-annual implementation review workshops",
-    strategicObjectives: [
-      "Establish a comprehensive mapping framework between the European Qualifications Framework (EQF) and India's National National Skill Qualification Framework (NSQF).",
-      "Support joint university degrees and credit transfer mechanisms under the Erasmus+ initiative.",
-      "Launch vocational excellence centers matching European industrial requirements with Indian training institutions."
+      {
+        name: "Trade & Investment Cooperation",
+        description:
+          "Supports implementation of trade and investment commitments and addresses market-access issues."
+      },
+      {
+        name: "Financial Services Regulatory Dialogue",
+        description:
+          "Strengthens regulatory cooperation between European and Indian financial authorities."
+      }
     ],
-    workingGroups: [
-      { name: "Skills Partnership Working Group", description: "Bridges technical education boards, curricula alignment, and industry-sponsored apprenticeships." },
-      { name: "Higher Education Collaboration Committee", description: "Streamlines credit transfers, dual-degree accreditations, and research residency recognitions." }
-    ]
-  },
-  {
-    title: "European Chambers & Trade Facilitators",
-    description: "Connects European and Indian SMEs directly to single-window landing desks, bilateral trade chambers, and state investment agencies for immediate market access.",
-    tag: "policy",
-    pillLabel: "Policy",
-    oversight: "Invest India, EBG India, CzechTrade, Business Sweden, IFCCI & AHK German Chambers",
-    frequency: "Continuous trade desk support and quarterly B2B matchmaking summits",
-    strategicObjectives: [
-      "Provide single-window market entry guidance and industrial land allocation for EU SMEs expanding to India.",
-      "Facilitate joint ventures and technology transfers in high-precision manufacturing, green energy, and IT.",
-      "Streamline local regulatory compliance, customs clearances, and state-level subsidy access."
-    ],
-    workingGroups: [
-      { name: "Bilateral Chamber Network", description: "Direct business matching between Indian exporters and European industrial buyers." },
-      { name: "Single-Window Expansion Desk", description: "Guides foreign direct investment through fast-track state investment boards (Invest UP, MIDC, Gujarat iNDEXTb)." }
+    officialLinks: [
+      {
+        name: "European Commission – EU-India Relations",
+        url: "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india_en"
+      },
+      {
+        name: "European Commission – Global Gateway",
+        url: "https://commission.europa.eu/strategy-and-policy/priorities-2019-2024/stronger-europe-world/global-gateway_en"
+      }
     ]
   },
 
-  // Trade
   {
-    title: "Free Trade Agreement (FTA)",
-    description: "Comprehensive negotiations to establish a modern, rules-based free trade agreement to remove tariff barriers, streamline customs, and enhance market access.",
+    title: "Strategic Supply Chains & Economic Security",
+    description:
+      "Builds resilient EU-India value chains and cooperation on semiconductors, critical minerals, pharmaceuticals, agrifood, biotechnology and strategic technologies.",
     tag: "trade",
     pillLabel: "Trade",
-    oversight: "EU Commissioner for Trade (DG TRADE) & Indian Minister of Commerce and Industry",
-    frequency: "Formal negotiating rounds held every 3-4 months, supported by intersessional technical sessions",
+    oversight:
+      "European Commission & Government of India",
+    frequency: "Ongoing strategic cooperation",
     strategicObjectives: [
-      "Eliminate tariffs on over 90% of bilateral trade lines, including automotive, machinery, chemicals, and agricultural goods.",
-      "Substantially reduce non-tariff barriers (NTBs) through regulatory alignment and transparent conformity assessment.",
-      "Secure comprehensive service sector market access, including digital services, financial systems, and professional mobility (Mode 1 to Mode 4)."
+      "Assess external vulnerabilities and strategic trade opportunities.",
+      "Expand cooperation in strategic value chains.",
+      "Strengthen semiconductor supply-chain resilience.",
+      "Develop resilient and diversified critical-minerals supply chains.",
+      "Strengthen cooperation on pharmaceutical APIs, agrifood and biotechnology."
     ],
     workingGroups: [
-      { name: "Tariffs & Trade in Goods Committee", description: "Negotiates market access schedules, tariff-rate quotas (TRQs), and rules of origin." },
-      { name: "Sanitary & Phytosanitary (SPS) & TBT Committee", description: "Resolves food safety standards, agricultural testing, and technical regulations barriers." },
-      { name: "Services & Investment Track", description: "Establishes market entry rights, cross-border data flows, and temporary entry for professionals." }
-    ]
-  },
-  {
-    title: "Trade and Technology Council (TTC)",
-    description: "A high-level strategic mechanism designed to coordinate bilateral solutions at the intersection of trade, trusted technology, and security.",
-    tag: "trade",
-    pillLabel: "Trade",
-    oversight: "EU Executive Vice-Presidents & Ministers S. Jaishankar, Piyush Goyal, and Ashwini Vaishnaw",
-    frequency: "Annual Ministerial Meetings, supported by quarterly Senior Officials' and Working Group reviews",
-    strategicObjectives: [
-      "Align on regulatory principles for emerging technologies, including trustworthy Artificial Intelligence (AI) and semiconductor supply chains.",
-      "Promote secure, open, and resilient digital infrastructure, particularly 5G/6G, submarine cables, and public digital platforms.",
-      "Strengthen export controls, investment screening, and coordinate positions in international standards-setting organizations."
+      {
+        name: "Strategic Value Chains",
+        description:
+          "Identifies vulnerabilities and opportunities across critical EU-India supply chains."
+      },
+      {
+        name: "Semiconductor Cooperation",
+        description:
+          "Supports joint R&D, chip design, manufacturing technologies and resilient semiconductor supply chains."
+      }
     ],
-    workingGroups: [
-      { name: "WG 1: Strategic Tech, Digital Governance & Connectivity", description: "Focuses on AI ethics, semiconductor supply chain mapping, and secure telecom infrastructure." },
-      { name: "WG 2: Green & Clean Energy Technologies", description: "Targets green hydrogen, circular economy, waste-to-energy technologies, and electric vehicle battery standards." },
-      { name: "WG 3: Trade, Investment & Resilient Supply Chains", description: "Addresses global trade challenges, supply chain vulnerabilities, critical raw materials, and investment screening." }
-    ]
-  },
-  {
-    title: "Geographical Indications (GIs)",
-    description: "A separate, parallel negotiation focused on the mutual recognition, legal protection, and enforcement of regional products and traditional geographical designations.",
-    tag: "trade",
-    pillLabel: "Trade",
-    oversight: "EU DG Agriculture and Rural Development (DG AGRI) & Indian Intellectual Property Office (CGPDTM)",
-    frequency: "Negotiations run in parallel with the FTA rounds",
-    strategicObjectives: [
-      "Secure high-level protection for over 300 Indian GIs (e.g., Darjeeling tea, Basmati rice) and thousands of EU GIs (e.g., Champagne, Feta, Parma ham).",
-      "Prevent misleading branding and counterfeiting of cultural food, beverage, and handicraft products in both markets.",
-      "Establish a joint bilateral committee for simplified registration and conflict resolution of new GIs."
-    ],
-    workingGroups: [
-      { name: "Bilateral GI Working Group", description: "Drafts the legal treaty text, oversees the opposition procedures, and updates protected registries." }
+    officialLinks: [
+      {
+        name: "European Commission – EU-India Relations",
+        url: "https://commission.europa.eu/topics/eu-india-relations_en"
+      }
     ]
   },
 
-  // Investment
   {
-    title: "Business & Institutional Engagement",
-    description: "Strengthens EU–India business cooperation through forums, annual summits, and institutional mechanisms to support policymaking and trade.",
-    tag: "invest",
-    pillLabel: "Investment",
-    oversight: "Europe India Centre for Business and Industry (EICBI), FEBI, and Confederation of Indian Industry (CII)",
-    frequency: "Annual Business Summit alongside the EU-India Leaders' Meeting",
+    title: "Clean Energy & Climate Partnership",
+    description:
+      "Advances EU-India cooperation on clean energy, climate action, hydrogen, renewable energy, sustainable mobility, circular economy and industrial decarbonisation.",
+    tag: "sustainability",
+    pillLabel: "Sustainability",
+    oversight:
+      "European Commission & Government of India",
+    frequency: "Ongoing partnership and sector dialogues",
     strategicObjectives: [
-      "Provide direct private-sector feedback to negotiators on trade hurdles and market access barriers.",
-      "Facilitate joint ventures, technology transfers, and SME partnerships in tech, defense, and green energy.",
-      "Advise governments on structural reforms needed to enhance the ease of doing business and corporate governance."
+      "Strengthen the EU-India Clean Energy and Climate Partnership.",
+      "Operationalise cooperation on green hydrogen production, storage and distribution.",
+      "Advance wind energy cooperation and business exchanges.",
+      "Develop cooperation on sustainable mobility and EV charging standards.",
+      "Advance industrial decarbonisation, circular economy and resource efficiency."
     ],
     workingGroups: [
-      { name: "CEO Roundtables", description: "Convenes multinational chief executives to develop recommendations on investment policies." },
-      { name: "SME Support Platform", description: "Assists small and medium enterprises in navigating regulatory compliance and customs procedures in both markets." }
-    ]
-  },
-  {
-    title: "Investment Protection Agreement (IPA)",
-    description: "Establishing a standalone legal framework to provide greater predictability, legal certainty, and protection for cross-border investments.",
-    tag: "invest",
-    pillLabel: "Investment",
-    oversight: "EU Commissioner for Trade & Indian Ministry of Finance",
-    frequency: "Negotiating sessions aligned with the main FTA calendar",
-    strategicObjectives: [
-      "Replace outdated bilateral investment treaties (BITs) between India and individual EU member states with a unified, modern agreement.",
-      "Incorporate the EU's proposed Investment Court System (ICS) to ensure transparent, independent resolution of disputes.",
-      "Provide robust protections against discriminatory treatment, expropriation without compensation, and unfair administrative practices."
+      {
+        name: "EU-India Clean Energy & Climate Partnership",
+        description:
+          "Coordinates cooperation on energy technologies, climate policy, smart grids, storage and regulation."
+      },
+      {
+        name: "EU-India Green Hydrogen Task Force",
+        description:
+          "Develops cooperation across hydrogen production, storage and distribution."
+      }
     ],
-    workingGroups: [
-      { name: "Investment Protection Track", description: "Drafts treaty provisions on national treatment, fair and equitable treatment, and expropriation rules." },
-      { name: "Dispute Settlement Committee", description: "Designs the structure of the bilateral investment tribunal and appellate mechanism." }
-    ]
-  },
-  {
-    title: "Investment Facilitation Mechanism (IFM)",
-    description: "A dedicated channel to ease business operations, resolve regulatory hurdles, and attract sustainable foreign direct investment (FDI).",
-    tag: "invest",
-    pillLabel: "Investment",
-    oversight: "EU Delegation to India & Invest India (Ministry of Commerce and Industry)",
-    frequency: "Quarterly review meetings and real-time issue escalation",
-    strategicObjectives: [
-      "Provide a single-window advisory service for EU companies seeking to invest, expand, or set up operations in India.",
-      "Identify and systematically resolve bureaucratic delays, tax disputes, and licensing issues faced by EU investors.",
-      "Promote greenfield and brownfield investments in designated economic zones and smart cities."
-    ],
-    workingGroups: [
-      { name: "Fast-Track Mechanism", description: "A dedicated administrative cell that escalates complex regulatory blocks directly to senior government departments." }
+    officialLinks: [
+      {
+        name: "European Commission – EU-India Relations",
+        url: "https://commission.europa.eu/topics/eu-india-relations_en"
+      }
     ]
   },
 
-  // People
+  // TECHNOLOGY & INNOVATION
+  {
+    title: "Critical Emerging Technologies",
+    description:
+      "Strengthens EU-India cooperation in AI, quantum technologies, advanced semiconductors, clean tech, biotechnology and other critical technologies.",
+    tag: "technology",
+    pillLabel: "Technology",
+    oversight:
+      "European Commission & Government of India",
+    frequency: "Ongoing cooperation under EU-India strategic mechanisms",
+    strategicObjectives: [
+      "Promote collaborative research in AI, quantum, semiconductors, clean tech and biotech.",
+      "Advance promising technologies from research toward industrial deployment.",
+      "Establish EU-India Innovation Hubs.",
+      "Establish an EU-India Startup Partnership.",
+      "Strengthen cooperation on trustworthy and human-centric AI."
+    ],
+    workingGroups: [
+      {
+        name: "EU-India Innovation Hubs",
+        description:
+          "Brings policymakers, industry, startups, investors and experts together around critical emerging technologies."
+      },
+      {
+        name: "EU-India Startup Partnership",
+        description:
+          "Supports cross-border investment, co-creation and deep-tech scale-ups between European and Indian companies."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "European Commission – EU-India Relations",
+        url: "https://commission.europa.eu/topics/eu-india-relations_en"
+      }
+    ]
+  },
+
+  {
+    title: "Digital & AI Cooperation",
+    description:
+      "Develops a secure, trustworthy and interoperable EU-India digital ecosystem covering AI, data protection, digital infrastructure, digital public infrastructure and digital markets.",
+    tag: "technology",
+    pillLabel: "Technology",
+    oversight:
+      "European Commission & Government of India",
+    frequency: "Ongoing digital cooperation",
+    strategicObjectives: [
+      "Develop trustworthy, secure and interoperable digital ecosystems.",
+      "Strengthen cooperation on data protection and digital regulation.",
+      "Advance secure telecommunications and 6G cooperation.",
+      "Develop cooperation on digital public infrastructure.",
+      "Explore interoperability between European and Indian digital wallets."
+    ],
+    workingGroups: [
+      {
+        name: "Digital Governance Cooperation",
+        description:
+          "Coordinates regulatory and policy cooperation on digital markets, privacy, safety and interoperability."
+      },
+      {
+        name: "AI Cooperation",
+        description:
+          "Advances cooperation on AI safety, evaluation, datasets and AI applications for public goods."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "European Commission – Digital Strategy",
+        url: "https://digital-strategy.ec.europa.eu/en/policies/asia-pacific"
+      }
+    ]
+  },
+
+  {
+    title: "Research, Innovation & Horizon Europe",
+    description:
+      "Deepens EU-India research collaboration across digital technologies, energy, water, agrifood, health, semiconductors, biotechnology and advanced materials.",
+    tag: "research",
+    pillLabel: "Research",
+    oversight:
+      "European Commission DG Research & Innovation & Indian research authorities",
+    frequency: "Programme calls and coordinated research activities",
+    strategicObjectives: [
+      "Deepen cooperation under Horizon Europe.",
+      "Explore India's association to Horizon Europe.",
+      "Promote coordinated research calls and co-funding.",
+      "Expand researcher mobility and institutional cooperation.",
+      "Develop advanced semiconductor research and talent exchanges."
+    ],
+    workingGroups: [
+      {
+        name: "Horizon Europe Cooperation",
+        description:
+          "Supports joint research and innovation activities between European and Indian institutions."
+      },
+      {
+        name: "Semiconductor Research Cooperation",
+        description:
+          "Supports joint R&D, talent exchanges, advanced manufacturing and packaging."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "European Commission – Horizon Europe",
+        url: "https://www.eeas.europa.eu/india/european-union-and-india_en#6736"
+      }
+    ]
+  },
+
+  // SECURITY & DEFENCE
+  {
+    title: "EU-India Security & Defence Partnership",
+    description:
+      "Strengthens bilateral cooperation on maritime security, defence technology, cyber and hybrid threats, space security and counterterrorism.",
+    tag: "security",
+    pillLabel: "Security",
+    oversight:
+      "European Union & Government of India",
+    frequency: "Annual and ongoing strategic dialogue",
+    strategicObjectives: [
+      "Implement the EU-India Security and Defence Partnership.",
+      "Establish an annual EU-India Security and Defence Dialogue.",
+      "Conclude an EU-India Security of Information Agreement.",
+      "Strengthen cooperation on cyber and hybrid threats.",
+      "Expand cooperation on maritime and space security."
+    ],
+    workingGroups: [
+      {
+        name: "EU-India Security & Defence Dialogue",
+        description:
+          "Provides a structured mechanism for bilateral security and defence cooperation."
+      },
+      {
+        name: "Defence Industry Cooperation",
+        description:
+          "Explores opportunities for cooperation between European and Indian defence industries."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "European External Action Service",
+        url: "https://www.eeas.europa.eu/"
+      }
+    ]
+  },
+
+  {
+    title: "EU-India Defence Industry Forum",
+    description:
+      "Creates an industry-led mechanism bringing European and Indian defence businesses together to explore cooperation opportunities.",
+    tag: "security",
+    pillLabel: "Security",
+    oversight:
+      "European Union, EU Member States & Government of India",
+    frequency: "Industry-led engagement",
+    strategicObjectives: [
+      "Bring European and Indian defence companies together.",
+      "Identify opportunities for industrial cooperation.",
+      "Connect defence businesses with relevant EU Member States.",
+      "Explore cooperation in defence technologies and capabilities."
+    ],
+    workingGroups: [
+      {
+        name: "Defence Industry Forum",
+        description:
+          "Provides focused business-to-business engagement on EU-India defence industrial cooperation."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "European External Action Service",
+        url: "https://www.eeas.europa.eu/"
+      }
+    ]
+  },
+
+  // CONNECTIVITY & GLOBAL ISSUES
+  {
+    title: "EU-India Connectivity & IMEC",
+    description:
+      "Strengthens Europe-India connectivity through energy, transport and digital infrastructure, including cooperation under IMEC and Global Gateway.",
+    tag: "connectivity",
+    pillLabel: "Connectivity",
+    oversight:
+      "European Union & Government of India",
+    frequency: "Ongoing strategic cooperation",
+    strategicObjectives: [
+      "Implement the EU-India Connectivity Partnership.",
+      "Advance cooperation under the India-Middle East-Europe Economic Corridor.",
+      "Strengthen energy, transport and digital connectivity.",
+      "Develop secure and diversified digital connectivity.",
+      "Develop green shipping corridors and sustainable maritime transport."
+    ],
+    workingGroups: [
+      {
+        name: "IMEC Cooperation",
+        description:
+          "IMEC is a visionary, multinational infrastructure project that aims to revolutionize global trade and connectivity"
+      },
+      {
+        name: "Global Gateway",
+        description:
+          "Advances resilient and secure data connectivity between Europe, India and the wider region."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "IMEC Cooperation",
+        url: "https://www.imec.international/"
+      },
+      {
+        name: "Global Gateway",
+        url: "https://commission.europa.eu/topics/international-partnerships/global-gateway_en"
+      }
+    ]
+  },
+
+  {
+    title: "EU-India Global Cooperation",
+    description:
+      "Strengthens EU-India coordination on global governance, climate, health, biodiversity, oceans, trade and multilateral institutions.",
+    tag: "global",
+    pillLabel: "Global",
+    oversight:
+      "European Union & Government of India",
+    frequency: "Bilateral and multilateral engagement",
+    strategicObjectives: [
+      "Coordinate positions in the United Nations and G20.",
+      "Support reform of multilateral institutions.",
+      "Strengthen cooperation on climate and biodiversity.",
+      "Advance global health cooperation.",
+      "Coordinate on responsible and human-centric AI governance."
+    ],
+    workingGroups: [
+      {
+        name: "Multilateral Cooperation",
+        description:
+          "Coordinates EU-India positions and cooperation in international forums."
+      },
+      {
+        name: "Global Health & Climate Cooperation",
+        description:
+          "Supports joint work on resilient health systems, climate action and global sustainability."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "European External Action Service",
+        url: "https://www.eeas.europa.eu/"
+      }
+    ]
+  },
+
+  // ENABLERS
   {
     title: "Skills & Talent Mobility",
-    description: "Promotes structured movement of skilled professionals while addressing migration challenges, including irregular migration and labour market alignment.",
+    description:
+      "Facilitates mutually beneficial movement of skilled professionals, students, academics and researchers between the EU and India.",
     tag: "people",
     pillLabel: "People",
-    oversight: "EU Commissioner for Home Affairs & Indian Ministry of External Affairs",
-    frequency: "Bi-annual High-Level Dialogues on Migration and Mobility (HLDMM)",
+    oversight:
+      "European Union & Government of India",
+    frequency: "Ongoing mobility cooperation",
     strategicObjectives: [
-      "Implement the Common Agenda on Migration and Mobility (CAMM) to streamline professional pathways and legal travel.",
-      "Address skill shortages in the EU (e.g., healthcare, engineering, IT) by matching with India's qualified talent pool.",
-      "Strengthen cooperation on returns, readmissions, and preventing irregular migration and human trafficking."
+      "Support mutually beneficial skills and talent mobility.",
+      "Launch the pilot European Legal Gateway Office in India.",
+      "Implement the EU-India Comprehensive Framework of Cooperation on Mobility.",
+      "Modernise Schengen visa procedures through digitalisation.",
+      "Strengthen student, academic and researcher mobility."
     ],
     workingGroups: [
-      { name: "Joint Working Group on Migration and Mobility", description: "Oversees the operationalisation of bilateral mobility agreements and visa simplification initiatives." }
+      {
+        name: "European Legal Gateway Office",
+        description:
+          "Your one-stop hub for information on mobility in the ICT sector from India to the EU"
+      },
+      {
+        name: "Education & Skills Dialogue",
+        description:
+          "Erasmus+ is the EU's programme to support education, training, youth and sport in Europe"
+      }
+    ],
+    officialLinks: [
+      {
+        name: "European Legal gateway office",
+        url: "https://eu-legal-gateway.eu/"
+      },
+      {
+        name: "European Commission – Erasmus+",
+        url: "https://erasmus-plus.ec.europa.eu/"
+      }
     ]
   },
+
   {
-    title: "European Legal Gateway Office",
-    description: "A one-stop hub in India to facilitate worker mobility to the EU, starting with ICT professionals and expanding across sectors.",
-    tag: "people",
-    pillLabel: "People",
-    oversight: "Consular sections of EU Member States in coordination with MEA and approved recruitment agencies",
-    frequency: "Continuous support operations",
+    title: "EU-India Business Forum",
+    description:
+      "Creates a structured mechanism for European and Indian business associations and companies to provide industry perspectives and strengthen trade and investment cooperation.",
+    tag: "business",
+    pillLabel: "Business",
+    oversight:
+      "European Union & Indian business community",
+    frequency: "Regular business engagement",
     strategicObjectives: [
-      "Establish a streamlined pre-departure orientation, background check, and qualification verification portal.",
-      "Accelerate visa and work permit sponsorships for workers recruited by European companies.",
-      "Protect migrant workers from exploitative recruiting fees and secure fair working conditions in Europe."
+      "Promote cooperation among EU and Indian business associations.",
+      "Establish an EU-India Business Forum.",
+      "Provide business perspectives to policymakers.",
+      "Strengthen industry input across Trade and Technology Council work strands."
     ],
     workingGroups: [
-      { name: "Legal Migration Action Group", description: "Monitors processing timelines, updates shortage occupation lists, and coordinates consular cooperation." }
+      {
+        name: "EU-India Business Forum",
+        description:
+          "Brings together business stakeholders from both regions for structured policy and commercial engagement."
+      },
+      {
+        name: "Europe India Centre for Business and Industry",
+        description:
+          "EICBI is a policy and engagement platform advancing strategic dialogue, economic cooperation, and leadership partnerships between the EU and India."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "Federation of European Business in India",
+        url: "https://febi.co.in/home"
+      }
     ]
   },
+
   {
-    title: "Education & Research Mobility",
-    description: "Expands student and researcher exchange through Erasmus+, MSCA, and Indian programmes like SPARC to strengthen academic collaboration.",
-    tag: "people",
-    pillLabel: "People",
-    oversight: "EU DG EAC & Indian Ministry of Education / Department of Science and Technology (DST)",
-    frequency: "Annual calls for proposals and academic coordination summits",
+    title: "EU-India Trade and Technology Council",
+    description:
+      "Provides the strategic institutional framework for coordinating EU-India cooperation across trade, technology, economic security and innovation.",
+    tag: "institution",
+    pillLabel: "Institution",
+    oversight:
+      "European Commission & Government of India",
+    frequency: "Ministerial meetings and working-level cooperation",
     strategicObjectives: [
-      "Increase the funding allocations and participation rates of Indian researchers in Horizon Europe and Marie Skłodowska-Curie Actions (MSCA).",
-      "Promote institutional alliances and dual-degree arrangements between European and Indian universities.",
-      "Facilitate research mobility in critical sectors like quantum computing, biotechnology, and space systems."
+      "Strengthen the profile and scope of the TTC.",
+      "Coordinate cooperation across prosperity, technology and innovation priorities.",
+      "Incorporate a stronger business dimension.",
+      "Review implementation of the Joint Strategic Agenda."
     ],
     workingGroups: [
-      { name: "Academic Cooperation Council", description: "Reviews scholarship distributions, coordinates research funding, and supports university matchmaking." }
+      {
+        name: "TTC",
+        description:
+          "Coordinates implementation of strategic EU-India cooperation across trade and technology."
+      }
+    ],
+    officialLinks: [
+      {
+        name: "EU India TTC",
+        url: "https://ec.europa.eu/commission/presscorner/detail/en/ip_23_596"
+      }
     ]
   }
 ];

@@ -111,8 +111,8 @@ export default function KeySectors() {
           <span className="text-xs font-bold uppercase tracking-widest text-secondary">
             CSR Priorities · EU Firms in India
           </span>
-          <h2 className="text-3xl md:text-4xl font-bold text-slate-900 mt-2 mb-4">
-            Focus <span className="text-secondary">Areas</span> of Investment
+          <h2 className="text-3xl md:text-4xl font-bold text-primary mt-2 mb-4">
+            Focus <span className="text-secondary">Areas</span> of CSR Investment
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto">
             Where EU businesses direct their CSR spend — from workforce development
@@ -123,7 +123,7 @@ export default function KeySectors() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {csrFocusAreas.map((d, i) => (
             <div key={i} className={i === 0 ? "md:col-span-2" : ""}>
-              <CSRCard d={d} idx={i} isFirst={i === 0} animated={animated} />
+              <CSRCard d={d}  idx={i} isFirst={i === 0} animated={animated} />
             </div>
           ))}
         </div>

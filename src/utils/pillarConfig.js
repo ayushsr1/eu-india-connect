@@ -166,9 +166,9 @@ export const pillarConfig = {
         category: "Environmental Data"
       },
       {
-        name: "Business Sweden",
-        desc: "Official trade and investment council providing market entry guidelines for sustainable tech.",
-        url: "https://www.business-sweden.com/",
+        name: "Investing in Denmark",
+        desc: "We provide tailor-made solutions for foreign companies looking to set up or expand business activities in Denmark.",
+        url: "https://investindk.com/",
         category: "Trade Advisory"
       }
     ]
@@ -346,9 +346,9 @@ export const pillarConfig = {
         category: "AI & Innovation Hubs"
       },
       {
-        name: "CzechTrade India Office",
-        desc: "Official trade promotion portal for establishing partnerships with Czech engineering and tech firms.",
-        url: "https://www.czechtradeoffices.com/en/in",
+        name: "VDI",
+        desc: "With around 125,000 members, the VDI is the largest technical and scientific association in Germany.",
+        url: "https://vdi.de",
         category: "Trade Advisory"
       }
     ]

@@ -37,6 +37,12 @@ const stepResources = [
       type: "B2B Marketplace",
       desc: "The leading B2B marketplace in the DACH region (Germany, Austria, Switzerland) for commercial buyers and suppliers.",
     },
+    {
+      title: "B2B Map",
+      url: "https://b2bmap.com",
+      type: "B2B Business Directory",
+      desc: "B2BMAP helps businesses to connect and communicate digitall",
+    }
   ],
   // Trade in Services Resources
   [
@@ -47,19 +53,25 @@ const stepResources = [
       desc: "India's premier business association enabling B2B partnerships, international trade delegations, and services sector advocacy.",
     },
     {
-      title: "EU-India Fast Track Mechanism",
+      title: "European Union Film Festival—India",
       url: "https://euffindia.com/",
-      type: "Investment Desk",
-      desc: "Official platform designed to address trade issues, expedite clearances, and resolve hurdles for EU businesses active in India.",
+      type: "Cultural Exchange ",
+      desc: "The film festival brings the finest and the biggest curation of European cinema",
     },
   ],
   // Bilateral Agreements Resources
   [
     {
-      title: "EC Trade: EU-India Relations",
-      url: "https://policy.trade.ec.europa.eu/eu-trade-relationships-country-and-region/countries-and-regions/india_en",
-      type: "Official Policy Page",
-      desc: "Official portal of the European Commission detailing the status of EU-India trade negotiations, bilateral agreements, and trade statistics.",
+      title: "DGFT",
+      url: "https://www.dgft.gov.in/",
+      type: "Directorate General of Foreign Trade ",
+      desc: "DGFT is responsible for formulating and implementing the Foreign Trade Policy",
+    },
+    {
+      title: "FEBI",
+      url: "https://www.febi.co.in/",
+      type: "Federation of European Business in India",
+      desc: "FEBI was created to provide the European industry with a single, evidence-based voice to influence policymaking",
     },
     {
       title: "Ministry of Commerce & Industry: India-EU Trade",
