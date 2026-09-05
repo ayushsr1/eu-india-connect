@@ -82,7 +82,15 @@ export default function FTA2026() {
           )}
 
           {activeTab === 'tariffs' && (
-            <div className="animate-fade-in">
+            <div className="animate-fade-in py-12 space-y-8">
+              <div className="max-w-4xl mx-auto">
+                <h2 className="text-4xl font-black tracking-tighter mb-6">Tariff Revolution</h2>
+                <div className="bg-white p-8 md:p-10 rounded- border shadow-sm">
+                  <p className="text-slate-600 leading-relaxed">
+                    Per PIB 04 SEP 2026, Belgian PM Bart De Wever noted tariffs on more than 95% of Indian and European goods exports would be scrapped or reduced. FTA was deftly negotiated while protecting sensitive sectors on both sides.
+                  </p>
+                </div>
+              </div>
               <h2 className="text-4xl font-black tracking-tighter mb-6">Tariff Revolution</h2>
               <p className="text-slate-500">Per PIB 04 SEP 2026, Belgian PM Bart De Wever noted tariffs on more than 95% of Indian and European goods exports would be scrapped or reduced. FTA was deftly negotiated while protecting sensitive sectors on both sides.</p>
             </div>
