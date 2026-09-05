@@ -30,7 +30,9 @@ import TalentMobility from "./pages/talent-and-innovation/TalentMobility";
 import PremiumCareerCorridor from "./pages/talent-and-innovation/PremiumCareerCorridor";
 import IndustrialTechInnovation from "./pages/talent-and-innovation/IndustrialTechInnovation";
 import EUFundingTenders from "./pages/talent-and-innovation/EUFundingTenders";
+
 import EUCultureAndHeritage from "./pages/misc/EUCultureAndHeritage";
+import HSCodeFinder from "./pages/misc/HSCodeFinder";
 
 
 export default function App() {
@@ -65,6 +67,7 @@ export default function App() {
 
           {/* Misc */}
           <Route path="/misc/european-culture-and-heritage" element={<EUCultureAndHeritage />} />
+          <Route path="/hs-codes" element={<HSCodeFinder />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />
