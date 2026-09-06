@@ -1,8 +1,14 @@
 import { TrendingUp, BarChart3, ExternalLink, ArrowUpRight } from 'lucide-react';
+import SEO from "../../../src/components/common/SEO"
 
 export default function EurostatTeaser() {
   return (
     <div className="max-w-4xl mx-auto my-12 p-8 rounded-[2.5rem] bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 border border-white/10 shadow-2xl relative overflow-hidden">
+      <SEO
+        title="Eurostat Live Pulse: EU Economic & Trade Intelligence 2026"
+        description="Access real-time EU economic data, inflation rates, labor markets, industrial production, and trade statistics straight from the official European Statistical Monitor."
+        canonical="https://euindiaconnect.com/misc/eu-stats"
+      />
       
       {/* Background glow effects */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-blue-500/10 rounded-full blur-3xl pointer-events-none" />

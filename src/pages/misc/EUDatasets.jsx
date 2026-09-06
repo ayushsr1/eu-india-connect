@@ -1,5 +1,6 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Search, ExternalLink, Database, Calendar, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
+import SEO from "../../../src/components/common/SEO"
 
 export default function EUDatasets() {
   const [data, setData] = useState({ datasets: [], total: 0, fetchedAt: '' });
@@ -88,6 +89,12 @@ export default function EUDatasets() {
   return (
     <div className="min-h-screen bg-[#f8fafc] dark:bg-slate-950">
       {/* Top bar */}
+      <SEO
+        title="EU-India Trade & FTA Impact Dashboard 2026 | Economic Insights"
+        description="Analyze the definitive partnership in global trade, green innovation, and long-term economic security with official EU datasets and strategic insights."
+        canonical="https://euindiaconnect.com/misc/eu-datasets"
+      >
+      </SEO>
       <div className="max-w-7xl mx-auto px-6 pt-6">
         <div className="bg-white dark:bg-slate-900 border rounded-2xl p-5 shadow-sm">
           <div className="flex flex-wrap gap-4 justify-between items-center">
