@@ -63,6 +63,15 @@ export default function EUFundingTenders() {
   const [selectedTopic, setSelectedTopic] = useState('All');
   const [sortOption, setSortOption] = useState('es_SortDate:DESC');
 
+  const cleanSEDIA = (html) => {
+  if (!html) return '';
+  return html
+    .replace(/<h1[^>]*>.*?<\/h1>/gi, '') // remove that <h1>Grene Horizon</h1>
+    .replace(/<[^>]*>/g, ' ') // strip all tags
+    .replace(/\s+/g, ' ')
+    .trim();
+  };
+
   // Pagination State
   const [pageNumber, setPageNumber] = useState(1);
   const [pageSize, setPageSize] = useState(12);
@@ -287,13 +296,13 @@ export default function EUFundingTenders() {
             <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
               <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 backdrop-blur border border-white/15 text-blue-300 text-xs font-bold uppercase tracking-wider">
                 <Globe2 className="w-3.5 h-3.5 text-blue-400" />
-                European Commission SEDIA Search & Facet REST API
+                European Union Funding & Tenders
               </div>
 
               <div className="flex items-center gap-2 text-xs font-mono text-slate-300">
                 <span className="flex items-center gap-1.5 bg-slate-800/80 px-3 py-1 rounded-lg border border-slate-700">
                   <span className={`w-2 h-2 rounded-full ${apiSource === 'live' ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
-                  REST API Engine: <strong>{apiSource === 'live' ? 'Live SEDIA API' : 'Resilient API Hybrid'}</strong>
+                  Search Engine: <strong>{apiSource === 'live' ? 'Live SEDIA API' : 'Resilient API Hybrid'}</strong>
                 </span>
                 <button
                   onClick={() => { fetchLiveFacets(activeQuery); fetchSearchData(activeQuery, pageNumber, pageSize, selectedProgramme, selectedStatus, sortOption); }}
@@ -552,7 +561,8 @@ export default function EUFundingTenders() {
               ) : (
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {calls.map((call) => {
-                    const isBookmarked = bookmarkedIds.includes(call.id);
+                    const isBookmarked = bookmarkedIds.includes(call.id);                                        
+                    
                     return (
                       <div
                         key={call.id}
@@ -560,6 +570,7 @@ export default function EUFundingTenders() {
                         className="group bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 flex flex-col justify-between hover:shadow-xl hover:border-blue-500/40 transition-all cursor-pointer relative"
                       >
                         <div>
+                          
                           {/* Badges */}
                           <div className="flex items-center justify-between gap-2 mb-3">
                             <span className="px-2.5 py-1 rounded-md bg-blue-500/10 text-blue-600 dark:text-blue-400 font-mono text-[11px] font-bold truncate max-w-[180px]">
@@ -581,17 +592,17 @@ export default function EUFundingTenders() {
 
                           {/* ID */}
                           <div className="text-[11px] font-mono text-slate-400 font-semibold mb-1 truncate">
-                            ID: {call.id}
+                            ID: {cleanSEDIA(call.id)}
                           </div>
 
                           {/* Title */}
                           <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors line-clamp-2 leading-snug mb-3">
-                            {call.title}
+                            {cleanSEDIA(call.title)}
                           </h3>
 
                           {/* Summary Description */}
                           <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-3 leading-relaxed mb-4 font-medium">
-                            {call.description}
+                            {cleanSEDIA(call.description)}
                           </p>
                         </div>
 
@@ -739,10 +750,26 @@ export default function EUFundingTenders() {
               {/* Summary */}
               <div className="space-y-2">
                 <h4 className="text-sm font-bold text-slate-900 dark:text-white">Opportunity Summary</h4>
-                <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed font-medium">
-                  {activeCallModal.description}
+                <p className="text-sm text-slate-600 leading-relaxed">
+                  {(() => {
+                    const desc = cleanSEDIA(activeCallModal.description);
+                    // If desc is only 2-3 words like "Green Horizon", show more fields
+                    if (desc.split(' ').length < 10) {
+                      return (
+                        (cleanSEDIA(activeCallModal.objective) ||
+                        cleanSEDIA(activeCallModal.topic) ||
+                        cleanSEDIA(activeCallModal.keywords) ||
+                        desc + ' - ' + (activeCallModal.programme || '') + ' - Check official SEDIA portal for full details.')
+                      );
+                    }
+                    return desc;
+                  })()}
                 </p>
+                <a href={activeCallModal.link} target="_blank" className="inline-flex mt-2 text-xs font-bold text-blue-600 hover:underline">
+                  Open Official EU SEDIA Portal Link →
+                </a>
               </div>
+              
 
               {/* Action Buttons */}
               <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-3">

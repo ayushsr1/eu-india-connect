@@ -304,10 +304,10 @@ export default function AudienceSelector() {
             <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Community &<br/>Resources Hub</h3>
             <p className="text-white/80 text-sm font-medium tracking-widest uppercase">Connect, learn, and grow</p>
             <Link
-              to="/hs-codes"
+              to="misc/hs-codes"
               className="mt-8 bg-white text-slate-900 hover:bg-slate-100 py-3 px-6 rounded-xl text-sm font-bold uppercase tracking-widest text-center w-max transition-colors">
               Discover HS Code 2026
-            </Link>
+            </Link> 
           </div>
 
           {/* Links Grid */}
@@ -316,7 +316,7 @@ export default function AudienceSelector() {
             {/* Quick Links */}
             <ul className="grid grid-cols-2 gap-4">
               {[
-                { icon: '💶', label: 'EU Funding & Tenders', sub: 'Grants & Tenders', path: '/eu-funding-and-tenders' },
+                { icon: '💶', label: 'EU Funding & Tenders', sub: 'Grants & Tenders', path: '/misc/eu-funding-and-tenders' },
                 { icon: '🔬', label: 'Industrial Tech', sub: 'Airbus & Bosch R&D', path: '/talent-and-innovation/industrial-tech-innovation' },
                 { icon: '✈️', label: 'EU Culture & Heritage', sub: 'Historical Artifacts', path: '/misc/european-culture-and-heritage' },
                 { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/strategic-agenda' }

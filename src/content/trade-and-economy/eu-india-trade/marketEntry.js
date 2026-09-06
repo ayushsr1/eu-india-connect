@@ -180,16 +180,16 @@ export const tradeBodies = [
   },
 
   {
-    id: "nicct",
-    name: "NICCT",
-    fullName: "Netherlands India Chamber of Commerce & Trade",
+    id: "nsbo",
+    name: "NBSO India",
+    fullName: "Netherlands Business Support Offices",
     country: "Netherlands",
     flag: "🇳🇱",
     type: "Bilateral Chamber",
     focus: ["Semiconductors", "Water management", "Agriculture", "Tech"],
-    hq: "Amsterdam (Netherlands)",
-    offices: ["Mumbai liaison"],
-    website: "https://nicct.nl/",
+    hq: "New Delhi",
+    offices: ["Ahmedabad", "Hydera"],
+    website: "https://www.rvo.nl/onderwerpen/buitenlandnetwerk/nbso/india",
     description:
       "Connects Dutch and Indian enterprises across high-tech, water, agriculture, and semiconductor sectors. Closely aligned with ASML's India supply chain development.",
     highlight: "ASML & Dutch semiconductor supply chain in India",

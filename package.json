@@ -5,8 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/sync-notion.js && vite build && node scripts/prerender.js",
-    "lint": "eslint .",
+    "build": "node scripts/fetch-eu-data.js && node scripts/sync-notion.js && vite build && node scripts/prerender.js",
     "preview": "vite preview",
     "request-indexing": "node scripts/request-indexing.js",
     "get-refresh-token": "node scripts/get-refresh-token.js"

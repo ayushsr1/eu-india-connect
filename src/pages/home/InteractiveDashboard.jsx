@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Bar,
   Doughnut,
@@ -26,7 +27,7 @@ import {
   Building2,
   Users,
   Euro,
-  DollarSign,
+  Database,
   ArrowRight,
   Download,
   Share2,
@@ -367,14 +368,14 @@ export default function InteractiveDashboard() {
         const baseUrl = import.meta.env.VITE_STRAPI_URL;
         const apiToken = import.meta.env.VITE_STRAPI_TOKEN;
         console.log("Fetching metrics from Strapi API:", baseUrl, apiToken);
-        
+
         if (!baseUrl || !apiToken) {
           console.warn("Missing environment variables inside production/local config!");
           return;
         }
 
         const response = await fetch(
-          `${baseUrl}/api/metrics`, 
+          `${baseUrl}/api/metrics`,
           {
             headers: {
               Authorization: `Bearer ${apiToken}`,
@@ -384,14 +385,14 @@ export default function InteractiveDashboard() {
         );
         console.log("Strapi API response status:", response.status);
         const json = await response.json();
-        
+
         if (json && json.data) {
           const formattedMetrics = {};
-          
+
           json.data.forEach((item, index) => {
             const category = item.category;
             const description = item.description;
-            const positionKey = index + 1; 
+            const positionKey = index + 1;
 
             formattedMetrics[positionKey] = {
               category: category,
@@ -420,43 +421,43 @@ export default function InteractiveDashboard() {
     <div className="w-full h-full">
       {/* Hero Header */}
       <header className="relative bg-aura-dark bg-slate-950 overflow-hidden rounded-[2.5rem] mb-0 shadow-2xl pb-16 border border-white/10">
-        <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-orange-900/20 pointer-events-none" />
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-secondary/5 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-orange-900/20 pointer-events-none" />
+      <div className="absolute top-0 right-0 w-1/2 h-full bg-gradient-to-l from-primary/10 to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-secondary/5 to-transparent pointer-events-none" />
 
-        <div className="relative z-10 px-8 md:px-16 py-16 md:py-24">
-          <div className="flex flex-wrap items-center gap-3 mb-8">
-            <span className="bg-primary text-white px-4 py-1.5 rounded-full text-[10px] font-bold uppercase tracking-widest shadow-lg">
-              FEBI Survey 2026
-            </span>
-            <span className="bg-white/5 backdrop-blur-md px-4 py-1.5 rounded-full text-white/80 text-[10px] font-bold uppercase tracking-widest border border-white/10">
-              Strategic Insights
-            </span>
-          </div>
-
-          <h2 className="text-4xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-tight">
-            EU-India Trade &<br />
-            <span className="text-secondary">FTA Impact</span> Dashboard
-          </h2>
-
-          <p className="text-lg md:text-xl text-slate-300 max-w-2xl mb-12 font-medium leading-relaxed opacity-90">
-            Analysing the definitive partnership in global trade, green innovation, and long-term economic security.
-          </p>
-
-          <div className="flex flex-wrap gap-5">
-            <a
-              href="https://febi.co.in/assets/febi-image/Febi_Business_Sentiments_Survey_2026.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="bg-white text-slate-900 hover:bg-secondary hover:text-white px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-xl inline-flex items-center"
-            >
-              <Download className="w-4 h-4 mr-2 inline" />
-              Download Report
-            </a>
-          </div>
+      <div className="relative z-10 px-8 md:px-16 py-16 md:py-24">
+        <div className="flex flex-wrap items-center gap-3 mb-8">
+          <span className="bg-primary text-white px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-widest shadow-lg">
+            EU-India Strategic Agenda 2025
+          </span>
+          <span className="bg-white/5 backdrop-blur-md px-4 py-1.5 rounded-full text-white/80 text-xs font-bold uppercase tracking-widest border border-white/10">
+            Strategic Insights
+          </span>
         </div>
-      </header>
 
+        <h2 className="text-4xl md:text-7xl font-bold text-white mb-8 tracking-tighter leading-tight">
+          EU-India Trade &
+          <br />
+          <span className="text-secondary">FTA Impact</span> Dashboard
+        </h2>
+
+        <p className="text-lg md:text-xl text-slate-300 max-w-2xl mb-12 font-medium leading-relaxed opacity-90">
+          Analysing the definitive partnership in global trade, green innovation, and long-term economic security.
+        </p>
+
+        <div className="flex flex-wrap gap-5">
+          <Link
+            to="/misc/eu-datasets"
+            className="bg-white text-slate-900 hover:bg-secondary hover:text-white px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-xl inline-flex items-center"
+          >
+            <Database className="w-4 h-4 mr-2" />
+            Explore Official Datasets
+          </Link>
+        </div>
+      </div>
+    </header>
+      
+      
       {/* Stats Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16 relative z-20 -mt-12 px-4 md:px-8">
         {febiStats.map((stat) => (

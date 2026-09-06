@@ -118,7 +118,7 @@ async function prerender() {
   for (const route of routes) {
     console.log(`🌐 Prerendering ${route}...`);
     const page = await browser.newPage();
-    
+
     // Set viewport
     await page.setViewport({ width: 1200, height: 800 });
 

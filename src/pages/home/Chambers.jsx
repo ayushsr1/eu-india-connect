@@ -1,6 +1,5 @@
 "use client";
 import { useState } from 'react';
-import { Helmet } from 'react-helmet-async';
 import { 
   Building2, 
   Globe2, 
@@ -303,14 +302,12 @@ export default function BusinessChambersNetwork() {
 
   return (
     <>
-      <Helmet>
-        <title>EU Business Chambers Network | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Connect with European chambers of commerce, trade offices, and bilateral business councils active in India."
-        />
-        <link rel="canonical" href="https://euindiaconnect.com/chambers" />
-      </Helmet>
+      <SEO
+      title="EU Business Chambers Network"
+      description="Connect with European chambers of commerce, trade offices, and bilateral business councils active in India."
+      canonical="https://euindiaconnect.com/chambers"
+      />
+      
       <div className="min-h-screen bg-[#F8FAFC] text-slate-600 py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
       {/* Soft Pastel Background Glows */}
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-blue-500/5 rounded-full blur-[120px] pointer-events-none" />

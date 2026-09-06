@@ -3,7 +3,6 @@ import { Helmet } from "react-helmet-async";
 export default function SEO({
   title,
   description,
-  url = "https://euindiaconnect.com/",
   canonical,
   ogType = "website",
   ogImage = "https://euindiaconnect.com/images/social/og-image.webp", 

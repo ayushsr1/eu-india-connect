@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Shield, Cpu, Leaf, Landmark, Smartphone, Anchor, Tractor, Scale, ArrowRight } from 'lucide-react';
+import { Cpu, Leaf, Smartphone, Anchor, Scale, ArrowRight } from 'lucide-react';
 
 const outcomes = [
   {

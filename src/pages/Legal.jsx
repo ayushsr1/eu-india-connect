@@ -1,4 +1,3 @@
-import { Helmet } from "react-helmet-async";
 import { FileText, AlertCircle } from "lucide-react";
 
 export default function Legal() {

@@ -1,5 +1,5 @@
-import { Helmet } from "react-helmet-async";
 import { Shield } from "lucide-react";
+import SEO from "../components/common/SEO"
 
 export default function PrivacyPolicy() {
   const handleResetCookies = () => {
@@ -9,11 +9,11 @@ export default function PrivacyPolicy() {
 
   return (
     <>
-      <Helmet>
-        <title>Privacy Policy | EU-India Connect</title>
-        <meta name="description" content="Privacy Policy for EU-India Connect." />
-        <link rel="canonical" href="https://euindiaconnect.com/privacy-policy" />
-      </Helmet>
+      <SEO 
+      title="Privacy Policy"
+      description="Privacy Policy for EU-India Connect. Learn how we handle EU-India trade data, cookies and GDPR compliance."
+      canonical="https://euindiaconnect.com/privacy-policy"
+      />
 
       <div className="w-full bg-slate-50/50 dark:bg-slate-950 py-16 md:py-24 min-h-screen">
         <div className="container mx-auto px-4 max-w-4xl">

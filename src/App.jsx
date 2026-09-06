@@ -29,11 +29,11 @@ import StrategicAgenda from "./pages/framework-and-policy/StrategicAgenda";
 import TalentMobility from "./pages/talent-and-innovation/TalentMobility";
 import PremiumCareerCorridor from "./pages/talent-and-innovation/PremiumCareerCorridor";
 import IndustrialTechInnovation from "./pages/talent-and-innovation/IndustrialTechInnovation";
-import EUFundingTenders from "./pages/talent-and-innovation/EUFundingTenders";
 
+import EUFundingTenders from "./pages/misc/EUFundingTenders";
 import EUCultureAndHeritage from "./pages/misc/EUCultureAndHeritage";
 import HSCodeFinder from "./pages/misc/HSCodeFinder";
-
+import EUDatasets from "./pages/misc/EUDatasets";
 
 export default function App() {
   return (
@@ -60,14 +60,15 @@ export default function App() {
           <Route path="/talent-and-innovation/talent-and-mobility" element={<TalentMobility />} />
           <Route path="/talent-and-innovation/industrial-tech-innovation" element={<IndustrialTechInnovation />} />
           <Route path="/talent-and-innovation/premium-career-corridor" element={<PremiumCareerCorridor />} />
-          <Route path="/eu-funding-and-tenders" element={<EUFundingTenders />} />
 
           {/* Strategic Pillars */}
           <Route path="/pillars/:pillarId" element={<PillarDashboard />} />
 
           {/* Misc */}
           <Route path="/misc/european-culture-and-heritage" element={<EUCultureAndHeritage />} />
-          <Route path="/hs-codes" element={<HSCodeFinder />} />
+          <Route path="/misc/hs-codes" element={<HSCodeFinder />} />
+          <Route path="/misc/eu-funding-and-tenders" element={<EUFundingTenders />} />
+          <Route path="/misc/eu-datasets" element={<EUDatasets />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />
