@@ -34,6 +34,7 @@ import EUFundingTenders from "./pages/misc/EUFundingTenders";
 import EUCultureAndHeritage from "./pages/misc/EUCultureAndHeritage";
 import HSCodeFinder from "./pages/misc/HSCodeFinder";
 import EUDatasets from "./pages/misc/EUDatasets";
+import EurostatTeaser from "./pages/misc/EurostatTeaser";
 
 export default function App() {
   return (
@@ -69,6 +70,7 @@ export default function App() {
           <Route path="/misc/hs-codes" element={<HSCodeFinder />} />
           <Route path="/misc/eu-funding-and-tenders" element={<EUFundingTenders />} />
           <Route path="/misc/eu-datasets" element={<EUDatasets />} />
+          <Route path="/misc/eu-stats" element={<EurostatTeaser />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />

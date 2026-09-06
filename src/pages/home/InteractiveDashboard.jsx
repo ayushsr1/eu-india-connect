@@ -445,13 +445,17 @@ export default function InteractiveDashboard() {
           Analysing the definitive partnership in global trade, green innovation, and long-term economic security.
         </p>
 
-        <div className="flex flex-wrap gap-5">
+        <div className="flex flex-wrap items-center gap-4">
+          {/* Eurostat Teaser with an idle entrance pulse */}
           <Link
             to="/misc/eu-datasets"
-            className="bg-white text-slate-900 hover:bg-secondary hover:text-white px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs transition-all shadow-xl inline-flex items-center"
+            className="group relative bg-white text-slate-900 hover:bg-secondary hover:text-white px-8 py-3.5 rounded-xl font-bold uppercase tracking-widest text-xs transition-all duration-300 shadow-[0_0_20px_rgba(255,255,255,0.2)] hover:shadow-[0_0_25px_rgba(var(--secondary-rgb),0.5)] inline-flex items-center hover:scale-105 active:scale-95 animate-pulse"
           >
-            <Database className="w-4 h-4 mr-2" />
-            Explore Official Datasets
+            {/* Subtle light shimmer sweep effect */}
+            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-transparent via-white/50 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
+            
+            <Database className="w-4 h-6 mr-2 transition-transform duration-500 group-hover:rotate-180 animate-bounce duration-1000" />
+            <span className="relative z-10">Explore Official Datasets</span>
           </Link>
         </div>
       </div>

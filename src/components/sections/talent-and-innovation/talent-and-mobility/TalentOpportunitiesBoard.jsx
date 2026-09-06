@@ -38,16 +38,16 @@ const officialPathways = [
     url: "https://erasmus-plus.ec.europa.eu/opportunities/opportunities-for-individuals/students/erasmus-mundus-joint-masters"
   },
   {
-    id: "young-professionals",
-    title: "Young Professionals Scheme (YPS)",
+    id: "study-in-europe",
+    title: "Study in Europe",
     category: "Bilateral Visa Corridor",
     frequency: "Treaty Mandated (Annual Quotas)",
-    sponsor: "EU-India Migration & Mobility Partnership (MMPA)",
+    sponsor: "The European Education Area",
     framework: "Common Agenda on Migration & Mobility (CAMM)",
-    desc: "Standardized mutual visa framework permitting eligible young graduates (aged 18–35) to reside, work, or train in the partner region for up to 2 years.",
+    desc: "The European Education Area fosters collaboration among European Union (EU) countries to build more resilient and inclusive national education and training systems.",
     benefit: "Pre-authorized work rights, streamlined consular tracks.",
     basis: "EU-India Common Agenda on Migration & Mobility (CAMM)",
-    url: "https://www.consilium.europa.eu/en/press/press-releases/2021/05/08/eu-india-leaders-meeting-joint-statement/"
+    url: "https://education.ec.europa.eu/study-in-europe"
   },
   {
     id: "co-funding-mechanism",

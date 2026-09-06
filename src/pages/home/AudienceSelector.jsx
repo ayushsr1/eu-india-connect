@@ -296,72 +296,118 @@ export default function AudienceSelector() {
       </div>
 
       {/* Community Hub - Converted to Horizontal Banner */}
-      <div className="bg-slate-900 rounded-[2.5rem] border border-slate-800 shadow-2xl overflow-hidden text-white w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-12">
-          
-          {/* Banner Title */}
-          <div className="lg:col-span-4 bg-aura-gradient p-8 md:p-10 flex flex-col justify-center">
-            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2">Community &<br/>Resources Hub</h3>
-            <p className="text-white/80 text-sm font-medium tracking-widest uppercase">Connect, learn, and grow</p>
+      <div className="bg-slate-900 rounded-[2.5rem] border border-slate-800 shadow-2xl overflow-hidden text-white w-full relative group/card">
+      {/* Continuous Ambient Background Glows (Pulsing Animation) */}
+      <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none animate-pulse duration-1000" />
+      <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none animate-pulse duration-700 delay-500" />
+
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12">
+        
+        {/* Banner Title */}
+        <div className="lg:col-span-4 bg-aura-gradient p-8 md:p-10 flex flex-col justify-center relative overflow-hidden">
+          <div className="absolute inset-0 bg-white/[0.03] backdrop-blur-[2px] pointer-events-none" />
+          <div className="relative z-10">
+            <h3 className="text-2xl md:text-3xl font-extrabold tracking-tight mb-2 drop-shadow-sm">
+              Community &<br/>Resources Hub
+            </h3>
+            <p className="text-white/90 text-sm font-semibold tracking-widest uppercase mb-6 animate-pulse">
+              Connect, learn, and grow
+            </p>
             <Link
               to="misc/hs-codes"
-              className="mt-8 bg-white text-slate-900 hover:bg-slate-100 py-3 px-6 rounded-xl text-sm font-bold uppercase tracking-widest text-center w-max transition-colors">
-              Discover HS Code 2026
+              className="inline-flex items-center justify-center bg-white text-slate-900 hover:bg-orange-500 hover:text-white py-3.5 px-7 rounded-xl text-xs font-bold uppercase tracking-widest transition-all duration-300 shadow-xl hover:scale-105 active:scale-95 group/btn border border-white/40 animate-bounce duration-1000">
+              <span>Discover HS Code 2026</span>
+              <span className="ml-2 inline-block transition-transform duration-300 group-hover/btn:translate-x-1">→</span>
             </Link> 
           </div>
+        </div>
 
-          {/* Links Grid */}
-          <div className="lg:col-span-8 p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
-            
-            {/* Quick Links */}
-            <ul className="grid grid-cols-2 gap-4">
-              {[
-                { icon: '💶', label: 'EU Funding & Tenders', sub: 'Grants & Tenders', path: '/misc/eu-funding-and-tenders' },
-                { icon: '🔬', label: 'Industrial Tech', sub: 'Airbus & Bosch R&D', path: '/talent-and-innovation/industrial-tech-innovation' },
-                { icon: '✈️', label: 'EU Culture & Heritage', sub: 'Historical Artifacts', path: '/misc/european-culture-and-heritage' },
-                { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/strategic-agenda' }
-              ].map((link, i) => (
-                <li key={i}>
-                  <Link to={link.path} className="block p-4 bg-white/5 rounded-xl border border-white/10 text-center hover:border-orange-500/50 hover:bg-white/10 transition-all group">
-                    <div className="text-2xl mb-1 group-hover:scale-110 transition-transform">{link.icon}</div>
-                    <div className="text-[11px] font-bold text-white uppercase tracking-tight">{link.label}</div>
-                    <div className="text-[9px] text-slate-400 font-semibold group-hover:text-orange-400 transition-colors mt-0.5">{link.sub}</div>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+        {/* Links Grid */}
+        <div className="lg:col-span-8 p-8 md:p-10 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+          
+          {/* Quick Links Grid with Staggered Floating Animations */}
+          <ul className="grid grid-cols-2 gap-4">
+            {[
+              { icon: '💶', label: 'EU Funding & Tenders', sub: 'Grants & Tenders', path: '/misc/eu-funding-and-tenders', anim: 'animate-[bounce_3s_infinite]' },
+              { icon: '🔬', label: 'EU Data Explorer', sub: 'EU Datasets', path: '/misc/eu-stats', anim: 'animate-[pulse_2s_infinite]' },
+              { icon: '✈️', label: 'EU Culture & Heritage', sub: 'Historical Artifacts', path: '/misc/european-culture-and-heritage', anim: 'animate-[bounce_4s_infinite]' },
+              { icon: '📅', label: 'Strategic Forum', sub: 'Roundtables', path: '/framework-and-policy/strategic-agenda', anim: 'animate-[pulse_3s_infinite]' }
+            ].map((link, i) => (
+              <li key={i}>
+                <Link 
+                  to={link.path} 
+                  className="block p-4 bg-white/5 rounded-2xl border border-white/10 text-center hover:border-orange-500/60 hover:bg-white/[0.08] transition-all duration-300 group hover:-translate-y-1 hover:shadow-lg hover:shadow-orange-500/10"
+                >
+                  {/* Icon has active non-hover motion built in */}
+                  <div className={`text-3xl mb-1.5 transition-transform duration-300 group-hover:scale-125 group-hover:-rotate-6 inline-block ${link.anim}`}>
+                    {link.icon}
+                  </div>
+                  <div className="text-[11px] font-bold text-white uppercase tracking-tight group-hover:text-orange-300 transition-colors">
+                    {link.label}
+                  </div>
+                  <div className="text-[9px] text-slate-400 font-semibold group-hover:text-white transition-colors mt-0.5">
+                    {link.sub}
+                  </div>
+                </Link>
+              </li>
+            ))}
+          </ul>
 
-            <div className="space-y-4">
-              {/* Business Chambers */}
-              <Link
-                to="/chambers"
-                className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 hover:bg-white/10 transition-all cursor-pointer group">
-                <div className="flex items-center gap-4">
-                  <div className="text-3xl">🏢</div>
-                  <div>
-                    <h4 className="font-bold text-white text-sm md:text-base">Business Chambers</h4>
-                    <p className="text-xs text-slate-400 font-medium">EU & Indian associations</p>
+          {/* High-Impact Feature Cards */}
+          <div className="space-y-4">
+            {/* Business Chambers */}
+            <Link
+              to="/chambers"
+              className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-orange-500/30 hover:border-orange-500 hover:bg-white/[0.08] transition-all duration-300 cursor-pointer group hover:-translate-y-0.5 shadow-[0_0_15px_rgba(249,115,22,0.15)] hover:shadow-[0_0_25px_rgba(249,115,22,0.3)]"
+            >
+              <div className="flex items-center gap-4">
+                <div className="text-3xl p-2 bg-orange-500/10 rounded-xl border border-orange-500/20 group-hover:scale-110 group-hover:bg-orange-500/20 transition-all duration-300">
+                  🏢
+                </div>
+                <div>
+                  <h4 className="font-bold text-white text-sm md:text-base group-hover:text-orange-300 transition-colors flex items-center gap-2">
+                    Business Chambers
+                    <span className="inline-block w-2 h-2 rounded-full bg-orange-500 animate-ping" />
+                  </h4>
+                  <p className="text-xs text-slate-400 font-medium group-hover:text-slate-300">
+                    EU & Indian associations
+                  </p>
+                </div>
+              </div>
+              <div className="w-9 h-9 rounded-full bg-orange-500/20 flex items-center justify-center border border-orange-500/40 group-hover:bg-orange-500 group-hover:border-orange-500 transition-all duration-300">
+                <ArrowRight className="text-orange-400 w-4 h-4 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+              </div>
+            </Link>
+
+            {/* Live Dashboards */}
+            <Link 
+              to="/explore-trade-data" 
+              className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-orange-500/30 hover:border-orange-500 hover:bg-white/[0.08] transition-all duration-300 group hover:-translate-y-0.5 shadow-[0_0_15px_rgba(249,115,22,0.15)] hover:shadow-[0_0_25px_rgba(249,115,22,0.3)]"
+            >
+              <div className="flex items-center gap-4">
+                <div className="text-3xl p-2 bg-orange-500/10 rounded-xl border border-orange-500/20 group-hover:scale-110 group-hover:bg-orange-500/20 transition-all duration-300">
+                  📊
+                </div>
+                <div>
+                  <div className="font-bold text-white text-sm md:text-base group-hover:text-orange-300 transition-colors flex items-center gap-2">
+                    Live Dashboards
+                    <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
+                  </div>
+                  <div className="text-xs text-slate-400 font-medium group-hover:text-slate-300">
+                    Tariffs, FDI & exports
                   </div>
                 </div>
-                <ArrowRight className="text-orange-400 w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </Link>
-
-              {/* Live Dashboards */}
-              <Link to="/explore-trade-data" className="flex items-center justify-between p-5 bg-white/5 rounded-2xl border border-white/10 hover:border-orange-500/50 hover:bg-white/10 transition-all group">
-                <div className="flex items-center gap-4">
-                  <div className="text-3xl">📊</div>
-                  <div>
-                    <div className="font-bold text-white text-sm md:text-base">Live Dashboards</div>
-                    <div className="text-xs text-slate-400 font-medium">Tariffs, FDI & exports</div>
-                  </div>
-                </div>
-                <ArrowRight className="text-orange-400 w-5 h-5 group-hover:translate-x-2 transition-transform" />
-              </Link>
-            </div>
-
+              </div>
+              <div className="w-9 h-9 rounded-full bg-orange-500/20 flex items-center justify-center border border-orange-500/40 group-hover:bg-orange-500 group-hover:border-orange-500 transition-all duration-300">
+                <ArrowRight className="text-orange-400 w-4 h-4 group-hover:text-white group-hover:translate-x-0.5 transition-all" />
+              </div>
+            </Link>
           </div>
+
         </div>
       </div>
+    </div>
+      
     </div>
   );
 }

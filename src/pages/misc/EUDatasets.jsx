@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import { Search, ExternalLink, Database, Calendar, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
 
 export default function EUDatasets() {
@@ -71,6 +71,18 @@ export default function EUDatasets() {
     return filtered.slice(start, start + itemsPerPage);
   }, [filtered, page]);
 
+  // Ref to the main grid for scrolling
+  const gridRef = useRef(null);
+  const firstRender = useRef(true);
+  // Scroll to grid when filters change (but not on initial mount)
+  useEffect(() => {
+    if (firstRender.current) {
+      firstRender.current = false;
+      return;
+    }
+    gridRef.current?.scrollIntoView({ behavior: 'smooth' });
+  }, [pubFilter, q]);
+
   if (loading) return <div className="p-20 text-center font-mono text-sm">Loading EU-India trade datasets from eudata.json...</div>;
 
   return (
@@ -116,7 +128,7 @@ export default function EUDatasets() {
         </aside>
 
         {/* GRID & PAGINATION WRAPPER */}
-        <main className="col-span-12 lg:col-span-9 flex flex-col gap-6">
+        <main ref={gridRef} className="col-span-12 lg:col-span-9 flex flex-col gap-6">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
             {paginatedDatasets.map(ds=>(
               <div key={ds.id} onClick={()=>setActive(ds)} className="group bg-white dark:bg-slate-900 border rounded-2xl p-5 hover:shadow-xl hover:border-blue-200 transition-all cursor-pointer flex flex-col">

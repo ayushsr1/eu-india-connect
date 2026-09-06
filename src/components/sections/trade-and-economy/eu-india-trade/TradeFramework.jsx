@@ -624,7 +624,7 @@ export default function TradeFramework() {
         ------------------------------------------------------------- */}
 
         <div className="mt-12 pt-6 border-t border-slate-200 dark:border-slate-800">
-          <p className="text-[11px] text-slate-400 dark:text-slate-500 text-center leading-relaxed">
+          <p className="text-[11px] text-slate-500 dark:text-slate-700 text-center leading-relaxed">
             Framework aligned with the Joint EU–India Comprehensive
             Strategic Agenda endorsed at the 16th EU–India Summit on
             27 January 2026. Individual mechanisms should be read
