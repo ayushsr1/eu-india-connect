@@ -164,8 +164,19 @@ export default function PillarDashboard({ pillar: propPillar }) {
   const activeCountry = data.countries[selectedCountryKey] || null;
 
   // Merge default tools and Notion synced tools
+
   const notionTools = (notionData || []).filter(item => item.pillar === activePillarId);
-  const combinedTools = [...(data.tools || []), ...notionTools];
+  const rawCombined = [...(data.tools || []), ...notionTools];
+
+  // Deduplicate based on title/name (case-insensitive) or URL
+  const combinedTools = Array.from(
+    new Map(
+      rawCombined.map(tool => {
+        const key = (tool.title || tool.name || tool.url || '').trim().toLowerCase();
+        return [key, tool];
+      })
+    ).values()
+  );
 
   // Accordion toggle handler
   const toggleAccordion = (id) => {
@@ -194,6 +205,7 @@ export default function PillarDashboard({ pillar: propPillar }) {
       faq.answer.toLowerCase().includes(searchQuery.toLowerCase());
     return matchesCategory && matchesSearch;
   });
+  
 
   return (
     <div className="min-h-screen bg-surface dark:bg-slate-950 text-slate-900 dark:text-slate-100 font-sans antialiased pb-20 selection:bg-orange-500 selection:text-slate-900 pt-12">
@@ -233,7 +245,7 @@ export default function PillarDashboard({ pillar: propPillar }) {
                 <span className="h-1.5 w-1.5 rounded-full bg-orange-500 animate-ping" />
                 <span className="text-[10px] uppercase tracking-wider text-slate-500 dark:text-slate-400 font-bold bg-slate-100 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 px-2.5 py-1 rounded-full flex items-center gap-1.5">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  Notion-Synced Verified Portal
+                  Verified Portal
                 </span>
               </div>
               
@@ -804,83 +816,126 @@ export default function PillarDashboard({ pillar: propPillar }) {
             <p className="text-xs text-slate-400 dark:text-slate-400 mb-6 font-semibold">Bilateral data streams registered from official portals</p>
 
             <div className="space-y-4">
-              {combinedTools.map((tool, i) => (
-                <a
-                  key={i}
-                  href={tool.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group block p-4.5 rounded-2xl bg-slate-50/60 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-orange-500/40 dark:hover:border-slate-700/60 transition-all duration-300 shadow-sm hover:-translate-y-px hover:shadow-md"
-                >
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[9px] font-black tracking-widest uppercase text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 px-2.5 py-0.5 rounded-full">{tool.category}</span>
-                    <ExternalLink className="h-3.5 w-3.5 text-slate-400 dark:text-slate-500 group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors" />
-                  </div>
-                  <h3 className="text-sm font-black text-slate-950 dark:text-white group-hover:text-orange-500 dark:group-hover:text-orange-400 transition-colors">
-                    {tool.name || tool.title}
-                  </h3>
-                  <p className="text-xs text-slate-600 dark:text-slate-400 mt-1.5 leading-relaxed font-semibold">
-                    {tool.desc}
-                  </p>
-                </a>
-              ))}
-            </div>
+  {combinedTools.map((tool, i) => (
+    <a
+      key={i}
+      href={tool.url}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="group relative block p-5 rounded-2xl bg-white/90 dark:bg-slate-900/60 backdrop-blur-md border border-slate-200/80 dark:border-slate-800/80 hover:border-orange-500/50 dark:hover:border-orange-500/50 transition-all duration-300 shadow-xs hover:shadow-xl hover:-translate-y-1 overflow-hidden"
+    >
+      {/* Subtle background glow effect on hover */}
+      <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/0 to-orange-500/5 dark:to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+      
+      <div className="flex items-center justify-between mb-2.5">
+        <span className="text-[10px] font-bold tracking-wider uppercase text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/40 border border-orange-200/60 dark:border-orange-800/50 px-3 py-1 rounded-full">
+          {tool.category}
+        </span>
+        <ExternalLink className="h-4 w-4 text-slate-400 dark:text-slate-500 group-hover:text-orange-500 dark:group-hover:text-orange-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300" />
+      </div>
+
+      <h3 className="text-base font-bold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors">
+        {tool.name || tool.title}
+      </h3>
+
+      <p className="text-xs text-slate-600 dark:text-slate-400 mt-2 leading-relaxed font-normal">
+        {tool.desc}
+      </p>
+      {tool.extraText && <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">{tool.extraText}</p>}
+      {tool.extraText1 && <p className="text-xs text-slate-500 dark:text-slate-400">{tool.extraText1}</p>}
+    </a>
+    ))}
+    </div>
+
+    </div>
+
+        {/* ACTIVE POLICIES & TREATIES */}
+    {data.policies && (
+      <div className="p-6 md:p-8 rounded-3xl bg-white/90 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800/60 shadow-xl backdrop-blur-md">
+        <h2 className="text-lg font-black text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/60 dark:border-orange-800/50">
+            <Scale className="h-5 w-5 text-orange-500" />
           </div>
+          Active Policies & Treaties
+        </h2>
+        <div className="space-y-4">
+          {data.policies.map((pol, idx) => (
+            <div 
+              key={idx} 
+              className="group relative p-5 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800/80 hover:border-orange-500/40 dark:hover:border-orange-500/40 transition-all duration-300 shadow-xs hover:shadow-md overflow-hidden"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/0 to-orange-500/5 dark:to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+              
+              <div className="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span className="text-[10px] font-bold tracking-wider uppercase text-orange-600 dark:text-orange-400 bg-orange-50 dark:bg-orange-950/40 border border-orange-200/60 dark:border-orange-800/50 px-3 py-1 rounded-full">
+                  {pol.category}
+                </span>
+                <span className={`text-[10px] font-bold uppercase tracking-wider px-3 py-1 rounded-full border ${
+                  pol.status.includes("Active") 
+                    ? "bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-400 border-emerald-200/60 dark:border-emerald-800/50" 
+                    : "bg-cyan-50 text-cyan-700 dark:bg-cyan-950/40 dark:text-cyan-400 border-cyan-200/60 dark:border-cyan-800/50"
+                }`}>
+                  {pol.status}
+                </span>
+              </div>
 
-          {/* GOVERNMENT SCHEMES & POLICIES BADGED BLOCK */}
-          {data.policies && (
-            <div className="p-6 md:p-8 rounded-3xl bg-white/90 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/60 shadow-xl backdrop-blur-sm">
-              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
-                <Scale className="h-5 w-5 text-orange-500" />
-                Active Policies & Treaties
-              </h2>
-              <div className="space-y-4">
-                {data.policies.map((pol, idx) => (
-                  <div key={idx} className="p-4.5 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800 space-y-2">
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="text-[9px] font-black uppercase text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800 px-2.5 py-0.5 rounded-full">
-                        {pol.category}
-                      </span>
-                      <span className={`text-[9px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full ${
-                        pol.status.includes("Active") ? "bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20" : "bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20"
-                      }`}>
-                        {pol.status}
-                      </span>
-                    </div>
-                    <h4 className="text-xs font-black text-slate-950 dark:text-white mt-1 leading-snug">{pol.title}</h4>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold leading-relaxed">{pol.desc}</p>
-                  </div>
-                ))}
+              <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors leading-snug">
+                {pol.title}
+              </h4>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-normal leading-relaxed mt-2">
+                {pol.desc}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    )}
+
+    {/* REGULATORY SOLVER MATRIX */}
+    {data.challenges && data.challenges.length > 0 && (
+      <div className="p-6 md:p-8 rounded-3xl bg-white/90 dark:bg-slate-900/40 border border-slate-200/80 dark:border-slate-800/60 shadow-xl backdrop-blur-md">
+        <h2 className="text-lg font-black text-slate-900 dark:text-white mb-6 flex items-center gap-3">
+          <div className="p-2 rounded-xl bg-orange-50 dark:bg-orange-950/40 border border-orange-200/60 dark:border-orange-800/50">
+            <AlertCircle className="h-5 w-5 text-orange-500" />
+          </div>
+          Regulatory Solver Matrix
+        </h2>
+        <div className="space-y-4">
+          {data.challenges.map((challenge, idx) => (
+            <div 
+              key={idx} 
+              className="group relative p-5 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800/80 hover:border-orange-500/40 dark:hover:border-orange-500/40 transition-all duration-300 shadow-xs hover:shadow-md overflow-hidden space-y-3"
+            >
+              <div className="absolute inset-0 bg-gradient-to-r from-orange-500/0 via-orange-500/0 to-orange-500/5 dark:to-orange-500/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none" />
+
+              <div className="flex items-center justify-between border-b border-slate-200/60 dark:border-slate-800/80 pb-3">
+                <h4 className="text-sm font-bold text-slate-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition-colors leading-snug">
+                  {challenge.title}
+                </h4>
+                <span className="text-[10px] font-bold text-slate-600 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-1 rounded-full uppercase tracking-wider shadow-2xs">
+                  {challenge.country}
+                </span>
+              </div>
+
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-normal leading-relaxed">
+                {challenge.description}
+              </p>
+
+              <div className="pt-3 border-t border-slate-200/60 dark:border-slate-800/80 flex items-start gap-2.5 bg-orange-500/5 -mx-5 -mb-5 p-4 rounded-b-2xl border-t border-orange-500/10">
+                <span className="text-[10px] font-black uppercase text-orange-600 dark:text-orange-400 shrink-0 tracking-wider bg-orange-100 dark:bg-orange-950/60 px-2.5 py-0.5 rounded-md">
+                  Solution
+                </span>
+                <p className="text-xs text-slate-700 dark:text-slate-300 font-medium leading-relaxed">
+                  {challenge.solution}
+                </p>
               </div>
             </div>
-          )}
-
-          {/* CHALLENGES MATRIX */}
-          {data.challenges && data.challenges.length > 0 && (
-            <div className="p-6 md:p-8 rounded-3xl bg-white/90 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/60 shadow-xl backdrop-blur-sm">
-              <h2 className="text-lg font-black text-slate-900 dark:text-white mb-5 flex items-center gap-2.5">
-                <AlertCircle className="h-5 w-5 text-orange-500" />
-                Regulatory Solver Matrix
-              </h2>
-              <div className="space-y-4">
-                {data.challenges.map((challenge, idx) => (
-                  <div key={idx} className="p-4.5 rounded-2xl bg-slate-50/60 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800 space-y-2">
-                    <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2">
-                      <h4 className="text-xs font-black text-slate-950 dark:text-white leading-snug">{challenge.title}</h4>
-                      <span className="text-[9px] font-black text-slate-500 dark:text-slate-400 bg-white dark:bg-slate-900 border border-slate-200 px-2 py-0.5 rounded uppercase tracking-wider">{challenge.country}</span>
-                    </div>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 font-semibold leading-relaxed">{challenge.description}</p>
-                    <div className="pt-2.5 border-t border-slate-200/50 dark:border-slate-800 mt-2 flex gap-2">
-                      <span className="text-[10px] font-black uppercase text-orange-500 dark:text-orange-400 shrink-0 mt-0.5">Solution:</span>
-                      <p className="text-xs text-slate-600 dark:text-slate-300 font-semibold leading-relaxed">{challenge.solution}</p>
-                    </div>
-                  </div>
-                ))}
-              </div>
-            </div>
-          )}
-
-        </aside>
+          ))}
+        </div>
+      </div>
+    )}
+      </aside>
 
       </main>
 
