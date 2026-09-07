@@ -89,6 +89,7 @@ function startServer() {
 }
 
 // 3. Prerender all routes
+// 3. Prerender all routes in parallel batches
 async function prerender() {
   const routes = getRoutes();
   console.log(`🔎 Found ${routes.length} routes to prerender:`, routes);
@@ -96,9 +97,7 @@ async function prerender() {
   const server = await startServer();
   let browser;
   try {
-    // Optional configuration for local development vs Vercel
     const executablePath = await chromium.executablePath();
-
     browser = await puppeteer.launch({
       args: chromium.args,
       defaultViewport: chromium.defaultViewport,
@@ -107,62 +106,53 @@ async function prerender() {
     });
   } catch (launchErr) {
     console.warn("\n⚠️ Puppeteer failed to launch.");
-    console.warn("⚠️ Skipping static pre-rendering. The site will deploy as a fully functional client-side Single-Page Application (SPA).");
-    console.warn("Original launch error:", launchErr.message);
-    server.close(() => {
-      console.log("🏁 Closed preview server. Build proceeding successfully.");
-    });
+    console.warn("⚠️ Skipping static pre-rendering. Deploying as SPA.");
+    server.close();
     return;
   }
 
-  for (const route of routes) {
-    console.log(`🌐 Prerendering ${route}...`);
+  // Helper function to process a single route
+  const processRoute = async (route) => {
     const page = await browser.newPage();
-
-    // Set viewport
     await page.setViewport({ width: 1200, height: 800 });
 
     try {
+      // Changed from networkidle0 to domcontentloaded for instant completion
       await page.goto(`http://localhost:${PORT}${route}`, {
-        waitUntil: "networkidle0",
-        timeout: 30000,
+        waitUntil: "domcontentloaded",
+        timeout: 15000,
       });
 
-      // Wait a moment extra for any state updates / animations / dynamic components
-      await new Promise((r) => setTimeout(r, 500));
+      // Minimal safe buffer for hydration/rendering
+      await new Promise((r) => setTimeout(r, 100));
 
       const html = await page.evaluate(() => {
-        // Keep the fallback title for client-side loads, but omit it from prerendered pages.
         document.querySelectorAll("title").forEach((title) => {
           if (title.textContent === "EU India Connect") {
             title.remove();
           }
         });
-
-        // Return full document HTML
         return document.documentElement.outerHTML;
       });
 
-      // Format target file path
-      let targetFile;
-      if (route === "/") {
-        targetFile = path.join(DIST_DIR, "index.html");
-      } else {
-        targetFile = path.join(DIST_DIR, route, "index.html");
-      }
-
-      // Ensure directory exists
+      let targetFile = route === "/" ? path.join(DIST_DIR, "index.html") : path.join(DIST_DIR, route, "index.html");
       fs.mkdirSync(path.dirname(targetFile), { recursive: true });
 
-      // Save pre-rendered HTML (add doctype if missing)
       const outputHtml = html.startsWith("<!DOCTYPE") ? html : `<!DOCTYPE html>\n${html}`;
       fs.writeFileSync(targetFile, outputHtml, "utf-8");
       console.log(`✅ Saved prerendered page to: ${targetFile}`);
     } catch (err) {
-      console.error(`❌ Failed to prerender ${route}:`, err);
+      console.error(`❌ Failed to prerender ${route}:`, err.message);
     } finally {
       await page.close();
     }
+  };
+
+  // Run routes in parallel batches of 5 to avoid overloading memory
+  const CONCURRENCY_LIMIT = 5;
+  for (let i = 0; i < routes.length; i += CONCURRENCY_LIMIT) {
+    const batch = routes.slice(i, i + CONCURRENCY_LIMIT);
+    await Promise.all(batch.map((route) => processRoute(route)));
   }
 
   await browser.close();
@@ -170,6 +160,7 @@ async function prerender() {
     console.log("🏁 Prerendering complete. Local server shut down.");
   });
 }
+
 
 prerender().catch((err) => {
   console.error("❌ Prerender script crashed:", err);

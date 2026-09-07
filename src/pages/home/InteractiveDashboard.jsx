@@ -406,9 +406,9 @@ export default function InteractiveDashboard() {
       } catch (error) {
         console.error("Failed to connect to Strapi API:", error);
       }
-    }; // <── THIS CLOSES THE ASYNC FUNCTION CORRECTLY NOW
+    }; 
 
-    fetchMetricsFromStrapi(); // <── NOW THIS LINE CAN ACTUALLY RUN!
+    fetchMetricsFromStrapi(); 
   }, []);
 
 
