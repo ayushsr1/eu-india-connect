@@ -26,6 +26,7 @@ import {
   Twitter,
   Globe
 } from 'lucide-react';
+import SEO from '../../components/common/SEO';
 
 // Chamber data based on EU Member States and bilateral organizations
 const chamberCategories = [
