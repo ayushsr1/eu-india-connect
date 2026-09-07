@@ -65,6 +65,7 @@ export default function Layout() {
     <div className="min-h-screen flex flex-col bg-surface font-sans">
       <BackToTop />
       <CookieConsent />
+
       <div className="sticky top-0 z-[999] w-full" ref={navRef}>
         <Navbar
           openMenu={openMenu}

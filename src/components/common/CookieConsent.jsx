@@ -20,7 +20,7 @@ const getStoredConsent = () => {
     return stored ? stored.status : null;
   });
 
-  const [isMinimized, setIsMinimized] = useState(() => !getStoredConsent());
+  const [isMinimized, setIsMinimized] = useState(() => false);
   
   // Initialize preferences conditionally based on storage
   const [preferences, setPreferences] = useState(() => {

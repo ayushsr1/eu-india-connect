@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import SEO from '../../components/common/SEO';
 import {
   Search,
@@ -54,6 +54,8 @@ const FALLBACK_CALLS = Array.from({ length: 48 }, (_, idx) => {
 });
 
 export default function EUFundingTenders() {
+  // Ref to scroll results into view on filter change
+  const resultsRef = useRef(null);
   // Search & Query Parameters
   const [searchTerm, setSearchTerm] = useState('');
   const [activeQuery, setActiveQuery] = useState('');
@@ -244,6 +246,13 @@ export default function EUFundingTenders() {
   useEffect(() => {
     fetchLiveFacets(activeQuery);
   }, [activeQuery, fetchLiveFacets]);
+
+  // Scroll to results when filters (program or status) change
+  useEffect(() => {
+    if (resultsRef?.current) {
+      resultsRef.current.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+  }, [selectedProgramme, selectedStatus]);
 
   useEffect(() => {
     fetchSearchData(activeQuery, pageNumber, pageSize, selectedProgramme, selectedStatus, sortOption);
@@ -559,7 +568,7 @@ export default function EUFundingTenders() {
                   </p>
                 </div>
               ) : (
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div ref={resultsRef} className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {calls.map((call) => {
                     const isBookmarked = bookmarkedIds.includes(call.id);                                        
                     
