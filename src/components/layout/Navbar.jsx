@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import logo from "../../assets/images/Logo.webp";
 import SearchVisualizerModal from "../ui/SearchVisualizerModal";
 import { KNOWLEDGE_INDEX } from "../../content/searchKnowledge";
@@ -87,6 +87,10 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
   const [showVisualizer, setShowVisualizer] = useState(false);
   const [placeholderIndex, setPlaceholderIndex] = useState(0);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const searchRef = useRef(null);
+  const mobileSearchRef = useRef(null);   
+  const mobileSearchButtonRef = useRef(null);
 
   // Auto-suggestion and autocomplete hooks
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -172,6 +176,43 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
     setActiveSuggestion(-1);
   }, [debouncedQuery]);
 
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (searchRef.current && !searchRef.current.contains(event.target)) {
+        setIsSearchOpen(false);
+      }
+    }
+
+    if (isSearchOpen) {
+      document.addEventListener('mousedown', handleClickOutside);
+    }
+    return () => {
+      document.removeEventListener('mousedown', handleClickOutside);
+    };
+  }, [isSearchOpen]);
+
+    useEffect(() => {
+      function handleClickOutside(event) {
+        if (
+          mobileSearchOpen &&
+          mobileSearchRef.current &&
+          !mobileSearchRef.current.contains(event.target) &&
+          !mobileSearchButtonRef.current &&
+          !mobileSearchButtonRef.current.contains(event.target)
+        ) {
+          setMobileSearchOpen(false);
+        }
+      }
+
+      if (mobileSearchOpen) {
+        document.addEventListener("mousedown", handleClickOutside);
+      }
+
+      return () => {
+        document.removeEventListener("mousedown", handleClickOutside);
+      };
+    }, [mobileSearchOpen]);
+
   const handleSearchSubmit = (e) => {
     if (e) e.preventDefault();
     if (searchQuery.trim()) {
@@ -212,26 +253,46 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
       {/* DESKTOP NAV WRAPPER */}
       <nav className="container mx-auto flex items-center h-full px-4 relative">
         {/* Logo */}
-        <Link to={homePath} className="flex-shrink-0 ml-8 md:ml-14 mr-16 lg:mr-24 transition-all flex items-center gap-3">
-          <img src={logo} alt="EU-India Hub" className={`h-11 md:h-16 w-auto ${scrolled ? "scale-90" : "scale-100"}`} />
-          {activePillar && (
-            <span className={`text-white text-[10px] font-black uppercase tracking-widest px-2.5 py-1 rounded-full animate-pulse shrink-0 ${
-              activePillar === "sustainability" ? "bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.4)]" :
-              activePillar === "tech" ? "bg-cyan-500 shadow-[0_0_12px_rgba(6,182,212,0.4)]" :
-              activePillar === "security" ? "bg-amber-500 shadow-[0_0_12px_rgba(245,158,11,0.4)]" :
-              activePillar === "people" ? "bg-fuchsia-500 shadow-[0_0_12px_rgba(217,70,239,0.4)]" :
-              "bg-indigo-500 shadow-[0_0_12px_rgba(99,102,241,0.4)]"
-            }`}>
-              {activePillar} Ed.
-            </span>
-          )}
-        </Link>
+        <Link
+        to={homePath}
+        className={`flex-shrink-0 transition-all duration-300 flex items-center gap-3
+          ${isSearchOpen 
+            ? "ml-3 lg:ml-6"          // more compact when search is open
+            : "ml-5 lg:ml-10"         // slightly more space when search is closed
+          }`}
+      >
+        <img
+          src={logo}
+          alt="EU-India Hub"
+          className={`w-auto transition-all duration-300
+            ${scrolled ? "h-10 md:h-14 scale-90" : "h-11 md:h-16"}
+            ${isSearchOpen ? "scale-95" : "scale-100"}
+          `}
+        />
+        {/* Brand Name */}
+        <div className="flex flex-col justify-center">
+          <span className="text-lg md:text-xl font-bold tracking-tight leading-none" style={{ color: '#FF9933' }}>
+          EU-India
+          </span>
+          <span className="text-xs md:text-sm font-semibold tracking-[0.25e] uppercase mt-1" style={{ color: '#003399' }}>
+          Connect
+          </span>
+          </div>
+        
+      </Link>
 
         {/* Desktop Links (Hidden on Mobile) */}
-        <div className={`hidden lg:flex lg:ml-auto items-center gap-5 ${scrolled ? "text-slate-900" : "text-white"}`}>
-          <Link to={homePath} className="nav-link group"> Home
+        <div className={`hidden lg:flex items-center transition-all duration-300            
+          ${isSearchOpen 
+            ? "gap-4 ml-6 xl:ml-10"           // tighter when search open
+            : "gap-5 ml-8 xl:ml-14 lg:ml-auto" // normal spacing when search closed
+          }
+          ${scrolled ? "text-slate-900" : "text-white"}
+        `}> 
+
+          {/* <Link to={homePath} className="nav-link group">
             <span className="nav-underline" />
-          </Link>
+          </Link> */}
 
           {NAV_LINKS.map((section) => (
             <NavItem
@@ -253,18 +314,36 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
           <Link to="/about-us" className="nav-link group"> About Us
             <span className="nav-underline" />
           </Link>
+
+          <a
+          href={`${import.meta.env.VITE_MEMBERSHIP_URL}/auth`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300
+            ${scrolled
+              ? "bg-orange-500 text-white hover:bg-orange-600"
+              : "bg-white text-blue-900 hover:bg-orange-50 shadow-sm"
+            }`}
+        >
+          Become a Member
+          </a>
+          
+            
         </div>
 
         {/* 3. Search Bar: Pushed to the Right Side */}
-        <div className="relative hidden md:flex items-center ml-auto lg:ml-12 mr-4 lg:mr-12">
+        <div
+          ref={searchRef}
+          className="relative hidden md:flex items-center ml-auto lg:ml-12 mr-4 lg:mr-12"
+        >
           <form
             onSubmit={handleSearchSubmit}
-            className={`search-container ${scrolled
-              ? "bg-gray-100 border-border"
-              : "bg-white/10 border-white/20 backdrop-blur-sm"
+            className={`flex items-center transition-all duration-300 ease-in-out overflow-hidden rounded-full border border-white/20
+              ${isSearchOpen 
+                ? "w-[190px] bg-white/15 backdrop-blur-sm" 
+                : "w-10 bg-transparent"
               }`}
           >
-
             <input
               type="text"
               value={searchQuery}
@@ -272,89 +351,39 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
               onFocus={() => setIsFocused(true)}
               onBlur={() => setTimeout(() => setIsFocused(false), 200)}
               onKeyDown={handleKeyDown}
-              placeholder={PLACEHOLDERS[placeholderIndex]}
-              className={`bg-transparent px-4 h-full text-sm outline-none flex-1 transition-all duration-500 ${scrolled ? "text-slate-900" : "text-white placeholder:text-white/40"
-                }`}
+              placeholder="Search..."
+              className={`bg-transparent text-white outline-none text-[13px] transition-all duration-300
+                ${isSearchOpen ? "px-3 py-2 opacity-100 w-full" : "px-0 py-2 opacity-0 w-0"}
+              `}
             />
-
             <button
-              type="submit"
-              aria-label="Search"
-              className="h-full w-11 flex items-center justify-center bg-gradient-to-r from-primary to-orange-500 hover:from-blue-700 hover:to-orange-600 text-white transition-all"
+              type="button"
+              onClick={() => setIsSearchOpen(!isSearchOpen)}
+              className="flex items-center justify-center min-w-[40px] p-2 text-white"
             >
-              <svg
-                className="w-5 h-5"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M21 21l-5.2-5.2m1.7-4.3a6 6 0 11-12 0 6 6 0 0112 0z"
-                />
+              <svg width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
               </svg>
             </button>
-
           </form>
-
-          {/* Autocomplete Real-time Suggestions Dropdown Overlay */}
-          {isFocused && suggestions.length > 0 && (
-            <div
-              className={`absolute top-full left-0 right-0 mt-2 z-[9999] rounded-xl border p-2 flex flex-col gap-1 transition-all duration-300 ${scrolled
-                  ? "bg-white border-slate-200 text-slate-800 shadow-xl shadow-slate-900/5"
-                  : "bg-slate-900/90 border-white/10 text-white shadow-2xl shadow-black/30 backdrop-blur-md"
-                }`}
-            >
-              <div className="px-3 pb-1 border-b border-white/5 mb-1.5 flex items-center justify-between text-[9px] font-mono tracking-widest text-slate-400 font-bold uppercase">
-                <span>{searchQuery ? "Core Matches" : "Trending Policy Corridors"}</span>
-                <span className="text-orange-500 font-semibold">SELECT TO VIEW</span>
-              </div>
-
-              <div className="flex flex-col gap-0.5">
-                {suggestions.map((item, idx) => (
-                  <button
-                    key={idx}
-                    type="button"
-                    onMouseDown={() => {
-                      const targetVal = item.title.startsWith("Synthesize") ? item.value : item.value;
-                      setSearchQuery(targetVal);
-                      setActiveSearchQuery(targetVal);
-                      setShowVisualizer(true);
-                      setIsFocused(false);
-                    }}
-                    onMouseEnter={() => setActiveSuggestion(idx)}
-                    className={`w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm transition-all duration-100 ${activeSuggestion === idx
-                        ? scrolled
-                          ? "bg-slate-100 text-slate-900 font-semibold"
-                          : "bg-white/10 text-white font-semibold"
-                        : scrolled
-                          ? "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
-                          : "text-slate-300 hover:bg-white/5 hover:text-white"
-                      }`}
-                  >
-                    <span className="w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0" />
-                    <span className="truncate flex-1">{item.title}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
+
+
 
         {/* Mobile Header Controls */}
         <div className="flex lg:hidden ml-auto items-center gap-2">
           {/* Mobile Search Button */}
           <button
             aria-label="Toggle Search"
-            onClick={() => {
+            onClick={(e) => {
+              e.stopPropagation();
               setMobileSearchOpen(!mobileSearchOpen);
               if (mobileOpen) setMobileOpen(false);
             }}
             className={`p-2 rounded-full transition-all ${scrolled
-                ? "text-slate-900 hover:bg-slate-100"
-                : "text-white hover:bg-white/10"
+              ? "text-slate-900 hover:bg-slate-100"
+              : "text-white hover:bg-white/10"
               }`}
           >
             <svg
@@ -379,19 +408,44 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
               setMobileOpen(!mobileOpen);
               if (mobileSearchOpen) setMobileSearchOpen(false);
             }}
-            className={`text-2xl p-2 rounded-full transition-all ${scrolled
-                ? "text-slate-900 hover:bg-slate-100"
-                : "text-white hover:bg-white/10"
+            className={`p-2 rounded-full transition-all z-[1000] ${scrolled
+              ? "text-slate-900 hover:bg-slate-100"
+              : "text-white hover:bg-white/10"
               }`}
           >
-            {mobileOpen ? "✕" : "☰"}
+            {mobileOpen ? (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            ) : (
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="h-6 w-6"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+                strokeWidth={2}
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+              </svg>
+            )}
           </button>
         </div>
       </nav>
 
       {/* MOBILE SEARCH DRAWER */}
       {mobileSearchOpen && (
-        <div className="md:hidden w-full bg-white border-t border-slate-200 shadow-lg px-4 py-3 animate-slide-down relative z-[998]">
+        <div
+        ref={mobileSearchRef}
+        className="md:hidden w-full bg-white border-t border-slate-200 shadow-lg px-4 py-3 animate-slide-down relative z-[998]"
+        >
           <form
             onSubmit={handleSearchSubmit}
             className="flex items-center w-full h-11 bg-slate-100 border border-slate-200 rounded-xl overflow-hidden"
@@ -450,8 +504,8 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
                     }}
                     onMouseEnter={() => setActiveSuggestion(idx)}
                     className={`w-full flex items-center gap-2.5 text-left px-3 py-2 rounded-lg text-sm transition-all duration-100 ${activeSuggestion === idx
-                        ? "bg-slate-100 text-slate-900 font-semibold"
-                        : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
+                      ? "bg-slate-100 text-slate-900 font-semibold"
+                      : "text-slate-600 hover:bg-slate-50 hover:text-slate-900"
                       }`}
                   >
                     <span className="w-1.5 h-1.5 rounded-full bg-orange-500 flex-shrink-0" />

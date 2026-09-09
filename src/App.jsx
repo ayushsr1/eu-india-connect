@@ -36,6 +36,8 @@ import HSCodeFinder from "./pages/misc/HSCodeFinder";
 import EUDatasets from "./pages/misc/EUDatasets";
 import EurostatTeaser from "./pages/misc/EurostatTeaser";
 
+import Auth from "./pages/home/Auth"
+
 export default function App() {
   return (
     <BrowserRouter>
@@ -71,6 +73,8 @@ export default function App() {
           <Route path="/misc/eu-funding-and-tenders" element={<EUFundingTenders />} />
           <Route path="/misc/eu-datasets" element={<EUDatasets />} />
           <Route path="/misc/eu-stats" element={<EurostatTeaser />} />
+
+          <Route path="/auth" element={<Auth />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />
