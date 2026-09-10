@@ -68,12 +68,22 @@ app.post('/api/users-auth.js', async (req, res) => {
       const hashedPassword = await bcrypt.hash(password, 10);
       const userDid = `did:ebsi:z${crypto.randomBytes(16).toString('hex')}`;
 
-      await sql`
+      const inserted = await sql`
         INSERT INTO users (email, password, persona) 
         VALUES (${email}, ${hashedPassword}, ${persona || 'business'})
+        RETURNING id, email, persona
       `;
 
+      const newUser = inserted[0] || { email, persona: persona || 'business' };
+
+      const token = jwt.sign(
+        { userId: newUser.id, email: newUser.email, persona: newUser.persona, did: userDid }, 
+        JWT_SECRET, 
+        { expiresIn: '1d' }
+      );
+
       return res.status(201).json({ 
+        token,
         message: 'User registered successfully with EBSI DID Accreditation!',
         did: userDid
       });

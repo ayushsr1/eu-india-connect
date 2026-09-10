@@ -91,7 +91,7 @@ export default function MembershipPlans() {
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans py-16 px-4 sm:px-6 lg:px-8">
       {/* 🏛️ Top Header */}
-      <div className="max-w-4xl mx-auto text-center mb-16">
+      <div className="max-w-4xl mx-auto text-center mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
           <span>● EBSI Mainnet Verified Accreditation</span>
         </div>
@@ -101,6 +101,16 @@ export default function MembershipPlans() {
         <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
           Obtain official EBSI Verifiable Credentials, trade intelligence, policy corridors, and bilateral business networks.
         </p>
+
+        <div className="mt-6 flex justify-center items-center gap-3 text-sm">
+          <span className="text-slate-400">Already hold an active membership?</span>
+          <button
+            onClick={() => navigate('/auth?mode=login', { state: { mode: 'login' } })}
+            className="text-amber-400 hover:text-amber-300 font-bold underline transition-colors cursor-pointer"
+          >
+            Sign In Here →
+          </button>
+        </div>
       </div>
 
       {/* 💳 Plans Grid */}
@@ -134,8 +144,19 @@ export default function MembershipPlans() {
             </div>
 
             <button
-              onClick={() => navigate('/auth')}
-              className={`w-full py-3.5 px-4 rounded-2xl text-sm transition-all shadow-lg ${plan.buttonBg}`}
+              onClick={() => {
+                const token = localStorage.getItem('token');
+                if (token) {
+                  // Existing member, open instant verification modal or redirect
+                  setSelectedPlan(plan);
+                } else {
+                  // New user selecting a tier -> Sign Up UI comes first!
+                  navigate(`/auth?mode=signup&plan=${plan.id}`, {
+                    state: { mode: 'signup', plan: plan.id, planName: plan.name, price: plan.price }
+                  });
+                }
+              }}
+              className={`w-full py-3.5 px-4 rounded-2xl text-sm transition-all shadow-lg cursor-pointer ${plan.buttonBg}`}
             >
               Select {plan.name.split(' ')[0]} Plan →
             </button>
