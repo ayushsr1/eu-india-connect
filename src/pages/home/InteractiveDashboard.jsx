@@ -59,7 +59,7 @@ import {
 import { Grid } from '../../components/ui/Grid';
 import { Card, CardBody } from '../../components/ui/Card';
 import Button from '../../components/ui/Button';
-import Login from './Auth'
+
 
 ChartJS.register(
   CategoryScale,
@@ -461,7 +461,7 @@ export default function InteractiveDashboard() {
           </div>
           <div className="flex flex-wrap items-center gap-4">
             {/* Eurostat Teaser with an idle entrance pulse */}
-            <Login />
+            
           </div>
         </div>
       </header>

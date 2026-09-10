@@ -91,6 +91,26 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
   const searchRef = useRef(null);
   const mobileSearchRef = useRef(null);   
   const mobileSearchButtonRef = useRef(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [userEmail, setUserEmail] = useState('');
+  const [userMenuOpen, setUserMenuOpen] = useState(false);
+  const userMenuRef = useRef(null);
+
+    useEffect(() => {
+    // 1. Check for active session ONCE strictly on component mount
+    const token = localStorage.getItem('token');
+    if (token) {
+      setIsAuthenticated(true);
+      try {
+        const payload = JSON.parse(atob(token.split('.')[1])); // Fix index to 1 to read payload chunk
+        setUserEmail(payload.email || 'Developer Node');
+      } catch (e) {
+        setUserEmail('Active Node');
+      }
+    }
+  }, []);
+
+
 
   // Auto-suggestion and autocomplete hooks
   const [debouncedQuery, setDebouncedQuery] = useState("");
@@ -104,147 +124,169 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
     "Search Talent Mobility...",
     "Search Green Hydrogen...",
     "Search AI Standards..."
-  ];
+  ];    
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 40);
 
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const scrolledProgress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      setProgress(scrolledProgress);
-    };
+  const handleLogout = () => {
+  localStorage.clear();
+  window.location.reload();
+};
 
-    window.addEventListener("scroll", handleScroll, { passive: true });
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
-  useEffect(() => {
-    const pInterval = setInterval(() => {
-      setPlaceholderIndex((prev) => (prev + 1) % PLACEHOLDERS.length);
-    }, 2500);
-    return () => clearInterval(pInterval);
-  }, []);
+useEffect(() => {
+  const handleScroll = () => {
+    setScrolled(window.scrollY > 40);
 
-  // Debounce search query updates
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      setDebouncedQuery(searchQuery);
-    }, 150); // 150ms client-side typing filter debounce
-    return () => clearTimeout(handler);
-  }, [searchQuery]);
+    const scrollTop = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const scrolledProgress = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+    setProgress(scrolledProgress);
+  };
 
-  // Suggestions compiler
-  useEffect(() => {
-    const queryNormalized = debouncedQuery.trim().toLowerCase();
+  window.addEventListener("scroll", handleScroll, { passive: true });
+  return () => window.removeEventListener("scroll", handleScroll);
+}, []);
 
-    if (!queryNormalized) {
-      // Default: Trending strategic topics
-      setSuggestions([
-        { title: "Bilateral Trade Negotiations (FTA)", category: "Trade FTA", value: "trade" },
-        { title: "Schengen Tech Visas & Blue Card", category: "Talent Mobility", value: "talent" },
-        { title: "Green Hydrogen Corridor Roadmap", category: "Green Tech", value: "green" },
-        { title: "Sovereign Startup Venture Bridge", category: "Venture Capital", value: "startups" },
-        { title: "Trade & Technology Council (TTC)", category: "Regulations", value: "digital" }
-      ]);
-      return;
+useEffect(() => {
+  const pInterval = setInterval(() => {
+    setPlaceholderIndex((prev) => (prev + 1) % PLACEHOLDERS.length);
+  }, 2500);
+  return () => clearInterval(pInterval);
+}, []);
+
+// Debounce search query updates
+useEffect(() => {
+  const handler = setTimeout(() => {
+    setDebouncedQuery(searchQuery);
+  }, 150); // 150ms client-side typing filter debounce
+  return () => clearTimeout(handler);
+}, [searchQuery]);
+
+// Suggestions compiler
+useEffect(() => {
+  const queryNormalized = debouncedQuery.trim().toLowerCase();
+
+  if (!queryNormalized) {
+    // Default: Trending strategic topics
+    setSuggestions([
+      { title: "Bilateral Trade Negotiations (FTA)", category: "Trade FTA", value: "trade" },
+      { title: "Schengen Tech Visas & Blue Card", category: "Talent Mobility", value: "talent" },
+      { title: "Green Hydrogen Corridor Roadmap", category: "Green Tech", value: "green" },
+      { title: "Sovereign Startup Venture Bridge", category: "Venture Capital", value: "startups" },
+      { title: "Trade & Technology Council (TTC)", category: "Regulations", value: "digital" }
+    ]);
+    return;
+  }
+
+  const filtered = KNOWLEDGE_INDEX.filter(item =>
+    item.title.toLowerCase().includes(queryNormalized) ||
+    item.subtitle.toLowerCase().includes(queryNormalized) ||
+    item.keywords.some(kw => kw.includes(queryNormalized) || queryNormalized.includes(kw))
+  ).map(item => ({
+    title: item.title,
+    category: item.id === "trade" ? "Trade" :
+      item.id === "talent" ? "Talent" :
+        item.id === "startups" ? "Startups" :
+          item.id === "green" ? "Green Energy" : "TTC Regulations",
+    value: item.id
+  }));
+
+  if (filtered.length === 0) {
+    filtered.push({
+      title: `Synthesize Dynamic Model for '${searchQuery}'`,
+      category: "Bilateral Hub",
+      value: searchQuery
+    });
+  }
+
+  setSuggestions(filtered.slice(0, 5));
+  setActiveSuggestion(-1);
+}, [debouncedQuery]);
+
+useEffect(() => {
+  function handleClickOutside(event) {
+    if (searchRef.current && !searchRef.current.contains(event.target)) {
+      setIsSearchOpen(false);
     }
+  }
 
-    const filtered = KNOWLEDGE_INDEX.filter(item =>
-      item.title.toLowerCase().includes(queryNormalized) ||
-      item.subtitle.toLowerCase().includes(queryNormalized) ||
-      item.keywords.some(kw => kw.includes(queryNormalized) || queryNormalized.includes(kw))
-    ).map(item => ({
-      title: item.title,
-      category: item.id === "trade" ? "Trade" :
-        item.id === "talent" ? "Talent" :
-          item.id === "startups" ? "Startups" :
-            item.id === "green" ? "Green Energy" : "TTC Regulations",
-      value: item.id
-    }));
-
-    if (filtered.length === 0) {
-      filtered.push({
-        title: `Synthesize Dynamic Model for '${searchQuery}'`,
-        category: "Bilateral Hub",
-        value: searchQuery
-      });
-    }
-
-    setSuggestions(filtered.slice(0, 5));
-    setActiveSuggestion(-1);
-  }, [debouncedQuery]);
+  if (isSearchOpen) {
+    document.addEventListener('mousedown', handleClickOutside);
+  }
+  return () => {
+    document.removeEventListener('mousedown', handleClickOutside);
+  };
+}, [isSearchOpen]);
 
   useEffect(() => {
     function handleClickOutside(event) {
-      if (searchRef.current && !searchRef.current.contains(event.target)) {
-        setIsSearchOpen(false);
+      if (
+        mobileSearchOpen &&
+        mobileSearchRef.current &&
+        !mobileSearchRef.current.contains(event.target) &&
+        !mobileSearchButtonRef.current &&
+        !mobileSearchButtonRef.current.contains(event.target)
+      ) {
+        setMobileSearchOpen(false);
       }
     }
 
-    if (isSearchOpen) {
+    if (mobileSearchOpen) {
+      document.addEventListener("mousedown", handleClickOutside);
+    }
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [mobileSearchOpen]);
+
+  useEffect(() => {
+    function handleClickOutside(event) {
+      if (userMenuRef.current && !userMenuRef.current.contains(event.target)) {
+        setUserMenuOpen(false);
+      }
+    }
+
+    if (userMenuOpen) {
       document.addEventListener('mousedown', handleClickOutside);
     }
     return () => {
       document.removeEventListener('mousedown', handleClickOutside);
     };
-  }, [isSearchOpen]);
+  }, [userMenuOpen]);
 
-    useEffect(() => {
-      function handleClickOutside(event) {
-        if (
-          mobileSearchOpen &&
-          mobileSearchRef.current &&
-          !mobileSearchRef.current.contains(event.target) &&
-          !mobileSearchButtonRef.current &&
-          !mobileSearchButtonRef.current.contains(event.target)
-        ) {
-          setMobileSearchOpen(false);
-        }
-      }
+const handleSearchSubmit = (e) => {
+  if (e) e.preventDefault();
+  if (searchQuery.trim()) {
+    setActiveSearchQuery(searchQuery);
+    setShowVisualizer(true);
+    setIsFocused(false);
+    setMobileSearchOpen(false);
+  }
+};
 
-      if (mobileSearchOpen) {
-        document.addEventListener("mousedown", handleClickOutside);
-      }
-
-      return () => {
-        document.removeEventListener("mousedown", handleClickOutside);
-      };
-    }, [mobileSearchOpen]);
-
-  const handleSearchSubmit = (e) => {
-    if (e) e.preventDefault();
-    if (searchQuery.trim()) {
-      setActiveSearchQuery(searchQuery);
+const handleKeyDown = (e) => {
+  if (e.key === "ArrowDown") {
+    e.preventDefault();
+    setActiveSuggestion((prev) => (prev + 1) % suggestions.length);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    setActiveSuggestion((prev) => (prev - 1 + suggestions.length) % suggestions.length);
+  } else if (e.key === "Enter") {
+    if (activeSuggestion >= 0 && activeSuggestion < suggestions.length) {
+      e.preventDefault();
+      const selected = suggestions[activeSuggestion];
+      const targetVal = selected.title.startsWith("Synthesize") ? selected.value : selected.value;
+      setSearchQuery(targetVal);
+      setActiveSearchQuery(targetVal);
       setShowVisualizer(true);
       setIsFocused(false);
       setMobileSearchOpen(false);
     }
-  };
-
-  const handleKeyDown = (e) => {
-    if (e.key === "ArrowDown") {
-      e.preventDefault();
-      setActiveSuggestion((prev) => (prev + 1) % suggestions.length);
-    } else if (e.key === "ArrowUp") {
-      e.preventDefault();
-      setActiveSuggestion((prev) => (prev - 1 + suggestions.length) % suggestions.length);
-    } else if (e.key === "Enter") {
-      if (activeSuggestion >= 0 && activeSuggestion < suggestions.length) {
-        e.preventDefault();
-        const selected = suggestions[activeSuggestion];
-        const targetVal = selected.title.startsWith("Synthesize") ? selected.value : selected.value;
-        setSearchQuery(targetVal);
-        setActiveSearchQuery(targetVal);
-        setShowVisualizer(true);
-        setIsFocused(false);
-        setMobileSearchOpen(false);
-      }
-    } else if (e.key === "Escape") {
-      setIsFocused(false);
-    }
-  };
+  } else if (e.key === "Escape") {
+    setIsFocused(false);
+  }
+};
 
   return (
     <div className={`sticky top-0 z-[999] w-full transition-all duration-500 ${scrolled ? "bg-white/95 backdrop-blur-md shadow-lg py-2" : "bg-gradient-to-r from-primary to-secondary py-4 shadow-xl"
@@ -270,14 +312,18 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
           `}
         />
         {/* Brand Name */}
-        <div className="flex flex-col justify-center">
-          <span className="text-lg md:text-xl font-bold tracking-tight leading-none" style={{ color: '#FF9933' }}>
-          EU-India
-          </span>
-          <span className="text-xs md:text-sm font-semibold tracking-[0.25e] uppercase mt-1" style={{ color: '#003399' }}>
-          Connect
-          </span>
+        <div className="flex flex-col justify-center leading-none">
+          <div className="flex items-center text-lg md:text-xl font-extrabold tracking-tight">
+            <span className="text-[#003399] font-black drop-shadow-sm">EU</span>
+            <span className={scrolled ? "text-slate-400 font-light mx-0.5" : "text-white/70 font-light mx-0.5"}>-</span>
+            <span className="text-[#FF9933] font-black drop-shadow-sm">India</span>
           </div>
+          <div className="mt-1">
+            <span className="text-[10px] md:text-xs font-black tracking-[0.25em] uppercase text-white bg-gradient-to-r from-[#003399] via-indigo-600 to-[#FF9933] px-2.5 py-0.5 rounded-full inline-block shadow-sm border border-white/30">
+              Connect
+            </span>
+          </div>
+        </div>
         
       </Link>
 
@@ -315,19 +361,92 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
             <span className="nav-underline" />
           </Link>
 
-          <a
-          href={`${import.meta.env.VITE_MEMBERSHIP_URL}/auth`}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`px-4 py-1.5 rounded-full text-sm font-medium transition-all duration-300
-            ${scrolled
-              ? "bg-orange-500 text-white hover:bg-orange-600"
-              : "bg-white text-blue-900 hover:bg-orange-50 shadow-sm"
-            }`}
-        >
-          Become a Member
-          </a>
-          
+          <div className="flex items-center gap-4">
+            {!isAuthenticated ? (
+              <a
+                href={`${import.meta.env.VITE_MEMBERSHIP_URL || 'http://localhost:5173'}/membership-plans`}
+                className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md ${
+                  scrolled
+                    ? "bg-gradient-to-r from-orange-500 to-amber-600 text-white hover:from-orange-600 hover:to-amber-700"
+                    : "bg-white text-blue-900 hover:bg-orange-50"
+                }`}
+              >
+                Become a Member ⚡
+              </a>
+            ) : (
+              <div className="relative" ref={userMenuRef}>
+                <button
+                  onClick={() => setUserMenuOpen(!userMenuOpen)}
+                  className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border transition-all duration-200 shadow-sm ${
+                    scrolled
+                      ? "bg-slate-100 hover:bg-slate-200/80 border-slate-300 text-slate-800"
+                      : "bg-white/10 hover:bg-white/20 border-white/30 text-white backdrop-blur-md"
+                  }`}
+                >
+                  <div className="w-6 h-6 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-amber-500 flex items-center justify-center text-[11px] font-black text-white shadow-inner">
+                    {userEmail ? userEmail.charAt(0).toUpperCase() : 'U'}
+                  </div>
+
+                  <div className="flex flex-col text-left leading-none">
+                    <span className="text-xs font-bold tracking-tight font-mono">
+                      {userEmail.split('@')[0]}
+                    </span>
+                    <span className="text-[9px] font-semibold text-emerald-400 opacity-90 mt-0.5">
+                      ● Active
+                    </span>
+                  </div>
+
+                  <svg
+                    className={`w-3.5 h-3.5 transition-transform duration-300 ${userMenuOpen ? "rotate-180" : ""}`}
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                  >
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                  </svg>
+                </button>
+
+                {/* User Dropdown Menu */}
+                {userMenuOpen && (
+                  <div className="absolute right-0 mt-2.5 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-[9999] animate-fade-in text-slate-800">
+                    {/* User Header */}
+                    <div className="flex items-center gap-3 pb-3 mb-3 border-b border-slate-100">
+                      <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-amber-500 flex items-center justify-center text-sm font-black text-white shadow-md">
+                        {userEmail ? userEmail.charAt(0).toUpperCase() : 'U'}
+                      </div>
+                      <div className="flex flex-col overflow-hidden">
+                        <span className="text-sm font-bold text-slate-900 truncate">
+                          {userEmail}
+                        </span>
+                        <div className="flex items-center gap-1.5 mt-0.5">
+                          <span className="w-2 h-2 rounded-full bg-emerald-500" />
+                          <span className="text-[11px] font-mono font-medium text-slate-500">
+                            Verified Member Node
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+
+                    {/* Logout Button */}
+                    <div>
+                      <button
+                        onClick={() => {
+                          setUserMenuOpen(false);
+                          handleLogout();
+                        }}
+                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-all border border-rose-200/80 shadow-sm"
+                      >
+                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1m0-10V5" />
+                        </svg>
+                        <span>Log Out / Disconnect</span>
+                      </button>
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
             
         </div>
 
@@ -521,6 +640,32 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
       {/* MOBILE MENU */}
       {mobileOpen && (
         <div className="md:hidden bg-white border-t border-border py-6 px-6 shadow-2xl animate-fade-in overflow-y-auto max-h-[80vh]">
+          {isAuthenticated && (
+            <div className="bg-slate-900 text-white rounded-2xl p-4 mb-6 shadow-xl border border-slate-800">
+              <div className="flex items-center gap-2.5 mb-3">
+                <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-blue-500 to-amber-500 flex items-center justify-center text-xs font-bold text-white">
+                  {userEmail ? userEmail.charAt(0).toUpperCase() : 'U'}
+                </div>
+                <div className="flex flex-col overflow-hidden">
+                  <span className="text-xs font-bold truncate max-w-[200px]">{userEmail}</span>
+                  <span className="text-[10px] text-emerald-400 font-mono">● Active Session</span>
+                </div>
+              </div>
+              <button
+                onClick={() => {
+                  setMobileOpen(false);
+                  handleLogout();
+                }}
+                className="w-full py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md"
+              >
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1m0-10V5" />
+                </svg>
+                <span>Log Out / Disconnect</span>
+              </button>
+            </div>
+          )}
+
           <div className="flex flex-col gap-6">
             <Link to={homePath} onClick={() => setMobileOpen(false)} className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 hover:opacity-80">Home</Link>
             {NAV_LINKS.map((category) => (

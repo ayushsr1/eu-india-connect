@@ -37,6 +37,9 @@ import EUDatasets from "./pages/misc/EUDatasets";
 import EurostatTeaser from "./pages/misc/EurostatTeaser";
 
 import Auth from "./pages/home/Auth"
+import NetworkSandbox from "./pages/home/NetworkSandbox";
+import ProtectedRoute from "./components/auth/ProtectedRoute";
+import MembershipPlans from "./pages/home/MembershipPlans";
 
 export default function App() {
   return (
@@ -75,6 +78,15 @@ export default function App() {
           <Route path="/misc/eu-stats" element={<EurostatTeaser />} />
 
           <Route path="/auth" element={<Auth />} />
+          <Route path="/membership-plans" element={<MembershipPlans />} />
+          <Route 
+            path="/network-sandbox" 
+            element={
+              <ProtectedRoute>
+                <NetworkSandbox />
+              </ProtectedRoute>
+            } 
+          />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />

@@ -4,58 +4,75 @@ export default function Auth() {
   const [isLogin, setIsLogin] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
   const [persona, setPersona] = useState('business'); // business, consultant, professional, policy, student
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setError('');
-    setMessage('');
-    setLoading(true);
+  e.preventDefault();
+  setError('');
+  setMessage('');
+  setLoading(true);
 
-    const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:5173';
-    const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || 'http://localhost:5173';
+  const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://localhost:1337';
+  const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || 'https://localhost:5173';
 
-    // Pointing to your backend processing script
-    const endpoint = `${API_BASE}/scripts/users-auth.js`;
+  const endpoint = `${API_BASE}/scripts/users-auth.js`;
 
-    try {
+  try {
+      // Validate passwords match on sign‑up
+      if (!isLogin && password !== confirmPassword) {
+        setError('Passwords do not match. Please re‑enter.');
+        setLoading(false);
+        return;
+      }
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        // Added action flag so your backend knows whether it's login or signup
-        body: JSON.stringify({ email, password, persona, isLogin }),
+        // ✅ FIX 1: Send the persona along with email and password, plus the isLogin flag
+        body: JSON.stringify({ email, password, isLogin, persona }), 
       });
 
       const data = await response.json();
 
-      if (!response.ok) {
-        throw new Error(data.error || 'Authentication processing failed.');
+    if (!response.ok) {
+      throw new Error(data.error || 'Authentication processing failed.');
+    }
+
+    if (isLogin) {
+      // ✅ FIX 2: Decode the backend token or read the persona returned by the server
+      // (Since your token includes the persona, let's extract it safely)
+      let userPersona = persona; 
+      
+      if (data.token) {
+        localStorage.setItem('token', data.token);
+        // Decode the payload part of the JWT string securely
+        const payload = JSON.parse(atob(data.token.split('.')[1]));
+        userPersona = payload.persona || 'business';
       }
 
-      if (isLogin) {
-        localStorage.setItem('token', data.token);
-        localStorage.setItem('userPersona', persona);
-        
-        setLoading(false);
-        // Fixed: Redirecting safely to the subdomain dashboard routes
-        window.location.href = persona === 'business' 
-          ? `${MEMBERSHIP_URL}/dashboard/corporate` 
-          : `${MEMBERS_URL}/dashboard/hub`;
-      } else {
-        setLoading(false);
-        setMessage('Registration successful. Please verify your credentials and sign in.');
-        setIsLogin(true);
-        setPassword('');
-      }
+      localStorage.setItem('userPersona', userPersona);
       
-    } catch (err) {
       setLoading(false);
-      setError(err.message);
+      // Redirect accurately based on their true database role
+      window.location.href = userPersona === 'business' 
+        ? `${MEMBERSHIP_URL}/network-sandbox` 
+        : `${MEMBERSHIP_URL}/framework-and-policy/strategic-agenda`;
+    } else {
+      setLoading(false);
+      setMessage('Registration successful. Please verify your credentials and sign in.');
+      setIsLogin(true);
+      setPassword('');
     }
-  };
+    
+  } catch (err) {
+    setLoading(false);
+    setError(err.message);
+  }
+};
+
 
   return (
     <div style={styles.outerContainer}>
@@ -69,9 +86,6 @@ export default function Auth() {
               : 'Register to connect across European and Indian trade, tech, and policy corridors.'}
           </p>
         </div>
-
-        {error && <div style={styles.errorBox}>{error}</div>}
-        {message && <div style={styles.successBox}>{message}</div>}
 
         <form onSubmit={handleSubmit} style={styles.form}>
           {!isLogin && (
@@ -113,6 +127,19 @@ export default function Auth() {
               required
               style={styles.input}
             />
+            { !isLogin && (
+            <>
+              <label style={styles.label}>Confirm Password</label>
+              <input
+                type="password"
+                placeholder="••••••••••••"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
+                required
+                style={styles.input}
+              />
+            </>
+            )}
           </div>
 
           <button 
@@ -128,11 +155,23 @@ export default function Auth() {
           </button>
         </form>
 
+        {/* Error and Success messages */}
+        {error && (
+          <div style={styles.errorBox} role="alert">
+            ⚠️ {error}
+          </div>
+        )}
+        {message && (
+          <div style={styles.successBox} role="status">
+            🎉 <strong>{message}</strong>
+          </div>
+        )}
+
         <div style={styles.footerToggle}>
           <p style={styles.toggleText}>
             {isLogin ? "New to EU-India Connect? " : "Already hold an active membership? "}
             <button 
-              onClick={() => { setIsLogin(!isLogin); setError(''); setMessage(''); }}
+              onClick={() => { setIsLogin(!isLogin); setError(''); setMessage(''); setPassword(''); setConfirmPassword(''); }}
               style={styles.textButton}
             >
               {isLogin ? 'Create an Account' : 'Sign In'}
@@ -144,7 +183,7 @@ export default function Auth() {
   );
 }
 
-// Professional, high-end institutional styling layout
+// Professional, high-end institutional styling layout object
 const styles = {
   outerContainer: {
     display: 'flex',
