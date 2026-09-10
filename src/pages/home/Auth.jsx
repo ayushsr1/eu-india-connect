@@ -19,7 +19,7 @@ export default function Auth() {
   const API_BASE = import.meta.env.VITE_API_BASE_URL || 'https://localhost:1337';
   const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || 'https://localhost:5173';
 
-  const endpoint = `${API_BASE}/scripts/users-auth.js`;
+  const endpoint = `${API_BASE}/api/users-auth.js`;
 
   try {
       // Validate passwords match on sign‑up

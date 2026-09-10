@@ -42,7 +42,7 @@ app.get('/', async (req, res) => {
 // ==========================================
 // 🔐 1. USER AUTHENTICATION & REGISTRATION
 // ==========================================
-app.post('/scripts/users-auth.js', async (req, res) => {
+app.post('/api/users-auth.js', async (req, res) => {
   try {
     const { email, password, isLogin, persona } = req.body;
 
@@ -327,8 +327,10 @@ app.post('/v1/membership/subscribe', async (req, res) => {
 });
 
 // --- START SERVER ---
-app.listen(1337, () => {
-  console.log("EU-India EBSI Core Server running at http://localhost:1337");
-});
+if (process.env.NODE_ENV !== "production") {
+  app.listen(1337, () => {
+    console.log("EU-India EBSI Core Server running at http://localhost:1337");
+  });
+}
 
 export default app;

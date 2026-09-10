@@ -1,6 +1,6 @@
 {
-  "fetchedAt": "2026-09-06T08:29:38.665Z",
-  "total": 63,
+  "fetchedAt": "2026-09-10T10:19:41.164Z",
+  "total": 73,
   "datasets": [
     {
       "id": "https-doi-org-10-23695-d24m-ja14",
@@ -13,6 +13,16 @@
       "guid": "https-doi-org-10-23695-d24m-ja14"
     },
     {
+      "id": "7c49af95-5c1b-43a0-af60-cd6b3df037a5",
+      "title": "Karnataka Biodiversity Sampling Plots, Western Ghats, India.",
+      "description": "This data set reports woody plant species abundances in a network of 96 sampling sites spread across 22000 km² in central Western Ghats region, Karnataka, India . The database stores abundance and girth data for 76813 trees and lianas of 446 species collected in 96 sampling sites during 1996-1997. A total of 61965 individuals >10 cm girth at breast",
+      "link": "https://data.europa.eu/data/datasets/7c49af95-5c1b-43a0-af60-cd6b3df037a5",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "EU",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "7c49af95-5c1b-43a0-af60-cd6b3df037a5"
+    },
+    {
       "id": "levelims-ramis-202400001",
       "title": "Radioactivity measurements in: Green coffee India Robusta (03.01.2024)",
       "description": "Measurement data for monitoring radioactivity in the environment, food and feed",
@@ -23,23 +33,13 @@
       "guid": "levelims-ramis-202400001"
     },
     {
-      "id": "7c49af95-5c1b-43a0-af60-cd6b3df037a5",
-      "title": "Karnataka Biodiversity Sampling Plots, Western Ghats, India.",
-      "description": "This data set reports woody plant species abundances in a network of 96 sampling sites spread across 22000 km² in central Western Ghats region, Karnataka, India . The database stores abundance and girth data for 76813 trees and lianas of 446 species collected in 96 sampling sites during 1996-1997. A total of 61965 individuals >10 cm girth at breast",
-      "link": "https://data.europa.eu/data/datasets/7c49af95-5c1b-43a0-af60-cd6b3df037a5",
-      "modified": "2026-09-06T08:29:38.662Z",
-      "publisher": "EU",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "7c49af95-5c1b-43a0-af60-cd6b3df037a5"
-    },
-    {
       "id": "indian-seaman-database",
       "title": "Indian Seaman Database",
       "description": "Details of war pension claims by widows of Indian Seamen",
       "link": "https://data.europa.eu/data/datasets/indian-seaman-database",
-      "modified": "2026-09-06T08:29:38.664Z",
+      "modified": "2026-09-10T10:19:41.163Z",
       "publisher": "Service Personnel and Veterans Agency",
-      "pubDate": "2026-09-06T08:29:38.664Z",
+      "pubDate": "2026-09-10T10:19:41.163Z",
       "guid": "indian-seaman-database"
     },
     {
@@ -73,6 +73,16 @@
       "guid": "https-web-larioja-org-dato-abierto-datoabierto-n-opd-152"
     },
     {
+      "id": "sldc-trade-union-facility-time",
+      "title": "SLDC Trade Union Facility Time",
+      "description": "SLDC Trade Union Facility Time. SLDC recognise Unison and GMB trade unions for negotiation and consultation purposes.\r\n\r\nPlease note: SLDC does not have any trade union representatives who spend 50% or more of their time on union duties.",
+      "link": "https://data.europa.eu/data/datasets/sldc-trade-union-facility-time",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "South Lakeland District Council",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "sldc-trade-union-facility-time"
+    },
+    {
       "id": "359~~1",
       "title": "Trade II contribution rates",
       "description": "INTEGRATED TRADE AND DETAIL (companies up to 50 employees) - CUAF reduced. Contribution rates in force since 1 January 2013 for the commercial sector.",
@@ -87,30 +97,10 @@
       "title": "Trade Union Time Harrogate BC",
       "description": "​Local authorities have an obligation under the Open Government Licence, for public sector information to be freely accessible and in a reusable format. In addition to this we want to show how the council works and how tax payers' money is spent. ",
       "link": "https://data.europa.eu/data/datasets/trade-union-time-harrogate-bc",
-      "modified": "2026-09-06T08:29:38.664Z",
+      "modified": "2026-09-10T10:19:41.163Z",
       "publisher": "Harrogate Borough Council",
-      "pubDate": "2026-09-06T08:29:38.664Z",
+      "pubDate": "2026-09-10T10:19:41.163Z",
       "guid": "trade-union-time-harrogate-bc"
-    },
-    {
-      "id": "sldc-trade-union-facility-time",
-      "title": "SLDC Trade Union Facility Time",
-      "description": "SLDC Trade Union Facility Time. SLDC recognise Unison and GMB trade unions for negotiation and consultation purposes.\r\n\r\nPlease note: SLDC does not have any trade union representatives who spend 50% or more of their time on union duties.",
-      "link": "https://data.europa.eu/data/datasets/sldc-trade-union-facility-time",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "South Lakeland District Council",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "sldc-trade-union-facility-time"
-    },
-    {
-      "id": "958c2576-05c3-4721-8684-aafc8ce3efbe",
-      "title": "AFMA1 - External Trade of Fish",
-      "description": "External Trade of Fish",
-      "link": "https://data.europa.eu/data/datasets/958c2576-05c3-4721-8684-aafc8ce3efbe",
-      "modified": "2021-07-09T13:36:18",
-      "publisher": "Central Statistics Office",
-      "pubDate": "2021-07-09T13:36:18",
-      "guid": "958c2576-05c3-4721-8684-aafc8ce3efbe"
     },
     {
       "id": "88df039b-5f5c-4ab7-9532-3d225b76c03c",
@@ -123,14 +113,24 @@
       "guid": "88df039b-5f5c-4ab7-9532-3d225b76c03c"
     },
     {
-      "id": "f093109a-840e-4037-9af5-fb29c5a1b546~~1",
-      "title": "Trade Atlas 2022 — Retail",
-      "description": "The data set “Retail trade” includes the locations of the retail companies in Saxony collected by the Gesellschaft für Markt- und Absatzforschung mbH (GMA) on behalf of the Saxon State Ministry for Economic Affairs, Labour and Transport (SMWA) in the period July 2021 to March 2022. No location data were recorded for the Leipzig urban area as part o",
-      "link": "https://data.europa.eu/data/datasets/f093109a-840e-4037-9af5-fb29c5a1b546~~1",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "EU",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "f093109a-840e-4037-9af5-fb29c5a1b546~~1"
+      "id": "958c2576-05c3-4721-8684-aafc8ce3efbe",
+      "title": "AFMA1 - External Trade of Fish",
+      "description": "External Trade of Fish",
+      "link": "https://data.europa.eu/data/datasets/958c2576-05c3-4721-8684-aafc8ce3efbe",
+      "modified": "2021-07-09T13:36:18",
+      "publisher": "Central Statistics Office",
+      "pubDate": "2021-07-09T13:36:18",
+      "guid": "958c2576-05c3-4721-8684-aafc8ce3efbe"
+    },
+    {
+      "id": "tfgm-trade-union-facility-time",
+      "title": "TfGM Trade Union Facility Time",
+      "description": "Data contains details of TfGM’s Trade Union Facility Time, as required for publication to satisfy TfGM’s voluntary compliance with the Local Government Transparency Code 2015. (TfGM is not captured by the Code, but is choosing to publish in the spirit of the Code).\r\n\r\nBy downloading this dataset you are indicating your acceptance with the terms of ",
+      "link": "https://data.europa.eu/data/datasets/tfgm-trade-union-facility-time",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "Transport for Greater Manchester",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "tfgm-trade-union-facility-time"
     },
     {
       "id": "https-saint-louis-agglo-opendatasoft-com-explore-dataset-annuaire-des-metiers-de-saint-louis-agglomeration-",
@@ -141,316 +141,6 @@
       "publisher": "Saint-Louis Agglomération",
       "pubDate": "2025-08-27T08:43:49.203",
       "guid": "https-saint-louis-agglo-opendatasoft-com-explore-dataset-annuaire-des-metiers-de-saint-louis-agglomeration-"
-    },
-    {
-      "id": "tfgm-trade-union-facility-time",
-      "title": "TfGM Trade Union Facility Time",
-      "description": "Data contains details of TfGM’s Trade Union Facility Time, as required for publication to satisfy TfGM’s voluntary compliance with the Local Government Transparency Code 2015. (TfGM is not captured by the Code, but is choosing to publish in the spirit of the Code).\r\n\r\nBy downloading this dataset you are indicating your acceptance with the terms of ",
-      "link": "https://data.europa.eu/data/datasets/tfgm-trade-union-facility-time",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "Transport for Greater Manchester",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "tfgm-trade-union-facility-time"
-    },
-    {
-      "id": "4284-international-trade-and-transit-trade-product-group-2007-2017",
-      "title": "International trade and transit trade; product group 2007-2017",
-      "description": "This table shows the international commodity flows from, to and through the Netherlands. For imports, exports, re-exports and transit trade the table represents the value and gross weight of goods broken down by product group (NSTR chapter) and continent of origin or destination. \n\nThis publication is co-financed by the Ministry of Infrastructure a",
-      "link": "https://data.europa.eu/data/datasets/4284-international-trade-and-transit-trade-product-group-2007-2017",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "Agent",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "4284-international-trade-and-transit-trade-product-group-2007-2017"
-    },
-    {
-      "id": "235b609f-c289-4d43-97f7-378a86aa8611",
-      "title": "Fair trade towns",
-      "description": "",
-      "link": "https://data.europa.eu/data/datasets/235b609f-c289-4d43-97f7-378a86aa8611",
-      "modified": "2023-02-06T12:16:38.191318",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-02-06T12:16:38.191318",
-      "guid": "235b609f-c289-4d43-97f7-378a86aa8611"
-    },
-    {
-      "id": "1d071dee-9aef-47c7-876d-98a6653dc35a",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/1d071dee-9aef-47c7-876d-98a6653dc35a",
-      "modified": "2023-09-21T07:20:07.514363",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-09-21T07:20:07.514363",
-      "guid": "1d071dee-9aef-47c7-876d-98a6653dc35a"
-    },
-    {
-      "id": "27f4b0b3-1385-431c-b10e-8f19539b7e59",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/27f4b0b3-1385-431c-b10e-8f19539b7e59",
-      "modified": "2023-11-23T07:20:10.675412",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-11-23T07:20:10.675412",
-      "guid": "27f4b0b3-1385-431c-b10e-8f19539b7e59"
-    },
-    {
-      "id": "4ce7de0b-a7e2-493f-93bc-e0a6e7d87bd7",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/4ce7de0b-a7e2-493f-93bc-e0a6e7d87bd7",
-      "modified": "2023-03-28T11:05:09.787197",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-03-28T11:05:09.787197",
-      "guid": "4ce7de0b-a7e2-493f-93bc-e0a6e7d87bd7"
-    },
-    {
-      "id": "5bbd2d84-c6b0-4996-8d1d-b2cb456ac734",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/5bbd2d84-c6b0-4996-8d1d-b2cb456ac734",
-      "modified": "2023-08-11T07:20:07.901838",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-08-11T07:20:07.901838",
-      "guid": "5bbd2d84-c6b0-4996-8d1d-b2cb456ac734"
-    },
-    {
-      "id": "9988914c-baa8-4d0d-b3e6-7d3fa26f6a71",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/9988914c-baa8-4d0d-b3e6-7d3fa26f6a71",
-      "modified": "2023-10-30T07:59:35.821027",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-10-30T07:59:35.821027",
-      "guid": "9988914c-baa8-4d0d-b3e6-7d3fa26f6a71"
-    },
-    {
-      "id": "65b9aa1e-ae03-47f6-b594-e9e41101e69b",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/65b9aa1e-ae03-47f6-b594-e9e41101e69b",
-      "modified": "2026-03-22T07:18:53.426742",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2026-03-22T07:18:53.426742",
-      "guid": "65b9aa1e-ae03-47f6-b594-e9e41101e69b"
-    },
-    {
-      "id": "3cb8c797-c7e0-4e22-aeec-8a00bcc3874c",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/3cb8c797-c7e0-4e22-aeec-8a00bcc3874c",
-      "modified": "2026-06-04T08:04:53.241564",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2026-06-04T08:04:53.241564",
-      "guid": "3cb8c797-c7e0-4e22-aeec-8a00bcc3874c"
-    },
-    {
-      "id": "8a4f9f11-8135-43e2-b523-3c5a6702fc87",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/8a4f9f11-8135-43e2-b523-3c5a6702fc87",
-      "modified": "2023-12-09T07:20:05.876277",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-12-09T07:20:05.876277",
-      "guid": "8a4f9f11-8135-43e2-b523-3c5a6702fc87"
-    },
-    {
-      "id": "0134dedd-2c10-4c64-b6ac-5d0002419776",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/0134dedd-2c10-4c64-b6ac-5d0002419776",
-      "modified": "2024-01-20T07:20:05.087279",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2024-01-20T07:20:05.087279",
-      "guid": "0134dedd-2c10-4c64-b6ac-5d0002419776"
-    },
-    {
-      "id": "02545ea5-85b9-455f-b9af-fd794dcfd818",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/02545ea5-85b9-455f-b9af-fd794dcfd818",
-      "modified": "2024-01-30T07:20:05.272183",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2024-01-30T07:20:05.272183",
-      "guid": "02545ea5-85b9-455f-b9af-fd794dcfd818"
-    },
-    {
-      "id": "cceb4fed-d281-4c6a-9ea3-a73bfd188522",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/cceb4fed-d281-4c6a-9ea3-a73bfd188522",
-      "modified": "2024-03-08T07:20:06.081501",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2024-03-08T07:20:06.081501",
-      "guid": "cceb4fed-d281-4c6a-9ea3-a73bfd188522"
-    },
-    {
-      "id": "b301af4a-9ba4-4763-9e3a-4920692acc2a",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/b301af4a-9ba4-4763-9e3a-4920692acc2a",
-      "modified": "2024-03-09T07:20:05.324991",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2024-03-09T07:20:05.324991",
-      "guid": "b301af4a-9ba4-4763-9e3a-4920692acc2a"
-    },
-    {
-      "id": "4a0e4696-056a-4514-a468-4ec3ed07aa8e",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/4a0e4696-056a-4514-a468-4ec3ed07aa8e",
-      "modified": "2024-06-18T07:20:07.092838",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2024-06-18T07:20:07.092838",
-      "guid": "4a0e4696-056a-4514-a468-4ec3ed07aa8e"
-    },
-    {
-      "id": "4d83da6a-66a8-48e7-8361-6d752b659803",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/4d83da6a-66a8-48e7-8361-6d752b659803",
-      "modified": "2024-03-07T07:20:05.242969",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2024-03-07T07:20:05.242969",
-      "guid": "4d83da6a-66a8-48e7-8361-6d752b659803"
-    },
-    {
-      "id": "d0283cb6-9657-4cb4-b013-84d47a678a2f",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/d0283cb6-9657-4cb4-b013-84d47a678a2f",
-      "modified": "2025-06-11T08:06:51.196804",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2025-06-11T08:06:51.196804",
-      "guid": "d0283cb6-9657-4cb4-b013-84d47a678a2f"
-    },
-    {
-      "id": "7347cb67-c472-4736-a3d0-0a75616ecb97",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/7347cb67-c472-4736-a3d0-0a75616ecb97",
-      "modified": "2023-06-01T07:20:06.702317",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-06-01T07:20:06.702317",
-      "guid": "7347cb67-c472-4736-a3d0-0a75616ecb97"
-    },
-    {
-      "id": "cc223d49-1dd8-4933-8dd7-f94dd45a3e3f",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/cc223d49-1dd8-4933-8dd7-f94dd45a3e3f",
-      "modified": "2023-02-08T11:05:04.548092",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-02-08T11:05:04.548092",
-      "guid": "cc223d49-1dd8-4933-8dd7-f94dd45a3e3f"
-    },
-    {
-      "id": "10cf38b8-3a29-4138-8919-0420e5a7b95f",
-      "title": "Fair trade towns",
-      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
-      "link": "https://data.europa.eu/data/datasets/10cf38b8-3a29-4138-8919-0420e5a7b95f",
-      "modified": "2023-02-09T11:05:03.610599",
-      "publisher": "Fairtrade Deutschland e. V.",
-      "pubDate": "2023-02-09T11:05:03.610599",
-      "guid": "10cf38b8-3a29-4138-8919-0420e5a7b95f"
-    },
-    {
-      "id": "ccd02ae3-395e-4ea4-86ef-d27882a0369d",
-      "title": "WMS INSPIRE BPL TRADE AREA MAURER",
-      "description": "WMS service of the municipality of Steinenbronn’s urban development plan ‘WERBEGEBIET MAURER’, transformed according to INSPIRE, based on an XPlanung dataset in version 5.0.",
-      "link": "https://data.europa.eu/data/datasets/ccd02ae3-395e-4ea4-86ef-d27882a0369d",
-      "modified": "2025-08-27",
-      "publisher": "EU",
-      "pubDate": "2025-08-27",
-      "guid": "ccd02ae3-395e-4ea4-86ef-d27882a0369d"
-    },
-    {
-      "id": "5d6d2ff7-2a35-442e-aff5-a57587133d9b",
-      "title": "TSA05 - Value of Merchandise Trade",
-      "description": "Value of Merchandise Trade",
-      "link": "https://data.europa.eu/data/datasets/5d6d2ff7-2a35-442e-aff5-a57587133d9b",
-      "modified": "2022-01-04T00:27:05",
-      "publisher": "Central Statistics Office",
-      "pubDate": "2022-01-04T00:27:05",
-      "guid": "5d6d2ff7-2a35-442e-aff5-a57587133d9b"
-    },
-    {
-      "id": "4981",
-      "title": "Register of TRADE REQUESTS 2017",
-      "description": "Register of TRADE REQUESTS 2017",
-      "link": "https://data.europa.eu/data/datasets/4981",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "Петър Кръстев",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "4981"
-    },
-    {
-      "id": "5cde62678b4c417440b80c4c~~1",
-      "title": "EXTERNAL TRADE INFORMATION - Milk Products",
-      "description": "Monthly statistical data (milk products)",
-      "link": "https://data.europa.eu/data/datasets/5cde62678b4c417440b80c4c~~1",
-      "modified": "2024-11-14T08:28:32.854",
-      "publisher": "FranceAgriMer - Établissement national des produits de l'agriculture et de la mer",
-      "pubDate": "2024-11-14T08:28:32.854",
-      "guid": "5cde62678b4c417440b80c4c~~1"
-    },
-    {
-      "id": "662f55593de41747236e32f6~~1",
-      "title": "PASS Trade and Crafts Generator",
-      "description": "Périmètres du PASS commerce et artisanat. Dispositif \"Le Générateur\" porté par Brest métropole depuis 2018. Cette aide vise à soutenir les entreprises commerciales et artisanales, les associations, dans leurs investissements visant à se développerer, à se moderniser sur les zones à forte vacance de pas-de-porte (supérieur à15%), en lien avec le pér",
-      "link": "https://data.europa.eu/data/datasets/662f55593de41747236e32f6~~1",
-      "modified": "2026-07-13T04:08:37.682",
-      "publisher": "Brest métropole",
-      "pubDate": "2026-07-13T04:08:37.682",
-      "guid": "662f55593de41747236e32f6~~1"
-    },
-    {
-      "id": "4285-international-trade-and-transit-trade-transport-mode-2007-2017",
-      "title": "International trade and transit trade; transport mode, 2007-2017",
-      "description": "This table shows the international commodity flows from, to and through the Netherlands. For imports, exports and transit trade, the table represents the value and gross weight of goods broken down by product group (NSTR chapter), transport mode and continent of loading or unloading.\n\nThis publication is co-financed by the Ministry of Infrastructur",
-      "link": "https://data.europa.eu/data/datasets/4285-international-trade-and-transit-trade-transport-mode-2007-2017",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "Agent",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "4285-international-trade-and-transit-trade-transport-mode-2007-2017"
-    },
-    {
-      "id": "pendle-trade-union-facility-time",
-      "title": "Pendle Trade Union Facility TIme",
-      "description": "This details the staff resources (in the form of union representatives) and spend related to Trade Union duties at Pendle Council.\r\n\r\nThe 31/03/2014 dataset does not contain a spend estimate as this is not currently recorded; however, measures are being put into place to record this information from 01/04/2015 onwards.",
-      "link": "https://data.europa.eu/data/datasets/pendle-trade-union-facility-time",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "Pendle Borough Council",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "pendle-trade-union-facility-time"
-    },
-    {
-      "id": "62fe258c-c496-46a0-8469-fcda611f4e07",
-      "title": "Trade East, Part 3 - 2nd Amendment",
-      "description": "The development plan contains the legally binding stipulations for the urban development order. In principle, the development plan must be developed from the land use plan.",
-      "link": "https://data.europa.eu/data/datasets/62fe258c-c496-46a0-8469-fcda611f4e07",
-      "modified": "2022-09-06",
-      "publisher": "EU",
-      "pubDate": "2022-09-06",
-      "guid": "62fe258c-c496-46a0-8469-fcda611f4e07"
-    },
-    {
-      "id": "groningen-trots-trend-en-traditie-in-het-noorden",
-      "title": "Pride, trend and tradition in the North",
-      "description": "Pride, trend and tradition in the North\r\nThe connection between innovation, culture and identity in the Northern Netherlands economy.\r\nThe three northern provinces have a lot in common. In cultural terms, the North is generally less religious, less traditional, less hierarchical and more egalitarian compared to the Netherlands. The strongest is tha",
-      "link": "https://data.europa.eu/data/datasets/groningen-trots-trend-en-traditie-in-het-noorden",
-      "modified": "2026-09-06T08:29:38.664Z",
-      "publisher": "Agent",
-      "pubDate": "2026-09-06T08:29:38.664Z",
-      "guid": "groningen-trots-trend-en-traditie-in-het-noorden"
-    },
-    {
-      "id": "https-data-iledefrance-fr-explore-dataset-partenaires-des-campus-des-metiers-et-qualifications-",
-      "title": "Partners of Trades and Qualifications Campuses",
-      "description": "The Careers and Qualifications Campuses offer training paths from CAP to PhD.\n\nThe ecosystem of each campus includes:\n\n* Schools (general, technological and professional high schools),\n* Higher education institutions (universities, schools, etc.),\n* Apprentice training centres (CFA),\n* Initial or continuing training organisations (Greta, etc.),\n* R",
-      "link": "https://data.europa.eu/data/datasets/https-data-iledefrance-fr-explore-dataset-partenaires-des-campus-des-metiers-et-qualifications-",
-      "modified": "2026-07-08T09:23:03.368",
-      "publisher": "Région Île-de-France",
-      "pubDate": "2026-07-08T09:23:03.368",
-      "guid": "https-data-iledefrance-fr-explore-dataset-partenaires-des-campus-des-metiers-et-qualifications-"
     },
     {
       "id": "04e39409-2827-4c9d-871c-396cf23005d4",
@@ -631,6 +321,416 @@
       "publisher": "Fairtrade Deutschland e. V.",
       "pubDate": "2023-04-01T11:05:08.670608",
       "guid": "3b2cb7f3-2194-43a7-9f5d-56ed919a3b88"
+    },
+    {
+      "id": "2ba56b97-1b42-4cef-9fa6-c586c6a80de6",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/2ba56b97-1b42-4cef-9fa6-c586c6a80de6",
+      "modified": "2023-06-14T07:20:09.005622",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-06-14T07:20:09.005622",
+      "guid": "2ba56b97-1b42-4cef-9fa6-c586c6a80de6"
+    },
+    {
+      "id": "a6eb31cc-6b1d-42a8-9722-f11667d36800",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/a6eb31cc-6b1d-42a8-9722-f11667d36800",
+      "modified": "2026-01-29T07:56:12.302791",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2026-01-29T07:56:12.302791",
+      "guid": "a6eb31cc-6b1d-42a8-9722-f11667d36800"
+    },
+    {
+      "id": "e366d8ec-f8e8-465b-a509-574510cc9e1a",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/e366d8ec-f8e8-465b-a509-574510cc9e1a",
+      "modified": "2025-10-15T07:57:30.223820",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2025-10-15T07:57:30.223820",
+      "guid": "e366d8ec-f8e8-465b-a509-574510cc9e1a"
+    },
+    {
+      "id": "f96630a5-26c9-49f3-9806-e2b1ae2ee076",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/f96630a5-26c9-49f3-9806-e2b1ae2ee076",
+      "modified": "2023-09-29T07:20:07.225627",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-09-29T07:20:07.225627",
+      "guid": "f96630a5-26c9-49f3-9806-e2b1ae2ee076"
+    },
+    {
+      "id": "8f839c8e-8d35-42af-ae14-754a50428997",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/8f839c8e-8d35-42af-ae14-754a50428997",
+      "modified": "2024-03-04T07:20:03.511809",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-03-04T07:20:03.511809",
+      "guid": "8f839c8e-8d35-42af-ae14-754a50428997"
+    },
+    {
+      "id": "1e103cbe-008d-4f29-b92b-f7a9c6bc7a42",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/1e103cbe-008d-4f29-b92b-f7a9c6bc7a42",
+      "modified": "2023-09-05T07:20:07.444800",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-09-05T07:20:07.444800",
+      "guid": "1e103cbe-008d-4f29-b92b-f7a9c6bc7a42"
+    },
+    {
+      "id": "f92b9dd6-9dd3-45c5-9f07-be4640dec4a6",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/f92b9dd6-9dd3-45c5-9f07-be4640dec4a6",
+      "modified": "2023-10-05T07:20:06.822422",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-10-05T07:20:06.822422",
+      "guid": "f92b9dd6-9dd3-45c5-9f07-be4640dec4a6"
+    },
+    {
+      "id": "deb4b144-2970-48f7-a613-9e028caa0da8",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/deb4b144-2970-48f7-a613-9e028caa0da8",
+      "modified": "2023-09-23T07:20:08.058173",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-09-23T07:20:08.058173",
+      "guid": "deb4b144-2970-48f7-a613-9e028caa0da8"
+    },
+    {
+      "id": "42aa8ac8-775f-49cf-82bc-cfd91f5e6c4e",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/42aa8ac8-775f-49cf-82bc-cfd91f5e6c4e",
+      "modified": "2024-08-28T07:20:20.110117",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-08-28T07:20:20.110117",
+      "guid": "42aa8ac8-775f-49cf-82bc-cfd91f5e6c4e"
+    },
+    {
+      "id": "4887e797-a142-4783-8962-12ad7fc3d79e",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/4887e797-a142-4783-8962-12ad7fc3d79e",
+      "modified": "2024-10-25T08:10:51.126226",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-10-25T08:10:51.126226",
+      "guid": "4887e797-a142-4783-8962-12ad7fc3d79e"
+    },
+    {
+      "id": "7ab88189-388d-45a7-9abb-ff9f207d8ad4",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/7ab88189-388d-45a7-9abb-ff9f207d8ad4",
+      "modified": "2025-01-15T08:10:23.210061",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2025-01-15T08:10:23.210061",
+      "guid": "7ab88189-388d-45a7-9abb-ff9f207d8ad4"
+    },
+    {
+      "id": "126933c2-70a8-41d9-ba6d-96989b12b868",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/126933c2-70a8-41d9-ba6d-96989b12b868",
+      "modified": "2024-10-09T08:10:41.546495",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-10-09T08:10:41.546495",
+      "guid": "126933c2-70a8-41d9-ba6d-96989b12b868"
+    },
+    {
+      "id": "f093109a-840e-4037-9af5-fb29c5a1b546~~1",
+      "title": "Trade Atlas 2022 — Retail",
+      "description": "The data set “Retail trade” includes the locations of the retail companies in Saxony collected by the Gesellschaft für Markt- und Absatzforschung mbH (GMA) on behalf of the Saxon State Ministry for Economic Affairs, Labour and Transport (SMWA) in the period July 2021 to March 2022. No location data were recorded for the Leipzig urban area as part o",
+      "link": "https://data.europa.eu/data/datasets/f093109a-840e-4037-9af5-fb29c5a1b546~~1",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "EU",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "f093109a-840e-4037-9af5-fb29c5a1b546~~1"
+    },
+    {
+      "id": "65b9aa1e-ae03-47f6-b594-e9e41101e69b",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/65b9aa1e-ae03-47f6-b594-e9e41101e69b",
+      "modified": "2026-03-22T07:18:53.426742",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2026-03-22T07:18:53.426742",
+      "guid": "65b9aa1e-ae03-47f6-b594-e9e41101e69b"
+    },
+    {
+      "id": "235b609f-c289-4d43-97f7-378a86aa8611",
+      "title": "Fair trade towns",
+      "description": "",
+      "link": "https://data.europa.eu/data/datasets/235b609f-c289-4d43-97f7-378a86aa8611",
+      "modified": "2023-02-06T12:16:38.191318",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-02-06T12:16:38.191318",
+      "guid": "235b609f-c289-4d43-97f7-378a86aa8611"
+    },
+    {
+      "id": "3cb8c797-c7e0-4e22-aeec-8a00bcc3874c",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/3cb8c797-c7e0-4e22-aeec-8a00bcc3874c",
+      "modified": "2026-06-04T08:04:53.241564",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2026-06-04T08:04:53.241564",
+      "guid": "3cb8c797-c7e0-4e22-aeec-8a00bcc3874c"
+    },
+    {
+      "id": "0134dedd-2c10-4c64-b6ac-5d0002419776",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/0134dedd-2c10-4c64-b6ac-5d0002419776",
+      "modified": "2024-01-20T07:20:05.087279",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-01-20T07:20:05.087279",
+      "guid": "0134dedd-2c10-4c64-b6ac-5d0002419776"
+    },
+    {
+      "id": "27f4b0b3-1385-431c-b10e-8f19539b7e59",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/27f4b0b3-1385-431c-b10e-8f19539b7e59",
+      "modified": "2023-11-23T07:20:10.675412",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-11-23T07:20:10.675412",
+      "guid": "27f4b0b3-1385-431c-b10e-8f19539b7e59"
+    },
+    {
+      "id": "02545ea5-85b9-455f-b9af-fd794dcfd818",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/02545ea5-85b9-455f-b9af-fd794dcfd818",
+      "modified": "2024-01-30T07:20:05.272183",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-01-30T07:20:05.272183",
+      "guid": "02545ea5-85b9-455f-b9af-fd794dcfd818"
+    },
+    {
+      "id": "8a4f9f11-8135-43e2-b523-3c5a6702fc87",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/8a4f9f11-8135-43e2-b523-3c5a6702fc87",
+      "modified": "2023-12-09T07:20:05.876277",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-12-09T07:20:05.876277",
+      "guid": "8a4f9f11-8135-43e2-b523-3c5a6702fc87"
+    },
+    {
+      "id": "cceb4fed-d281-4c6a-9ea3-a73bfd188522",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/cceb4fed-d281-4c6a-9ea3-a73bfd188522",
+      "modified": "2024-03-08T07:20:06.081501",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-03-08T07:20:06.081501",
+      "guid": "cceb4fed-d281-4c6a-9ea3-a73bfd188522"
+    },
+    {
+      "id": "4a0e4696-056a-4514-a468-4ec3ed07aa8e",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/4a0e4696-056a-4514-a468-4ec3ed07aa8e",
+      "modified": "2024-06-18T07:20:07.092838",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-06-18T07:20:07.092838",
+      "guid": "4a0e4696-056a-4514-a468-4ec3ed07aa8e"
+    },
+    {
+      "id": "4d83da6a-66a8-48e7-8361-6d752b659803",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/4d83da6a-66a8-48e7-8361-6d752b659803",
+      "modified": "2024-03-07T07:20:05.242969",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-03-07T07:20:05.242969",
+      "guid": "4d83da6a-66a8-48e7-8361-6d752b659803"
+    },
+    {
+      "id": "b301af4a-9ba4-4763-9e3a-4920692acc2a",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/b301af4a-9ba4-4763-9e3a-4920692acc2a",
+      "modified": "2024-03-09T07:20:05.324991",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2024-03-09T07:20:05.324991",
+      "guid": "b301af4a-9ba4-4763-9e3a-4920692acc2a"
+    },
+    {
+      "id": "5bbd2d84-c6b0-4996-8d1d-b2cb456ac734",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/5bbd2d84-c6b0-4996-8d1d-b2cb456ac734",
+      "modified": "2023-08-11T07:20:07.901838",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-08-11T07:20:07.901838",
+      "guid": "5bbd2d84-c6b0-4996-8d1d-b2cb456ac734"
+    },
+    {
+      "id": "4ce7de0b-a7e2-493f-93bc-e0a6e7d87bd7",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/4ce7de0b-a7e2-493f-93bc-e0a6e7d87bd7",
+      "modified": "2023-03-28T11:05:09.787197",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-03-28T11:05:09.787197",
+      "guid": "4ce7de0b-a7e2-493f-93bc-e0a6e7d87bd7"
+    },
+    {
+      "id": "10cf38b8-3a29-4138-8919-0420e5a7b95f",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/10cf38b8-3a29-4138-8919-0420e5a7b95f",
+      "modified": "2023-02-09T11:05:03.610599",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-02-09T11:05:03.610599",
+      "guid": "10cf38b8-3a29-4138-8919-0420e5a7b95f"
+    },
+    {
+      "id": "cc223d49-1dd8-4933-8dd7-f94dd45a3e3f",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/cc223d49-1dd8-4933-8dd7-f94dd45a3e3f",
+      "modified": "2023-02-08T11:05:04.548092",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-02-08T11:05:04.548092",
+      "guid": "cc223d49-1dd8-4933-8dd7-f94dd45a3e3f"
+    },
+    {
+      "id": "1d071dee-9aef-47c7-876d-98a6653dc35a",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/1d071dee-9aef-47c7-876d-98a6653dc35a",
+      "modified": "2023-09-21T07:20:07.514363",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-09-21T07:20:07.514363",
+      "guid": "1d071dee-9aef-47c7-876d-98a6653dc35a"
+    },
+    {
+      "id": "7347cb67-c472-4736-a3d0-0a75616ecb97",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/7347cb67-c472-4736-a3d0-0a75616ecb97",
+      "modified": "2023-06-01T07:20:06.702317",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-06-01T07:20:06.702317",
+      "guid": "7347cb67-c472-4736-a3d0-0a75616ecb97"
+    },
+    {
+      "id": "9988914c-baa8-4d0d-b3e6-7d3fa26f6a71",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/9988914c-baa8-4d0d-b3e6-7d3fa26f6a71",
+      "modified": "2023-10-30T07:59:35.821027",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2023-10-30T07:59:35.821027",
+      "guid": "9988914c-baa8-4d0d-b3e6-7d3fa26f6a71"
+    },
+    {
+      "id": "d0283cb6-9657-4cb4-b013-84d47a678a2f",
+      "title": "Fair trade towns",
+      "description": "Fairtrade towns promote fair trade at the municipal level and are the result of a successful network of actors from civil society, politics and business who work together locally to promote fair trade.",
+      "link": "https://data.europa.eu/data/datasets/d0283cb6-9657-4cb4-b013-84d47a678a2f",
+      "modified": "2025-06-11T08:06:51.196804",
+      "publisher": "Fairtrade Deutschland e. V.",
+      "pubDate": "2025-06-11T08:06:51.196804",
+      "guid": "d0283cb6-9657-4cb4-b013-84d47a678a2f"
+    },
+    {
+      "id": "ccd02ae3-395e-4ea4-86ef-d27882a0369d",
+      "title": "WMS INSPIRE BPL TRADE AREA MAURER",
+      "description": "WMS service of the municipality of Steinenbronn’s urban development plan ‘WERBEGEBIET MAURER’, transformed according to INSPIRE, based on an XPlanung dataset in version 5.0.",
+      "link": "https://data.europa.eu/data/datasets/ccd02ae3-395e-4ea4-86ef-d27882a0369d",
+      "modified": "2025-08-27",
+      "publisher": "EU",
+      "pubDate": "2025-08-27",
+      "guid": "ccd02ae3-395e-4ea4-86ef-d27882a0369d"
+    },
+    {
+      "id": "4284-international-trade-and-transit-trade-product-group-2007-2017",
+      "title": "International trade and transit trade; product group 2007-2017",
+      "description": "This table shows the international commodity flows from, to and through the Netherlands. For imports, exports, re-exports and transit trade the table represents the value and gross weight of goods broken down by product group (NSTR chapter) and continent of origin or destination. \n\nThis publication is co-financed by the Ministry of Infrastructure a",
+      "link": "https://data.europa.eu/data/datasets/4284-international-trade-and-transit-trade-product-group-2007-2017",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "Agent",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "4284-international-trade-and-transit-trade-product-group-2007-2017"
+    },
+    {
+      "id": "5cde62678b4c417440b80c4c~~1",
+      "title": "EXTERNAL TRADE INFORMATION - Milk Products",
+      "description": "Monthly statistical data (milk products)",
+      "link": "https://data.europa.eu/data/datasets/5cde62678b4c417440b80c4c~~1",
+      "modified": "2024-11-14T08:28:32.854",
+      "publisher": "FranceAgriMer - Établissement national des produits de l'agriculture et de la mer",
+      "pubDate": "2024-11-14T08:28:32.854",
+      "guid": "5cde62678b4c417440b80c4c~~1"
+    },
+    {
+      "id": "pendle-trade-union-facility-time",
+      "title": "Pendle Trade Union Facility TIme",
+      "description": "This details the staff resources (in the form of union representatives) and spend related to Trade Union duties at Pendle Council.\r\n\r\nThe 31/03/2014 dataset does not contain a spend estimate as this is not currently recorded; however, measures are being put into place to record this information from 01/04/2015 onwards.",
+      "link": "https://data.europa.eu/data/datasets/pendle-trade-union-facility-time",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "Pendle Borough Council",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "pendle-trade-union-facility-time"
+    },
+    {
+      "id": "4981",
+      "title": "Register of TRADE REQUESTS 2017",
+      "description": "Register of TRADE REQUESTS 2017",
+      "link": "https://data.europa.eu/data/datasets/4981",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "Петър Кръстев",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "4981"
+    },
+    {
+      "id": "662f55593de41747236e32f6~~1",
+      "title": "PASS Trade and Crafts Generator",
+      "description": "Périmètres du PASS commerce et artisanat. Dispositif \"Le Générateur\" porté par Brest métropole depuis 2018. Cette aide vise à soutenir les entreprises commerciales et artisanales, les associations, dans leurs investissements visant à se développerer, à se moderniser sur les zones à forte vacance de pas-de-porte (supérieur à15%), en lien avec le pér",
+      "link": "https://data.europa.eu/data/datasets/662f55593de41747236e32f6~~1",
+      "modified": "2026-07-13T04:08:37.682",
+      "publisher": "Brest métropole",
+      "pubDate": "2026-07-13T04:08:37.682",
+      "guid": "662f55593de41747236e32f6~~1"
+    },
+    {
+      "id": "4285-international-trade-and-transit-trade-transport-mode-2007-2017",
+      "title": "International trade and transit trade; transport mode, 2007-2017",
+      "description": "This table shows the international commodity flows from, to and through the Netherlands. For imports, exports and transit trade, the table represents the value and gross weight of goods broken down by product group (NSTR chapter), transport mode and continent of loading or unloading.\n\nThis publication is co-financed by the Ministry of Infrastructur",
+      "link": "https://data.europa.eu/data/datasets/4285-international-trade-and-transit-trade-transport-mode-2007-2017",
+      "modified": "2026-09-10T10:19:41.163Z",
+      "publisher": "Agent",
+      "pubDate": "2026-09-10T10:19:41.163Z",
+      "guid": "4285-international-trade-and-transit-trade-transport-mode-2007-2017"
+    },
+    {
+      "id": "5d6d2ff7-2a35-442e-aff5-a57587133d9b",
+      "title": "TSA05 - Value of Merchandise Trade",
+      "description": "Value of Merchandise Trade",
+      "link": "https://data.europa.eu/data/datasets/5d6d2ff7-2a35-442e-aff5-a57587133d9b",
+      "modified": "2022-01-04T00:27:05",
+      "publisher": "Central Statistics Office",
+      "pubDate": "2022-01-04T00:27:05",
+      "guid": "5d6d2ff7-2a35-442e-aff5-a57587133d9b"
+    },
+    {
+      "id": "62fe258c-c496-46a0-8469-fcda611f4e07",
+      "title": "Trade East, Part 3 - 2nd Amendment",
+      "description": "The development plan contains the legally binding stipulations for the urban development order. In principle, the development plan must be developed from the land use plan.",
+      "link": "https://data.europa.eu/data/datasets/62fe258c-c496-46a0-8469-fcda611f4e07",
+      "modified": "2022-09-06",
+      "publisher": "EU",
+      "pubDate": "2022-09-06",
+      "guid": "62fe258c-c496-46a0-8469-fcda611f4e07"
     }
   ]
 }
