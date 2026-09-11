@@ -42,6 +42,24 @@ const generateToken = (user) => {
   );
 };
 
+const authenticateToken = (req, res, next) => {
+  const authHeader = req.headers.authorization;
+  const token = authHeader?.startsWith('Bearer ')
+    ? authHeader.slice(7)
+    : null;
+
+  if (!token) {
+    return res.status(401).json({ error: 'Authentication required' });
+  }
+
+  try {
+    req.user = jwt.verify(token, JWT_SECRET);
+    next();
+  } catch {
+    return res.status(401).json({ error: 'Invalid or expired token' });
+  }
+};
+
 // HEALTH CHECK
 
 app.get('/', async (req, res) => {
@@ -61,6 +79,10 @@ app.get('/', async (req, res) => {
       error: 'Database connection error'
     });
   }
+});
+
+app.get('/api/auth/session', authenticateToken, (req, res) => {
+  res.json({ valid: true, user: req.user });
 });
 
 // USER AUTHENTICATION

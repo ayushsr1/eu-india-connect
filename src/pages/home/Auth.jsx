@@ -32,6 +32,21 @@ export default function Auth() {
     else if (modeParam === 'signup' || planId) setIsLogin(false);
   }, [modeParam, planId]);
 
+  const handleModeToggle = () => {
+    const nextIsLogin = !isLogin;
+    const nextParams = new URLSearchParams(location.search);
+
+    nextParams.set('mode', nextIsLogin ? 'login' : 'signup');
+    if (planId) nextParams.set('plan', planId);
+
+    navigate(`${location.pathname}?${nextParams.toString()}`, { replace: true });
+    setIsLogin(nextIsLogin);
+    setError('');
+    setMessage('');
+    setPassword('');
+    setConfirmPassword('');
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
@@ -184,7 +199,7 @@ export default function Auth() {
           <p style={styles.toggleText}>
             {isLogin ? "New to EU-India Connect? " : "Already hold an active membership? "}
             <button
-              onClick={() => { setIsLogin(!isLogin); setError(''); setMessage(''); setPassword(''); setConfirmPassword(''); }}
+              onClick={handleModeToggle}
               style={styles.textButton}
             >
               {isLogin ? 'Create an Account' : 'Sign In'}
