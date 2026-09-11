@@ -22,7 +22,7 @@ export default defineConfig(({ mode }) => {
         name: 'api-middleware',
         configureServer(server) {
           server.middlewares.use(async (req, res, next) => {
-            const url = new URL(req.url, `http://${req.headers.host || 'localhost'}`);
+            const url = new URL(req.url, `https://${req.headers.host || 'localhost'}`);
             if (url.pathname.startsWith('/api/')) {
               try {
                 const handlerPath = path.join(process.cwd(), url.pathname + '.js');

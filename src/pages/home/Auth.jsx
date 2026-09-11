@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 
 export default function Auth() {
@@ -41,7 +41,7 @@ export default function Auth() {
     const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:1337';
     const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || 'http://localhost:5173';
 
-    const endpoint = `${API_BASE}/api/users-auth.js`;
+    const endpoint = `${API_BASE}/api/users-auth`;
 
     try {
       if (!isLogin && password !== confirmPassword) {

@@ -12,6 +12,11 @@
     "get-refresh-token": "node scripts/get-refresh-token.js"
   },
   "dependencies": {
+    "@europeum-ebsi/ebsi-did-resolver": "^0.0.3",
+    "@europeum-ebsi/ebsi-uri": "^0.1.0",
+    "@europeum-ebsi/key-did-resolver": "^0.0.3",
+    "@europeum-ebsi/verifiable-credential": "^0.1.3",
+    "@europeum-ebsi/verifiable-presentation": "^0.1.3",
     "@fontsource/inter": "^5.2.8",
     "@getbrevo/brevo": "^5.0.3",
     "@google/genai": "^2.16.0",

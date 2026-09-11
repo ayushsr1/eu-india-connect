@@ -1,13 +1,8 @@
-import React, { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
 export default function MembershipPlans() {
   const navigate = useNavigate();
-  const [selectedPlan, setSelectedPlan] = useState(null);
-  const [email, setEmail] = useState('');
-  const [loading, setLoading] = useState(false);
-  const [subscribedResult, setSubscribedResult] = useState(null);
-  const [error, setError] = useState('');
 
   const plans = [
     {
@@ -59,34 +54,6 @@ export default function MembershipPlans() {
       ]
     }
   ];
-
-  const handleCheckout = async (e) => {
-    e.preventDefault();
-    if (!email || !selectedPlan) {
-      setError('Please provide a valid email address.');
-      return;
-    }
-    setLoading(true);
-    setError('');
-
-    const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:1337';
-
-    try {
-      const response = await fetch(`${API_BASE}/v1/membership/subscribe`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, planTier: selectedPlan.id })
-      });
-      const data = await response.json();
-      if (!response.ok) throw new Error(data.error || 'Failed to complete transaction.');
-
-      setSubscribedResult(data);
-    } catch (err) {
-      setError(err.message || 'Payment system error. Please try again.');
-    } finally {
-      setLoading(false);
-    }
-  };
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100 font-sans py-16 px-4 sm:px-6 lg:px-8">
@@ -147,10 +114,8 @@ export default function MembershipPlans() {
               onClick={() => {
                 const token = localStorage.getItem('token');
                 if (token) {
-                  // Existing member, open instant verification modal or redirect
-                  setSelectedPlan(plan);
+                  navigate('/network-sandbox');
                 } else {
-                  // New user selecting a tier -> Sign Up UI comes first!
                   navigate(`/auth?mode=signup&plan=${plan.id}`, {
                     state: { mode: 'signup', plan: plan.id, planName: plan.name, price: plan.price }
                   });
@@ -163,98 +128,6 @@ export default function MembershipPlans() {
           </div>
         ))}
       </div>
-
-      {/* 🔐 Instant EBSI Verification / Subscribe Modal */}
-      {selectedPlan && (
-        <div className="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fade-in">
-          <div className="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-3xl p-8 relative shadow-2xl">
-            <button
-              onClick={() => setSelectedPlan(null)}
-              className="absolute top-5 right-5 text-slate-400 hover:text-white text-lg font-bold"
-            >
-              ✕
-            </button>
-
-            {!subscribedResult ? (
-              <div>
-                <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-xl bg-blue-600/20 border border-blue-500/30 flex items-center justify-center text-blue-400 text-lg font-bold">
-                    🏛️
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-bold text-white">Confirm {selectedPlan.name}</h3>
-                    <p className="text-xs text-slate-400">Total: €{selectedPlan.price}/month • EBSI Notarized</p>
-                  </div>
-                </div>
-
-                <form onSubmit={handleCheckout} className="space-y-4 my-6">
-                  <div>
-                    <label className="block text-xs font-bold text-slate-300 uppercase tracking-wider mb-2">
-                      Corporate / Member Email Address
-                    </label>
-                    <input
-                      type="email"
-                      required
-                      placeholder="name@organization.com"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                      className="w-full px-4 py-3 rounded-xl bg-slate-800 border border-slate-700 text-white text-sm outline-none focus:border-blue-500"
-                    />
-                  </div>
-
-                  {error && (
-                    <div className="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-300 text-xs rounded-xl">
-                      ⚠️ {error}
-                    </div>
-                  )}
-
-                  <button
-                    type="submit"
-                    disabled={loading}
-                    className="w-full py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold text-sm shadow-xl transition-all disabled:opacity-50"
-                  >
-                    {loading ? 'Processing EBSI Notarization...' : `Pay €${selectedPlan.price} & Issue Verifiable Credential ⚡`}
-                  </button>
-                </form>
-
-                <p className="text-[11px] text-center text-slate-500">
-                  🔒 Secured by European Blockchain Services Infrastructure (EBSI v4 Token Endpoint)
-                </p>
-              </div>
-            ) : (
-              /* 🎉 Instant EBSI Credential Issuance Certificate */
-              <div className="text-center space-y-4 animate-scale-up">
-                <div className="w-16 h-16 rounded-full bg-emerald-500/20 border border-emerald-500/40 flex items-center justify-center text-emerald-400 text-2xl mx-auto">
-                  ✓
-                </div>
-
-                <h3 className="text-xl font-bold text-white">Membership Activated!</h3>
-                <p className="text-xs text-slate-300">
-                  An EBSI Verifiable Credential has been notarized for <strong className="text-white">{subscribedResult.credentialSubject?.email}</strong>.
-                </p>
-
-                <div className="bg-slate-950 border border-slate-800 rounded-2xl p-4 text-left font-mono text-[11px] text-emerald-400 space-y-1.5 overflow-x-auto">
-                  <div className="text-slate-400 font-bold">📜 EBSI VERIFIABLE CREDENTIAL (VC):</div>
-                  <div>ID: {subscribedResult.verifiableCredential?.id}</div>
-                  <div>Issuer: {subscribedResult.verifiableCredential?.issuer}</div>
-                  <div>Holder DID: {subscribedResult.verifiableCredential?.credentialSubject?.id}</div>
-                  <div>Tier: <span className="text-amber-400 font-bold">{subscribedResult.planTier?.toUpperCase()}</span></div>
-                </div>
-
-                <button
-                  onClick={() => {
-                    setSelectedPlan(null);
-                    navigate('/');
-                  }}
-                  className="w-full py-3 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs"
-                >
-                  Return to EU-India Connect Portal →
-                </button>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
     </div>
   );
 }
