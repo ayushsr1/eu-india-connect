@@ -115,7 +115,7 @@ export default function Auth() {
           
         </div>
 
-        <form onSubmit={handleSubmit} style={styles.form}>
+        <form onSubmit={handleSubmit} style={styles.form} autoComplete="on">
           {!isLogin && (
             <div style={styles.inputGroup}>
               <label style={styles.label}>Select Your Primary Stakeholder Role</label>
@@ -141,6 +141,7 @@ export default function Auth() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+              autoComplete="username"
               style={styles.input}
             />
           </div>
@@ -153,6 +154,7 @@ export default function Auth() {
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+              autoComplete={isLogin ? 'current-password' : 'new-password'}
               style={styles.input}
             />
             {!isLogin && (
@@ -164,6 +166,7 @@ export default function Auth() {
                   value={confirmPassword}
                   onChange={(e) => setConfirmPassword(e.target.value)}
                   required
+                  autoComplete="new-password"
                   style={styles.input}
                 />
               </>

@@ -79,6 +79,7 @@ const NavItem = ({ label, menuId, openMenu, setOpenMenu, lockedMenu, setLockedMe
 export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMenu }) {
   const activePillar = getRegionFromHostname();
   const homePath = activePillar ? `/?pillar=${activePillar}` : "/";
+  const membershipUrl = import.meta.env.VITE_MEMBERSHIP_URL || 'https://membership.euindiaconnect.com';
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [progress, setProgress] = useState(0);
@@ -362,18 +363,17 @@ const handleKeyDown = (e) => {
           </Link>
 
           <div className="flex items-center gap-4">
-            {!isAuthenticated ? (
-              <a
-                href={`${import.meta.env.VITE_MEMBERSHIP_URL || 'http://localhost:5173'}/membership-plans`}
-                className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md ${
-                  scrolled
-                    ? "bg-gradient-to-r from-orange-500 to-amber-600 text-white hover:from-orange-600 hover:to-amber-700"
-                    : "bg-white text-blue-900 hover:bg-orange-50"
-                }`}
-              >
-                Become a Member ⚡
-              </a>
-            ) : (
+            <a
+              href={`${membershipUrl}/membership-plans`}
+              className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md ${
+                scrolled
+                  ? "bg-gradient-to-r from-orange-500 to-amber-600 text-white hover:from-orange-600 hover:to-amber-700"
+                  : "bg-white text-blue-900 hover:bg-orange-50"
+              }`}
+            >
+              Member Portal ⚡
+            </a>
+            {isAuthenticated && (
               <div className="relative" ref={userMenuRef}>
                 <button
                   onClick={() => setUserMenuOpen(!userMenuOpen)}
@@ -429,8 +429,8 @@ const handleKeyDown = (e) => {
 
                     {/* User Navigation Links */}
                     <div className="space-y-1.5 mb-3">
-                      <Link
-                        to="/network-sandbox"
+                      <a
+                        href={`${membershipUrl}/network-sandbox`}
                         onClick={() => setUserMenuOpen(false)}
                         className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-950 font-bold text-xs transition-all border border-blue-200/80 shadow-sm group"
                       >
@@ -439,7 +439,7 @@ const handleKeyDown = (e) => {
                           <span>Member Space</span>
                         </div>
                         <span className="text-blue-600 group-hover:translate-x-0.5 transition-transform">→</span>
-                      </Link>
+                      </a>
 
                       <Link
                         to="/membership-plans"
@@ -695,15 +695,13 @@ const handleKeyDown = (e) => {
 
           <div className="flex flex-col gap-6">
             <Link to={homePath} onClick={() => setMobileOpen(false)} className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 hover:opacity-80">Home</Link>
-            {!isAuthenticated && (
-              <a
-                href={`${import.meta.env.VITE_MEMBERSHIP_URL || 'http://localhost:5173'}/membership-plans`}
-                onClick={() => setMobileOpen(false)}
-                className="flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 px-4 py-3 text-sm font-bold text-white shadow-md transition-all hover:from-orange-600 hover:to-amber-700"
-              >
-                Become a Member ⚡
-              </a>
-            )}
+            <a
+              href={`${membershipUrl}/membership-plans`}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 px-4 py-3 text-sm font-bold text-white shadow-md transition-all hover:from-orange-600 hover:to-amber-700"
+            >
+              Member Portal⚡
+            </a>
             {NAV_LINKS.map((category) => (
               <div key={category.title} className="border-t border-border pt-4">
                 <p className="text-[10px] font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 mb-3 uppercase">{category.title}</p>
