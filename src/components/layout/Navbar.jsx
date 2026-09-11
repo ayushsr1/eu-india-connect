@@ -363,16 +363,18 @@ const handleKeyDown = (e) => {
           </Link>
 
           <div className="flex items-center gap-4">
-            <a
-              href={`${membershipUrl}/membership-plans`}
-              className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md ${
-                scrolled
-                  ? "bg-gradient-to-r from-orange-500 to-amber-600 text-white hover:from-orange-600 hover:to-amber-700"
-                  : "bg-white text-blue-900 hover:bg-orange-50"
-              }`}
-            >
-              Member Portal ⚡
-            </a>
+            {!isAuthenticated && (
+              <a
+                href={`${membershipUrl}/membership-plans`}
+                className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md ${
+                  scrolled
+                    ? "bg-gradient-to-r from-orange-500 to-amber-600 text-white hover:from-orange-600 hover:to-amber-700"
+                    : "bg-white text-blue-900 hover:bg-orange-50"
+                }`}
+              >
+                Member Portal ⚡
+              </a>
+            )}
             {isAuthenticated && (
               <div className="relative" ref={userMenuRef}>
                 <button
@@ -695,13 +697,15 @@ const handleKeyDown = (e) => {
 
           <div className="flex flex-col gap-6">
             <Link to={homePath} onClick={() => setMobileOpen(false)} className="text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 hover:opacity-80">Home</Link>
-            <a
-              href={`${membershipUrl}/membership-plans`}
-              onClick={() => setMobileOpen(false)}
-              className="flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 px-4 py-3 text-sm font-bold text-white shadow-md transition-all hover:from-orange-600 hover:to-amber-700"
-            >
-              Member Portal⚡
-            </a>
+            {!isAuthenticated && (
+              <a
+                href={`${membershipUrl}/membership-plans`}
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center justify-center rounded-xl bg-gradient-to-r from-orange-500 to-amber-600 px-4 py-3 text-sm font-bold text-white shadow-md transition-all hover:from-orange-600 hover:to-amber-700"
+              >
+                Member Portal⚡
+              </a>
+            )}
             {NAV_LINKS.map((category) => (
               <div key={category.title} className="border-t border-border pt-4">
                 <p className="text-[10px] font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 mb-3 uppercase">{category.title}</p>

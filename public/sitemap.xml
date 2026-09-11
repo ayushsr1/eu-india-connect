@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 
   <url>
     <loc>https://euindiaconnect.com/</loc>
+    <image:image>
+      <image:loc>https://euindiaconnect.com/images/social/og-image.webp</image:loc>
+    </image:image>
   </url>
 
   <url>
@@ -73,7 +77,19 @@
   </url>
 
   <url>
-    <loc>https://euindiaconnect.com/eu-funding-and-tenders</loc>
+    <loc>https://euindiaconnect.com/misc/eu-funding-and-tenders</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/misc/hs-codes</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/misc/eu-datasets</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/misc/eu-stats</loc>
   </url>
 
   <!-- Strategic Pillars -->
