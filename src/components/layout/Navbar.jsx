@@ -127,13 +127,6 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
     "Search AI Standards..."
   ];    
 
-
-  const handleLogout = () => {
-  localStorage.clear();
-  window.location.reload();
-};
-
-
 useEffect(() => {
   const handleScroll = () => {
     setScrolled(window.scrollY > 40);
@@ -455,22 +448,7 @@ const handleKeyDown = (e) => {
                         <span className="text-slate-400 group-hover:translate-x-0.5 transition-transform">→</span>
                       </Link>
                     </div>
-
-                    {/* Logout Button */}
-                    <div>
-                      <button
-                        onClick={() => {
-                          setUserMenuOpen(false);
-                          handleLogout();
-                        }}
-                        className="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-xs transition-all border border-rose-200/80 shadow-sm cursor-pointer"
-                      >
-                        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1m0-10V5" />
-                        </svg>
-                        <span>Log Out / Disconnect</span>
-                      </button>
-                    </div>
+                    
                   </div>
                 )}
               </div>
@@ -679,20 +657,8 @@ const handleKeyDown = (e) => {
                   <span className="text-xs font-bold truncate max-w-[200px]">{userEmail}</span>
                   <span className="text-[10px] text-emerald-400 font-mono">● Active Session</span>
                 </div>
-              </div>
-              <button
-                onClick={() => {
-                  setMobileOpen(false);
-                  handleLogout();
-                }}
-                className="w-full py-2.5 rounded-xl bg-rose-600/90 hover:bg-rose-600 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-md"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1m0-10V5" />
-                </svg>
-                <span>Log Out / Disconnect</span>
-              </button>
-            </div>
+              </div>       
+            </div>       
           )}
 
           <div className="flex flex-col gap-6">
