@@ -9,6 +9,7 @@ import {
   Users,
   ArrowRight,
 } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function MemberSpace() {
 
@@ -110,19 +111,8 @@ export default function MemberSpace() {
             const Icon = feature.icon;
             const isAvailable = !!feature.path;
 
-            return (
-              <div
-                key={feature.id}
-                className={`relative rounded-3xl border p-6 transition-all ${
-                  isAvailable
-                    ? `${feature.border} bg-slate-900/80 hover:bg-slate-900 cursor-pointer hover:shadow-lg hover:shadow-blue-900/20`
-                    : "border-slate-800 bg-slate-900/40 opacity-80"
-                }`}
-                onClick={() => {
-                  if (feature.path) navigate(feature.path);
-                }}
-              >
-                {/* Badge */}
+            const cardContent = (
+              <>
                 <div className="absolute top-5 right-5">
                   <span
                     className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
@@ -152,7 +142,28 @@ export default function MemberSpace() {
                 ) : (
                   <div className="text-sm text-slate-600 font-medium">Not available yet</div>
                 )}
-              </div>
+              </>
+            );
+
+            if (!isAvailable) {
+              return (
+                <div
+                  key={feature.id}
+                  className="relative rounded-3xl border border-slate-800 bg-slate-900/40 opacity-80 p-6 transition-all"
+                >
+                  {cardContent}
+                </div>
+              );
+            }
+
+            return (
+              <Link
+                key={feature.id}
+                to={feature.path}
+                className="relative block rounded-3xl border p-6 transition-all border-blue-500/30 bg-slate-900/80 hover:bg-slate-900 cursor-pointer hover:shadow-lg hover:shadow-blue-900/20"
+              >
+                {cardContent}
+              </Link>
             );
           })}
         </div>
