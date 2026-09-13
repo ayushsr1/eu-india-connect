@@ -25,7 +25,9 @@ export default defineConfig(({ mode }) => {
             const url = new URL(req.url, `https://${req.headers.host || 'localhost'}`);
             if (url.pathname.startsWith('/api/')) {
               try {
-                const handlerPath = path.join(process.cwd(), url.pathname + '.js');
+                const routePath = url.pathname.replace(/^\/+/, '');
+                const handlerPath = path.join(process.cwd(), routePath + '.js');
+
                 if (fs.existsSync(handlerPath)) {
                   // Parse request body
                   const body = await new Promise((resolve) => {
@@ -57,7 +59,18 @@ export default defineConfig(({ mode }) => {
                   // Import and execute the handler
                   const fileUrl = 'file://' + handlerPath + '?t=' + Date.now();
                   const handlerModule = await import(fileUrl);
-                  await handlerModule.default(req, res);
+                  const handler = handlerModule.default ?? handlerModule.handler ?? handlerModule;
+
+                  if (typeof handler !== 'function') {
+                    const fallbackExport = Object.values(handlerModule).find(value => typeof value === 'function');
+                    if (typeof fallbackExport !== 'function') {
+                      throw new Error('API handler export is not a function');
+                    }
+                    await fallbackExport(req, res);
+                    return;
+                  }
+
+                  await handler(req, res);
                   return;
                 }
               } catch (error) {

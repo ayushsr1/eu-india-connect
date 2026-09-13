@@ -1,4 +1,4 @@
-import { resolveDid } from "./src/lib/ebsi/did/resolveDid.js";
+import { resolveDid } from "./api/ebsi/resolveDid.js";
 
 const did = "did:ebsi:ziDnioxYYLW1a3qUbqTFz4W";
 

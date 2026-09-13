@@ -7,7 +7,8 @@
     "dev": "vite",
     "build": "node scripts/fetch-eu-data.js && node scripts/sync-notion.js && vite build && node scripts/prerender.js",
     "preview": "vite preview",
-    "auth:dev": "nodemon --exec \"node --env-file=.env.local\" api/users-auth.js",
+    "auth:dev": "nodemon --exec \"node --env-file=.env.local\" api/auth/users-auth.js",
+    "ebsi:dev": "node api/ebsi/resolveDid.js",
     "request-indexing": "node scripts/request-indexing.js",
     "get-refresh-token": "node scripts/get-refresh-token.js"
   },

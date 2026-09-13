@@ -1,5 +1,8 @@
-import { verifyEbsCredential } from "../../src/lib/ebsi/verifyCredential.js";
-import { verifyEbsPresentation } from "../../src/lib/ebsi/verifyPresentation.js";
+// api/ebsi/verify.js
+
+import { verifyCredentialJwt } from "@europeum-ebsi/verifiable-credential/vcdm11.js";
+import { verifyPresentationJwt } from "@europeum-ebsi/verifiable-presentation/vcdm11.js";
+import { ebsiConfig } from "./config.js";   // adjust path if needed
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -12,9 +15,7 @@ export default async function handler(req, res) {
   try {
     const { type, vcJwt, vpJwt, memberDid } = req.body;
 
-
-    // Direct VC verification
-
+    // ========== Direct VC verification ==========
     if (type === "vc") {
       if (!vcJwt || typeof vcJwt !== "string") {
         return res.status(400).json({
@@ -23,7 +24,7 @@ export default async function handler(req, res) {
         });
       }
 
-      const credential = await verifyEbsCredential(vcJwt);
+      const credential = await verifyCredentialJwt(vcJwt, ebsiConfig);
 
       return res.status(200).json({
         verified: true,
@@ -31,9 +32,7 @@ export default async function handler(req, res) {
       });
     }
 
-
-    // VP verification
-
+    // ========== VP verification ==========
     if (type === "vp") {
       if (!vpJwt || typeof vpJwt !== "string") {
         return res.status(400).json({
@@ -49,9 +48,13 @@ export default async function handler(req, res) {
         });
       }
 
-      const presentation = await verifyEbsPresentation(
+      const presentation = await verifyPresentationJwt(
         vpJwt,
-        memberDid
+        memberDid,
+        ebsiConfig,
+        {
+          proofPurpose: "authentication",
+        }
       );
 
       return res.status(200).json({
@@ -62,7 +65,7 @@ export default async function handler(req, res) {
 
     return res.status(400).json({
       verified: false,
-      error: "Invalid verification type",
+      error: "Invalid verification type. Use 'vc' or 'vp'",
     });
 
   } catch (error) {
@@ -70,10 +73,7 @@ export default async function handler(req, res) {
 
     return res.status(400).json({
       verified: false,
-      error:
-        error instanceof Error
-          ? error.message
-          : "EBSI verification failed",
+      error: error instanceof Error ? error.message : "EBSI verification failed",
     });
   }
 }

@@ -39,6 +39,8 @@ import EurostatTeaser from "./pages/misc/EurostatTeaser";
 import Auth from "./pages/home/Auth"
 // import NetworkSandbox from "./pages/home/NetworkSandbox";
 import CredentialVerifier from "./components/member-space/CredentialVerifier";
+import ValidateDid from "./components/member-space/ValidateDid";
+import ResolveDid from "./components/member-space/ResolveDid";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import MembershipPlans from "./pages/home/MembershipPlans";
 import MemberSpace from "./components/member-space/MemberSpace";
@@ -82,11 +84,8 @@ export default function App() {
 
           <Route path="/auth" element={<Auth />} />
           <Route path="/membership-plans" element={<MembershipPlans />} />
-          <Route path="/member-space" element={
-            <ProtectedRoute>
-              <MemberSpace />
-            </ProtectedRoute>
-          } />
+          <Route path="/member-space" element={<ProtectedRoute><MemberSpace /></ProtectedRoute>} />
+          {/* Main Verifier Page */}
           <Route 
             path="/member-space/credential-verifier" 
             element={
@@ -96,6 +95,25 @@ export default function App() {
             } 
           />
 
+          {/* Validation Sub-Page */}
+          <Route 
+            path="/member-space/did-validater" 
+            element={
+              <ProtectedRoute>
+                <ValidateDid />
+              </ProtectedRoute>
+            } 
+          />
+
+          {/* Resolution Sub-Page */}
+          <Route 
+            path="/member-space/did-resolver" 
+            element={
+              <ProtectedRoute>
+                <ResolveDid />
+              </ProtectedRoute>
+            } 
+          />        
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />
           {/* Contact */}

@@ -1,66 +1,44 @@
 import {
   BadgeCheck,
   Lock,
-  LogOut,
   ShieldCheck,
+  Search,
   FileKey,
-  BarChart3,
-  FileText,
-  Users,
   ArrowRight,
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function MemberSpace() {
-
   const features = [
     {
-      id: "ebsi-verifier",
-      title: "EBSI Credential Verifier",
+      id: "validate-did",
+      title: "Validate DID",
       description:
-        "Validate Verifiable Credentials issued on the EBSI network. Paste a JWT and instantly verify authenticity.",
+        "Check if a Decentralized Identifier (DID) is correctly formatted and valid according to EBSI standards.",
       icon: ShieldCheck,
       color: "from-blue-500 to-indigo-600",
-      border: "border-blue-500/30",
-      bg: "bg-blue-500/10",
-      path: "/member-space/credential-verifier",
+      path: "/member-space/did-validater",
       badge: "Available",
     },
     {
-      id: "trade-intel",
-      title: "Trade Intelligence",
+      id: "resolve-did",
+      title: "Resolve DID",
       description:
-        "Access bilateral trade datasets, HS-code insights, and market access intelligence.",
-      icon: BarChart3,
-      color: "from-amber-500 to-orange-600",
-      border: "border-amber-500/20",
-      bg: "bg-amber-500/5",
-      path: null,
-      badge: "Coming Soon",
-    },
-    {
-      id: "policy-briefs",
-      title: "Policy Briefs",
-      description:
-        "Strategic policy notes, FTA timelines, and regulatory updates for EU-India corridors.",
-      icon: FileText,
+        "Resolve any did:ebsi identifier and fetch its DID Document from the EBSI network.",
+      icon: Search,
       color: "from-emerald-500 to-teal-600",
-      border: "border-emerald-500/20",
-      bg: "bg-emerald-500/5",
-      path: null,
-      badge: "Coming Soon",
+      path: "/member-space/did-resolver",
+      badge: "Available",
     },
     {
-      id: "network",
-      title: "Network Directory",
+      id: "credential-verifier",
+      title: "Credential Verifier",
       description:
-        "Connect with verified trade specialists, chambers, and institutional members.",
-      icon: Users,
+        "Paste a Verifiable Credential JWT and instantly verify its authenticity on the EBSI network.",
+      icon: FileKey,
       color: "from-violet-500 to-purple-600",
-      border: "border-violet-500/20",
-      bg: "bg-violet-500/5",
-      path: null,
-      badge: "Coming Soon",
+      path: "/member-space/credential-verifier",
+      badge: "Available",
     },
   ];
 
@@ -81,11 +59,9 @@ export default function MemberSpace() {
             </div>
           </div>
 
-          <div className="flex items-center gap-3">
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
-              <Lock className="w-3.5 h-3.5" />
-              EBSI Credential Verification
-            </div>
+          <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
+            <Lock className="w-3.5 h-3.5" />
+            EBSI Tools Active
           </div>
         </div>
       </header>
@@ -101,31 +77,30 @@ export default function MemberSpace() {
             Welcome to your Bilateral Workspace
           </h2>
           <p className="mt-3 text-slate-400 max-w-2xl">
-            Choose a tool below to continue. EBSI credential verification is available now.
+            Access EBSI tools for DID validation, resolution, and credential verification.
           </p>
         </div>
 
         {/* Feature Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {features.map((feature) => {
             const Icon = feature.icon;
-            const isAvailable = !!feature.path;
 
-            const cardContent = (
-              <>
+            return (
+              <Link
+                key={feature.id}
+                to={feature.path}
+                className="relative block rounded-3xl border border-blue-500/30 bg-slate-900/80 hover:bg-slate-900 p-6 transition-all hover:shadow-lg hover:shadow-blue-900/20"
+              >
                 <div className="absolute top-5 right-5">
-                  <span
-                    className={`text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${
-                      isAvailable
-                        ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30"
-                        : "bg-slate-700/50 text-slate-500 border border-slate-700"
-                    }`}
-                  >
+                  <span className="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                     {feature.badge}
                   </span>
                 </div>
 
-                <div className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-5 shadow-lg`}>
+                <div
+                  className={`w-12 h-12 rounded-2xl bg-gradient-to-br ${feature.color} flex items-center justify-center mb-5 shadow-lg`}
+                >
                   <Icon className="w-6 h-6 text-white" />
                 </div>
 
@@ -134,35 +109,10 @@ export default function MemberSpace() {
                   {feature.description}
                 </p>
 
-                {isAvailable ? (
-                  <div className="flex items-center gap-2 text-sm font-semibold text-blue-400">
-                    Open Tool
-                    <ArrowRight className="w-4 h-4" />
-                  </div>
-                ) : (
-                  <div className="text-sm text-slate-600 font-medium">Not available yet</div>
-                )}
-              </>
-            );
-
-            if (!isAvailable) {
-              return (
-                <div
-                  key={feature.id}
-                  className="relative rounded-3xl border border-slate-800 bg-slate-900/40 opacity-80 p-6 transition-all"
-                >
-                  {cardContent}
+                <div className="flex items-center gap-2 text-sm font-semibold text-blue-400">
+                  Open Tool
+                  <ArrowRight className="w-4 h-4" />
                 </div>
-              );
-            }
-
-            return (
-              <Link
-                key={feature.id}
-                to={feature.path}
-                className="relative block rounded-3xl border p-6 transition-all border-blue-500/30 bg-slate-900/80 hover:bg-slate-900 cursor-pointer hover:shadow-lg hover:shadow-blue-900/20"
-              >
-                {cardContent}
               </Link>
             );
           })}

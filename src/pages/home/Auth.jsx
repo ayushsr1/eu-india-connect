@@ -56,7 +56,7 @@ export default function Auth() {
     const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:1337';
     const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || 'http://localhost:5173';
 
-    const endpoint = `${API_BASE}/api/users-auth`;
+    const endpoint = `${API_BASE}/api/auth/users-auth`;
 
     try {
       if (!isLogin && password !== confirmPassword) {
