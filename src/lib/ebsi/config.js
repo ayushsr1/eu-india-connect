@@ -1,10 +1,13 @@
-export const ebsiConfig = {
-  hosts: ["api-pilot.ebsi.eu"],          // change to api-test.ebsi.eu or production later
+const ebsiConfig = {
+  hosts: ["api-pilot.ebsi.eu"],
+
   scheme: "ebsi",
+
   network: {
     name: "pilot",
     isOptional: false,
   },
+
   services: {
     "did-registry": "v5",
     "trusted-issuers-registry": "v5",
@@ -12,3 +15,5 @@ export const ebsiConfig = {
     "trusted-schemas-registry": "v3",
   },
 };
+
+export { ebsiConfig };

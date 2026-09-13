@@ -37,7 +37,8 @@ import EUDatasets from "./pages/misc/EUDatasets";
 import EurostatTeaser from "./pages/misc/EurostatTeaser";
 
 import Auth from "./pages/home/Auth"
-import NetworkSandbox from "./pages/home/NetworkSandbox";
+// import NetworkSandbox from "./pages/home/NetworkSandbox";
+import CredentialVerifier from "../src/components/ebsi/CredentialVerifier";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import MembershipPlans from "./pages/home/MembershipPlans";
 
@@ -80,10 +81,10 @@ export default function App() {
           <Route path="/auth" element={<Auth />} />
           <Route path="/membership-plans" element={<MembershipPlans />} />
           <Route 
-            path="/network-sandbox" 
+            path="/credential-verifier" 
             element={
               <ProtectedRoute>
-                <NetworkSandbox />
+                <CredentialVerifier />
               </ProtectedRoute>
             } 
           />

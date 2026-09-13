@@ -432,7 +432,7 @@ const handleKeyDown = (e) => {
                     {/* User Navigation Links */}
                     <div className="space-y-1.5 mb-3">
                       <a
-                        href={`${membershipUrl}/network-sandbox`}
+                        href={`${membershipUrl}/credential-verifier`}
                         onClick={() => setUserMenuOpen(false)}
                         className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-950 font-bold text-xs transition-all border border-blue-200/80 shadow-sm group"
                       >
