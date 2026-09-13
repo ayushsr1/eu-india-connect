@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import logo from "../../assets/images/Logo.webp";
 import SearchVisualizerModal from "../ui/SearchVisualizerModal";
 import { KNOWLEDGE_INDEX } from "../../content/searchKnowledge";
-
+import { useAuth } from "../auth/AuthContext";
 import { getRegionFromHostname } from "../../utils/subdomain";
 
 // 1. DATA: Move this to the very top, OUTSIDE all components
@@ -97,20 +97,31 @@ export default function Navbar({ openMenu, setOpenMenu, lockedMenu, setLockedMen
   const [userMenuOpen, setUserMenuOpen] = useState(false);
   const userMenuRef = useRef(null);
 
-    useEffect(() => {
-    // 1. Check for active session ONCE strictly on component mount
+  useEffect(() => {
+  const checkAuth = () => {
     const token = localStorage.getItem('token');
     if (token) {
       setIsAuthenticated(true);
       try {
-        const payload = JSON.parse(atob(token.split('.')[1])); // Fix index to 1 to read payload chunk
+        const payload = JSON.parse(atob(token.split('.')[1]));
         setUserEmail(payload.email || 'Developer Node');
       } catch (e) {
         setUserEmail('Active Node');
       }
+    } else {
+      setIsAuthenticated(false);
+      setUserEmail('');
     }
-  }, []);
+  };
 
+  // Run once on mount
+  checkAuth();
+
+  // Also re-check when user comes back to the tab (optional)
+  window.addEventListener('focus', checkAuth);
+
+  return () => window.removeEventListener('focus', checkAuth);
+}, []);
 
 
   // Auto-suggestion and autocomplete hooks
@@ -318,10 +329,9 @@ const handleKeyDown = (e) => {
             </span>
           </div>
         </div>
-        
       </Link>
 
-        {/* Desktop Links (Hidden on Mobile) */}
+      {/* Desktop Links (Hidden on Mobile) */}
         <div className={`hidden lg:flex items-center transition-all duration-300            
           ${isSearchOpen 
             ? "gap-4 ml-6 xl:ml-10"           // tighter when search open
@@ -368,6 +378,7 @@ const handleKeyDown = (e) => {
                 Member Portal ⚡
               </a>
             )}
+
             {isAuthenticated && (
               <div className="relative" ref={userMenuRef}>
                 <button
@@ -401,10 +412,8 @@ const handleKeyDown = (e) => {
                   </svg>
                 </button>
 
-                {/* User Dropdown Menu */}
                 {userMenuOpen && (
                   <div className="absolute right-0 mt-2.5 w-72 bg-white rounded-2xl border border-slate-200 shadow-2xl p-4 z-[9999] animate-fade-in text-slate-800">
-                    {/* User Header */}
                     <div className="flex items-center gap-3 pb-3 mb-3 border-b border-slate-100">
                       <div className="w-10 h-10 rounded-full bg-gradient-to-tr from-blue-600 via-indigo-600 to-amber-500 flex items-center justify-center text-sm font-black text-white shadow-md">
                         {userEmail ? userEmail.charAt(0).toUpperCase() : 'U'}
@@ -422,7 +431,6 @@ const handleKeyDown = (e) => {
                       </div>
                     </div>
 
-                    {/* User Navigation Links */}
                     <div className="space-y-1.5 mb-3">
                       <a
                         href={`${membershipUrl}/member-space`}
@@ -448,13 +456,30 @@ const handleKeyDown = (e) => {
                         <span className="text-slate-400 group-hover:translate-x-0.5 transition-transform">→</span>
                       </Link>
                     </div>
-                    
+
+                    <button
+                      onClick={() => {
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('userPersona');
+                        localStorage.removeItem('membershipPlan');
+
+                        setIsAuthenticated(false);
+                        setUserMenuOpen(false);
+
+                        window.location.href = '/auth?mode=login';
+                      }}
+                      className="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl bg-red-50 hover:bg-red-100 text-red-600 font-semibold text-xs transition-all border border-red-200/80"
+                    >
+                      <div className="flex items-center gap-2">
+                        <span className="text-sm">⏻</span>
+                        <span>Logout</span>
+                      </div>
+                    </button>
                   </div>
                 )}
               </div>
             )}
           </div>
-            
         </div>
 
         {/* 3. Search Bar: Pushed to the Right Side */}

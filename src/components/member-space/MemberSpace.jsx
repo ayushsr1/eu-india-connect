@@ -1,4 +1,3 @@
-import { useNavigate } from "react-router-dom";
 import {
   BadgeCheck,
   Lock,
@@ -12,12 +11,6 @@ import {
 } from "lucide-react";
 
 export default function MemberSpace() {
-  const navigate = useNavigate();
-
-  const handleLogout = () => {
-    localStorage.removeItem("token");
-    navigate("/auth?mode=login");
-  };
 
   const features = [
     {
@@ -90,15 +83,8 @@ export default function MemberSpace() {
           <div className="flex items-center gap-3">
             <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-medium">
               <Lock className="w-3.5 h-3.5" />
-              EBSI Verified Session
+              EBSI Credential Verification
             </div>
-            <button
-              onClick={handleLogout}
-              className="flex items-center gap-2 px-3 py-1.5 text-sm text-slate-400 hover:text-white hover:bg-slate-800 rounded-lg transition-colors"
-            >
-              <LogOut className="w-4 h-4" />
-              <span className="hidden sm:inline">Logout</span>
-            </button>
           </div>
         </div>
       </header>

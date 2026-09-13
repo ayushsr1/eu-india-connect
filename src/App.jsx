@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 import Layout from "./Layout";
 import Home from "./pages/Home";
+import { AuthProvider } from "../src/components/auth/AuthContext";
 import AboutUs from "./pages/AboutUs";
 import ContactUs from "./pages/ContactUs";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -11,7 +12,6 @@ import FTA2026 from "./pages/home/Fta2026";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
 import PillarDashboard from "./pages/pillars/PillarDashboard";
-
 
 // Economic Integration
 import EUIndiaTrade from "./pages/trade-and-economy/EUIndiaTrade";
@@ -45,7 +45,8 @@ import MemberSpace from "./components/member-space/MemberSpace";
 
 export default function App() {
   return (
-    <BrowserRouter> 
+    <AuthProvider>
+      <BrowserRouter>    
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -107,6 +108,7 @@ export default function App() {
           <Route path="/sitemap" element={<Sitemap />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
