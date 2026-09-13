@@ -60,63 +60,79 @@ export default function MembershipPlans() {
       {/* 🏛️ Top Header */}
       <div className="max-w-4xl mx-auto text-center mb-12">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
-          <span>● EBSI Mainnet Verified Accreditation</span>
+          <span>● Connect EU-India Trade with EBSI Mainnet</span>
         </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
           Unlock EU-India Bilateral Membership
         </h1>
         <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
-          Obtain official EBSI Verifiable Credentials, trade intelligence, policy corridors, and bilateral business networks.
+          instantly to unlock official EU-India accreditation, trade insights, and premium networks
         </p>
 
-        <div className="mt-6 flex justify-center items-center gap-3 text-sm">
-          <span className="text-slate-400">Already hold an active membership?</span>
-          <button
-          onClick={() => {
-            const token = localStorage.getItem('token');
-            if (token) {
-              navigate('/member-space');
-            } else {
-              navigate('/auth?mode=login', { state: { mode: 'login' } });
-            }
-          }}
-          className="text-amber-400 hover:text-amber-300 font-bold underline transition-colors cursor-pointer"
-        >
-          Sign In Here →
-        </button>          
+        <div className="mt-8 flex justify-center items-center">
+          <div className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-slate-800 bg-slate-900/50 backdrop-blur-sm text-sm shadow-sm shadow-black/10">
+            <span className="text-slate-400 font-medium">Already a member?</span>
+            <button
+              onClick={() => {
+                const token = localStorage.getItem('token');
+                if (token) {
+                  navigate('/member-space');
+                } else {
+                  navigate('/auth?mode=login', { state: { mode: 'login' } });
+                }
+              }}
+              className="group flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-bold transition-all duration-200 cursor-pointer select-none transform hover:scale-[1.02]"
+            >
+              <span>Sign In</span>
+              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 text-xl leading-none">
+                →
+              </span>
+            </button>
+          </div>
         </div>
+
       </div>
 
       {/* 💳 Plans Grid */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-center mb-16">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-16 px-4">
         {plans.map((plan) => (
           <div
             key={plan.id}
-            className={`rounded-3xl p-8 border transition-all relative flex flex-col justify-between h-full ${plan.color}`}
+            className={`rounded-3xl p-8 border transition-all duration-300 relative flex flex-col justify-between backdrop-blur-md hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/30 group ${plan.color}`}
           >
+            {/* Premium Badge */}
             {plan.badge && (
-              <div className="absolute -top-4 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full bg-orange-500 text-white text-[11px] font-extrabold uppercase tracking-wider shadow-lg">
+              <div className="absolute -top-3.5 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-black uppercase tracking-widest shadow-md shadow-orange-500/20 border border-orange-400/30">
                 {plan.badge}
               </div>
             )}
 
-            <div>
-              <h3 className="text-xl font-bold text-white mb-2">{plan.name}</h3>
-              <div className="flex items-baseline gap-1 my-4">
-                <span className="text-4xl font-extrabold text-white">€{plan.price}</span>
-                <span className="text-sm font-medium text-slate-400">/{plan.period}</span>
+            {/* Top Section: Info & Features */}
+            <div className="mb-8">
+              <h3 className="text-2xl font-bold text-white mb-2 tracking-tight group-hover:text-amber-400 transition-colors duration-200">
+                {plan.name}
+              </h3>
+              
+              <div className="flex items-baseline gap-1 my-5 border-b border-slate-800/60 pb-5">
+                <span className="text-5xl font-black text-white tracking-tight">€{plan.price}</span>
+                <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">/{plan.period}</span>
               </div>
 
-              <ul className="space-y-3.5 my-6 text-sm text-slate-300">
+              <ul className="space-y-4 text-sm text-slate-300">
                 {plan.features.map((feat, idx) => (
-                  <li key={idx} className="flex items-start gap-2.5">
-                    <span className="text-emerald-400 font-bold">✓</span>
-                    <span>{feat}</span>
+                  <li key={idx} className="flex items-start gap-3 leading-relaxed">
+                    <span className="flex-shrink-0 mt-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">
+                      <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="4">
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+                      </svg>
+                    </span>
+                    <span className="text-slate-300 font-medium">{feat}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
+            {/* Bottom Section: Action CTA Button */}
             <button
               onClick={() => {
                 const token = localStorage.getItem('token');
@@ -128,9 +144,10 @@ export default function MembershipPlans() {
                   });
                 }
               }}
-              className={`w-full py-3.5 px-4 rounded-2xl text-sm transition-all shadow-lg cursor-pointer ${plan.buttonBg}`}
+              className={`w-full py-4 px-5 rounded-xl text-sm font-bold transition-all duration-200 shadow-lg cursor-pointer transform active:scale-[0.98] flex items-center justify-center gap-1.5 ${plan.buttonBg}`}
             >
-              Select {plan.name.split(' ')[0]} Plan →
+              <span>Select {plan.name.split(' ')[0]} Plan</span>
+              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
             </button>
           </div>
         ))}

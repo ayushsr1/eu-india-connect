@@ -369,14 +369,24 @@ const handleKeyDown = (e) => {
             {!isAuthenticated && (
               <a
                 href={`${membershipUrl}/membership-plans`}
-                className={`px-4 py-1.5 rounded-full text-sm font-bold transition-all duration-300 shadow-md ${
+                className={`group relative overflow-hidden px-5 py-3 rounded-full text-xs font-black uppercase tracking-widest transition-all duration-300 transform active:scale-95 shadow-lg select-none ${
                   scrolled
-                    ? "bg-gradient-to-r from-orange-500 to-amber-600 text-white hover:from-orange-600 hover:to-amber-700"
-                    : "bg-white text-blue-900 hover:bg-orange-50"
+                    ? "bg-gradient-to-r from-orange-500 via-amber-500 to-orange-600 text-white shadow-orange-500/20 hover:shadow-orange-500/40 border border-orange-400/20"
+                    : "bg-slate-900/60 text-white border border-slate-700/50 backdrop-blur-md hover:bg-slate-800/80 shadow-black/20"
                 }`}
               >
-                Member Portal ⚡
-              </a>
+                
+                {/* Subtle Inner Glow Layer (Only visible when scrolled) */}
+                {scrolled && (
+                  <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover:animate-[shimmer_1.5s_infinite]" />
+                )}
+                <span className="relative z-10 flex items-center gap-2">
+                  <span>Member Portal</span>
+                  <span className="inline-block transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12 text-amber-400">                    
+                    ⚡
+                  </span>
+                </span>
+              </a>                
             )}
 
             {isAuthenticated && (
