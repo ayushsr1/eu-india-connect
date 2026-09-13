@@ -72,11 +72,18 @@ export default function MembershipPlans() {
         <div className="mt-6 flex justify-center items-center gap-3 text-sm">
           <span className="text-slate-400">Already hold an active membership?</span>
           <button
-            onClick={() => navigate('/auth?mode=login', { state: { mode: 'login' } })}
-            className="text-amber-400 hover:text-amber-300 font-bold underline transition-colors cursor-pointer"
-          >
-            Sign In Here →
-          </button>
+          onClick={() => {
+            const token = localStorage.getItem('token');
+            if (token) {
+              navigate('/member-space');
+            } else {
+              navigate('/auth?mode=login', { state: { mode: 'login' } });
+            }
+          }}
+          className="text-amber-400 hover:text-amber-300 font-bold underline transition-colors cursor-pointer"
+        >
+          Sign In Here →
+        </button>          
         </div>
       </div>
 
@@ -114,7 +121,7 @@ export default function MembershipPlans() {
               onClick={() => {
                 const token = localStorage.getItem('token');
                 if (token) {
-                  navigate('/network-sandbox');
+                  navigate('/member-space');
                 } else {
                   navigate(`/auth?mode=signup&plan=${plan.id}`, {
                     state: { mode: 'signup', plan: plan.id, planName: plan.name, price: plan.price }

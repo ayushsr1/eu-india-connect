@@ -38,13 +38,14 @@ import EurostatTeaser from "./pages/misc/EurostatTeaser";
 
 import Auth from "./pages/home/Auth"
 // import NetworkSandbox from "./pages/home/NetworkSandbox";
-import CredentialVerifier from "../src/components/ebsi/CredentialVerifier";
+import CredentialVerifier from "./components/member-space/CredentialVerifier";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import MembershipPlans from "./pages/home/MembershipPlans";
+import MemberSpace from "./components/member-space/MemberSpace";
 
 export default function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter> 
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -80,8 +81,13 @@ export default function App() {
 
           <Route path="/auth" element={<Auth />} />
           <Route path="/membership-plans" element={<MembershipPlans />} />
+          <Route path="/member-space" element={
+            <ProtectedRoute>
+              <MemberSpace />
+            </ProtectedRoute>
+          } />
           <Route 
-            path="/credential-verifier" 
+            path="/member-space/credential-verifier" 
             element={
               <ProtectedRoute>
                 <CredentialVerifier />

@@ -97,7 +97,7 @@ export default function Auth() {
       setLoading(false);
 
       // Redirect user directly into the NetworkSandbox
-      window.location.href = `${MEMBERSHIP_URL}/network-sandbox`;
+      window.location.href = `${MEMBERSHIP_URL}/member-space`;
 
     } catch (err) {
       setLoading(false);

@@ -1,4 +1,4 @@
-const API_URL = "http://localhost:5173/api/ebsi/verify-credential";
+const API_URL = "http://localhost:1337/api/ebsi/verify-credential";
 
 // --------------------------------------------------
 // PUT YOUR REAL VALUES HERE
