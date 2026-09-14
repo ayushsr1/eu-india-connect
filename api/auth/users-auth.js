@@ -87,7 +87,7 @@ app.get('/api/auth/session', authenticateToken, (req, res) => {
 
 // USER AUTHENTICATION
 
-app.post('/api/users-auth', async (req, res) => {
+app.post('/api/auth/users-auth', async (req, res) => {
   try {
     const {
       email,

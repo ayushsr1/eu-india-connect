@@ -390,7 +390,7 @@ export default function AudienceSelector() {
                 </div>
                 <div>
                   <div className="font-bold text-white text-sm md:text-base group-hover:text-orange-300 transition-colors flex items-center gap-2">
-                    Live Dashboards
+                    Trade Dashboards
                     <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                   </div>
                   <div className="text-xs text-slate-400 font-medium group-hover:text-slate-300">

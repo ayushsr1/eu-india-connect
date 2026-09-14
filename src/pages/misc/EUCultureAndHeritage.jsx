@@ -61,8 +61,12 @@ export default function EUCultureAndHeritage() {
       // Try cache
       const cached = localStorage.getItem('europeana-cache-' + searchQuery);
       if (cached) {
-        const p = JSON.parse(cached);
-        if (Date.now() - p.time < 86400000) setResults(p.items);
+        try {
+          const p = JSON.parse(cached);
+          if (Date.now() - p.time < 86400000) setResults(p.items);
+        } catch {
+          localStorage.removeItem('europeana-cache-' + searchQuery);
+        }
       }
     } finally {
       setLoading(false);
