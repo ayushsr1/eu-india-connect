@@ -3,7 +3,6 @@ import { useState, useEffect, useRef } from "react";
 import logo from "../../assets/images/Logo.webp";
 import SearchVisualizerModal from "../ui/SearchVisualizerModal";
 import { KNOWLEDGE_INDEX } from "../../content/searchKnowledge";
-import { useAuth } from "../auth/AuthContext";
 import { getRegionFromHostname } from "../../utils/subdomain";
 
 // 1. DATA: Move this to the very top, OUTSIDE all components
@@ -692,8 +691,25 @@ const handleKeyDown = (e) => {
                   <span className="text-xs font-bold truncate max-w-[200px]">{userEmail}</span>
                   <span className="text-[10px] text-emerald-400 font-mono">● Active Session</span>
                 </div>
-              </div>       
-            </div>       
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  localStorage.removeItem('token');
+                  localStorage.removeItem('userPersona');
+                  localStorage.removeItem('membershipPlan');
+
+                  setIsAuthenticated(false);
+                  setMobileOpen(false);
+
+                  window.location.href = '/auth?mode=login';
+                }}
+                className="w-full flex items-center justify-center gap-2 rounded-xl bg-red-500/10 border border-red-400/30 px-3 py-2.5 text-sm font-semibold text-red-200 transition-all hover:bg-red-500/20"
+              >
+                <span aria-hidden="true">⏻</span>
+                <span>Logout</span>
+              </button>
+            </div>
           )}
 
           <div className="flex flex-col gap-6">
