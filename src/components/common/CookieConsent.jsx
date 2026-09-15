@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Cookie, ShieldCheck, Lock, UserCheck, Activity, Database, X } from "lucide-react";
+import { Cookie, Lock, UserCheck, Activity, Database, X } from "lucide-react";
 import { initializeGA } from "../../content/analytics";
 
 const getStoredConsent = () => {
@@ -13,35 +13,51 @@ const getStoredConsent = () => {
   }
 };
 
-  export default function CookieConsent() {
-  // 1. Synchronously check localStorage immediately on initialization
-  const [consentGiven, setConsentGiven] = useState(() => {
-    const stored = getStoredConsent();
-    return stored ? stored.status : null;
-  });
-
-  const [isMinimized, setIsMinimized] = useState(() => false);
+export default function CookieConsent({ onVisibilityChange }) {
+  // 💡 FIX 1: Add a mount state tracker to prevent hydration mismatch
+  const [isMounted, setIsMounted] = useState(false);
+  const [consentGiven, setConsentGiven] = useState(null);
+  const [isMinimized, setIsMinimized] = useState(false);
   
-  // Initialize preferences conditionally based on storage
-  const [preferences, setPreferences] = useState(() => {
-    const stored = getStoredConsent();
-    return {
-      necessary: true,
-      diplomatic: stored?.status === "custom" ? (stored.diplomatic ?? false) : false,
-      analytics: stored?.status === "custom" ? (stored.analytics ?? false) : false,
-      cache: stored?.status === "custom" ? (stored.cache ?? false) : false,
-    };
+  const [preferences, setPreferences] = useState({
+    necessary: true,
+    diplomatic: false,
+    analytics: false,
+    cache: false,
   });
 
-  // 3. Keep useEffect ONLY for side-effects like initializing Google Analytics
+  // 💡 FIX 2: Check localStorage ONLY after mounting safely on the client
   useEffect(() => {
+    setIsMounted(true);
     const stored = getStoredConsent();
-    if (stored && stored.analytics) {
-      initializeGA();
+    
+    if (stored) {
+      setConsentGiven(stored.status);
+      setPreferences({
+        necessary: true,
+        diplomatic: stored.status === "custom" ? (stored.diplomatic ?? false) : false,
+        analytics: stored.status === "custom" ? (stored.analytics ?? false) : false,
+        cache: stored.status === "custom" ? (stored.cache ?? false) : false,
+      });
+
+      if (stored.analytics) {
+        initializeGA();
+      }
     }
   }, []);
 
-  if (consentGiven !== null) return null;
+  // Notify parent when the minimized cookie widget is visible at bottom-right.
+  // The full modal has a backdrop so it doesn't matter; only the small widget
+  // physically overlaps the AI chat button.
+  useEffect(() => {
+    if (!onVisibilityChange) return;
+    const miniWidgetVisible = isMounted && consentGiven === null && isMinimized;
+    onVisibilityChange(miniWidgetVisible);
+  }, [isMounted, consentGiven, isMinimized, onVisibilityChange]);
+
+  // 💡 FIX 3: If not mounted yet (Prerender Phase), return null.
+  // This keeps the generated HTML safe and free of the cookie box.
+  if (!isMounted || consentGiven !== null) return null;
   
   const handleAcceptAll = () => {
     const consentObject = { 

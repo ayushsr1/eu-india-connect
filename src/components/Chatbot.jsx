@@ -1,13 +1,14 @@
 import { useState, useRef, useEffect } from 'react';
 import { MessageSquare, X, Send, Bot, User, Sparkles } from 'lucide-react';
 
-export default function Chatbot() {
+export default function Chatbot({ cookieBannerActive = false }) {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
     { role: 'model', text: 'Hi! I am the EU-India Connect AI assistant. How can I help you today?' }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   
   const messagesEndRef = useRef(null);
 
@@ -18,6 +19,15 @@ export default function Chatbot() {
   useEffect(() => {
     scrollToBottom();
   }, [messages, isOpen]);
+
+  // Track screen size for responsive bottom offset
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 640px)');
+    setIsDesktop(mq.matches);
+    const handler = (e) => setIsDesktop(e.matches);
+    mq.addEventListener('change', handler);
+    return () => mq.removeEventListener('change', handler);
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -60,10 +70,22 @@ export default function Chatbot() {
     }
   };
 
+  // When the minimized cookie widget is visible at bottom-right, push the chat button above it.
+  // The full modal has a backdrop (z-9999) so it doesn't need this treatment.
+  // ↓↓ TUNE THESE VALUES to adjust position ↓↓
+  const MOBILE_OFFSET  = '7rem';   // mobile  — lower  (smaller = lower)
+  const DESKTOP_OFFSET = '11rem';  // desktop — higher (larger  = higher)
+  const bottomOffset = cookieBannerActive
+    ? (isDesktop ? DESKTOP_OFFSET : MOBILE_OFFSET)
+    : '1.5rem';
+
   return (
     <>
       {/* Floating Chat Button */}
-      <div className={`fixed bottom-6 right-6 z-50 transition-all duration-300 origin-bottom-right ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}>
+      <div
+        className={`fixed right-6 z-50 transition-[bottom,transform,opacity] duration-500 ease-in-out origin-bottom-right ${isOpen ? 'scale-0 opacity-0 pointer-events-none' : 'scale-100 opacity-100'}`}
+        style={{ bottom: bottomOffset }}
+      >
         {/* Tooltip hint that bounces slightly */}
         <div className="absolute -top-12 right-0 bg-white text-primary text-sm font-bold px-3 py-1.5 rounded-lg shadow-lg border border-gray-100 whitespace-nowrap animate-bounce flex items-center gap-1">
           Connect with EU-India AI! <Sparkles className="w-3 h-3 text-yellow-500" />
@@ -86,8 +108,8 @@ export default function Chatbot() {
 
       {/* Chat Window */}
       <div 
-        className={`fixed bottom-6 right-6 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden transition-all duration-300 z-50 origin-bottom-right ${isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0 pointer-events-none'}`}
-        style={{ height: '500px', maxHeight: '80vh' }}
+        className={`fixed right-6 w-80 sm:w-96 bg-white rounded-2xl shadow-2xl border border-gray-200 flex flex-col overflow-hidden transition-[bottom,transform,opacity] duration-500 ease-in-out z-50 origin-bottom-right ${isOpen ? 'scale-100 opacity-100' : 'scale-0 opacity-0 pointer-events-none'}`}
+        style={{ height: '500px', maxHeight: '80vh', bottom: bottomOffset }}
       >
         {/* Header */}
         <div className="relative bg-gradient-to-r from-primary to-blue-700 text-white p-5 flex justify-between items-center overflow-hidden shrink-0 shadow-md">

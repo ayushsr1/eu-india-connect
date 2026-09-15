@@ -10,6 +10,8 @@ import { trackPageView } from "./content/analytics";
 export default function Layout() {
   const [openMenu, setOpenMenu] = useState(null);
   const [lockedMenu, setLockedMenu] = useState(null);
+  // Tracks when the minimized cookie widget is visible at bottom-right
+  const [cookieBannerActive, setCookieBannerActive] = useState(false);
   const navRef = useRef(null);
   const location = useLocation();
 
@@ -64,7 +66,7 @@ export default function Layout() {
   return (
     <div className="min-h-screen flex flex-col bg-surface font-sans">
       <BackToTop />
-      <CookieConsent />
+      <CookieConsent onVisibilityChange={setCookieBannerActive} />
 
       <div className="sticky top-0 z-[999] w-full" ref={navRef}>
         <Navbar
@@ -77,7 +79,7 @@ export default function Layout() {
       <main id="main-content" className="flex-1 w-full">
         <Outlet />
       </main>
-      <Chatbot />
+      <Chatbot cookieBannerActive={cookieBannerActive} />
       <Footer />
     </div>
   );

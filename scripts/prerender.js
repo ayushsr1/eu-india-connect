@@ -88,7 +88,6 @@ function startServer() {
   });
 }
 
-// 3. Prerender all routes
 // 3. Prerender all routes in parallel batches
 async function prerender() {
   const routes = getRoutes();
