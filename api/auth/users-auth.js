@@ -1,6 +1,6 @@
 import dotenv from 'dotenv';
 dotenv.config();
-
+import { generateRequestUri } from './ebsi/services/generate-request-qr.js';
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
@@ -208,6 +208,24 @@ app.post('/api/auth/users-auth', async (req, res) => {
     });
   }
 });
+
+app.post('/api/services/generate-request-qr', authenticateToken, async (req, res) => {
+  try {
+    // Allows your frontend to request a custom credential check if needed, defaults to Momentum
+    const { credentialType } = req.body; 
+    
+    const finalRequestUri = await generateRequestUri(credentialType);
+
+    return res.json({
+      success: true,
+      qrCodeUri: finalRequestUri
+    });
+  } catch (err) {
+    console.error('VaaS QR Generation Error:', err);
+    return res.status(500).json({ error: 'Failed to process VaaS validation payload' });
+  }
+});
+
 
 if (process.env.NODE_ENV !== 'production' && process.env.VERCEL !== '1') {
   const port = process.env.PORT || 1337;
