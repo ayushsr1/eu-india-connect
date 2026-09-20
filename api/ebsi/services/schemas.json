@@ -1,0 +1,252 @@
+{
+  "ehic_prc": {
+    "name": "Provisional Replacement Certificate (EHIC)",
+    "schema_id": "z5fqhFPcuBeYZHnUbibhmtxDdoPhv4husBnvX4g5g8CeG",
+    "format": "jwt_vc_json"
+  },
+  "ebsi_accreditation": {
+    "name": "EBSI Verifiable Accreditation Record",
+    "schema_id": "zHXHLkJpZg4w9nt2GbEBbyE8uhkfirbmT3nF7mJ9kFnjv",
+    "format": "jwt_vc_json"
+  },
+  "alliance_id": {
+    "name": "Verifiable AllianceID",
+    "schema_id": "z4AWwo2KkphRCzZsqpNeXo7c9cCkV2HXFpGLKZ11XGqJn",
+    "format": "jwt_vc_json"
+  },
+  "generic_attestation": {
+    "name": "EBSI Verifiable Attestation",
+    "schema_id": "zH74MKkYTbQ6ZfTxufi6A3Aw8giS4piGm8dpgxFmkJjmu",
+    "format": "jwt_vc_json"
+  },
+  "edufiable": {
+    "name": "Edufiable Course Completion",
+    "schema_id": "zHfR1gs3fwCZVq5Bm1h21Cqro1W2Z31SooArG8fMGbZCE",
+    "format": "jwt_vc_json"
+  },
+  "horse_registry": {
+    "name": "Horse Registry Credential",
+    "schema_id": "z3JMmXrayDMgti16nyQkXgfSUXNi7VQyVXeYQLXk12Rh3",
+    "format": "jwt_vc_json"
+  },
+  "momentum_credential": {
+    "name": "Momentum Credential",
+    "schema_id": "zGv6NdTRhFLVbRCLDhBNYTQHGPaCwMru3RZEpmem9Uped",
+    "format": "jwt_vc_json"
+  },
+  "ebsi_vp_v11": {
+    "name": "EBSI Verifiable Presentation (VCDM 1.1)",
+    "schema_id": "zANJnsK3Ag35DkSPfNm9MDwRWQh3PfhuE4HHZCEtbsHad",
+    "format": "jwt_vp_json"
+  },
+  "status_list_2021": {
+    "name": "EBSI StatusList2021 Credential",
+    "schema_id": "zrpwfYDBB5CcZweDGtFfvSb5xgMsFetkcCDGKPZAPwk4",
+    "format": "jwt_vc_json"
+  },
+  "trusted_nodes_list": {
+    "name": "EBSI Trusted Nodes List",
+    "schema_id": "zDK9pjQs3Tcq9MH3darHWy8XKAQX8ZVvQUBgcwwe4CXZP",
+    "format": "jwt_vc_json"
+  },
+  "generic_attestation_v2": {
+    "name": "EBSI Verifiable Attestation (VCDM 2.0)",
+    "schema_id": "z9YYykLCLMkpeCqs4fqU99zFyH4Lqzwsj6Xb2a6wWbLGB",
+    "format": "jwt_vc_json"
+  },
+  "delegated_authorisation": {
+    "name": "EBSI Verifiable Delegated Authorisation",
+    "schema_id": "zH3RxXj4dKMfkieNWuRtvYoLFFrUzegddnCsx9uh5KALz",
+    "format": "jwt_vc_json"
+  },
+  "europass_edc": {
+    "name": "Europass EDC Credential (ELM 3.2)",
+    "schema_id": "zHfyKQvJ3GJQCFvhp73dwQDHosbhqSG9KkJ9MTMHVgLKu",
+    "format": "jwt_vc_json"
+  },
+  "key_attestation": {
+    "name": "Key Attestation Credential",
+    "schema_id": "zB4SuwS6q7DRUCHBFZusQR9toAWhxxuFDsacSsq1aXU6N",
+    "format": "jwt_vc_json"
+  },
+  "lpid": {
+    "name": "Legal Person Identification Data (LPID)",
+    "schema_id": "zBV5kEGuQc369UfJVtbLTsvKZmAbJ4vWPMkk9j1mnDL4y",
+    "format": "jwt_vc_json"
+  },
+  "ebsi_vp_v20": {
+    "name": "EBSI Verifiable Presentation (VCDM 2.0)",
+    "schema_id": "zHGvacACZRHpoRQr7Svf1hX2CqqXniSWTNXDmCAhrcPiy",
+    "format": "jwt_vp_json"
+  },
+  "timestamp_token": {
+    "name": "Timestamp Token Schema",
+    "schema_id": "zBgHcVuKq6C5ibr7N3cq56Yyhc3BuV1nfqBgSH7T96rwS",
+    "format": "jwt_vc_json"
+  },
+  "trust_model": {
+    "name": "EBSI Verifiable Trust Model",
+    "schema_id": "zEmYZfhPRJti799Hppa9Uuc7MFZ12ZEuCkLzWj39JN4Q",
+    "format": "jwt_vc_json"
+  },
+  "cpd_credentials": {
+    "name": "Continuous Professional Development",
+    "schema_id": "z4xUmj3Am1E8YPQ52HWY9CJYrBK4FRfwH9XkzYH2icoWL",
+    "format": "jwt_vc_json"
+  },
+  "doctor_id": {
+    "name": "Doctor ID (Physician Identity)",
+    "schema_id": "z9u7fgZ7quje89V13cHcvNvAnhc47Qz4Eo8nyhwAUhQDj",
+    "format": "jwt_vc_json"
+  },
+  "engineer_id": {
+    "name": "Engineer ID (Engineer Identity)",
+    "schema_id": "zBsAxxzJoZcW5qegamwPYjuLEwtPbpmUdShK5dd9sRdoq",
+    "format": "jwt_vc_json"
+  },
+  "student_card": {
+    "name": "European Student Card Credential",
+    "schema_id": "zDLcUTp35yBwacYrPK3vB2rgXnRzN1GoymfAryu5v2dGD",
+    "format": "jwt_vc_json"
+  },
+  "medical_accreditation": {
+    "name": "EBSI Medical Verifiable Accreditation",
+    "schema_id": "zEvny9bjfep21rdFTR24GNi4s76VJqFuKcLKmXNqXTJtR",
+    "format": "jwt_vc_json"
+  },
+  "professional_id": {
+    "name": "Professional ID Credential",
+    "schema_id": "z5oTG5zr5S3FuwZzs8vv5v6kyFHxYabAoDHHixnspweWJ",
+    "format": "jwt_vc_json"
+  },
+  "professional_suitability": {
+    "name": "Professional Suitability (Physicians)",
+    "schema_id": "z76vzVqEqLdfAwAUkdYwcWVjNCddAS86cSRsyEr2aHGRe",
+    "format": "jwt_vc_json"
+  },
+  "training_certificate": {
+    "name": "Professional Training Certificate",
+    "schema_id": "z3ugT7ajQ2Hb92DRHPsX4LVjUau6qrAdgAjsopTrsQugL",
+    "format": "jwt_vc_json"
+  },
+  "customs_clearance_poa": {
+    "name": "Customs Clearance Representative (PoA)",
+    "schema_id": "zBKWAxC4DG5ttrJJS3KjNKSbyvE4YCV8QRC2PRRNr9d6Q",
+    "format": "jwt_vc_json"
+  },
+  "vat_representation": {
+    "name": "VAT Representation Agreement",
+    "schema_id": "zGkAweyxgv8d9UVioBjBhfRxnwNeit6gk4MJTUJsxbdyx",
+    "format": "jwt_vc_json"
+  },
+  "verifiable_business_card": {
+    "name": "Verifiable Business Card",
+    "schema_id": "z7r3a5bmYY8Ji75EpKhmSWsFP3WiCa4ccV5haUH7cLZ7Y",
+    "format": "jwt_vc_json"
+  },
+  "importer_poa": {
+    "name": "Importer Power of Attorney",
+    "schema_id": "z5FrngEqyQ8rYkaPJeeVwtvGZ847QefL5wsmPbocRUMdV",
+    "format": "jwt_vc_json"
+  },
+  "educational_id": {
+    "name": "Verifiable Educational ID",
+    "schema_id": "zJ8ND5eRmfcW4BKzmeWKeZayeKfvpXs2hrwRsrNKtkoyN",
+    "format": "jwt_vc_json"
+  },
+  "essp_pda1": {
+    "name": "ESSP Portable Document A1",
+    "schema_id": "z7s3HhHogam7LRyCfrrbsnfegzTuH1XR1LCmVaSh8DrzU",
+    "format": "jwt_vc_json"
+  },
+  "euipo_trademark": {
+    "name": "EUIPO Trade Mark Registration Certificate",
+    "schema_id": "z9AuFizQ5BVvgJ7MxYEexkDWXLBFGngRdH2fkEQfoNW6t",
+    "format": "jwt_vc_json"
+  },
+  "hr_ds_badge": {
+    "name": "HR.DS.3 Badge Credential",
+    "schema_id": "z7tXzSDWLY6r8V7Rwe6FPj66CYSJ2Enk74cDY6mjvoCec",
+    "format": "jwt_vc_json"
+  },
+  "organization_id": {
+    "name": "Organization ID (ODI)",
+    "schema_id": "z6gJjiJGPTjW15PL3V9UC6wWLAjZ875PsrDaZTtHgGtqM",
+    "format": "jwt_vc_json"
+  },
+  "power_of_attorney": {
+    "name": "Power of Attorney (PoA)",
+    "schema_id": "z3w5Cf1xF2HTKvYagGvNX3qSnHesii3yvF2EgHyJhRQta",
+    "format": "jwt_vc_json"
+  },
+  "certificate_professional_competence": {
+    "name": "Certificate of Professional Competence",
+    "schema_id": "z5FNwwRNFxEvTjn4AGF3Jyc81SPWBABfyT247QN4jCBPg",
+    "format": "jwt_vc_json"
+  },
+  "medical_certifications": {
+    "name": "Professional Medical Certifications",
+    "schema_id": "zJ2eNcbpr8bJquzoNGeE1hv1deCtpj6qEX51xboiMvQ1L",
+    "format": "jwt_vc_json"
+  },
+  "education_accreditation": {
+    "name": "EBSI Education Verifiable Accreditation",
+    "schema_id": "zH8hXBEV1ZNQghxqHLykzpZutKBSgnXm6EyHAY7wz8bR1",
+    "format": "jwt_vc_json"
+  },
+  "my_academic_id": {
+    "name": "MyAcademicID Credential",
+    "schema_id": "zHAzGFtDHcX4y5MU3BfMERYRjcec5uKx1gShqWngtmGCa",
+    "format": "jwt_vc_json"
+  },
+  "natural_person_id": {
+    "name": "EBSI Natural Person Verifiable ID",
+    "schema_id": "z7jttrJCchGVrYH3fQdz8XfxTGWZ3BJZnwuewVTc92c6Z",
+    "format": "jwt_vc_json"
+  },
+  "legal_entity_id": {
+    "name": "EBSI Legal Entity Verifiable ID",
+    "schema_id": "zEpPQNRR7P4EDXcdjyrk8jPN9tBkhfafHRNp2ZBHQ7eS8",
+    "format": "jwt_vc_json"
+  },
+  "nova_ims_credential": {
+    "name": "NOVA IMS Digital Credential",
+    "schema_id": "zDbkpiR1AXmj88VXBMcPdKvSWsMPnj7N4zzXz7wDMV4F6",
+    "format": "jwt_vc_json"
+  },
+  "pm2_credential": {
+    "name": "PM2 Credential",
+    "schema_id": "z9B5xvQBJAbjmzoRF2jw37MMhmibFrLurUB4fTBRWfz3h",
+    "format": "jwt_vc_json"
+  },
+  "ehic_card": {
+    "name": "European Health Insurance Card (EHIC)",
+    "schema_id": "zBqfQTWHdxajXMdw9a3PHjGWscK1CVKPtkrfprn7MqKgF",
+    "format": "jwt_vc_json"
+  },
+  "pda1_document": {
+    "name": "Portable Document A1 (PDA1)",
+    "schema_id": "zCRTVTChABFqr9tV324BKncci4q7V1FzDK9A5XgmHFmiN",
+    "format": "jwt_vc_json"
+  },
+  "pid_natural_person": {
+    "name": "Person Identification Data (Natural Person)",
+    "schema_id": "z4bgpN8zjHe8v9nFbRzU2eRaAfRLDozRzYcYKdjr1pX7s",
+    "format": "jwt_vc_json"
+  },
+  "pid_nested": {
+    "name": "Person Identification Data (Nested)",
+    "schema_id": "z5XWLEnnr1p9xSkLsDyS6tnSURePgVCy754Kw8ernGDqD",
+    "format": "jwt_vc_json"
+  },
+  "verifiable_authorisation": {
+    "name": "EBSI Verifiable Authorisation",
+    "schema_id": "zBE5cU4EGs5AABdrPRfMfGSZ63oMi6yet5gYTEKYmstAa",
+    "format": "jwt_vc_json"
+  },
+  "commercial_invoice": {
+    "name": "Commercial Invoice Credential",
+    "schema_id": "z4Bew5E3stdpHouzDyRH29ow7W1Ctg7Pcy5wPFWdS3FXH",
+    "format": "jwt_vc_json"
+  }
+}

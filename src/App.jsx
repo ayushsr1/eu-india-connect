@@ -39,11 +39,13 @@ import EurostatTeaser from "./pages/misc/EurostatTeaser";
 import Auth from "./pages/home/Auth"
 // import NetworkSandbox from "./pages/home/NetworkSandbox";
 import CredentialVerifier from "./components/member-space/CredentialVerifier";
-import ValidateDid from "./components/member-space/ValidateDid";
 import ResolveDid from "./components/member-space/ResolveDid";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 import MembershipPlans from "./pages/home/MembershipPlans";
 import MemberSpace from "./components/member-space/MemberSpace";
+import CredentialRequester from "./components/member-space/CredentialRequester";
+import VerifySession from "./components/member-space/candidate-screen/VerifySession";
+import NotificationWrapper from "./components/member-space/NotificationWrapper";
 
 export default function App() {
   return (
@@ -84,23 +86,38 @@ export default function App() {
 
           <Route path="/auth" element={<Auth />} />
           <Route path="/membership-plans" element={<MembershipPlans />} />
-          <Route path="/member-space" element={<ProtectedRoute><MemberSpace /></ProtectedRoute>} />
+          <Route path="/member-space" element={<ProtectedRoute><NotificationWrapper><MemberSpace /></NotificationWrapper></ProtectedRoute>} />
           {/* Main Verifier Page */}
           <Route 
             path="/member-space/credential-verifier" 
             element={
               <ProtectedRoute>
-                <CredentialVerifier />
+                <NotificationWrapper>
+                  <CredentialVerifier />
+                </NotificationWrapper>
+              </ProtectedRoute>
+            } 
+          />
+
+          <Route 
+            path="/member-space/candidate-screen/verify-session/:sessionId" 
+            element={
+              <ProtectedRoute>
+                <NotificationWrapper>
+                  <VerifySession />
+                </NotificationWrapper>
               </ProtectedRoute>
             } 
           />
 
           {/* Validation Sub-Page */}
           <Route 
-            path="/member-space/did-validater" 
+            path="/member-space/request-credential" 
             element={
               <ProtectedRoute>
-                <ValidateDid />
+                <NotificationWrapper>
+                  <CredentialRequester />
+                </NotificationWrapper>
               </ProtectedRoute>
             } 
           />
@@ -110,7 +127,9 @@ export default function App() {
             path="/member-space/did-resolver" 
             element={
               <ProtectedRoute>
-                <ResolveDid />
+                <NotificationWrapper>
+                  <ResolveDid />
+                </NotificationWrapper>
               </ProtectedRoute>
             } 
           />        

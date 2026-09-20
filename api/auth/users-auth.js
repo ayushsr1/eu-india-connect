@@ -1,11 +1,21 @@
 import dotenv from 'dotenv';
 dotenv.config();
-import { generateRequestUri } from './ebsi/services/generate-request-qr.js';
 import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import cors from 'cors';
 import { neon } from '@neondatabase/serverless';
+
+// EBSI & API Route Handlers
+import resolveDidHandler from '../ebsi/resolveDid.js';
+import verifyJwtHandler from '../ebsi/verify-jwt.js';
+import definitionsHandler from '../ebsi/services/definitions.js';
+import requestObjectHandler from '../ebsi/services/request-object.js';
+import requestToWalletHandler from '../ebsi/services/request-to-wallet.js';
+import chatHandler from '../chat.js';
+import contactHandler from '../contact.js';
+import subscribeHandler from '../subscribe.js';
+import getNotificationHandler from '../ebsi/services/get-notification.js';
 
 const app = express();
 
@@ -209,23 +219,21 @@ app.post('/api/auth/users-auth', async (req, res) => {
   }
 });
 
-app.post('/api/services/generate-request-qr', authenticateToken, async (req, res) => {
-  try {
-    // Allows your frontend to request a custom credential check if needed, defaults to Momentum
-    const { credentialType } = req.body; 
-    
-    const finalRequestUri = await generateRequestUri(credentialType);
+// EBSI SERVICES & OTHER BACKEND APIS FOR TESTING
 
-    return res.json({
-      success: true,
-      qrCodeUri: finalRequestUri
-    });
-  } catch (err) {
-    console.error('VaaS QR Generation Error:', err);
-    return res.status(500).json({ error: 'Failed to process VaaS validation payload' });
-  }
-});
+app.all('/api/ebsi/resolveDid', (req, res) => resolveDidHandler(req, res));
+app.all(['/api/ebsi/verify', '/api/ebsi/verify-jwt', '/api/ebsi/verify-credential', '/api/ebsi/verify-presentation'], (req, res) => verifyJwtHandler(req, res));
 
+// EBSI Services Endpoints
+app.all(['/api/ebsi/services/definition', '/api/ebsi/definition', '/api/ebsi/services/definitions'], (req, res) => definitionsHandler(req, res));
+app.all(['/api/ebsi/services/request-object', '/api/ebsi/request-object'], (req, res) => requestObjectHandler(req, res));
+app.all(['/api/ebsi/services/request-to-wallet', '/api/ebsi/request-to-wallet'], (req, res) => requestToWalletHandler(req, res));
+app.all(['/api/ebsi/services/get-notification', '/api/ebsi/get-notification'], (req, res) => getNotificationHandler(req, res));
+
+// Chat, Contact & Subscription Endpoints
+app.all('/api/chat', (req, res) => chatHandler(req, res));
+app.all('/api/contact', (req, res) => contactHandler(req, res));
+app.all('/api/subscribe', (req, res) => subscribeHandler(req, res));
 
 if (process.env.NODE_ENV !== 'production' && process.env.VERCEL !== '1') {
   const port = process.env.PORT || 1337;

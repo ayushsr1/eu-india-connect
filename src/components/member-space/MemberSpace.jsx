@@ -11,18 +11,18 @@ import { Link } from "react-router-dom";
 export default function MemberSpace() {
   const features = [
     {
-      id: "validate-did",
-      title: "Validate DID",
+      id: "request-credential",
+      title: "Request Credential",
       description:
-        "Check if a Decentralized Identifier (DID) is correctly formatted and valid according to EBSI standards.",
+        "Request Credentials for EU citizens and residents",
       icon: ShieldCheck,
       color: "from-blue-500 to-indigo-600",
-      path: "/member-space/did-validater",
+      path: "/member-space/request-credential",
       badge: "Available",
     },
     {
       id: "resolve-did",
-      title: "Resolve DID",
+      title: "DID Resolver",
       description:
         "Resolve any did:ebsi identifier and fetch its DID Document from the EBSI network.",
       icon: Search,

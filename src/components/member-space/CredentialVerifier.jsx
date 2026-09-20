@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import {
   ShieldCheck,
@@ -8,40 +8,161 @@ import {
   Loader2,
   ArrowLeft,
   BadgeCheck,
+  Fingerprint,
+  ChevronDown,
+  User,
+  Calendar,
+  Building,
+  Key,
+  Copy,
+  Check,
+  Code2
 } from "lucide-react";
 
 export default function CredentialVerifier() {
   const navigate = useNavigate();
-  const [vcJwt, setVcJwt] = useState("");
+  
+  // State variables for dropdown selector and text input fields
+  const [verifyType, setVerifyType] = useState("vc"); // Default selection path
+  const [tokenInput, setTokenInput] = useState("");
+  const [memberDid, setMemberDid] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [showRawJson, setShowRawJson] = useState(false);
+  
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  async function verifyCredential() {
+  useEffect(() => {
+    // Check if real-time notification wrapper cached token credentials during navigation hops
+    const autoType = sessionStorage.getItem("autofill_type");
+    const autoVpJwt = sessionStorage.getItem("autofill_vpJwt");
+    const autoDid = sessionStorage.getItem("autofill_memberDid");
+
+    if (autoVpJwt) {
+      // AUTO-FILL MAGIC: Populate values inside state values automatically
+      setVerifyType(autoType || "vp");
+      setTokenInput(autoVpJwt);
+      if (autoDid) setMemberDid(autoDid);
+
+      console.log("🎯 Automation pipeline success: Token credentials loaded cleanly into inputs!");
+
+      // Clear session entries immediately so inputs clear naturally if refreshed
+      sessionStorage.removeItem("autofill_type");
+      sessionStorage.removeItem("autofill_vpJwt");
+      sessionStorage.removeItem("autofill_memberDid");
+    }
+  }, []);
+
+  async function handleVerify() {
+    if (!tokenInput.trim()) return;
     setLoading(true);
     setResult(null);
+    setShowRawJson(false);
+
+    // Assembling body configuration dynamically based on dropdown selection
+    const payload = { type: verifyType };
+    if (verifyType === "vc") {
+      payload.vcJwt = tokenInput.trim();
+    } else {
+      payload.vpJwt = tokenInput.trim();
+      if (memberDid.trim()) payload.memberDid = memberDid.trim();
+    }
 
     try {
-      const response = await fetch("/api/ebsi/verify-credential", {
+      // Re-routed straight to unified all-in-one /api/ebsi/verify endpoint
+      const response = await fetch("/api/ebsi/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ vcJwt }),
+        body: JSON.stringify(payload),
       });
 
       const data = await response.json();
       setResult(data);
     } catch (error) {
+      console.error("Unified verification service failure:", error);
       setResult({
         verified: false,
-        error: "Unable to contact verification service",
+        error: "Unable to contact unified verification service gateway",
       });
     } finally {
       setLoading(false);
     }
   }
 
+  // Helper utility to safely pull out subject details from VC or VP token responses
+  const getSubjectDetails = () => {
+    if (!result || !result.verified) return null;
+    const target = result.type === "vc" ? result.credential : (result.extractedVc || result.presentation);
+    if (!target) return null;
+
+    const s = target.credentialSubject || target.verifiablePresentation?.verifiableCredential?.[0]?.credentialSubject;
+    
+    return {
+      firstName: s?.firstName || s?.gn || s?.name || (result.type === "vp" ? "Verifiable Presentation Envelope" : "Holder"),
+      lastName: s?.familyName || s?.fn || "",
+      dob: s?.dateOfBirth || s?.dob || null,
+      gender: s?.gender || null,
+      personalIdentifier: s?.personalIdentifier || s?.id || null,
+      institution: s?.in || "EBSI Network Ledger",
+      raw: s || target
+    };
+  };
+
+  const subject = getSubjectDetails();
+
+  const handleCopyJson = async () => {
+    try {
+      await navigator.clipboard.writeText(JSON.stringify(result, null, 2));
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch (err) {
+      console.error("Failed to copy JSON:", err);
+    }
+  };
+
+  const getIssuerDid = () => {
+    if (!result) return "";
+    const target = result.credential || result.extractedVc || result.presentation;
+    if (typeof target?.issuer === "string") return target.issuer;
+    if (typeof target?.issuer?.id === "string") return target.issuer.id;
+    return target?.verifiablePresentation?.holder || "did:ebsi:v2:...";
+  };
+
+  const getIssuanceDate = () => {
+    if (!result) return null;
+    const target = result.credential || result.extractedVc || result.presentation;
+    const dateStr = target?.issuanceDate || target?.validFrom || target?.verifiablePresentation?.issuanceDate;
+    if (!dateStr) return null;
+    try {
+      return new Date(dateStr).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    } catch {
+      return dateStr;
+    }
+  };
+
+  const getExpirationDate = () => {
+    if (!result) return null;
+    const target = result.credential || result.extractedVc || result.presentation;
+    const dateStr = target?.expirationDate || target?.validUntil;
+    if (!dateStr) return null;
+    try {
+      return new Date(dateStr).toLocaleDateString("en-GB", {
+        day: "numeric",
+        month: "short",
+        year: "numeric"
+      });
+    } catch {
+      return dateStr;
+    }
+  };
+
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
-      {/* Top Bar */}
+      {/* Top Bar Navigation */}
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
           <button
@@ -63,210 +184,265 @@ export default function CredentialVerifier() {
         </div>
       </header>
 
-      {/* Main Content */}
+      {/* Main Content Layout Container */}
       <main className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
-        {/* Page Header */}
+        
+        {/* Page Header Titles */}
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
-            ● EBSI Tool
+            ● VaaS Validation Hub
           </div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">
-            Credential Verifier
+            Ecosystem Credential Verifier
           </h1>
           <p className="mt-2 text-slate-400 max-w-xl">
-            Paste a Verifiable Credential JWT to validate its authenticity on the EBSI network.
+            Cryptographically validate tokens and presentation envelopes against public EBSI blockchain registries.
           </p>
         </div>
 
-        {/* Verifier Card */}
+        {/* Primary Input Panel */}
         <div className="bg-slate-900/80 border border-slate-700/60 rounded-3xl p-6 sm:p-8 shadow-xl">
-          {/* Header */}
+          
           <div className="flex items-start gap-4 mb-6">
             <div className="p-3 bg-blue-500/15 border border-blue-500/25 rounded-2xl">
               <ShieldCheck className="w-6 h-6 text-blue-400" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Verify EBSI Credential</h2>
+              <h2 className="text-xl font-bold text-white">Verification Engine</h2>
               <p className="text-sm text-slate-400 mt-1">
-                Supports Verifiable Attestations issued on EBSI Mainnet / Pilot
+                Select validation profile maps to open up verifiable tokens.
               </p>
             </div>
           </div>
 
-          {/* Textarea */}
+          {/* Verification Type Selector Dropdown */}
           <div className="mb-5">
             <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-              Verifiable Credential (JWT)
+              Select Validation Protocol Layer
+            </label>
+            <div className="relative">
+              <select
+                value={verifyType}
+                onChange={(e) => {
+                  setVerifyType(e.target.value);
+                  setResult(null); // Wipe outdated configurations
+                }}
+                className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none cursor-pointer font-medium"
+              >
+                <option value="vc">Verifiable Credential (VC JWT Mode) — Direct Document Check</option>
+                <option value="vp">Verifiable Presentation (VP JWT Mode) — Envelope & Holder Check</option>
+              </select>
+              <ChevronDown className="w-4 h-4 text-slate-500 absolute right-4 top-4.5 pointer-events-none" />
+            </div>
+          </div>
+
+          {/* Dynamic Holder DID Input (Visible when VP mode is selected) */}
+          {verifyType === "vp" && (
+            <div className="mb-5 animate-in fade-in slide-in-from-top-2 duration-200">
+              <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
+                <Fingerprint className="w-3.5 h-3.5 text-blue-400" /> Target Holder DID
+              </label>
+              <input
+                type="text"
+                value={memberDid}
+                onChange={(e) => setMemberDid(e.target.value)}
+                placeholder="did:ebsi:z2dmzD81cgPx8Vki7JbuuMmFYrWPgYoy..."
+                className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-200 placeholder:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 font-mono text-xs"
+              />
+              <p className="text-[11px] text-slate-500 mt-1.5 pl-1">
+                Leave completely blank to let our backend extractor layer attempt an automated Base64 decode string pull.
+              </p>
+            </div>
+          )}
+
+          {/* Token String Payload Input Textarea */}
+          <div className="mb-6">
+            <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
+              Paste Raw Token String Payload (JWT)
             </label>
             <textarea
-              value={vcJwt}
-              onChange={(e) => setVcJwt(e.target.value)}
-              placeholder="eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9..."
-              rows={8}
-              className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-200 placeholder:text-slate-600 focus:outline-none focus:ring-2 focus:ring-blue-500/50 focus:border-blue-500/50 resize-none font-mono"
+              value={tokenInput}
+              onChange={(e) => setTokenInput(e.target.value)}
+              placeholder={verifyType === "vc" ? "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJ2YyI6..." : "eyJhbGciOiJFUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3Mi..."}
+              rows={6}
+              className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-200 placeholder:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 resize-none font-mono text-xs leading-normal"
             />
           </div>
 
-          {/* Button */}
+          {/* Execution Button Trigger */}
           <button
-            onClick={verifyCredential}
-            disabled={!vcJwt || loading}
-            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 disabled:from-slate-700 disabled:to-slate-700 disabled:cursor-not-allowed text-white font-semibold rounded-2xl transition-all shadow-lg shadow-blue-900/20"
+            onClick={handleVerify}
+            disabled={!tokenInput.trim() || loading}
+            className="w-full sm:w-auto flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 disabled:from-slate-700 disabled:to-slate-700 disabled:cursor-not-allowed text-white font-semibold rounded-2xl transition-all shadow-lg shadow-blue-900/20 text-sm"
           >
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Verifying on EBSI...
+                Interrogating EBSI Network...
               </>
             ) : (
               <>
                 <FileKey className="w-4 h-4" />
-                Verify Credential
+                Execute Verification Loop
               </>
             )}
           </button>
 
-          {/* Result */}
+          {/* Dynamic Result Rendering Segment */}
           {result && (
-            <div className="mt-8">
+            <div className="mt-8 animate-in fade-in duration-300">
               {result.verified ? (
                 <div className="bg-slate-950 border border-emerald-500/40 rounded-3xl overflow-hidden shadow-xl shadow-emerald-900/20">
-                  {/* Top Banner */}
-                  <div className="bg-emerald-600/20 border-b border-emerald-500/30 px-6 py-4 flex items-center gap-3">
-                    <div className="p-2 bg-emerald-500 rounded-xl">
-                      <CheckCircle2 className="w-5 h-5 text-white" />
+                  
+                  {/* Top Success Status Banner */}
+                  <div className="bg-emerald-600/20 border-b border-emerald-500/30 px-6 py-4 flex items-center justify-between">
+                    <div className="flex items-center gap-3">
+                      <div className="p-2 bg-emerald-500 rounded-xl">
+                        <CheckCircle2 className="w-5 h-5 text-white" />
+                      </div>
+                      <div>
+                        <h3 className="text-lg font-bold text-emerald-300">
+                          Signature Validation Success
+                        </h3>
+                        <p className="text-xs text-emerald-200/80 font-mono">
+                          EBSI Blockchain Ledger • {result.type === "vp" ? "Verifiable Presentation Envelope" : "Verifiable Credential"} Validated
+                        </p>
+                      </div>
                     </div>
-                    <div>
-                      <h3 className="text-lg font-bold text-emerald-300">
-                        Credential Successfully Verified
-                      </h3>
-                      <p className="text-xs text-emerald-200/80">
-                        EBSI Mainnet • Valid Attestation
-                      </p>
-                    </div>
+
+                    <button
+                      onClick={() => setShowRawJson(!showRawJson)}
+                      className="flex items-center gap-1.5 px-3 py-1.5 bg-slate-900 hover:bg-slate-800 border border-slate-700 rounded-xl text-xs text-slate-300 font-mono transition-colors"
+                    >
+                      <Code2 className="w-3.5 h-3.5 text-blue-400" />
+                      {showRawJson ? "Hide JSON" : "Raw JSON"}
+                    </button>
                   </div>
 
-                  {/* Body */}
+                  {/* Body Content */}
                   <div className="p-6 space-y-6">
-                    {/* Identity */}
-                    <div className="flex items-start gap-4">
-                      <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg">
-                        {result.credential?.credentialSubject?.firstName?.[0]}
-                        {result.credential?.credentialSubject?.familyName?.[0]}
-                      </div>
-                      <div>
-                        <h4 className="text-xl font-bold text-white">
-                          {result.credential?.credentialSubject?.firstName}{" "}
-                          {result.credential?.credentialSubject?.familyName}
-                        </h4>
-                        <p className="text-sm text-slate-300 mt-0.5">
-                          {result.credential?.credentialSubject?.gender} • Born{" "}
-                          {result.credential?.credentialSubject?.dateOfBirth}
-                        </p>
-                        <div className="flex flex-wrap gap-2 mt-2">
-                          {result.credential?.credentialSubject?.nationality?.map((nat) => (
-                            <span
-                              key={nat}
-                              className="px-2.5 py-0.5 bg-blue-600/30 text-blue-200 text-xs font-medium rounded-full border border-blue-500/40"
-                            >
-                              {nat}
+                    {/* Identity Avatar & Subject Details */}
+                    {subject && (
+                      <div className="flex items-start gap-4">
+                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-indigo-600 flex items-center justify-center text-white font-bold text-xl shadow-lg shrink-0">
+                          {subject.firstName?.[0] || "U"}{subject.lastName?.[0] || ""}
+                        </div>
+                        <div>
+                          <h4 className="text-xl font-bold text-white">
+                            {subject.firstName} {subject.lastName}
+                          </h4>
+                          <p className="text-sm text-slate-300 mt-0.5">
+                            {subject.gender !== "N/A" ? subject.gender : ""} {subject.dob ? `• Born ${subject.dob}` : ""}
+                          </p>
+                          <div className="flex flex-wrap gap-2 mt-2">
+                            <span className="px-2.5 py-0.5 bg-blue-600/30 text-blue-200 text-xs font-medium rounded-full border border-blue-500/40">
+                              {subject.institution}
                             </span>
-                          ))}
-                          {result.credential?.credentialSubject?.ageOver18 && (
                             <span className="px-2.5 py-0.5 bg-emerald-600/30 text-emerald-200 text-xs font-medium rounded-full border border-emerald-500/40">
-                              Age 18+
+                              Verified Cryptographically
                             </span>
-                          )}
+                          </div>
                         </div>
                       </div>
-                    </div>
+                    )}
 
-                    {/* Info Grid */}
+                    {/* Metadata Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-4">
-                        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                          Personal Identifier
+                      {subject?.personalIdentifier && (
+                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                          <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1 flex items-center gap-1.5">
+                            <User className="w-3.5 h-3.5 text-blue-400" /> Personal Identifier
+                          </p>
+                          <p className="text-sm font-mono text-white break-all">
+                            {subject.personalIdentifier}
+                          </p>
+                        </div>
+                      )}
+
+                      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1 flex items-center gap-1.5">
+                          <Building className="w-3.5 h-3.5 text-blue-400" /> Verification Protocol
                         </p>
-                        <p className="text-sm font-mono text-white">
-                          {result.credential?.credentialSubject?.personalIdentifier}
+                        <p className="text-sm text-white font-medium">
+                          {result.type === "vp" ? "Verifiable Presentation (VP)" : "Verifiable Credential (VC)"}
                         </p>
                       </div>
 
-                      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-4">
-                        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                          Place of Birth
-                        </p>
-                        <p className="text-sm text-white">
-                          {result.credential?.credentialSubject?.placeOfBirth?.addressLocality},{" "}
-                          {result.credential?.credentialSubject?.placeOfBirth?.addressCountry}
-                        </p>
-                      </div>
+                      {getIssuanceDate() && (
+                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                          <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1 flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-blue-400" /> Issued Date
+                          </p>
+                          <p className="text-sm text-slate-200 font-medium">
+                            {getIssuanceDate()}
+                          </p>
+                        </div>
+                      )}
 
-                      <div className="bg-slate-900 border border-slate-700 rounded-2xl p-4 sm:col-span-2">
-                        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                          Current Address
-                        </p>
-                        <p className="text-sm text-white">
-                          {result.credential?.credentialSubject?.currentAddress?.fullAddress}
-                        </p>
-                      </div>
+                      {getExpirationDate() && (
+                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                          <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1 flex items-center gap-1.5">
+                            <Calendar className="w-3.5 h-3.5 text-blue-400" /> Valid Until
+                          </p>
+                          <p className="text-sm text-slate-200 font-medium">
+                            {getExpirationDate()}
+                          </p>
+                        </div>
+                      )}
+
+                      {getIssuerDid() && (
+                        <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:col-span-2">
+                          <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1 flex items-center gap-1.5">
+                            <Key className="w-3.5 h-3.5 text-blue-400" /> Issuer DID
+                          </p>
+                          <p className="text-xs font-mono text-slate-300 break-all">
+                            {getIssuerDid()}
+                          </p>
+                        </div>
+                      )}
                     </div>
 
-                    {/* Meta */}
-                    <div className="border-t border-slate-700 pt-5 grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
-                      <div>
-                        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                          Issued
-                        </p>
-                        <p className="text-slate-200 font-medium">
-                          {new Date(result.credential?.issuanceDate).toLocaleDateString("en-GB", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </p>
+                    {/* Raw JSON Debug View */}
+                    {showRawJson && (
+                      <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 relative animate-in fade-in duration-200">
+                        <div className="flex items-center justify-between mb-2 pb-2 border-b border-slate-800">
+                          <span className="text-xs font-mono text-slate-400 uppercase">Verification Payload Output</span>
+                          <button
+                            onClick={handleCopyJson}
+                            className="flex items-center gap-1 text-xs text-blue-400 hover:text-blue-300 font-mono"
+                          >
+                            {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                            {copied ? "Copied" : "Copy Payload"}
+                          </button>
+                        </div>
+                        <pre className="text-[11px] font-mono text-emerald-400 overflow-x-auto p-2 bg-slate-950 rounded-xl leading-relaxed max-h-72">
+                          {JSON.stringify(result, null, 2)}
+                        </pre>
                       </div>
-                      <div>
-                        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                          Valid Until
-                        </p>
-                        <p className="text-slate-200 font-medium">
-                          {new Date(result.credential?.expirationDate).toLocaleDateString("en-GB", {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          })}
-                        </p>
-                      </div>
-                      <div>
-                        <p className="text-[11px] uppercase tracking-wider text-slate-400 font-semibold mb-1">
-                          Issuer
-                        </p>
-                        <p
-                          className="text-slate-200 font-mono text-xs truncate"
-                          title={result.credential?.issuer}
-                        >
-                          {result.credential?.issuer?.replace("did:ebsi:", "ebsi:")}
-                        </p>
-                      </div>
-                    </div>
+                    )}
+
                   </div>
                 </div>
               ) : (
-                <div className="bg-slate-950 border border-red-500/40 rounded-3xl p-6">
+                /* Verification Failed State */
+                <div className="bg-slate-950 border border-red-500/40 rounded-3xl p-6 shadow-xl shadow-red-950/20">
                   <div className="flex items-center gap-3 mb-3">
                     <div className="p-2 bg-red-500 rounded-xl">
                       <XCircle className="w-5 h-5 text-white" />
                     </div>
-                    <h3 className="text-lg font-bold text-red-300">Verification Failed</h3>
+                    <div>
+                      <h3 className="text-lg font-bold text-red-300">Verification Failed</h3>
+                      <p className="text-xs text-red-400/80 font-mono">Cryptographic Check Error</p>
+                    </div>
                   </div>
-                  <p className="text-sm text-red-200">
-                    {result.error || "The credential could not be verified."}
+                  <p className="text-sm text-red-200 mt-2 bg-red-950/30 p-3 rounded-xl border border-red-900/40 font-mono text-xs">
+                    {result.error || "The credential or presentation envelope could not be verified against the EBSI network."}
                   </p>
                 </div>
               )}
             </div>
           )}
+
         </div>
       </main>
     </div>
