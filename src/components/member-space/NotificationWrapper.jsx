@@ -7,17 +7,33 @@ export default function NotificationWrapper({ children }) {
   const [activeAlert, setActiveAlert] = useState(null);
 
   useEffect(() => {
-    // Poll our tiny in-memory notification checker API every 3 seconds
+    // Poll our in-memory notification checker API every 3 seconds
     const interval = setInterval(async () => {
       try {
-        const res = await fetch("/api/ebsi/services/get-notification");
-        const data = await res.json();
+        let res = await fetch("/api/ebsi/services/get-notification");
+        const contentType = res.headers.get("content-type") || "";
+        
+        if (!contentType.includes("application/json")) {
+          // Fallback to backend server on port 1337 if dev proxy doesn't handle it
+          try {
+            res = await fetch("http://localhost:1337/api/ebsi/services/get-notification");
+          } catch {
+            return;
+          }
+        }
+
+        if (!res.ok) return;
+
+        const text = await res.text();
+        if (!text || text.trim().startsWith("<")) return;
+
+        const data = JSON.parse(text);
 
         if (data.hasNewNotification) {
           setActiveAlert(data.notification);
         }
       } catch (err) {
-        console.error("Notification pull failure:", err);
+        // Silent catch for background notification poll
       }
     }, 3000);
 

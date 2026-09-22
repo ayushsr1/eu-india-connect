@@ -22,14 +22,27 @@ export default function ResolveDid() {
     setResult(null);
 
     try {
-      // Replace with your actual API endpoint
-      const response = await fetch("/api/ebsi/resolveDid", {
+      let response = await fetch("/api/ebsi/resolveDid", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ did: did.trim() }),
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        try {
+          response = await fetch("http://localhost:1337/api/ebsi/resolveDid", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ did: did.trim() }),
+          });
+        } catch {
+          // ignore
+        }
+      }
+
+      const text = await response.text();
+      const data = JSON.parse(text);
       setResult(data);
     } catch (error) {
       setResult({ resolved: false, error: "Unable to resolve DID" });

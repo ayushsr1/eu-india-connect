@@ -70,13 +70,27 @@ export default function CredentialVerifier() {
 
     try {
       // Re-routed straight to unified all-in-one /api/ebsi/verify endpoint
-      const response = await fetch("/api/ebsi/verify", {
+      let response = await fetch("/api/ebsi/verify", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
       });
 
-      const data = await response.json();
+      const contentType = response.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        try {
+          response = await fetch("http://localhost:1337/api/ebsi/verify", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+          });
+        } catch {
+          // ignore
+        }
+      }
+
+      const text = await response.text();
+      const data = JSON.parse(text);
       setResult(data);
     } catch (error) {
       console.error("Unified verification service failure:", error);

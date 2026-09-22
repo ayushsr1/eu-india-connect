@@ -63,14 +63,11 @@ export default function MembershipPlans() {
           <span>● Connect EU-India Trade with EBSI Mainnet</span>
         </div>
         <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-          Unlock EU-India Bilateral Membership
-        </h1>
-        <p className="mt-4 text-lg text-slate-400 max-w-2xl mx-auto">
-          instantly to unlock official EU-India accreditation, trade insights, and premium networks
-        </p>
+          Unlock EU-India Connect Membership
+        </h1>       
 
-        <div className="mt-8 flex justify-center items-center">
-          <div className="flex items-center gap-3 px-5 py-2.5 rounded-full border border-slate-800 bg-slate-900/50 backdrop-blur-sm text-sm shadow-sm shadow-black/10">
+        <div className="mt-6 flex justify-center items-center">
+          <div className="flex items-center gap-3 px-5 py-1.5 rounded-full border border-slate-800 bg-slate-900/50 backdrop-blur-sm text-sm shadow-sm shadow-black/10">
             <span className="text-slate-400 font-medium">Already a member?</span>
             <button
               onClick={() => {

@@ -5,11 +5,23 @@ import {
   Search,
   FileKey,
   ArrowRight,
+  BarChart3,
+  Zap
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
 export default function MemberSpace() {
   const features = [
+    {
+      id: "market-dashboard",
+      title: "Market Analytics Engine",
+      description:
+        "14-endpoint institutional financial aggregator with real-time WebSocket price streams, SEC audits & macro data.",
+      icon: BarChart3,
+      color: "from-amber-500 to-orange-600",
+      path: "/member-space/market-dashboard",
+      badge: "PAID MEMBER PRO 🌟",
+    },
     {
       id: "request-credential",
       title: "Request Credential",

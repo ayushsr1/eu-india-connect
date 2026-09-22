@@ -46,6 +46,7 @@ import MemberSpace from "./components/member-space/MemberSpace";
 import CredentialRequester from "./components/member-space/CredentialRequester";
 import VerifySession from "./components/member-space/candidate-screen/VerifySession";
 import NotificationWrapper from "./components/member-space/NotificationWrapper";
+import MarketDashboard from "./components/member-space/MarketDashboard";
 
 export default function App() {
   return (
@@ -129,6 +130,18 @@ export default function App() {
               <ProtectedRoute>
                 <NotificationWrapper>
                   <ResolveDid />
+                </NotificationWrapper>
+              </ProtectedRoute>
+            } 
+          />
+
+          {/* Market Dashboard (Paid Members) */}
+          <Route 
+            path="/member-space/market-dashboard" 
+            element={
+              <ProtectedRoute>
+                <NotificationWrapper>
+                  <MarketDashboard />
                 </NotificationWrapper>
               </ProtectedRoute>
             } 
