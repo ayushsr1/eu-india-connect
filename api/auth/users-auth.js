@@ -30,7 +30,7 @@ app.use(cors({
 app.use(express.json());
 
 // Market data mapping. Keep the internal path as a compatibility alias.
-app.all(['/api/market-data', '/api/_handlers/market-data'], marketDataHandler);
+app.all(['/api/_handlers/market-data'], marketDataHandler);
 app.all('/api/finnhub/webhook', finnhubWebhookHandler);
 
 // JWT Middleware and Generators
