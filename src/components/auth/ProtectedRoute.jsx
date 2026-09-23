@@ -34,7 +34,6 @@ export default function ProtectedRoute({ children }) {
         // Token is invalid / expired — clean up and redirect
         localStorage.removeItem('token');
         localStorage.removeItem('userPersona');
-        localStorage.removeItem('membershipPlan');
         setAuthState('unauthenticated');
       });
   };

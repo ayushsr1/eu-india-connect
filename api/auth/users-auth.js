@@ -4,7 +4,7 @@ import express from 'express';
 import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import cors from 'cors';
-import { neon } from '@neondatabase/serverless';
+import { getDb } from '../_lib/db.js'
 
 // EBSI & API Route Handlers
 import resolveDidHandler from '../ebsi/resolveDid.js';
@@ -19,53 +19,24 @@ import getNotificationHandler from '../ebsi/services/get-notification.js';
 import marketDataHandler from '../_handlers/market-data.js';
 
 const app = express();
-
-// Market data — accessible at both the standard path and auth-server path
-app.all(['/api/market-data', '/api/auth/market-data', '/api/_handlers/market-data'], (req, res) => marketDataHandler(req, res));
+const JWT_SECRET = process.env.JWT_SECRET;
+if (!JWT_SECRET) throw new Error('JWT_SECRET is not configured');
 
 app.use(cors({
-  origin: [
-    'https://membership.euindiaconnect.com',
-    'http://localhost:5173',
-    'http://localhost:1337'
-  ],
+  origin: ['https://euindiaconnect.com', 'http://localhost:5173', 'http://localhost:1337'],
   credentials: true
 }));
-
 app.use(express.json());
 
-const sql = neon(process.env.DATABASE_URL);
+// Market data mapping
+app.all(['/api/_handlers/market-data'], marketDataHandler);
 
-const JWT_SECRET = process.env.JWT_SECRET;
-
-if (!JWT_SECRET) {
-  throw new Error('JWT_SECRET is not configured');
-}
-
-const generateToken = (user) => {
-  return jwt.sign(
-    {
-      userId: user.id,
-      email: user.email,
-      persona: user.persona
-    },
-    JWT_SECRET,
-    {
-      expiresIn: '1d'
-    }
-  );
-};
+// JWT Middleware and Generators
+const generateToken = (user) => jwt.sign({ userId: user.id, email: user.email, persona: user.persona }, JWT_SECRET, { expiresIn: '1d' });
 
 const authenticateToken = (req, res, next) => {
-  const authHeader = req.headers.authorization;
-  const token = authHeader?.startsWith('Bearer ')
-    ? authHeader.slice(7)
-    : null;
-
-  if (!token) {
-    return res.status(401).json({ error: 'Authentication required' });
-  }
-
+  const token = req.headers.authorization?.startsWith('Bearer ') ? req.headers.authorization.slice(7) : null;
+  if (!token) return res.status(401).json({ error: 'Authentication required' });
   try {
     req.user = jwt.verify(token, JWT_SECRET);
     next();
@@ -75,176 +46,84 @@ const authenticateToken = (req, res, next) => {
 };
 
 // HEALTH CHECK
-
 app.get('/', async (req, res) => {
   try {
+    const sql = await getDb();
     const result = await sql`SELECT version()`;
-
-    res.json({
-      status: 'ONLINE',
-      databaseVersion: result[0].version,
-      timestamp: new Date().toISOString()
-    });
+    res.json({ status: 'ONLINE', databaseVersion: result[0].version, timestamp: new Date().toISOString() });
   } catch (err) {
     console.error('Health check error:', err);
-
-    res.status(500).json({
-      status: 'DEGRADED',
-      error: 'Database connection error'
-    });
+    res.status(500).json({ status: 'DEGRADED', error: 'Database connection error' });
   }
 });
 
-app.get('/api/auth/session', authenticateToken, (req, res) => {
-  res.json({ valid: true, user: req.user });
-});
+app.get('/api/auth/session', authenticateToken, (req, res) => res.json({ valid: true, user: req.user }));
 
-// USER AUTHENTICATION
-
+// CONSOLIDATED USER AUTHENTICATION
 app.post('/api/auth/users-auth', async (req, res) => {
   try {
-    const {
-      email,
-      password,
-      isLogin,
-      persona
-    } = req.body;
-
-    if (!email || !password) {
-      return res.status(400).json({
-        error: 'Email and password are required'
-      });
-    }
+    const { email, password, isLogin, persona } = req.body;
+    if (!email || !password) return res.status(400).json({ error: 'Email and password are required' });
 
     const normalizedEmail = email.trim().toLowerCase();
+    const sql = await getDb();
 
-    // REGISTER
+    // Single query to lookup user for both paths
+    const users = await sql`SELECT * FROM users WHERE email = ${normalizedEmail}`;
+    const userExists = users.length > 0;
 
     if (!isLogin) {
-      const existingUsers = await sql`
-        SELECT id
-        FROM users
-        WHERE email = ${normalizedEmail}
-      `;
+      // REGISTER FLOW
+      if (userExists) return res.status(400).json({ error: 'Email is already registered' });
 
-      if (existingUsers.length > 0) {
-        return res.status(400).json({
-          error: 'Email is already registered'
-        });
-      }
-
-      const passwordRegex =
-        /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/;
-
+      const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@\$!%*?&])[A-Za-z\d@\(!\%*?&]{8,}\)/;
       if (!passwordRegex.test(password)) {
-        return res.status(400).json({
-          error:
-            'Password must be 8+ characters and contain an uppercase letter, a number, and a special character.'
-        });
+        return res.status(400).json({ error: 'Password must be 8+ characters and contain an uppercase letter, a number, and a special character.' });
       }
 
       const hashedPassword = await bcrypt.hash(password, 10);
-
       const inserted = await sql`
-        INSERT INTO users (
-          email,
-          password,
-          persona
-        )
-        VALUES (
-          ${normalizedEmail},
-          ${hashedPassword},
-          ${persona || 'business'}
-        )
+        INSERT INTO users (email, password, persona)
+        VALUES (${normalizedEmail}, ${hashedPassword}, ${persona || 'business'})
         RETURNING id, email, persona
       `;
 
-      const user = inserted[0];
-
-      const token = generateToken(user);
-
-      return res.status(201).json({
-        token,
-        message: 'User registered successfully',
-        user: {
-          id: user.id,
-          email: user.email,
-          persona: user.persona
-        }
-      });
-
+      const newUser = inserted[0];
+      return res.status(201).json({ token: generateToken(newUser), message: 'User registered successfully', user: newUser });
     }
 
-    // LOGIN
-
-    const users = await sql`
-      SELECT *
-      FROM users
-      WHERE email = ${normalizedEmail}
-    `;
-
-    if (users.length === 0) {
-      return res.status(401).json({
-        error: 'Invalid email or password'
-      });
+    // LOGIN FLOW
+    if (!userExists || !(await bcrypt.compare(password, users[0].password))) {
+      return res.status(401).json({ error: 'Invalid email or password' });
     }
 
-    const user = users[0];
-
-    const isMatch = await bcrypt.compare(
-      password,
-      user.password
-    );
-
-    if (!isMatch) {
-      return res.status(401).json({
-        error: 'Invalid email or password'
-      });
-    }
-
-    const token = generateToken(user);
-
+    const matchedUser = users[0];
     return res.json({
-      token,
+      token: generateToken(matchedUser),
       message: 'Logged in successfully',
-      user: {
-        id: user.id,
-        email: user.email,
-        persona: user.persona
-      }
+      user: { id: matchedUser.id, email: matchedUser.email, persona: matchedUser.persona }
     });
 
   } catch (err) {
     console.error('Authentication error:', err);
-
-    return res.status(500).json({
-      error: 'Internal server error during authentication'
-    });
+    return res.status(500).json({ error: 'Internal server error during authentication' });
   }
 });
 
-// EBSI SERVICES & OTHER BACKEND APIS FOR TESTING
-
-app.all('/api/ebsi/resolveDid', (req, res) => resolveDidHandler(req, res));
-app.all(['/api/ebsi/verify', '/api/ebsi/verify-jwt', '/api/ebsi/verify-credential', '/api/ebsi/verify-presentation'], (req, res) => verifyJwtHandler(req, res));
-
-// EBSI Services Endpoints
-app.all(['/api/ebsi/services/definition', '/api/ebsi/definition', '/api/ebsi/services/definitions'], (req, res) => definitionsHandler(req, res));
-app.all(['/api/ebsi/services/request-object', '/api/ebsi/request-object'], (req, res) => requestObjectHandler(req, res));
-app.all(['/api/ebsi/services/request-to-wallet', '/api/ebsi/request-to-wallet'], (req, res) => requestToWalletHandler(req, res));
-app.all(['/api/ebsi/services/get-notification', '/api/ebsi/get-notification'], (req, res) => getNotificationHandler(req, res));
-
-// Chat, Contact & Subscription Endpoints
-app.all('/api/chat', (req, res) => chatHandler(req, res));
-app.all('/api/contact', (req, res) => contactHandler(req, res));
-app.all('/api/subscribe', (req, res) => subscribeHandler(req, res));
+// EBSI SERVICES & OTHER HANDLERS
+app.all('/api/ebsi/resolveDid', resolveDidHandler);
+app.all(['/api/ebsi/verify', '/api/ebsi/verify-jwt', '/api/ebsi/verify-credential', '/api/ebsi/verify-presentation'], verifyJwtHandler);
+app.all(['/api/ebsi/services/definition', '/api/ebsi/definition', '/api/ebsi/services/definitions'], definitionsHandler);
+app.all(['/api/ebsi/services/request-object', '/api/ebsi/request-object'], requestObjectHandler);
+app.all(['/api/ebsi/services/request-to-wallet', '/api/ebsi/request-to-wallet'], requestToWalletHandler);
+app.all(['/api/ebsi/services/get-notification', '/api/ebsi/get-notification'], getNotificationHandler);
+app.all('/api/chat', chatHandler);
+app.all('/api/contact', contactHandler);
+app.all('/api/subscribe', subscribeHandler);
 
 if (process.env.NODE_ENV !== 'production' && process.env.VERCEL !== '1') {
   const port = process.env.PORT || 1337;
-
-  app.listen(port, () => {
-    console.log(`Authentication API listening on port ${port}`);
-  });
+  app.listen(port, () => console.log(`Authentication API listening on port ${port}`));
 }
 
 export default app;

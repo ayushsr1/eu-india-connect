@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback, useRef } from "react";
-import { useNavigate, Link } from "react-router-dom";
+import { Link } from "react-router-dom";
 import {
   BarChart3, RefreshCw, Radio, ShieldAlert, FileText,
   UserCheck, Calendar, DollarSign, Briefcase, Landmark,
@@ -9,17 +9,11 @@ import {
 } from "lucide-react";
 
 export default function MarketDashboard() {
-  const navigate = useNavigate();
-
-  // ── Auth / Membership ──────────────────────────────────────
-  const [authChecked, setAuthChecked] = useState(false);
-  const [isPaidMember, setIsPaidMember] = useState(false);
-  const [membershipPlan, setMembershipPlan] = useState(null);
-  const [userPersona, setUserPersona] = useState(null);
 
   // ── Market State ───────────────────────────────────────────
   const [ticker, setTicker] = useState("AAPL");
   const [inputTicker, setInputTicker] = useState("AAPL");
+  const [membershipPlan, setMembershipPlan] = useState(null);
   const [marketData, setMarketData] = useState(null);
   const [livePrice, setLivePrice] = useState(null);
   const [priceFlash, setPriceFlash] = useState(null); // 'up' | 'down' | null
@@ -29,7 +23,6 @@ export default function MarketDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
 
   const flashTimeoutRef = useRef(null);
-  const wsRef = useRef(null);
 
   const popularTickers = [
     { symbol: "AAPL", name: "Apple Inc." },
@@ -40,32 +33,23 @@ export default function MarketDashboard() {
     { symbol: "GOOGL", name: "Alphabet Inc." },
   ];
 
-  // ── 1. Membership gate on mount ────────────────────────────
   useEffect(() => {
-    const plan = localStorage.getItem("membershipPlan");
     const persona = localStorage.getItem("userPersona");
-    const token = localStorage.getItem("token");
+    const plan = localStorage.getItem("membershipPlan");
 
     setMembershipPlan(plan || persona || "Professional Member");
-    setUserPersona(persona || "business");
-
-    // All authenticated members with a token get access to the Market Dashboard
-    const paid = Boolean(token) || Boolean(plan) || Boolean(persona);
-    setIsPaidMember(paid);
-    setAuthChecked(true);
+    setSocketStatus("Market insights");
   }, []);
+
 
   // ── 2. Fetch aggregated market data from YOUR backend ──────
   const fetchMarketAnalytics = useCallback(async (targetSymbol) => {
-  if (!isPaidMember) return;
-
   setLoading(true);
   setError("");
-  setMarketData(null);
 
   try {
     const res = await fetch(
-      `/api/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
+      `/api/_handlers/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
       {
         headers: {
           Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
@@ -78,6 +62,7 @@ export default function MarketDashboard() {
     if (!contentType.includes("application/json")) {
       throw new Error("Server returned non-JSON response. Is the backend running?");
     }
+
 
     const data = await res.json();
 
@@ -97,36 +82,11 @@ export default function MarketDashboard() {
   } finally {
     setLoading(false);
   }
-}, [isPaidMember]);
-
+}, []);
 
   useEffect(() => {
-    if (authChecked && isPaidMember) {
-      fetchMarketAnalytics(ticker);
-    }
-  }, [ticker, isPaidMember, authChecked, fetchMarketAnalytics]);
-
-  // ── 3. Live price via YOUR backend WebSocket proxy (recommended)
-  //    For now we keep a clean client-side structure but DO NOT hardcode Finnhub key.
-  //    Ideal: connect to wss://euindiaconnect.com/api/ws/market or similar.
-  useEffect(() => {
-    if (!isPaidMember || !ticker) return;
-
-    // Option A (recommended): Your own WS endpoint that proxies Finnhub
-    // const wsUrl = `wss://${window.location.host}/api/ws/market?symbol=${ticker}`;
-
-    // Option B (temporary): If you still use direct Finnhub, move the key to backend only.
-    // Leave this disabled until you have a secure proxy.
-    setSocketStatus("Market insights");
-
-    return () => {
-      if (wsRef.current) {
-        wsRef.current.close();
-        wsRef.current = null;
-      }
-      if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
-    };
-  }, [ticker, isPaidMember]);
+    fetchMarketAnalytics(ticker);
+  }, [fetchMarketAnalytics, ticker]);
 
   // Helper: flash price when live updates arrive (call this from WS message handler)
   const applyLivePrice = useCallback((rawPrice) => {
@@ -157,57 +117,13 @@ export default function MarketDashboard() {
     setTicker(symbol);
   };
 
-  // ── Auth gate UI ───────────────────────────────────────────
-  if (!authChecked) {
-    return (
-      <div className="min-h-[60vh] flex items-center justify-center bg-slate-50">
-        <div className="flex items-center gap-3 text-slate-600">
-          <RefreshCw className="w-5 h-5 animate-spin" />
-          <span>Verifying membership…</span>
-        </div>
-      </div>
-    );
-  }
-
-  if (!isPaidMember) {
-    return (
-      <div className="min-h-[70vh] flex items-center justify-center bg-gradient-to-b from-slate-50 to-white px-4">
-        <div className="max-w-md w-full bg-white border border-slate-200 rounded-2xl shadow-lg p-8 text-center">
-          <div className="mx-auto w-14 h-14 rounded-full bg-amber-50 flex items-center justify-center mb-5">
-            <Lock className="w-7 h-7 text-amber-600" />
-          </div>
-          <h2 className="text-xl font-semibold text-slate-900 mb-2">
-            Professional Access Required
-          </h2>
-          <p className="text-slate-600 text-sm mb-6 leading-relaxed">
-            The Market Intelligence Dashboard is available exclusively to
-            Professional and Enterprise members of EU-India Connect.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <Link
-              to="/membership"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg bg-blue-700 hover:bg-blue-800 text-white text-sm font-medium transition"
-            >
-              Upgrade Membership
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-            <Link
-              to="/login"
-              className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg border border-slate-300 text-slate-700 hover:bg-slate-50 text-sm font-medium transition"
-            >
-              Sign In
-            </Link>
-          </div>
-        </div>
-      </div>
-    );
-  }
 
   // ── Main Paid Dashboard ────────────────────────────────────
   const price = livePrice ?? marketData?.priceAction?.current;
   const change = marketData?.priceAction?.change;
   const pct = marketData?.priceAction?.percentChange;
   const isUp = Number(change) >= 0;
+  const companyCountry = marketData?.identity?.country;
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -452,6 +368,7 @@ export default function MarketDashboard() {
                   <Row label="52W Low" value={marketData.fundamentals?.fiftyTwoWeekLow ? `$${Number(marketData.fundamentals.fiftyTwoWeekLow).toFixed(2)}` : null} />
                   <Row label="Beta" value={marketData.fundamentals?.beta} />
                 </Card>
+
 
                 {/* Latest news */}
                 <Card title="Recent Coverage" icon={FileText}>

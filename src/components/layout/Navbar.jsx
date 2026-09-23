@@ -470,7 +470,6 @@ const handleKeyDown = (e) => {
                       onClick={() => {
                         localStorage.removeItem('token');
                         localStorage.removeItem('userPersona');
-                        localStorage.removeItem('membershipPlan');
 
                         setIsAuthenticated(false);
                         setUserMenuOpen(false);
@@ -697,7 +696,6 @@ const handleKeyDown = (e) => {
                 onClick={() => {
                   localStorage.removeItem('token');
                   localStorage.removeItem('userPersona');
-                  localStorage.removeItem('membershipPlan');
 
                   setIsAuthenticated(false);
                   setMobileOpen(false);

@@ -79,20 +79,21 @@ export default function Auth() {
 
       // Store JWT token and persona on both Sign Up and Sign In
       let userPersona = persona;
+      let currentPlan = 'free'; // default tier
+
       if (data.token) {
         localStorage.setItem('token', data.token);
         try {
           const payload = JSON.parse(atob(data.token.split('.')[1]));
           userPersona = payload.persona || persona || 'business';
+          currentPlan = payload.planId || 'free'; // 🚀 Extract securely from JWT
         } catch (err) {
           // fallback
         }
       }
 
       localStorage.setItem('userPersona', userPersona);
-      if (planId) {
-        localStorage.setItem('membershipPlan', planId);
-      }
+      
 
       setLoading(false);
 

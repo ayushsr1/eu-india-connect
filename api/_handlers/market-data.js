@@ -14,7 +14,6 @@ export default async function marketDataHandler(req, res) {
 
   cleanupExpired().catch(() => {});
 
-  // Safely extract symbol from req.query (Express) or req.url (Vite dev middleware)
   let rawSymbol = 'AAPL';
   if (req.query && req.query.symbol) {
     rawSymbol = req.query.symbol;
@@ -27,7 +26,7 @@ export default async function marketDataHandler(req, res) {
     }
   }
 
-  const ticker = String(rawSymbol).trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+  const ticker = String(rawSymbol).trim().toUpperCase().replace(/[^A-Z0-9.-]/g, '');
 
   if (!ticker || ticker.length > 12) {
     return res.status(400).json({ error: "Invalid symbol" });
@@ -48,6 +47,7 @@ export default async function marketDataHandler(req, res) {
     const from = daysAgoISO(7);
     const to = todayISO();
 
+    // 🚀 Parallel block 1
     const [profile, quote, metrics, earnings, news, status, recommendations, peers, insider, filings] =
       await Promise.all([
         fh(`/stock/profile2?symbol=${ticker}`),
@@ -62,11 +62,13 @@ export default async function marketDataHandler(req, res) {
         fh(`/stock/filings?symbol=${ticker}`),
       ]);
 
-    const [ipo, earningsCal, holiday] = await Promise.all([
+    // 🚀 Parallel block 2 (Fixed /calendar/holiday endpoint mapping)
+    const [ipo, earningsCal, holidayData] = await Promise.all([
       fh(`/calendar/ipo?from=${to}&to=${daysAheadISO(30)}`),
       fh(`/calendar/earnings?from=${to}&to=${daysAheadISO(14)}`),
-      fh(`/stock/market-holiday?exchange=US`),
-    ]);
+      fh(`/calendar/holiday?exchange=US`), 
+    ]); 
+
 
     const payload = {
       success: true,
@@ -78,14 +80,15 @@ export default async function marketDataHandler(req, res) {
         isMarketOpen: status?.isOpen ?? false,
         currentSession: status?.session ?? "Closed",
         timezone: status?.timezone ?? "America/New_York",
-        upcomingHolidays: Array.isArray(holiday) ? holiday.slice(0, 3) : [],
+        // Extract array from holiday response safely
+        upcomingHolidays: Array.isArray(holidayData?.holiday) ? holidayData.holiday.slice(0, 3) : [],
       },
       identity: {
         companyName: profile?.name || ticker,
         exchange: profile?.exchange || "",
         logo: profile?.logo || "",
         industry: profile?.finnhubIndustry || "",
-        country: profile?.country || "",
+        country: profile?.country || "", // Pulls ISO string directly from profile snapshot
         marketCap: metrics?.metric?.marketCapitalization ?? null,
         similarPeers: Array.isArray(peers) ? peers.slice(0, 8) : [],
       },
