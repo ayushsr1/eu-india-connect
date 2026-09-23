@@ -11,9 +11,14 @@ export default async function finnhubWebhookHandler(req, res) {
   res.status(204).end();
 
   const receivedSecret = req.headers["x-finnhub-secret"];
-  const expectedSecret = process.env.FINNHUB_WEBHOOK_SECRET;
+  const expectedSecret = process.env.FINNHUB_WEBHOOK_SECRET || process.env.FINNHUB_API_KEY;
 
-  if (expectedSecret && receivedSecret !== expectedSecret) {
+  if (!expectedSecret) {
+    console.error("Finnhub webhook secret is not configured");
+    return;
+  }
+
+  if (receivedSecret !== expectedSecret) {
     console.warn("Finnhub webhook received an invalid secret");
     return;
   }
