@@ -1,6 +1,9 @@
 {
   "routes": [
     { "handle": "filesystem" },
+    { "src": "/api/market-data(.*)", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/ebsi/(.*)", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/auth/(.*)", "dest": "/api/auth/users-auth.js" },
     { "src": "/.*", "dest": "/index.html" }
   ]
 }
