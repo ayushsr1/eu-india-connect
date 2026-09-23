@@ -16,11 +16,12 @@ import chatHandler from '../chat.js';
 import contactHandler from '../contact.js';
 import subscribeHandler from '../subscribe.js';
 import getNotificationHandler from '../ebsi/services/get-notification.js';
-import marketDataHandler from './market-data.js';
+import marketDataHandler from '../_handlers/market-data.js';
 
 const app = express();
 
-app.all('/api/market-data', (req, res) => marketDataHandler(req, res));
+// Market data — accessible at both the standard path and auth-server path
+app.all(['/api/market-data', '/api/auth/market-data', '/api/_handlers/market-data'], (req, res) => marketDataHandler(req, res));
 
 app.use(cors({
   origin: [

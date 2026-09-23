@@ -57,46 +57,48 @@ export default function MarketDashboard() {
 
   // ── 2. Fetch aggregated market data from YOUR backend ──────
   const fetchMarketAnalytics = useCallback(async (targetSymbol) => {
-    if (!isPaidMember) return;
+  if (!isPaidMember) return;
 
-    setLoading(true);
-    setError("");
-    setMarketData(null);
+  setLoading(true);
+  setError("");
+  setMarketData(null);
 
-    try {
-      const res = await fetch(
-        `/api/auth/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
-        {
-          headers: {
-            Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
-          },
-        }
-      );
-
-      const contentType = res.headers.get("content-type") || "";
-      if (!contentType.includes("application/json")) {
-        throw new Error("Server returned non-JSON response. Is the backend running?");
+  try {
+    const res = await fetch(
+      `/api/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
+      {
+        headers: {
+          Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+        },
+        cache: 'no-store',
       }
+    );
 
-      const data = await res.json();
-
-      if (!res.ok || data.error) {
-        throw new Error(data.error || data.message || "Failed to load market data");
-      }
-
-      setMarketData(data);
-
-      if (data.priceAction?.current != null) {
-        const price = Number(data.priceAction.current).toFixed(2);
-        setLivePrice(price);
-      }
-    } catch (err) {
-      console.error("Market Analytics Fetch Error:", err);
-      setError(err.message || "Unable to load market intelligence.");
-    } finally {
-      setLoading(false);
+    const contentType = res.headers.get("content-type") || "";
+    if (!contentType.includes("application/json")) {
+      throw new Error("Server returned non-JSON response. Is the backend running?");
     }
-  }, [isPaidMember]);
+
+    const data = await res.json();
+
+    if (!res.ok || data.error) {
+      throw new Error(data.error || data.message || "Failed to load market data");
+    }
+
+    setMarketData(data);
+
+    if (data.priceAction?.current != null) {
+      const price = Number(data.priceAction.current).toFixed(2);
+      setLivePrice(price);
+    }
+  } catch (err) {
+    console.error("Market Analytics Fetch Error:", err);
+    setError(err.message || "Unable to load market intelligence.");
+  } finally {
+    setLoading(false);
+  }
+}, [isPaidMember]);
+
 
   useEffect(() => {
     if (authChecked && isPaidMember) {
@@ -115,7 +117,7 @@ export default function MarketDashboard() {
 
     // Option B (temporary): If you still use direct Finnhub, move the key to backend only.
     // Leave this disabled until you have a secure proxy.
-    setSocketStatus("REST only");
+    setSocketStatus("Market insights");
 
     return () => {
       if (wsRef.current) {

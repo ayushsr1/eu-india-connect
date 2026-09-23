@@ -1,0 +1,136 @@
+import { fh, todayISO, daysAgoISO, daysAheadISO } from '../_lib/finnhub.js';
+import { getMem, setMem, getDbCache, setDbCache, cleanupExpired } from '../_lib/cache.js';
+
+export default async function marketDataHandler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", process.env.ALLOWED_ORIGIN || "*");
+  res.setHeader("Access-Control-Allow-Methods", "GET, OPTIONS");
+  res.setHeader("Access-Control-Allow-Headers", "Content-Type, Authorization");
+
+  if (req.method === "OPTIONS") return res.status(200).end();
+  if (req.method !== "GET") return res.status(405).json({ error: "Method not allowed" });
+  if (!process.env.FINNHUB_API_KEY) {
+    return res.status(500).json({ error: "FINNHUB_API_KEY is not configured" });
+  }
+
+  cleanupExpired().catch(() => {});
+
+  // Safely extract symbol from req.query (Express) or req.url (Vite dev middleware)
+  let rawSymbol = 'AAPL';
+  if (req.query && req.query.symbol) {
+    rawSymbol = req.query.symbol;
+  } else if (req.url) {
+    try {
+      const parsed = new URL(req.url, 'http://localhost:1337');
+      rawSymbol = parsed.searchParams.get('symbol') || 'AAPL';
+    } catch {
+      rawSymbol = 'AAPL';
+    }
+  }
+
+  const ticker = String(rawSymbol).trim().toUpperCase().replace(/[^A-Z0-9.\-]/g, '');
+
+  if (!ticker || ticker.length > 12) {
+    return res.status(400).json({ error: "Invalid symbol" });
+  }
+
+  const key = `market:${ticker}`;
+
+  const l1 = getMem(key);
+  if (l1) return res.status(200).json({ ...l1, cached: "memory" });
+
+  const l2 = await getDbCache(key);
+  if (l2) {
+    setMem(key, l2);
+    return res.status(200).json({ ...l2, cached: "neon" });
+  }
+
+  try {
+    const from = daysAgoISO(7);
+    const to = todayISO();
+
+    const [profile, quote, metrics, earnings, news, status, recommendations, peers, insider, filings] =
+      await Promise.all([
+        fh(`/stock/profile2?symbol=${ticker}`),
+        fh(`/quote?symbol=${ticker}`),
+        fh(`/stock/metric?symbol=${ticker}&metric=all`),
+        fh(`/stock/earnings?symbol=${ticker}`),
+        fh(`/company-news?symbol=${ticker}&from=${from}&to=${to}`),
+        fh(`/stock/market-status?exchange=US`),
+        fh(`/stock/recommendation?symbol=${ticker}`),
+        fh(`/stock/peers?symbol=${ticker}`),
+        fh(`/stock/insider-transactions?symbol=${ticker}`),
+        fh(`/stock/filings?symbol=${ticker}`),
+      ]);
+
+    const [ipo, earningsCal, holiday] = await Promise.all([
+      fh(`/calendar/ipo?from=${to}&to=${daysAheadISO(30)}`),
+      fh(`/calendar/earnings?from=${to}&to=${daysAheadISO(14)}`),
+      fh(`/stock/market-holiday?exchange=US`),
+    ]);
+
+    const payload = {
+      success: true,
+      timestamp: Date.now(),
+      ticker,
+      symbol: ticker,
+      cached: false,
+      marketContext: {
+        isMarketOpen: status?.isOpen ?? false,
+        currentSession: status?.session ?? "Closed",
+        timezone: status?.timezone ?? "America/New_York",
+        upcomingHolidays: Array.isArray(holiday) ? holiday.slice(0, 3) : [],
+      },
+      identity: {
+        companyName: profile?.name || ticker,
+        exchange: profile?.exchange || "",
+        logo: profile?.logo || "",
+        industry: profile?.finnhubIndustry || "",
+        country: profile?.country || "",
+        marketCap: metrics?.metric?.marketCapitalization ?? null,
+        similarPeers: Array.isArray(peers) ? peers.slice(0, 8) : [],
+      },
+      priceAction: {
+        current: quote?.c ?? null,
+        change: quote?.d ?? null,
+        percentChange: quote?.dp ?? null,
+        high: quote?.h ?? null,
+        low: quote?.l ?? null,
+        open: quote?.o ?? null,
+        previousClose: quote?.pc ?? null,
+        timestamp: quote?.t ?? null,
+      },
+      fundamentals: {
+        peRatio: metrics?.metric?.peTTM ?? null,
+        eps: metrics?.metric?.epsTTM ?? null,
+        fiftyTwoWeekHigh: metrics?.metric?.["52WeekHigh"] ?? null,
+        fiftyTwoWeekLow: metrics?.metric?.["52WeekLow"] ?? null,
+        beta: metrics?.metric?.beta ?? null,
+        recommendationConsensus: Array.isArray(recommendations)
+          ? recommendations.slice(0, 1) : [],
+      },
+      calendars: {
+        quarterlySurprises: Array.isArray(earnings) ? earnings.slice(0, 4) : [],
+        upcomingGlobalIpos: ipo?.ipoCalendar?.slice(0, 5) ?? [],
+        earningsAnnouncements: earningsCal?.earningsCalendar?.slice(0, 5) ?? [],
+      },
+      governanceAudit: {
+        insiderActivity: insider?.data?.slice(0, 5) ?? [],
+        recentSecFilings: Array.isArray(filings) ? filings.slice(0, 5) : [],
+        newsCoverage: Array.isArray(news) ? news.slice(0, 6) : [],
+      },
+    };
+
+    if (quote?.c || profile?.name) {
+      setMem(key, payload);
+      await setDbCache(key, payload);
+    }
+
+    return res.status(200).json(payload);
+  } catch (err) {
+    console.error("Market data handler error:", err);
+    return res.status(500).json({
+      error: "Failed to aggregate market data",
+      message: err.message,
+    });
+  }
+}
