@@ -2,7 +2,7 @@
 
 import { verifyCredentialJwt } from "@europeum-ebsi/verifiable-credential/vcdm11.js";
 import { verifyPresentationJwt } from "@europeum-ebsi/verifiable-presentation/vcdm11.js";
-import { ebsiConfig } from "./config.js";   // Adjust path to match your configuration mapping
+import { ebsiConfig } from "../_lib/ebsi-config.js";
 
 export default async function handler(req, res) {
   // 1. Enable Global CORS Headers for Mobile Wallet and Client UI Handshakes
