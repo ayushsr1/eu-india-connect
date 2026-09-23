@@ -17,6 +17,7 @@ import contactHandler from '../contact.js';
 import subscribeHandler from '../subscribe.js';
 import getNotificationHandler from '../ebsi/services/get-notification.js';
 import marketDataHandler from '../_handlers/market-data.js';
+import finnhubWebhookHandler from '../finnhub/webhook.js';
 
 const app = express();
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -30,6 +31,7 @@ app.use(express.json());
 
 // Market data mapping. Keep the internal path as a compatibility alias.
 app.all(['/api/market-data', '/api/_handlers/market-data'], marketDataHandler);
+app.all('/api/finnhub/webhook', finnhubWebhookHandler);
 
 // JWT Middleware and Generators
 const generateToken = (user) => jwt.sign({ userId: user.id, email: user.email, persona: user.persona }, JWT_SECRET, { expiresIn: '1d' });

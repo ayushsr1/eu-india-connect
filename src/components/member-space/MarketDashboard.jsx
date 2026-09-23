@@ -23,6 +23,7 @@ export default function MarketDashboard() {
   const [activeTab, setActiveTab] = useState("overview");
 
   const flashTimeoutRef = useRef(null);
+  const socketRef = useRef(null);
 
   const popularTickers = [
     { symbol: "AAPL", name: "Apple Inc." },
@@ -90,6 +91,8 @@ export default function MarketDashboard() {
 
   // Helper: flash price when live updates arrive (call this from WS message handler)
   const applyLivePrice = useCallback((rawPrice) => {
+    if (!Number.isFinite(Number(rawPrice))) return;
+
     const newFormatted = Number(rawPrice).toFixed(2);
     setLivePrice((current) => {
       if (current != null) {
@@ -104,6 +107,64 @@ export default function MarketDashboard() {
       return newFormatted;
     });
   }, []);
+
+  useEffect(() => {
+    const apiKey = import.meta.env.VITE_FINNHUB_API_KEY;
+    if (!apiKey) {
+      setSocketStatus("Live unavailable");
+      return undefined;
+    }
+
+    const socket = new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(apiKey)}`);
+    socketRef.current = socket;
+    setSocketStatus("Connecting...");
+
+    const subscriptions = [ticker, "BINANCE:BTCUSDT", "IC MARKETS:1"];
+    const sendSubscription = (symbol) => {
+      socket.send(JSON.stringify({ type: "subscribe", symbol }));
+    };
+
+    socket.addEventListener("open", () => {
+      if (socketRef.current !== socket) return;
+      subscriptions.forEach(sendSubscription);
+      setSocketStatus("Live Streaming");
+    });
+
+    socket.addEventListener("message", (event) => {
+      try {
+        const message = JSON.parse(event.data);
+        if (message.type !== "trade" || !Array.isArray(message.data)) return;
+
+        message.data.forEach((trade) => {
+          if (trade.s === ticker && trade.p != null) {
+            applyLivePrice(trade.p);
+          }
+        });
+      } catch {
+        console.warn("Received invalid Finnhub WebSocket message");
+      }
+    });
+
+    socket.addEventListener("error", () => {
+      if (socketRef.current !== socket) return;
+      setSocketStatus("Live unavailable");
+    });
+
+    socket.addEventListener("close", () => {
+      if (socketRef.current !== socket) return;
+      setSocketStatus("Offline");
+    });
+
+    return () => {
+      subscriptions.forEach((symbol) => {
+        if (socket.readyState === WebSocket.OPEN) {
+          socket.send(JSON.stringify({ type: "unsubscribe", symbol }));
+        }
+      });
+      socket.close();
+      if (socketRef.current === socket) socketRef.current = null;
+    };
+  }, [applyLivePrice, ticker]);
 
   // ── Handlers ───────────────────────────────────────────────
   const handleSearchSubmit = (e) => {

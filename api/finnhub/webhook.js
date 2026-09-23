@@ -1,0 +1,25 @@
+export default async function finnhubWebhookHandler(req, res) {
+  if (req.method !== "POST") {
+    return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  // Acknowledge immediately so Finnhub does not retry or disable the webhook.
+  res.status(204).end();
+
+  const receivedSecret = req.headers["x-finnhub-secret"];
+  const expectedSecret = process.env.FINNHUB_WEBHOOK_SECRET;
+
+  if (expectedSecret && receivedSecret !== expectedSecret) {
+    console.warn("Finnhub webhook received an invalid secret");
+    return;
+  }
+
+  try {
+    console.info("Finnhub webhook event received", {
+      event: req.body,
+      receivedAt: new Date().toISOString(),
+    });
+  } catch (error) {
+    console.error("Finnhub webhook processing failed:", error);
+  }
+}
