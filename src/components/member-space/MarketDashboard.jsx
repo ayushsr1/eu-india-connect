@@ -24,6 +24,7 @@ export default function MarketDashboard() {
 
   const flashTimeoutRef = useRef(null);
   const socketRef = useRef(null);
+  const currentTickerRef = useRef(ticker);
 
   const popularTickers = [
     { symbol: "AAPL", name: "Apple Inc." },
@@ -40,56 +41,62 @@ export default function MarketDashboard() {
 
     setMembershipPlan(plan || persona || "Professional Member");
     setSocketStatus("Market insights");
+
+    // Clean up any lingering flash timeouts when the component closes
+    return () => {
+      if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
+    };
   }, []);
 
-
-  // ── 2. Fetch aggregated market data from YOUR backend ──────
+  // ── 2. Fetch aggregated market data safely ──────
   const fetchMarketAnalytics = useCallback(async (targetSymbol) => {
-  setLoading(true);
-  setError("");
+    if (!marketData) {
+      setLoading(true);
+    }
+    setError("");
 
-  try {
-    const res = await fetch(
-      `/api/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
-      {
-        headers: {
-          Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
-        },
-        cache: 'no-store',
+    try {
+      const res = await fetch(
+        `/api/handlers/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
+        {
+          headers: {
+            Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+          },
+          cache: 'no-store', // Forces fresh data fetch
+        }
+      );
+
+      const contentType = res.headers.get("content-type") || "";
+      if (!contentType.includes("application/json")) {
+        throw new Error("Server returned non-JSON response. Is the backend running?");
       }
-    );
 
-    const contentType = res.headers.get("content-type") || "";
-    if (!contentType.includes("application/json")) {
-      throw new Error("Server returned non-JSON response. Is the backend running?");
+      const data = await res.json();
+
+      if (!res.ok || data.error) {
+        throw new Error(data.error || data.message || "Failed to load market data");
+      }
+
+      setMarketData(data);
+
+      if (data.priceAction?.current != null) {
+        const price = Number(data.priceAction.current).toFixed(2);
+        setLivePrice(price);
+      }
+    } catch (err) {
+      console.error("Market Analytics Fetch Error:", err);
+      setError(err.message || "Unable to load market intelligence.");
+    } finally {
+      setLoading(false);
     }
-
-
-    const data = await res.json();
-
-    if (!res.ok || data.error) {
-      throw new Error(data.error || data.message || "Failed to load market data");
-    }
-
-    setMarketData(data);
-
-    if (data.priceAction?.current != null) {
-      const price = Number(data.priceAction.current).toFixed(2);
-      setLivePrice(price);
-    }
-  } catch (err) {
-    console.error("Market Analytics Fetch Error:", err);
-    setError(err.message || "Unable to load market intelligence.");
-  } finally {
-    setLoading(false);
-  }
-}, []);
+  }, []);
 
   useEffect(() => {
+    if (!ticker) return;
     fetchMarketAnalytics(ticker);
   }, [fetchMarketAnalytics, ticker]);
 
-  // Helper: flash price when live updates arrive (call this from WS message handler)
+  // Helper: Flash price securely when live updates arrive
   const applyLivePrice = useCallback((rawPrice) => {
     if (!Number.isFinite(Number(rawPrice))) return;
 
@@ -101,12 +108,17 @@ export default function MarketDashboard() {
         if (next > curr) setPriceFlash("up");
         else if (next < curr) setPriceFlash("down");
 
+        // Clear previous timeout immediately before setting a new one
         if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
-        flashTimeoutRef.current = setTimeout(() => setPriceFlash(null), 1200);
+        
+        flashTimeoutRef.current = setTimeout(() => {
+          setPriceFlash(null);
+        }, 1200);
       }
       return newFormatted;
     });
   }, []);
+
 
   useEffect(() => {
   const apiKey = import.meta.env.VITE_FINNHUB_API_KEY;
@@ -122,7 +134,6 @@ export default function MarketDashboard() {
 
   // Keep track of what we are actively subscribed to
   const staticSubscriptions = ["BINANCE:BTCUSDT", "IC MARKETS:1"];
-  let activeTicker = ticker;
 
   socket.addEventListener("open", () => {
     if (socketRef.current !== socket) return;
@@ -142,7 +153,7 @@ export default function MarketDashboard() {
 
       message.data.forEach((trade) => {
         // Use activeTicker ref to ensure we match the right one
-        if (trade.s === activeTicker && trade.p != null) {
+        if (trade.s === currentTickerRef.current && trade.p != null) {
           applyLivePrice(trade.p);
         }
       });
@@ -342,6 +353,11 @@ useEffect(() => {
                         {isUp ? "+" : ""}
                         {Number(change).toFixed(2)} ({isUp ? "+" : ""}
                         {Number(pct).toFixed(2)}%)
+                        {Name && companyCountry && (
+                          <span className="ml-2 text-xs text-slate-500">
+                            {Name}, {companyCountry}
+                          </span>
+                        )}
                       </span>
                     )}
                   </div>
