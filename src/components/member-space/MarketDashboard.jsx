@@ -109,62 +109,80 @@ export default function MarketDashboard() {
   }, []);
 
   useEffect(() => {
-    const apiKey = import.meta.env.VITE_FINNHUB_API_KEY;
-    if (!apiKey) {
-      setSocketStatus("Live unavailable");
-      return undefined;
+  const apiKey = import.meta.env.FINNHUB_API_KEY;
+  if (!apiKey) {
+    setSocketStatus("Live unavailable (Missing API Key)");
+    return undefined;
+  }
+
+  // 1. Open the socket connection ONCE
+  const socket = new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(apiKey)}`);
+  socketRef.current = socket;
+  setSocketStatus("Connecting...");
+
+  // Keep track of what we are actively subscribed to
+  const staticSubscriptions = ["BINANCE:BTCUSDT", "IC MARKETS:1"];
+  let activeTicker = ticker;
+
+  socket.addEventListener("open", () => {
+    if (socketRef.current !== socket) return;
+    setSocketStatus("Live Streaming");
+
+    // Subscribe to static items + current ticker
+    staticSubscriptions.forEach(s => socket.send(JSON.stringify({ type: "subscribe", symbol: s })));
+    if (activeTicker) {
+      socket.send(JSON.stringify({ type: "subscribe", symbol: activeTicker }));
     }
+  });
 
-    const socket = new WebSocket(`wss://ws.finnhub.io?token=${encodeURIComponent(apiKey)}`);
-    socketRef.current = socket;
-    setSocketStatus("Connecting...");
+  socket.addEventListener("message", (event) => {
+    try {
+      const message = JSON.parse(event.data);
+      if (message.type !== "trade" || !Array.isArray(message.data)) return;
 
-    const subscriptions = [ticker, "BINANCE:BTCUSDT", "IC MARKETS:1"];
-    const sendSubscription = (symbol) => {
-      socket.send(JSON.stringify({ type: "subscribe", symbol }));
-    };
-
-    socket.addEventListener("open", () => {
-      if (socketRef.current !== socket) return;
-      subscriptions.forEach(sendSubscription);
-      setSocketStatus("Live Streaming");
-    });
-
-    socket.addEventListener("message", (event) => {
-      try {
-        const message = JSON.parse(event.data);
-        if (message.type !== "trade" || !Array.isArray(message.data)) return;
-
-        message.data.forEach((trade) => {
-          if (trade.s === ticker && trade.p != null) {
-            applyLivePrice(trade.p);
-          }
-        });
-      } catch {
-        console.warn("Received invalid Finnhub WebSocket message");
-      }
-    });
-
-    socket.addEventListener("error", () => {
-      if (socketRef.current !== socket) return;
-      setSocketStatus("Live unavailable");
-    });
-
-    socket.addEventListener("close", () => {
-      if (socketRef.current !== socket) return;
-      setSocketStatus("Offline");
-    });
-
-    return () => {
-      subscriptions.forEach((symbol) => {
-        if (socket.readyState === WebSocket.OPEN) {
-          socket.send(JSON.stringify({ type: "unsubscribe", symbol }));
+      message.data.forEach((trade) => {
+        // Use activeTicker ref to ensure we match the right one
+        if (trade.s === activeTicker && trade.p != null) {
+          applyLivePrice(trade.p);
         }
       });
-      socket.close();
-      if (socketRef.current === socket) socketRef.current = null;
-    };
-  }, [applyLivePrice, ticker]);
+    } catch {
+      console.warn("Received invalid Finnhub WebSocket message");
+    }
+  });
+
+  socket.addEventListener("error", () => {
+    if (socketRef.current !== socket) return;
+    setSocketStatus("Live unavailable");
+  });
+
+  socket.addEventListener("close", () => {
+    if (socketRef.current !== socket) return;
+    setSocketStatus("Offline");
+  });
+
+  return () => {
+    // Clean up completely when unmounting
+    socket.close();
+    if (socketRef.current === socket) socketRef.current = null;
+  };
+}, [applyLivePrice]); // Removed 'ticker' here to prevent connection thrashing
+
+// Handle dynamic ticker switches seamlessly without restarting the WebSocket connection
+useEffect(() => {
+  const socket = socketRef.current;
+  if (!socket || socket.readyState !== WebSocket.OPEN || !ticker) return;
+
+  // Subscribe to the new one
+  socket.send(JSON.stringify({ type: "subscribe", symbol: ticker }));
+
+  return () => {
+    // Unsubscribe from the old one when it changes
+    if (socket.readyState === WebSocket.OPEN) {
+      socket.send(JSON.stringify({ type: "unsubscribe", symbol: ticker }));
+    }
+  };
+}, [ticker]);
 
   // ── Handlers ───────────────────────────────────────────────
   const handleSearchSubmit = (e) => {
