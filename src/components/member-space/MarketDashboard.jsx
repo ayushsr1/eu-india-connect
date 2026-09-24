@@ -20,6 +20,7 @@ export default function MarketDashboard() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [socketStatus, setSocketStatus] = useState("Offline");
+  const [liveTrades, setLiveTrades] = useState({});
   const [activeTab, setActiveTab] = useState("overview");
 
   const flashTimeoutRef = useRef(null);
@@ -50,9 +51,7 @@ export default function MarketDashboard() {
 
   // ── 2. Fetch aggregated market data safely ──────
   const fetchMarketAnalytics = useCallback(async (targetSymbol) => {
-    if (!marketData) {
-      setLoading(true);
-    }
+    setLoading(true);
     setError("");
 
     try {
@@ -121,6 +120,10 @@ export default function MarketDashboard() {
 
 
   useEffect(() => {
+    currentTickerRef.current = ticker;
+  }, [ticker]);
+
+  useEffect(() => {
   const apiKey = import.meta.env.VITE_FINNHUB_API_KEY;
   if (!apiKey) {
     setSocketStatus("Live unavailable (Missing API Key)");
@@ -141,8 +144,8 @@ export default function MarketDashboard() {
 
     // Subscribe to static items + current ticker
     staticSubscriptions.forEach(s => socket.send(JSON.stringify({ type: "subscribe", symbol: s })));
-    if (activeTicker) {
-      socket.send(JSON.stringify({ type: "subscribe", symbol: activeTicker }));
+    if (currentTickerRef.current) {
+      socket.send(JSON.stringify({ type: "subscribe", symbol: currentTickerRef.current }));
     }
   });
 
@@ -152,6 +155,17 @@ export default function MarketDashboard() {
       if (message.type !== "trade" || !Array.isArray(message.data)) return;
 
       message.data.forEach((trade) => {
+          if (!trade.s || trade.p == null) return;
+
+          setLiveTrades((current) => ({
+            ...current,
+            [trade.s]: {
+              price: Number(trade.p),
+              volume: trade.v != null ? Number(trade.v) : null,
+              timestamp: trade.t || Date.now(),
+            },
+          }));
+
         // Use activeTicker ref to ensure we match the right one
         if (trade.s === currentTickerRef.current && trade.p != null) {
           applyLivePrice(trade.p);
@@ -214,6 +228,7 @@ useEffect(() => {
   const pct = marketData?.priceAction?.percentChange;
   const isUp = Number(change) >= 0;
   const companyCountry = marketData?.identity?.country;
+  const liveFeedSymbols = [ticker, "BINANCE:BTCUSDT", "IC MARKETS:1"];
 
   return (
     <div className="min-h-screen bg-slate-50">
@@ -396,6 +411,40 @@ useEffect(() => {
                     </p>
                   </div>
                 ))}
+              </div>
+            </div>
+
+            <div className="bg-slate-900 rounded-2xl border border-slate-800 shadow-sm p-5 mb-6 text-white">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 mb-4">
+                <div>
+                  <div className="flex items-center gap-2">
+                    <Radio className="w-4 h-4 text-emerald-400" />
+                    <h3 className="text-sm font-semibold">Live market feed</h3>
+                  </div>
+                  <p className="text-xs text-slate-400 mt-1">
+                    Latest trades received from Finnhub WebSocket
+                  </p>
+                </div>
+                <span className={`text-xs font-medium ${socketStatus === "Live Streaming" ? "text-emerald-400" : "text-amber-300"}`}>
+                  {socketStatus}
+                </span>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                {liveFeedSymbols.map((symbol) => {
+                  const trade = liveTrades[symbol];
+                  return (
+                    <div key={symbol} className="rounded-xl bg-slate-800/80 border border-slate-700 px-4 py-3">
+                      <p className="text-xs text-slate-400 truncate">{symbol}</p>
+                      <p className="text-lg font-semibold mt-1">
+                        {trade?.price != null ? trade.price.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 }) : "Waiting..."}
+                      </p>
+                      <p className="text-[11px] text-slate-500 mt-1">
+                        {trade ? `Updated ${new Date(trade.timestamp).toLocaleTimeString()}` : "No trade received yet"}
+                      </p>
+                    </div>
+                  );
+                })}
               </div>
             </div>
 
