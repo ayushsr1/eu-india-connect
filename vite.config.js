@@ -13,6 +13,10 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, env);
 
   return {
+    // ⬇️ ADD THIS DEFINE BLOCK TO EXPOSE THE KEY WITHOUT USING THE VITE_ PREFIX ⬇️
+    define: {
+      'import.meta.env.VITE_FINNHUB_API_KEY': JSON.stringify(env.FINNHUB_API_KEY)
+    },
     plugins: [
       react(),
       visualizer({
@@ -90,4 +94,3 @@ export default defineConfig(({ mode }) => {
     ],
   }
 })
-
