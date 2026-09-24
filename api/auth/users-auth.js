@@ -29,7 +29,7 @@ app.use(cors({
 app.use(express.json());
 
 // Market data mapping. Keep the internal path as a compatibility alias.
-app.all(['/api/_handlers/market-data'], marketDataHandler);
+app.all(['/api/market-data', '/api/_handlers/market-data'], marketDataHandler);
 
 // JWT Middleware and Generators
 const generateToken = (user) => jwt.sign({ userId: user.id, email: user.email, persona: user.persona }, JWT_SECRET, { expiresIn: '1d' });
