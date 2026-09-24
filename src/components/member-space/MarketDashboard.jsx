@@ -57,7 +57,7 @@ export default function MarketDashboard() {
 
     try {
       const res = await fetch(
-        `/api/handlers/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
+        `/api/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
