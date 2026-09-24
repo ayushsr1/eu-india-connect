@@ -353,9 +353,9 @@ useEffect(() => {
                         {isUp ? "+" : ""}
                         {Number(change).toFixed(2)} ({isUp ? "+" : ""}
                         {Number(pct).toFixed(2)}%)
-                        {Name && companyCountry && (
+                        {marketData.identity?.companyName && companyCountry && (
                           <span className="ml-2 text-xs text-slate-500">
-                            {Name}, {companyCountry}
+                            {marketData.identity.companyName}, {companyCountry}
                           </span>
                         )}
                       </span>
