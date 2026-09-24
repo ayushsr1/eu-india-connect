@@ -109,7 +109,7 @@ export default function MarketDashboard() {
   }, []);
 
   useEffect(() => {
-  const apiKey = import.meta.env.WS_FINNHUB_API_KEY;
+  const apiKey = import.meta.env.VITE_FINNHUB_API_KEY;
   if (!apiKey) {
     setSocketStatus("Live unavailable (Missing API Key)");
     return undefined;
