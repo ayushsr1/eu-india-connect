@@ -48,14 +48,34 @@ export default async function marketDataHandler(req, res) {
     // Curated fallback: biggest companies per country, used when the
     // symbol listing is unavailable on your plan or returns nothing.
     const FALLBACK_SYMBOLS = {
-      US: ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'JPM'],
-      GB: ['VOD.L', 'SHEL.L', 'HSBA.L', 'BP.L', 'AZN.L', 'LSEG.L', 'DGE.L', 'REL.L'],
-      IN: ['RELIANCE.NS', 'TCS.NS', 'HDFCBANK.NS', 'INFY.NS', 'HINDUNILVR.NS', 'ICICIBANK.NS'],
-      FR: ['MC.PA', 'TTE.PA', 'SAN.PA', 'AIR.PA', 'OR.PA', 'AI.PA'],
-      DE: ['SAP.DE', 'SIE.DE', 'ALV.DE', 'VOW3.DE', 'BAS.DE', 'MBG.DE'],
-      GR: ['ETE.AT', 'OPAP.AT', 'ALPHA.AT', 'PPC.AT'],
-      CH: ['NESN.SW', 'ROG.SW', 'NOVN.SW', 'UBSG.SW', 'ABBN.SW'],
-      EU: ['ASML.AS', 'NESN.SW', 'SAP.DE', 'MC.PA', 'NOVN.SW', 'SIE.DE', 'OR.PA', 'TTE.PA'],
+      US: ['US0378331005', 'US5949181045', 'US67066G1040', 'US0231351067',
+           'US02079K3050', 'US30303M1027', 'US88160R1014', 'US46625H1005'],
+      GB: ['GB00BP6MXD84', 'GB0005405286', 'GB0009895292', 'GB0007980591',
+           'GB00BH4HKS39', 'GB0002502036'],
+      IN: ['INE002A01018', 'INE467B01029', 'INE040A01034', 'INE009A01021',
+           'INE090A01021', 'INE030A01027'],
+      FR: ['FR0000121014', 'FR0000120271', 'FR0000120578', 'FR0000120321',
+           'FR0000120073', 'NL0000235190'],   // last one is Airbus (NL-domiciled, Paris-listed)
+      DE: ['DE0007164600', 'DE0007236101', 'DE0008404005', 'DE0007664039',
+           'DE000BASF111', 'DE0007100000'],
+      GR: ['GRS003003035', 'GRS419003009'],     // NBG, OPAP — add more if you know them
+      CH: ['CH0038863350', 'CH0012032048', 'CH0012005267', 'CH0244767585',
+           'CH0012221716'],
+      EU: ['NL0010273215', 'CH0038863350', 'DE0007164600', 'FR0000121014',
+           'CH0012005267', 'DE0007236101', 'FR0000120321', 'FR0000120271'],        
+    };
+
+    // Resolve one ISIN -> symbol via /search, then enrich via profile2
+    const resolveIsin = async (isin) => {
+      try {
+        const data = await fh(`/search?q=${encodeURIComponent(isin)}`);
+        const results = Array.isArray(data?.result) ? data.result : [];
+        const hit = results.find((r) => r.type === 'Common Stock') || results[0];
+        if (!hit?.symbol) return null;
+        return await tryEnrich(hit.symbol);
+      } catch {
+        return null;
+      }
     };
 
     const exchanges = EXCHANGE_BY_COUNTRY[country] || [];
@@ -117,8 +137,8 @@ export default async function marketDataHandler(req, res) {
 
     // Path B: curated fallback when listings are unavailable/empty
     if (enriched.length === 0) {
-      const symbols = FALLBACK_SYMBOLS[country] || FALLBACK_SYMBOLS.EU;
-      const results = await Promise.all(symbols.map(tryEnrich));
+      const isins = FALLBACK_ISINS[country] || FALLBACK_ISINS.EU;
+      const results = await Promise.all(isins.map(resolveIsin));
       enriched = results
         .filter(Boolean)
         .sort((a, b) => (b.marketCapitalization || 0) - (a.marketCapitalization || 0))
@@ -134,6 +154,24 @@ export default async function marketDataHandler(req, res) {
     await setDbCache(cacheKey, payload, 3600);
 
     return res.status(200).json({ ...payload, cached: false });
+  }
+
+  if (mode === 'search') {
+    const q = String(query.q || '').trim();
+    if (!q) return res.status(400).json({ error: 'Missing query' });
+
+    const exchangeParam = String(query.exchange || '').trim().toUpperCase().replace(/[^A-Z]/g, '');
+    try {
+      const data = await fh(
+        `/search?q=${encodeURIComponent(q)}${exchangeParam ? `&exchange=${exchangeParam}` : ''}`
+      );
+      return res.status(200).json({
+        count: data?.count ?? 0,
+        result: Array.isArray(data?.result) ? data.result : [],
+      });
+    } catch (err) {
+      return res.status(502).json({ error: 'Symbol search failed', message: err.message });
+    }
   }
   
 
