@@ -68,13 +68,14 @@ export default function MarketDashboard() {
       if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
     };
   }, []);
-  
 
-  useEffect(() => {
+    useEffect(() => {
     const region = MARKET_REGIONS[marketRegion];
     let cancelled = false;
 
+    setCompanies([]);            
     setCompaniesLoading(true);
+
     fetch(`/api/market-data?mode=top-companies&country=${region.countryCode}&limit=6`, {
       headers: {
         Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
@@ -291,6 +292,7 @@ useEffect(() => {
   setMarketRegion(nextRegion);
   const code = MARKET_REGIONS[nextRegion].countryCode;
   setCountryCode(code);
+  setAmCountry(code);
   localStorage.setItem("marketCountry", code);   // actually persist it
 };
 

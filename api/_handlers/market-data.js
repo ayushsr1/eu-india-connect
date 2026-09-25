@@ -30,75 +30,112 @@ export default async function marketDataHandler(req, res) {
   const mode = String(query.mode || '').toLowerCase();
 
   // ── Mode: top-companies ──────────────────────────────────
-  if (mode === 'top-companies') {
+    if (mode === 'top-companies') {
     const country = String(query.country || 'EU').trim().toUpperCase().replace(/[^A-Z]/g, '');
     const limit = Math.min(Math.max(Number(query.limit) || 6, 1), 6);
-    const exchange = {
-      EU: 'EU', US: 'US', GB: 'UK', IN: 'IN',
-      FR: 'EU', DE: 'EU', GR: 'EU', CH: 'EU',
-    }[country];
 
-    if (!exchange) return res.status(400).json({ error: 'Unsupported country' });
+    // Real Finnhub exchange codes — 'EU' is NOT one of them
+    const EXCHANGE_BY_COUNTRY = {
+      US: ['US'],
+      GB: ['UK'],
+      IN: ['IN'],
+      FR: ['PA'],       // Euronext Paris
+      DE: ['DE'],       // Xetra
+      GR: ['AT'],       // Athens is thin on Finnhub; Vienna is the closest fallback
+      CH: ['SW'],       // SIX Swiss
+    };
 
+    // Curated fallback: biggest companies per country, used when the
+    // symbol listing is unavailable on your plan or returns nothing.
+    const FALLBACK_SYMBOLS = {
+      US: ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'TSLA', 'JPM'],
+      GB: ['VOD.L', 'SHEL.L', 'HSBA.L', 'BP.L', 'AZN.L', 'LSEG.L', 'DGE.L', 'REL.L'],
+      IN: ['RELIANCE.NS', 'TCS.NS', 'HDFCBANK.NS', 'INFY.NS', 'HINDUNILVR.NS', 'ICICIBANK.NS'],
+      FR: ['MC.PA', 'TTE.PA', 'SAN.PA', 'AIR.PA', 'OR.PA', 'AI.PA'],
+      DE: ['SAP.DE', 'SIE.DE', 'ALV.DE', 'VOW3.DE', 'BAS.DE', 'MBG.DE'],
+      GR: ['ETE.AT', 'OPAP.AT', 'ALPHA.AT', 'PPC.AT'],
+      CH: ['NESN.SW', 'ROG.SW', 'NOVN.SW', 'UBSG.SW', 'ABBN.SW'],
+      EU: ['ASML.AS', 'NESN.SW', 'SAP.DE', 'MC.PA', 'NOVN.SW', 'SIE.DE', 'OR.PA', 'TTE.PA'],
+    };
+
+    const exchanges = EXCHANGE_BY_COUNTRY[country] || [];
     const cacheKey = `top-companies:${country}:${limit}`;
 
-    // L1 in-memory cache
     const l1 = getMem(cacheKey);
     if (l1) return res.status(200).json({ ...l1, cached: 'memory' });
 
-    // L2 DB cache
     const l2 = await getDbCache(cacheKey);
     if (l2) {
       setMem(cacheKey, l2);
       return res.status(200).json({ ...l2, cached: 'neon' });
     }
 
-    try {
-      const symbols = await fh(`/stock/symbol?exchange=${exchange}`);
-      const candidates = (Array.isArray(symbols) ? symbols : [])
-        .filter((item) => item.symbol && (!item.type || item.type === 'Common Stock'))
-        .slice(0, 40);
+    const tryEnrich = async (symbol) => {
+      try {
+        const profile = await fh(`/stock/profile2?symbol=${encodeURIComponent(symbol)}`);
+        if (!profile?.name) return null;
+        return {
+          symbol: profile.ticker || symbol,
+          name: profile.name,
+          isin: profile.isin || '',
+          logo: profile.logo || '',
+          marketCapitalization: profile.marketCapitalization ?? null,
+        };
+      } catch {
+        return null;
+      }
+    };
 
-      const profiles = await Promise.all(
-        candidates.map(async (candidate) => ({
-          candidate,
-          profile: await fh(`/stock/profile2?symbol=${encodeURIComponent(candidate.symbol)}`),
-        }))
-      );
+    let enriched = [];
 
-      const countryMatches = profiles.filter(({ profile }) => {
-        const profileCountry = String(profile?.country || '').toUpperCase();
-        return profileCountry === country || (country === 'GB' && profileCountry === 'UK');
-      });
+    // Path A: list symbols from the exchange (works if your plan allows it)
+    for (const exchange of exchanges) {
+      try {
+        const symbols = await fh(`/stock/symbol?exchange=${exchange}`);
+        const candidates = (Array.isArray(symbols) ? symbols : [])
+          .filter((item) => item.symbol && (!item.type || item.type === 'Common Stock'))
+          .slice(0, 40);
 
-      const enriched = await Promise.all(
-        countryMatches.slice(0, 20).map(async ({ candidate, profile }) => {
-          const { value: metrics } = await safe(
-            fh(`/stock/metric?symbol=${encodeURIComponent(candidate.symbol)}&metric=all`)
-          );
-          return {
-            symbol: profile?.ticker || candidate.symbol,
-            name: profile?.name || candidate.description || candidate.symbol,
-            isin: profile?.isin || candidate.isin || '',
-            logo: profile?.logo || '',
-            marketCapitalization: profile?.marketCapitalization ?? metrics?.metric?.marketCapitalization ?? null,
-          };
-        })
-      );
+        const profiles = await Promise.all(
+          candidates.map(async (candidate) => ({
+            candidate,
+            profile: await tryEnrich(candidate.symbol),
+          }))
+        );
 
-      enriched.sort((left, right) => (right.marketCapitalization || 0) - (left.marketCapitalization || 0));
-      const payload = { country, companies: enriched.slice(0, limit) };
+        enriched = profiles
+          .filter(({ profile }) => profile)
+          .map(({ profile }) => profile)
+          .sort((a, b) => (b.marketCapitalization || 0) - (a.marketCapitalization || 0))
+          .slice(0, limit);
 
-      // Cache for 1 hour — this route fires ~60 upstream calls, don't redo it per page load
-      setMem(cacheKey, payload, 3600);
-      await setDbCache(cacheKey, payload, 3600);
-
-      return res.status(200).json({ ...payload, cached: false });
-    } catch (error) {
-      console.error('Top companies lookup failed:', error);
-      return res.status(502).json({ error: 'Failed to discover companies', message: error.message });
+        if (enriched.length > 0) break; // found real listings — stop here
+      } catch {
+        // exchange listing failed — try next exchange, else fall back
+      }
     }
+
+    // Path B: curated fallback when listings are unavailable/empty
+    if (enriched.length === 0) {
+      const symbols = FALLBACK_SYMBOLS[country] || FALLBACK_SYMBOLS.EU;
+      const results = await Promise.all(symbols.map(tryEnrich));
+      enriched = results
+        .filter(Boolean)
+        .sort((a, b) => (b.marketCapitalization || 0) - (a.marketCapitalization || 0))
+        .slice(0, limit);
+    }
+
+    if (enriched.length === 0) {
+      return res.status(502).json({ error: 'No companies found for this market' });
+    }
+
+    const payload = { country, companies: enriched };
+    setMem(cacheKey, payload, 3600);
+    await setDbCache(cacheKey, payload, 3600);
+
+    return res.status(200).json({ ...payload, cached: false });
   }
+  
 
   // ── Mode: full market analytics ──────────────────────────
   let rawSymbol = 'ASML';
