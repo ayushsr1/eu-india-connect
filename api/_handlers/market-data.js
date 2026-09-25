@@ -169,7 +169,7 @@ export default async function marketDataHandler(req, res) {
       ]);
 
     // Block 2 — FIXED: Finnhub's holiday endpoint is /stock/market-holiday, not /calendar/holiday
-    const [ipoR, earningsCalR, holidayR] = await Promise.all([
+    const [ipoR, earningsCalR, holidayR, amStatusR, amHolidayR] = await Promise.all([
       safe(fh(`/calendar/ipo?from=${to}&to=${daysAheadISO(30)}`)),
       safe(fh(`/calendar/earnings?from=${to}&to=${daysAheadISO(14)}`)),
       safe(fh(`/stock/market-holiday?exchange=${countryCode}`)),
