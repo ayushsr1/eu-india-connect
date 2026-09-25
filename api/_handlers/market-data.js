@@ -81,32 +81,27 @@ export default async function marketDataHandler(req, res) {
 
     const EXCHANGE_BY_COUNTRY = {
       US: ['US'],
-      GB: ['UK'],
-      IN: ['IN'],
-      FR: ['PA'],
-      DE: ['DE'],
-      GR: ['AT'],
-      CH: ['SW'],
-      EU: ['PA', 'DE', 'SW', 'AS'],
     };
 
-    // Biggest companies per country, keyed by ISIN — resolved via /search
+    // Only US gets live exchange-based symbol discovery in production.
+    // For all other regions we use curated ISIN-based lists so the dropdown
+    // remains stable even when foreign symbol feeds are unavailable.
     const FALLBACK_ISINS = {
-      US: ['US0378331005', 'US5949181045', 'US67066G1040', 'US0231351067',
-           'US02079K3050', 'US30303M1027', 'US88160R1014', 'US46625H1005'],
-      GB: ['GB00BP6MXD84', 'GB0005405286', 'GB0009895292', 'GB0007980591',
-           'GB00BH4HKS39', 'GB0002502036'],
+      US: ['US0378331005', 'US5949181045', 'US0231351067', 'US67066G1040',
+           'US38259P5089', 'US46625H1005', 'US4781601046', 'US7427181091'],
+      GB: ['GB0009895292', 'GB0005405286', 'GB0007980591', 'GB00BP6MXD84',
+           'GB0007188757', 'GB00B63H8491'],
       IN: ['INE002A01018', 'INE467B01029', 'INE040A01034', 'INE009A01021',
-           'INE090A01021', 'INE030A01027'],
-      FR: ['FR0000121014', 'FR0000120271', 'FR0000120578', 'FR0000120321',
-           'FR0000120073', 'NL0000235190'],
-      DE: ['DE0007164600', 'DE0007236101', 'DE0008404005', 'DE0007664039',
-           'DE000BASF111', 'DE0007100000'],
-      GR: ['GRS003003035', 'GRS419003009'],
-      CH: ['CH0038863350', 'CH0012032048', 'CH0012005267', 'CH0244767585',
-           'CH0012221716'],
+           'INE090A01021', 'INE154A01025'],
+      FR: ['FR0000121014', 'FR0000125338', 'FR0000120578', 'FR0000131104',
+           'FR0000120073', 'FR0000120321'],
+      DE: ['DE0007164600', 'DE0007236101', 'DE000BASF111', 'DE0005190003',
+           'DE0005140008', 'DE0005003404', 'DE0005785604', 'DE0007664039'],
+      GR: ['GRS003003035', 'GRS419003009', 'GRS003003080', 'GRS003003065'],
+      CH: ['CH0038863350', 'CH0012032048', 'CH0012005267', 'CH0024899483',
+           'CH0012221716', 'CH0011075394'],
       EU: ['NL0010273215', 'CH0038863350', 'DE0007164600', 'FR0000121014',
-           'CH0012005267', 'DE0007236101', 'FR0000120321', 'FR0000120271'],
+           'CH0012005267', 'DE0007236101', 'FR0000120321', 'FR0000125338'],
     };
 
     const cacheKey = `top-companies:${country}:${limit}`;
@@ -143,34 +138,37 @@ export default async function marketDataHandler(req, res) {
 
     let enriched = [];
 
-    // Path A: list symbols straight from the exchange(s)
-    for (const exchange of EXCHANGE_BY_COUNTRY[country] || []) {
-      try {
-        const symbols = await fh(`/stock/symbol?exchange=${exchange}`);
-        const candidates = (Array.isArray(symbols) ? symbols : [])
-          .filter((item) => item.symbol && (!item.type || item.type === 'Common Stock'))
-          .slice(0, 40);
+    // Path A: live US symbol discovery only. Other regions stay on static ISIN lists.
+    if (country === 'US') {
+      for (const exchange of EXCHANGE_BY_COUNTRY.US || []) {
+        try {
+          const symbols = await fh(`/stock/symbol?exchange=${exchange}`);
+          const candidates = (Array.isArray(symbols) ? symbols : [])
+            .filter((item) => item.symbol && (!item.type || item.type === 'Common Stock'))
+            .slice(0, 40);
 
-        const profiles = await Promise.all(
-          candidates.map(async (candidate) => ({
-            candidate,
-            profile: await tryEnrich(candidate.symbol),
-          }))
-        );
+          const profiles = await Promise.all(
+            candidates.map(async (candidate) => ({
+              candidate,
+              profile: await tryEnrich(candidate.symbol),
+            }))
+          );
 
-        enriched = profiles
-          .filter(({ profile }) => profile)
-          .map(({ profile }) => profile)
-          .sort((a, b) => (b.marketCapitalization || 0) - (a.marketCapitalization || 0))
-          .slice(0, limit);
+          enriched = profiles
+            .filter(({ profile }) => profile)
+            .map(({ profile }) => profile)
+            .sort((a, b) => (b.marketCapitalization || 0) - (a.marketCapitalization || 0))
+            .slice(0, limit);
 
-        if (enriched.length > 0) break;
-      } catch (err) {
-        console.warn(`Exchange listing failed for ${exchange}:`, err.message);
+          if (enriched.length > 0) break;
+        } catch (err) {
+          console.warn(`Exchange listing failed for ${exchange}:`, err.message);
+        }
       }
     }
 
-    // Path B: curated ISIN fallback
+    // Path B: curated ISIN fallback for non-US regions. This keeps dropdowns stable
+    // in production even when the destination market has no symbol coverage.
     if (enriched.length === 0) {
       const isins = FALLBACK_ISINS[country] || FALLBACK_ISINS.EU;
       const results = await Promise.all(isins.map(resolveIsin));
