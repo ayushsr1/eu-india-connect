@@ -11,8 +11,10 @@ import {
 export default function MarketDashboard() {
 
   // ── Market State ───────────────────────────────────────────
-  const [ticker, setTicker] = useState("AAPL");
-  const [inputTicker, setInputTicker] = useState("AAPL");
+  const [ticker, setTicker] = useState("ASML");
+  const [inputTicker, setInputTicker] = useState("ASML");
+  const [countryCode, setCountryCode] = useState("EU");
+  const [amCountry, setAmCountry] = useState("EU");
   const [membershipPlan, setMembershipPlan] = useState(null);
   const [marketData, setMarketData] = useState(null);
   const [livePrice, setLivePrice] = useState(null);
@@ -27,14 +29,15 @@ export default function MarketDashboard() {
   const socketRef = useRef(null);
   const currentTickerRef = useRef(ticker);
 
+
   const popularTickers = [
-    { symbol: "AAPL", name: "Apple Inc." },
-    { symbol: "NVDA", name: "NVIDIA Corp." },
-    { symbol: "TSLA", name: "Tesla Inc." },
-    { symbol: "MSFT", name: "Microsoft" },
-    { symbol: "AMZN", name: "Amazon.com" },
-    { symbol: "GOOGL", name: "Alphabet Inc." },
-  ];
+      { symbol: "ASML", name: "ASML Holding N.V.", isin: "NL0010273215" },     // Netherlands (Tech/Semiconductors)
+      { symbol: "MC", name: "LVMH Moët Hennessy Louis Vuitton", isin: "FR0000121014" }, // France (Luxury Goods)
+      { symbol: "SAP", name: "SAP SE", isin: "DE0007164600" },               // Germany (Enterprise Software)
+      { symbol: "NESN", name: "Nestlé S.A.", isin: "CH0038863350" },          // Switzerland (Consumer Goods)
+      { symbol: "LIN", name: "Linde plc", isin: "IE000S9YS163" },             // Ireland (Industrial Gases)
+      { symbol: "SANO", name: "Sanofi S.A.", isin: "FR0000120578" }           // France (Healthcare/Pharma)
+    ];
 
   useEffect(() => {
     const persona = localStorage.getItem("userPersona");
@@ -42,6 +45,11 @@ export default function MarketDashboard() {
 
     setMembershipPlan(plan || persona || "Professional Member");
     setSocketStatus("Market insights");
+
+    const savedCountry = localStorage.getItem("marketCountry");
+    const savedAmCountry = localStorage.getItem("marketAmCountry");
+    if (savedCountry) setCountryCode(savedCountry.toUpperCase());
+    if (savedAmCountry) setAmCountry(savedAmCountry.toUpperCase());
 
     // Clean up any lingering flash timeouts when the component closes
     return () => {
@@ -55,8 +63,13 @@ export default function MarketDashboard() {
     setError("");
 
     try {
+      const params = new URLSearchParams({
+        symbol: targetSymbol,
+        country: countryCode,
+        amcountry: amCountry,
+      });
       const res = await fetch(
-        `/api/market-data?symbol=${encodeURIComponent(targetSymbol)}`,
+        `/api/market-data?${params.toString()}`,
         {
           headers: {
             Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
@@ -88,7 +101,7 @@ export default function MarketDashboard() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [amCountry, countryCode]);
 
   useEffect(() => {
     if (!ticker) return;

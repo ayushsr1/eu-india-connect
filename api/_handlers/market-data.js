@@ -14,25 +14,43 @@ export default async function marketDataHandler(req, res) {
 
   cleanupExpired().catch(() => {});
 
-  let rawSymbol = 'AAPL';
+  let rawSymbol = 'ASML';
+  let rawCountryCode = 'EU';
+  let rawAMCountry = 'US';
   if (req.query && req.query.symbol) {
     rawSymbol = req.query.symbol;
+    rawCountryCode = req.query.country || 'EU';
+    rawAMCountry = req.query.amcountry || 'US';
   } else if (req.url) {
     try {
       const parsed = new URL(req.url, 'http://localhost:1337');
-      rawSymbol = parsed.searchParams.get('symbol') || 'AAPL';
+      rawSymbol = parsed.searchParams.get('symbol') || 'ASML';
+      rawCountryCode = parsed.searchParams.get('country') || 'EU';
+      rawAMCountry = parsed.searchParams.get('amcountry') || 'US';  
     } catch {
-      rawSymbol = 'AAPL';
+      rawSymbol = 'ASML';
+      rawCountryCode = 'EU';
+      rawAMCountry = 'US';
     }
   }
 
   const ticker = String(rawSymbol).trim().toUpperCase().replace(/[^A-Z0-9.-]/g, '');
+  const countryCode = String(rawCountryCode).trim().toUpperCase().replace(/[^A-Z]/g, '');
+  const amCountry = String(rawAMCountry).trim().toUpperCase().replace(/[^A-Z]/g, '');
 
   if (!ticker || ticker.length > 12) {
     return res.status(400).json({ error: "Invalid symbol" });
   }
 
-  const key = `market:${ticker}`;
+  if (!countryCode || countryCode.length !== 2) {
+    return res.status(400).json({ error: "Invalid country code" });
+  }
+
+  if (!amCountry || amCountry.length !== 2) {
+    return res.status(400).json({ error: "Invalid AM country code" });
+  }
+
+  const key = `market:${ticker}`; 
 
   const l1 = getMem(key);
   if (l1) return res.status(200).json({ ...l1, cached: "memory" });
@@ -55,7 +73,7 @@ export default async function marketDataHandler(req, res) {
         fh(`/stock/metric?symbol=${ticker}&metric=all`),
         fh(`/stock/earnings?symbol=${ticker}`),
         fh(`/company-news?symbol=${ticker}&from=${from}&to=${to}`),
-        fh(`/stock/market-status?exchange=US`),
+        fh(`/stock/market-status?exchange=${countryCode}`),
         fh(`/stock/recommendation?symbol=${ticker}`),
         fh(`/stock/peers?symbol=${ticker}`),
         fh(`/stock/insider-transactions?symbol=${ticker}`),
@@ -66,7 +84,7 @@ export default async function marketDataHandler(req, res) {
     const [ipo, earningsCal, holidayData] = await Promise.all([
       fh(`/calendar/ipo?from=${to}&to=${daysAheadISO(30)}`),
       fh(`/calendar/earnings?from=${to}&to=${daysAheadISO(14)}`),
-      fh(`/calendar/holiday?exchange=US`), 
+      fh(`/calendar/holiday?exchange=${countryCode}`), // Fixed endpoint mapping for holiday data
     ]); 
 
 
@@ -79,7 +97,7 @@ export default async function marketDataHandler(req, res) {
       marketContext: {
         isMarketOpen: status?.isOpen ?? false,
         currentSession: status?.session ?? "Closed",
-        timezone: status?.timezone ?? "America/New_York",
+        timezone: status?.timezone ?? "UTC",
         // Extract array from holiday response safely
         upcomingHolidays: Array.isArray(holidayData?.holiday) ? holidayData.holiday.slice(0, 3) : [],
       },
