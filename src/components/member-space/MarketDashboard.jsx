@@ -8,13 +8,27 @@ import {
   ShieldCheck, AlertTriangle, Layers, Building2, Globe2
 } from "lucide-react";
 
+const MARKET_REGIONS = {
+  eu: { label: "European Union", countryCode: "EU" },
+  us: { label: "United States", countryCode: "US" },
+  uk: { label: "United Kingdom", countryCode: "GB" },
+  india: { label: "India", countryCode: "IN" },
+  france: { label: "France", countryCode: "FR" },
+  germany: { label: "Germany", countryCode: "DE" },
+  greece: { label: "Greece", countryCode: "GR" },
+  switzerland: { label: "Switzerland", countryCode: "CH" },
+};
+
 export default function MarketDashboard() {
 
   // ── Market State ───────────────────────────────────────────
   const [ticker, setTicker] = useState("ASML");
   const [inputTicker, setInputTicker] = useState("ASML");
+  const [marketRegion, setMarketRegion] = useState("eu");
+  const [companies, setCompanies] = useState([]);
+  const [companiesLoading, setCompaniesLoading] = useState(false);
   const [countryCode, setCountryCode] = useState("EU");
-  const [amCountry, setAmCountry] = useState("EU");
+  const [amCountry, setAmCountry] = useState("US");
   const [membershipPlan, setMembershipPlan] = useState(null);
   const [marketData, setMarketData] = useState(null);
   const [livePrice, setLivePrice] = useState(null);
@@ -30,14 +44,9 @@ export default function MarketDashboard() {
   const currentTickerRef = useRef(ticker);
 
 
-  const popularTickers = [
-      { symbol: "ASML", name: "ASML Holding N.V.", isin: "NL0010273215" },     // Netherlands (Tech/Semiconductors)
-      { symbol: "MC", name: "LVMH Moët Hennessy Louis Vuitton", isin: "FR0000121014" }, // France (Luxury Goods)
-      { symbol: "SAP", name: "SAP SE", isin: "DE0007164600" },               // Germany (Enterprise Software)
-      { symbol: "NESN", name: "Nestlé S.A.", isin: "CH0038863350" },          // Switzerland (Consumer Goods)
-      { symbol: "LIN", name: "Linde plc", isin: "IE000S9YS163" },             // Ireland (Industrial Gases)
-      { symbol: "SANO", name: "Sanofi S.A.", isin: "FR0000120578" }           // France (Healthcare/Pharma)
-    ];
+  const selectedCompany = companies.find((company) => company.symbol === ticker)
+    || companies[0]
+    || { symbol: ticker, name: ticker, isin: "" };
 
   useEffect(() => {
     const persona = localStorage.getItem("userPersona");
@@ -56,6 +65,42 @@ export default function MarketDashboard() {
       if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
     };
   }, []);
+
+  useEffect(() => {
+    const region = MARKET_REGIONS[marketRegion];
+    let cancelled = false;
+
+    setCompaniesLoading(true);
+    fetch(`/api/market-data?mode=top-companies&country=${region.countryCode}&limit=6`, {
+      headers: {
+        Authorization: `Bearer ${localStorage.getItem("token") || ""}`,
+      },
+      cache: "no-store",
+    })
+      .then(async (res) => {
+        const data = await res.json();
+        if (!res.ok || data.error) throw new Error(data.error || "Unable to load companies");
+        return data.companies || [];
+      })
+      .then((nextCompanies) => {
+        if (cancelled) return;
+        setCompanies(nextCompanies);
+        if (nextCompanies[0]) {
+          setInputTicker(nextCompanies[0].symbol);
+          setTicker(nextCompanies[0].symbol);
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err.message);
+      })
+      .finally(() => {
+        if (!cancelled) setCompaniesLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [marketRegion]);
 
   // ── 2. Fetch aggregated market data safely ──────
   const fetchMarketAnalytics = useCallback(async (targetSymbol) => {
@@ -234,6 +279,16 @@ useEffect(() => {
     setTicker(symbol);
   };
 
+  const handleRegionChange = (event) => {
+    const nextRegion = event.target.value;
+    setMarketRegion(nextRegion);
+    setCountryCode(MARKET_REGIONS[nextRegion].countryCode);
+  };
+
+  const handleCompanyChange = (event) => {
+    handleSelectPreset(event.target.value);
+  };
+
 
   // ── Main Paid Dashboard ────────────────────────────────────
   const price = livePrice ?? marketData?.priceAction?.current;
@@ -294,21 +349,40 @@ useEffect(() => {
             </form>
           </div>
 
-          {/* Quick presets */}
-          <div className="mt-3 flex flex-wrap gap-2">
-            {popularTickers.map((t) => (
-              <button
-                key={t.symbol}
-                onClick={() => handleSelectPreset(t.symbol)}
-                className={`px-3 py-1 rounded-full text-xs font-medium border transition ${
-                  ticker === t.symbol
-                    ? "bg-blue-700 text-white border-blue-700"
-                    : "bg-white text-slate-600 border-slate-200 hover:border-blue-300"
-                }`}
-              >
-                {t.symbol}
-              </button>
-            ))}
+          {/* Market universe filters */}
+          <div className="mt-3 flex flex-col sm:flex-row sm:items-center gap-2">
+            <label className="sr-only" htmlFor="market-region">Market region</label>
+            <select
+              id="market-region"
+              value={marketRegion}
+              onChange={handleRegionChange}
+              className="px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              {Object.entries(MARKET_REGIONS).map(([value, region]) => (
+                <option key={value} value={value}>{region.label}</option>
+              ))}
+            </select>
+
+            <label className="sr-only" htmlFor="market-company">Large-cap company</label>
+            <select
+              id="market-company"
+              value={selectedCompany.symbol}
+              onChange={handleCompanyChange}
+              disabled={companiesLoading || companies.length === 0}
+              className="min-w-64 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500"
+            >
+              {companies.map((company) => (
+                <option key={company.symbol} value={company.symbol}>
+                  {company.symbol} · {company.name} · ${Number(company.marketCapitalization || 0).toLocaleString()}M
+                </option>
+              ))}
+            </select>
+
+            <span className="text-xs text-slate-500">
+              {companiesLoading ? "Loading top companies..." : selectedCompany.isin ? (
+                <>ISIN: <span className="font-mono text-slate-700">{selectedCompany.isin}</span></>
+              ) : "Company data from Finnhub"}
+            </span>
           </div>
         </div>
       </div>

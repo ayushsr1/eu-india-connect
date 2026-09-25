@@ -14,6 +14,65 @@ export default async function marketDataHandler(req, res) {
 
   cleanupExpired().catch(() => {});
 
+  const requestUrl = new URL(req.url || '/', 'http://localhost:1337');
+  const query = req.query || Object.fromEntries(requestUrl.searchParams.entries());
+  const mode = String(query.mode || '').toLowerCase();
+
+  if (mode === 'top-companies') {
+    const country = String(query.country || 'EU').trim().toUpperCase().replace(/[^A-Z]/g, '');
+    const limit = Math.min(Math.max(Number(query.limit) || 6, 1), 6);
+    const exchange = {
+      EU: 'EU',
+      US: 'US',
+      GB: 'UK',
+      IN: 'IN',
+      FR: 'EU',
+      DE: 'EU',
+      GR: 'EU',
+      CH: 'EU',
+    }[country];
+
+    if (!exchange) return res.status(400).json({ error: 'Unsupported country' });
+
+    try {
+      const symbols = await fh(`/stock/symbol?exchange=${exchange}`);
+      const candidates = (Array.isArray(symbols) ? symbols : [])
+        .filter((item) => item.symbol && (!item.type || item.type === 'Common Stock'))
+        .slice(0, 40);
+
+      const profiles = await Promise.all(
+        candidates.map(async (candidate) => ({
+          candidate,
+          profile: await fh(`/stock/profile2?symbol=${encodeURIComponent(candidate.symbol)}`),
+        }))
+      );
+
+      const countryMatches = profiles.filter(({ profile }) => {
+        const profileCountry = String(profile?.country || '').toUpperCase();
+        return profileCountry === country || (country === 'GB' && profileCountry === 'UK');
+      });
+
+      const enriched = await Promise.all(
+        countryMatches.slice(0, 20).map(async ({ candidate, profile }) => {
+          const metrics = await fh(`/stock/metric?symbol=${encodeURIComponent(candidate.symbol)}&metric=all`);
+          return {
+            symbol: profile?.ticker || candidate.symbol,
+            name: profile?.name || candidate.description || candidate.symbol,
+            isin: profile?.isin || candidate.isin || '',
+            logo: profile?.logo || '',
+            marketCapitalization: profile?.marketCapitalization ?? metrics?.metric?.marketCapitalization ?? null,
+          };
+        })
+      );
+
+      enriched.sort((left, right) => (right.marketCapitalization || 0) - (left.marketCapitalization || 0));
+      return res.status(200).json({ country, companies: enriched.slice(0, limit) });
+    } catch (error) {
+      console.error('Top companies lookup failed:', error);
+      return res.status(502).json({ error: 'Failed to discover companies', message: error.message });
+    }
+  }
+
   let rawSymbol = 'ASML';
   let rawCountryCode = 'EU';
   let rawAMCountry = 'US';
