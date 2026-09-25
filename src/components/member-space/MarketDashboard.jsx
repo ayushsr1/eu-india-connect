@@ -98,6 +98,8 @@ export default function MarketDashboard() {
       })
       .catch((err) => {
         if (!cancelled) setError(err.message);
+        setError(err.message);
+        setCompanies([]);   // ← don't leave stale companies on screen
       })
       .finally(() => {
         if (!cancelled) setCompaniesLoading(false);
