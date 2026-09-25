@@ -84,24 +84,17 @@ export default async function marketDataHandler(req, res) {
     };
 
     // Only US gets live exchange-based symbol discovery in production.
-    // For all other regions we use curated ISIN-based lists so the dropdown
-    // remains stable even when foreign symbol feeds are unavailable.
-    const FALLBACK_ISINS = {
-      US: ['US0378331005', 'US5949181045', 'US0231351067', 'US67066G1040',
-           'US38259P5089', 'US46625H1005', 'US4781601046', 'US7427181091'],
-      GB: ['GB0009895292', 'GB0005405286', 'GB0007980591', 'GB00BP6MXD84',
-           'GB0007188757', 'GB00B63H8491'],
-      IN: ['INE002A01018', 'INE467B01029', 'INE040A01034', 'INE009A01021',
-           'INE090A01021', 'INE154A01025'],
-      FR: ['FR0000121014', 'FR0000125338', 'FR0000120578', 'FR0000131104',
-           'FR0000120073', 'FR0000120321'],
-      DE: ['DE0007164600', 'DE0007236101', 'DE000BASF111', 'DE0005190003',
-           'DE0005140008', 'DE0005003404', 'DE0005785604', 'DE0007664039'],
-      GR: ['GRS003003035', 'GRS419003009', 'GRS003003080', 'GRS003003065'],
-      CH: ['CH0038863350', 'CH0012032048', 'CH0012005267', 'CH0024899483',
-           'CH0012221716', 'CH0011075394'],
-      EU: ['NL0010273215', 'CH0038863350', 'DE0007164600', 'FR0000121014',
-           'CH0012005267', 'DE0007236101', 'FR0000120321', 'FR0000125338'],
+    // For all other regions we use direct static symbols so dropdowns stay valid
+    // even when foreign symbol feeds are unstable or unavailable.
+    const STATIC_TOP_SYMBOLS = {
+      US: ['AAPL', 'MSFT', 'NVDA', 'AMZN', 'GOOGL', 'META', 'BRK.B', 'LLY'],
+      GB: ['AZN', 'HSBA', 'BP', 'RIO.L', 'BARC.L', 'TSCO.L'],
+      IN: ['RELIANCE.NS', 'TCS.NS', 'HDFCBANK.NS', 'INFY.NS', 'ITC.NS', 'ICICIBANK.NS'],
+      FR: ['MC.PA', 'OR.PA', 'SAN.PA', 'AI.PA', 'SU.PA', 'BN.PA'],
+      DE: ['ASML', 'SAP', 'BMW.DE', 'VOW3.DE', 'DTE.DE', 'ADS.DE'],
+      GR: ['ELPE', 'OPAP', 'PPC', 'MYTIL', 'NEM', 'ETE'],
+      CH: ['NESN.SW', 'NOVN.SW', 'UBSG.SW', 'CFR.SW', 'ROG.SW', 'SMIC.SW'],
+      EU: ['ASML', 'SAP', 'MC.PA', 'OR.PA', 'BMW.DE', 'DTE.DE'],
     };
 
     const cacheKey = `top-companies:${country}:${limit}`;
@@ -167,11 +160,11 @@ export default async function marketDataHandler(req, res) {
       }
     }
 
-    // Path B: curated ISIN fallback for non-US regions. This keeps dropdowns stable
+    // Path B: static symbol fallback for non-US regions. This keeps dropdowns stable
     // in production even when the destination market has no symbol coverage.
     if (enriched.length === 0) {
-      const isins = FALLBACK_ISINS[country] || FALLBACK_ISINS.EU;
-      const results = await Promise.all(isins.map(resolveIsin));
+      const symbols = STATIC_TOP_SYMBOLS[country] || STATIC_TOP_SYMBOLS.EU;
+      const results = await Promise.all(symbols.map(async (symbol) => tryEnrich(symbol)));
       enriched = results
         .filter(Boolean)
         .sort((a, b) => (b.marketCapitalization || 0) - (a.marketCapitalization || 0))
@@ -213,6 +206,7 @@ export default async function marketDataHandler(req, res) {
   const ticker = String(rawSymbol).trim().toUpperCase().replace(/[^A-Z0-9.:-]/g, '');
   const countryCode = String(rawCountryCode).trim().toUpperCase().replace(/[^A-Z]/g, '');
   const amCountry = String(rawAMCountry).trim().toUpperCase().replace(/[^A-Z]/g, '');
+  const isUsMarket = countryCode === 'US' || amCountry === 'US';
 
   if (!ticker || ticker.length > 20) {
     return res.status(400).json({ error: 'Invalid symbol' });
@@ -237,15 +231,15 @@ export default async function marketDataHandler(req, res) {
     const [profileR, quoteR, metricsR, earningsR, newsR, statusR, recR, peersR, insiderR, filingsR] =
       await Promise.all([
         safe(fh(`/stock/profile2?symbol=${ticker}`)),
-        safe(fh(`/quote?symbol=${ticker}`)),
-        safe(fh(`/stock/metric?symbol=${ticker}&metric=all`)),
-        safe(fh(`/stock/earnings?symbol=${ticker}`)),
-        safe(fh(`/company-news?symbol=${ticker}&from=${from}&to=${to}`)),
+        isUsMarket ? safe(fh(`/quote?symbol=${ticker}`)) : { ok: true, value: null },
+        isUsMarket ? safe(fh(`/stock/metric?symbol=${ticker}&metric=all`)) : { ok: true, value: null },
+        isUsMarket ? safe(fh(`/stock/earnings?symbol=${ticker}`)) : { ok: true, value: null },
+        isUsMarket ? safe(fh(`/company-news?symbol=${ticker}&from=${from}&to=${to}`)) : { ok: true, value: null },
         safe(fh(`/stock/market-status?exchange=${countryCode}`)),
-        safe(fh(`/stock/recommendation?symbol=${ticker}`)),
-        safe(fh(`/stock/peers?symbol=${ticker}`)),
-        safe(fh(`/stock/insider-transactions?symbol=${ticker}`)),
-        safe(fh(`/stock/filings?symbol=${ticker}`)),
+        isUsMarket ? safe(fh(`/stock/recommendation?symbol=${ticker}`)) : { ok: true, value: null },
+        isUsMarket ? safe(fh(`/stock/peers?symbol=${ticker}`)) : { ok: true, value: null },
+        isUsMarket ? safe(fh(`/stock/insider-transactions?symbol=${ticker}`)) : { ok: true, value: null },
+        isUsMarket ? safe(fh(`/stock/filings?symbol=${ticker}`)) : { ok: true, value: null },
       ]);
 
     const [ipoR, earningsCalR, holidayR, amStatusR, amHolidayR] = await Promise.all([
