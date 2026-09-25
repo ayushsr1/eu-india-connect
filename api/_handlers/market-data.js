@@ -1,7 +1,7 @@
 import { fh, todayISO, daysAgoISO, daysAheadISO } from '../_lib/finnhub.js';
 import { getMem, setMem, getDbCache, setDbCache, cleanupExpired } from '../_lib/cache.js';
 
-// Helper: never let one failing Finnhub endpoint kill the whole payload
+// Helper: one failing Finnhub endpoint must never kill the whole payload
 async function safe(promise) {
   try {
     const value = await promise;
@@ -9,6 +9,31 @@ async function safe(promise) {
   } catch (err) {
     console.warn('Finnhub endpoint failed:', err.message);
     return { ok: false, value: null };
+  }
+}
+
+// Helper: cache reads must never crash the request
+async function readCache(key) {
+  try {
+    const l1 = getMem(key);
+    if (l1) return { ...l1, cached: 'memory' };
+    const l2 = await getDbCache(key);
+    if (l2) {
+      setMem(key, l2);
+      return { ...l2, cached: 'neon' };
+    }
+  } catch (err) {
+    console.warn('Cache read failed (continuing without cache):', err.message);
+  }
+  return null;
+}
+
+async function writeCache(key, payload) {
+  try {
+    setMem(key, payload);
+    await setDbCache(key, payload);
+  } catch (err) {
+    console.warn('Cache write failed (non-fatal):', err.message);
   }
 }
 
@@ -29,25 +54,44 @@ export default async function marketDataHandler(req, res) {
   const query = req.query || Object.fromEntries(requestUrl.searchParams.entries());
   const mode = String(query.mode || '').toLowerCase();
 
+  // ── Mode: symbol / ISIN / name search ────────────────────
+  if (mode === 'search') {
+    const q = String(query.q || '').trim();
+    if (!q) return res.status(400).json({ error: 'Missing query' });
+
+    const exchangeParam = String(query.exchange || '').trim().toUpperCase().replace(/[^A-Z]/g, '');
+    try {
+      const data = await fh(
+        `/search?q=${encodeURIComponent(q)}${exchangeParam ? `&exchange=${exchangeParam}` : ''}`
+      );
+      return res.status(200).json({
+        count: data?.count ?? 0,
+        result: Array.isArray(data?.result) ? data.result : [],
+      });
+    } catch (err) {
+      console.error('Symbol search failed:', err);
+      return res.status(502).json({ error: 'Symbol search failed', message: err.message });
+    }
+  }
+
   // ── Mode: top-companies ──────────────────────────────────
-    if (mode === 'top-companies') {
+  if (mode === 'top-companies') {
     const country = String(query.country || 'EU').trim().toUpperCase().replace(/[^A-Z]/g, '');
     const limit = Math.min(Math.max(Number(query.limit) || 6, 1), 6);
 
-    // Real Finnhub exchange codes — 'EU' is NOT one of them
     const EXCHANGE_BY_COUNTRY = {
       US: ['US'],
       GB: ['UK'],
       IN: ['IN'],
-      FR: ['PA'],       // Euronext Paris
-      DE: ['DE'],       // Xetra
-      GR: ['AT'],       // Athens is thin on Finnhub; Vienna is the closest fallback
-      CH: ['SW'],       // SIX Swiss
+      FR: ['PA'],
+      DE: ['DE'],
+      GR: ['AT'],
+      CH: ['SW'],
+      EU: ['PA', 'DE', 'SW', 'AS'],
     };
 
-    // Curated fallback: biggest companies per country, used when the
-    // symbol listing is unavailable on your plan or returns nothing.
-    const FALLBACK_SYMBOLS = {
+    // Biggest companies per country, keyed by ISIN — resolved via /search
+    const FALLBACK_ISINS = {
       US: ['US0378331005', 'US5949181045', 'US67066G1040', 'US0231351067',
            'US02079K3050', 'US30303M1027', 'US88160R1014', 'US46625H1005'],
       GB: ['GB00BP6MXD84', 'GB0005405286', 'GB0009895292', 'GB0007980591',
@@ -55,40 +99,19 @@ export default async function marketDataHandler(req, res) {
       IN: ['INE002A01018', 'INE467B01029', 'INE040A01034', 'INE009A01021',
            'INE090A01021', 'INE030A01027'],
       FR: ['FR0000121014', 'FR0000120271', 'FR0000120578', 'FR0000120321',
-           'FR0000120073', 'NL0000235190'],   // last one is Airbus (NL-domiciled, Paris-listed)
+           'FR0000120073', 'NL0000235190'],
       DE: ['DE0007164600', 'DE0007236101', 'DE0008404005', 'DE0007664039',
            'DE000BASF111', 'DE0007100000'],
-      GR: ['GRS003003035', 'GRS419003009'],     // NBG, OPAP — add more if you know them
+      GR: ['GRS003003035', 'GRS419003009'],
       CH: ['CH0038863350', 'CH0012032048', 'CH0012005267', 'CH0244767585',
            'CH0012221716'],
       EU: ['NL0010273215', 'CH0038863350', 'DE0007164600', 'FR0000121014',
-           'CH0012005267', 'DE0007236101', 'FR0000120321', 'FR0000120271'],        
+           'CH0012005267', 'DE0007236101', 'FR0000120321', 'FR0000120271'],
     };
 
-    // Resolve one ISIN -> symbol via /search, then enrich via profile2
-    const resolveIsin = async (isin) => {
-      try {
-        const data = await fh(`/search?q=${encodeURIComponent(isin)}`);
-        const results = Array.isArray(data?.result) ? data.result : [];
-        const hit = results.find((r) => r.type === 'Common Stock') || results[0];
-        if (!hit?.symbol) return null;
-        return await tryEnrich(hit.symbol);
-      } catch {
-        return null;
-      }
-    };
-
-    const exchanges = EXCHANGE_BY_COUNTRY[country] || [];
     const cacheKey = `top-companies:${country}:${limit}`;
-
-    const l1 = getMem(cacheKey);
-    if (l1) return res.status(200).json({ ...l1, cached: 'memory' });
-
-    const l2 = await getDbCache(cacheKey);
-    if (l2) {
-      setMem(cacheKey, l2);
-      return res.status(200).json({ ...l2, cached: 'neon' });
-    }
+    const cached = await readCache(cacheKey);
+    if (cached) return res.status(200).json(cached);
 
     const tryEnrich = async (symbol) => {
       try {
@@ -106,10 +129,22 @@ export default async function marketDataHandler(req, res) {
       }
     };
 
+    const resolveIsin = async (isin) => {
+      try {
+        const data = await fh(`/search?q=${encodeURIComponent(isin)}`);
+        const results = Array.isArray(data?.result) ? data.result : [];
+        const hit = results.find((r) => r.type === 'Common Stock') || results[0];
+        if (!hit?.symbol) return null;
+        return await tryEnrich(hit.symbol);
+      } catch {
+        return null;
+      }
+    };
+
     let enriched = [];
 
-    // Path A: list symbols from the exchange (works if your plan allows it)
-    for (const exchange of exchanges) {
+    // Path A: list symbols straight from the exchange(s)
+    for (const exchange of EXCHANGE_BY_COUNTRY[country] || []) {
       try {
         const symbols = await fh(`/stock/symbol?exchange=${exchange}`);
         const candidates = (Array.isArray(symbols) ? symbols : [])
@@ -129,13 +164,13 @@ export default async function marketDataHandler(req, res) {
           .sort((a, b) => (b.marketCapitalization || 0) - (a.marketCapitalization || 0))
           .slice(0, limit);
 
-        if (enriched.length > 0) break; // found real listings — stop here
-      } catch {
-        // exchange listing failed — try next exchange, else fall back
+        if (enriched.length > 0) break;
+      } catch (err) {
+        console.warn(`Exchange listing failed for ${exchange}:`, err.message);
       }
     }
 
-    // Path B: curated fallback when listings are unavailable/empty
+    // Path B: curated ISIN fallback
     if (enriched.length === 0) {
       const isins = FALLBACK_ISINS[country] || FALLBACK_ISINS.EU;
       const results = await Promise.all(isins.map(resolveIsin));
@@ -150,30 +185,10 @@ export default async function marketDataHandler(req, res) {
     }
 
     const payload = { country, companies: enriched };
-    setMem(cacheKey, payload, 3600);
-    await setDbCache(cacheKey, payload, 3600);
+    await writeCache(cacheKey, payload);
 
     return res.status(200).json({ ...payload, cached: false });
   }
-
-  if (mode === 'search') {
-    const q = String(query.q || '').trim();
-    if (!q) return res.status(400).json({ error: 'Missing query' });
-
-    const exchangeParam = String(query.exchange || '').trim().toUpperCase().replace(/[^A-Z]/g, '');
-    try {
-      const data = await fh(
-        `/search?q=${encodeURIComponent(q)}${exchangeParam ? `&exchange=${exchangeParam}` : ''}`
-      );
-      return res.status(200).json({
-        count: data?.count ?? 0,
-        result: Array.isArray(data?.result) ? data.result : [],
-      });
-    } catch (err) {
-      return res.status(502).json({ error: 'Symbol search failed', message: err.message });
-    }
-  }
-  
 
   // ── Mode: full market analytics ──────────────────────────
   let rawSymbol = 'ASML';
@@ -197,11 +212,11 @@ export default async function marketDataHandler(req, res) {
     }
   }
 
-  const ticker = String(rawSymbol).trim().toUpperCase().replace(/[^A-Z0-9.-]/g, '');
+  const ticker = String(rawSymbol).trim().toUpperCase().replace(/[^A-Z0-9.:-]/g, '');
   const countryCode = String(rawCountryCode).trim().toUpperCase().replace(/[^A-Z]/g, '');
   const amCountry = String(rawAMCountry).trim().toUpperCase().replace(/[^A-Z]/g, '');
 
-  if (!ticker || ticker.length > 12) {
+  if (!ticker || ticker.length > 20) {
     return res.status(400).json({ error: 'Invalid symbol' });
   }
 
@@ -214,21 +229,13 @@ export default async function marketDataHandler(req, res) {
   }
 
   const key = `market:${ticker}:${amCountry}`;
-
-  const l1 = getMem(key);
-  if (l1) return res.status(200).json({ ...l1, cached: 'memory' });
-
-  const l2 = await getDbCache(key);
-  if (l2) {
-    setMem(key, l2);
-    return res.status(200).json({ ...l2, cached: 'neon' });
-  }
+  const cached = await readCache(key);
+  if (cached) return res.status(200).json(cached);
 
   try {
     const from = daysAgoISO(7);
     const to = todayISO();
 
-    // Block 1 — allSettled so one dead endpoint can't nuke the whole response
     const [profileR, quoteR, metricsR, earningsR, newsR, statusR, recR, peersR, insiderR, filingsR] =
       await Promise.all([
         safe(fh(`/stock/profile2?symbol=${ticker}`)),
@@ -243,7 +250,6 @@ export default async function marketDataHandler(req, res) {
         safe(fh(`/stock/filings?symbol=${ticker}`)),
       ]);
 
-    // Block 2 — FIXED: Finnhub's holiday endpoint is /stock/market-holiday, not /calendar/holiday
     const [ipoR, earningsCalR, holidayR, amStatusR, amHolidayR] = await Promise.all([
       safe(fh(`/calendar/ipo?from=${to}&to=${daysAheadISO(30)}`)),
       safe(fh(`/calendar/earnings?from=${to}&to=${daysAheadISO(14)}`)),
@@ -268,15 +274,14 @@ export default async function marketDataHandler(req, res) {
         isMarketOpen: status?.isOpen ?? false,
         currentSession: status?.session ?? 'Closed',
         timezone: status?.timezone ?? 'UTC',
-        // /stock/market-holiday returns a plain array — not { holiday: [...] }
         upcomingHolidays: Array.isArray(holidayData) ? holidayData.slice(0, 3) : [],
       },
       additionalMarket: {
-      countryCode: amCountry,
-      isMarketOpen: amStatusR.value?.isOpen ?? false,
-      currentSession: amStatusR.value?.session ?? 'Closed',
-      timezone: amStatusR.value?.timezone ?? 'UTC',
-      upcomingHolidays: Array.isArray(amHolidayR.value) ? amHolidayR.value.slice(0, 3) : [],
+        countryCode: amCountry,
+        isMarketOpen: amStatusR.value?.isOpen ?? false,
+        currentSession: amStatusR.value?.session ?? 'Closed',
+        timezone: amStatusR.value?.timezone ?? 'UTC',
+        upcomingHolidays: Array.isArray(amHolidayR.value) ? amHolidayR.value.slice(0, 3) : [],
       },
       identity: {
         companyName: profile?.name || ticker,
@@ -318,8 +323,7 @@ export default async function marketDataHandler(req, res) {
     };
 
     if (quote?.c || profile?.name) {
-      setMem(key, payload);
-      await setDbCache(key, payload);
+      await writeCache(key, payload);
     }
 
     return res.status(200).json(payload);
