@@ -28,7 +28,7 @@ export default function MarketDashboard() {
   const [companies, setCompanies] = useState([]);
   const [companiesLoading, setCompaniesLoading] = useState(false);
   const [countryCode, setCountryCode] = useState("EU");
-  const [amCountry, setAmCountry] = useState("US");
+  const [amCountry, setAmCountry] = useState("EU");
   const [membershipPlan, setMembershipPlan] = useState(null);
   const [marketData, setMarketData] = useState(null);
   const [livePrice, setLivePrice] = useState(null);
@@ -43,11 +43,9 @@ export default function MarketDashboard() {
   const socketRef = useRef(null);
   const currentTickerRef = useRef(ticker);
 
-
   const selectedCompany = companies.find((company) => company.symbol === ticker)
-    || companies[0]
-    || { symbol: ticker, name: ticker, isin: "" };
-
+    || { symbol: ticker, name: ticker, isin: "", logo: "" };
+  
   useEffect(() => {
     const persona = localStorage.getItem("userPersona");
     const plan = localStorage.getItem("membershipPlan");
@@ -55,16 +53,22 @@ export default function MarketDashboard() {
     setMembershipPlan(plan || persona || "Professional Member");
     setSocketStatus("Market insights");
 
-    const savedCountry = localStorage.getItem("marketCountry");
+    const savedCountry = (localStorage.getItem("marketCountry") || "EU").toUpperCase();
+    const matchedRegion = Object.entries(MARKET_REGIONS).find(
+      ([, v]) => v.countryCode === savedCountry
+    );
+    if (matchedRegion) {
+      setMarketRegion(matchedRegion[0]);
+      setCountryCode(savedCountry);
+    }
     const savedAmCountry = localStorage.getItem("marketAmCountry");
-    if (savedCountry) setCountryCode(savedCountry.toUpperCase());
     if (savedAmCountry) setAmCountry(savedAmCountry.toUpperCase());
 
-    // Clean up any lingering flash timeouts when the component closes
     return () => {
       if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
     };
   }, []);
+  
 
   useEffect(() => {
     const region = MARKET_REGIONS[marketRegion];
@@ -138,6 +142,7 @@ export default function MarketDashboard() {
 
       if (data.priceAction?.current != null) {
         const price = Number(data.priceAction.current).toFixed(2);
+          livePriceRef.current = price; 
         setLivePrice(price);
       }
     } catch (err) {
@@ -149,31 +154,33 @@ export default function MarketDashboard() {
   }, [amCountry, countryCode]);
 
   useEffect(() => {
+    livePriceRef.current = null;
+    setLivePrice(null);
+    setPriceFlash(null);
     if (!ticker) return;
     fetchMarketAnalytics(ticker);
   }, [fetchMarketAnalytics, ticker]);
 
   // Helper: Flash price securely when live updates arrive
+  const livePriceRef = useRef(null);
+
   const applyLivePrice = useCallback((rawPrice) => {
     if (!Number.isFinite(Number(rawPrice))) return;
 
     const newFormatted = Number(rawPrice).toFixed(2);
-    setLivePrice((current) => {
-      if (current != null) {
-        const curr = Number(current);
-        const next = Number(newFormatted);
-        if (next > curr) setPriceFlash("up");
-        else if (next < curr) setPriceFlash("down");
+    const curr = livePriceRef.current;
 
-        // Clear previous timeout immediately before setting a new one
-        if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
-        
-        flashTimeoutRef.current = setTimeout(() => {
-          setPriceFlash(null);
-        }, 1200);
-      }
-      return newFormatted;
-    });
+    if (curr != null) {
+      const next = Number(newFormatted);
+      if (next > Number(curr)) setPriceFlash("up");
+      else if (next < Number(curr)) setPriceFlash("down");
+
+      if (flashTimeoutRef.current) clearTimeout(flashTimeoutRef.current);
+      flashTimeoutRef.current = setTimeout(() => setPriceFlash(null), 1200);
+    }
+
+    livePriceRef.current = newFormatted;
+    setLivePrice(newFormatted);
   }, []);
 
 
@@ -280,10 +287,12 @@ useEffect(() => {
   };
 
   const handleRegionChange = (event) => {
-    const nextRegion = event.target.value;
-    setMarketRegion(nextRegion);
-    setCountryCode(MARKET_REGIONS[nextRegion].countryCode);
-  };
+  const nextRegion = event.target.value;
+  setMarketRegion(nextRegion);
+  const code = MARKET_REGIONS[nextRegion].countryCode;
+  setCountryCode(code);
+  localStorage.setItem("marketCountry", code);   // actually persist it
+};
 
   const handleCompanyChange = (event) => {
     handleSelectPreset(event.target.value);
