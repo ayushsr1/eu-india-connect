@@ -19,16 +19,35 @@ const MARKET_REGIONS = {
   switzerland: { label: "Switzerland", countryCode: "CH" },
 };
 
+const MARKET_STORAGE_PREFIX = "eu-india-market:";
+
+function readMarketStorage(key) {
+  try {
+    const value = localStorage.getItem(`${MARKET_STORAGE_PREFIX}${key}`);
+    return value ? JSON.parse(value) : null;
+  } catch {
+    return null;
+  }
+}
+
+function writeMarketStorage(key, value) {
+  try {
+    localStorage.setItem(`${MARKET_STORAGE_PREFIX}${key}`, JSON.stringify(value));
+  } catch {
+    // Storage can be unavailable or full; network data remains the fallback.
+  }
+}
+
 export default function MarketDashboard() {
 
   // ── Market State ───────────────────────────────────────────
-  const [ticker, setTicker] = useState("ASML");
-  const [inputTicker, setInputTicker] = useState("ASML");
-  const [marketRegion, setMarketRegion] = useState("eu");
+  const [ticker, setTicker] = useState("AAPL");
+  const [inputTicker, setInputTicker] = useState("AAPL");
+  const [marketRegion, setMarketRegion] = useState("us");
   const [companies, setCompanies] = useState([]);
   const [companiesLoading, setCompaniesLoading] = useState(false);
-  const [countryCode, setCountryCode] = useState("EU");
-  const [amCountry, setAmCountry] = useState("EU");
+  const [countryCode, setCountryCode] = useState("US");
+  const [amCountry, setAmCountry] = useState("US");
   const [membershipPlan, setMembershipPlan] = useState(null);
   const [marketData, setMarketData] = useState(null);
   const [livePrice, setLivePrice] = useState(null);
@@ -54,7 +73,7 @@ export default function MarketDashboard() {
     setMembershipPlan(plan || persona || "Professional Member");
     setSocketStatus("Market insights");
 
-    const savedCountry = (localStorage.getItem("marketCountry") || "EU").toUpperCase();
+    const savedCountry = (localStorage.getItem("marketCountry") || "US").toUpperCase();
     const matchedRegion = Object.entries(MARKET_REGIONS).find(
       ([, v]) => v.countryCode === savedCountry
     );
@@ -73,8 +92,14 @@ export default function MarketDashboard() {
     useEffect(() => {
     const region = MARKET_REGIONS[marketRegion];
     let cancelled = false;
+      const companiesKey = `companies:${region.countryCode}`;
+      const storedCompanies = readMarketStorage(companiesKey);
 
-    setCompanies([]);            
+      if (Array.isArray(storedCompanies) && storedCompanies.length > 0) {
+        setCompanies(storedCompanies);
+      } else {
+        setCompanies([]);
+      }
     setCompaniesLoading(true);
 
     fetch(`/api/market-data?mode=top-companies&country=${region.countryCode}&limit=6`, {
@@ -90,6 +115,7 @@ export default function MarketDashboard() {
       })
       .then((nextCompanies) => {
         if (cancelled) return;
+        writeMarketStorage(companiesKey, nextCompanies);
         setCompanies(nextCompanies);
         if (nextCompanies[0]) {
           setInputTicker(nextCompanies[0].symbol);
@@ -112,6 +138,18 @@ export default function MarketDashboard() {
 
   // ── 2. Fetch aggregated market data safely ──────
   const fetchMarketAnalytics = useCallback(async (targetSymbol) => {
+    const storageKey = `analytics:${targetSymbol}:${countryCode}:${amCountry}`;
+    const storedData = readMarketStorage(storageKey);
+
+    if (storedData) {
+      setMarketData(storedData);
+      if (storedData.priceAction?.current != null) {
+        const price = Number(storedData.priceAction.current).toFixed(2);
+        livePriceRef.current = price;
+        setLivePrice(price);
+      }
+    }
+
     setLoading(true);
     setError("");
 
@@ -143,6 +181,7 @@ export default function MarketDashboard() {
       }
 
       setMarketData(data);
+      writeMarketStorage(storageKey, data);
 
       if (data.priceAction?.current != null) {
         const price = Number(data.priceAction.current).toFixed(2);
