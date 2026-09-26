@@ -183,9 +183,9 @@ export default async function marketDataHandler(req, res) {
         rawCountryCode = parsed.searchParams.get('country') || 'US';
         rawAMCountry = parsed.searchParams.get('amcountry') || 'US';
       } catch {
-        rawSymbol = 'ASML';
-        rawCountryCode = 'EU';
-        rawAMCountry = 'EU';
+        rawSymbol = 'AAPL';
+        rawCountryCode = 'US';
+        rawAMCountry = 'US';
       }
     }
 
