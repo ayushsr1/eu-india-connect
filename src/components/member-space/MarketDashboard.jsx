@@ -19,7 +19,7 @@ const MARKET_REGIONS = {
   switzerland: { label: "Switzerland", countryCode: "CH" },
 };
 
-const MARKET_STORAGE_PREFIX = "eu-india-market:";
+const MARKET_STORAGE_PREFIX = "eu-india-market:v2:";
 
 function readMarketStorage(key) {
   try {

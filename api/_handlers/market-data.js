@@ -69,9 +69,9 @@ export default async function marketDataHandler(req, res) {
         ['RIO.L', 'Rio Tinto'], ['BARC.L', 'Barclays'], ['TSCO.L', 'Tesco'],
       ],
       IN: [
-        ['RELIANCE.NS', 'Reliance Industries'], ['TCS.NS', 'Tata Consultancy Services'],
-        ['HDFCBANK.NS', 'HDFC Bank'], ['INFY.NS', 'Infosys'],
-        ['ITC.NS', 'ITC'], ['ICICIBANK.NS', 'ICICI Bank'],
+        ['RELIANCE', 'Reliance Industries'], ['TCS', 'Tata Consultancy Services'],
+        ['HDFCBANK', 'HDFC Bank'], ['INFY', 'Infosys'],
+        ['ITC', 'ITC'], ['ICICIBANK', 'ICICI Bank'],
       ],
       FR: [
         ['MC.PA', 'LVMH'], ['OR.PA', "L'Oreal"], ['SAN.PA', 'Sanofi'],
@@ -113,7 +113,7 @@ export default async function marketDataHandler(req, res) {
 
   if (mode === 'top-companies' && requestedCountry === 'US') {
     const limit = Math.min(Math.max(Number(query.limit) || 6, 1), 6);
-    const cacheKey = `top-companies:US:${limit}`;
+    const cacheKey = `top-companies:v2:US:${limit}`;
     const cached = await readCache(cacheKey);
     if (cached) return res.status(200).json(cached);
 
@@ -121,6 +121,7 @@ export default async function marketDataHandler(req, res) {
       ['AAPL', 'Apple'], ['MSFT', 'Microsoft'], ['NVDA', 'NVIDIA'],
       ['AMZN', 'Amazon'], ['GOOGL', 'Alphabet'], ['META', 'Meta Platforms'],
     ];
+    const usExchanges = ['NASDAQ', 'NYSE', 'AMEX', 'NYSE ARCA', 'BATS', 'IEX'];
     let companies = [];
 
     try {
@@ -133,14 +134,22 @@ export default async function marketDataHandler(req, res) {
       const enriched = await Promise.all(candidates.map(async (item) => {
         try {
           const profile = await fh(`/stock/profile2?symbol=${encodeURIComponent(item.symbol)}`);
+          const profileCountry = String(profile?.country || '').trim().toUpperCase();
+          const profileExchange = String(profile?.exchange || '').trim().toUpperCase();
+          const isUsProfile =
+            ['US', 'USA', 'UNITED STATES'].includes(profileCountry) &&
+            usExchanges.some((exchange) => profileExchange.includes(exchange));
+
+          if (!profile?.name || !isUsProfile) return null;
+
           return profile?.name ? {
             symbol: profile.ticker || item.symbol,
             name: profile.name,
             isin: profile.isin || '',
             logo: profile.logo || '',
             marketCapitalization: profile.marketCapitalization ?? null,
-            country: profile.country || 'US',
-            exchange: profile.exchange || '',
+            country: profileCountry,
+            exchange: profileExchange,
           } : null;
         } catch {
           return null;
