@@ -318,13 +318,22 @@ useEffect(() => {
     setTicker(symbol);
   };
 
-  const handleRegionChange = (event) => {
+    const handleRegionChange = (event) => {
     const nextRegion = event.target.value;
     setMarketRegion(nextRegion);
     const code = MARKET_REGIONS[nextRegion].countryCode;
     setCountryCode(code);
     setAmCountry(code);
     localStorage.setItem("marketCountry", code);
+    localStorage.setItem("marketAmCountry", code);
+
+    // Reset selection immediately so UI doesn’t show previous region’s tickers
+    setCompanies([]);
+    setTicker("");
+    setInputTicker("");
+    setMarketData(null);
+    setLivePrice(null);
+    setError("");
   };
 
   const handleCompanyChange = (event) => {
