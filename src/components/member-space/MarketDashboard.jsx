@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 
 // 🌐 Smart ticker normalizer for the EU-India Corridor
 const getDynamicTicker = (ticker, country) => {
@@ -123,6 +123,7 @@ export default function DynamicMarketDashboard() {
   }, [selectedTicker, selectedCountry]);
 
   const isLoading = loadingCompanies || loadingAnalytics;
+  const companyName = marketData?.identity?.companyName || selectedTicker;
 
   return (
     <div className="dashboard-controls" style={{ padding: '20px', background: '#f5f7fb', borderRadius: '8px' }}>
@@ -196,9 +197,44 @@ export default function DynamicMarketDashboard() {
             borderRadius: '8px',
           }}
         >
-          <h3 style={{ marginTop: 0 }}>
-            {marketData.identity?.companyName || selectedTicker}
-          </h3>
+          <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 12 }}>
+            <div
+              role="img"
+              aria-label={`${companyName} logo`}
+              style={{
+                position: 'relative',
+                display: 'grid',
+                placeItems: 'center',
+                flex: '0 0 48px',
+                width: 48,
+                height: 48,
+                overflow: 'hidden',
+                border: '1px solid #e0e0e0',
+                borderRadius: 8,
+                background: '#f5f7fb',
+                color: '#333',
+                fontWeight: 700,
+              }}
+            >
+              <span>{companyName.trim().charAt(0).toUpperCase()}</span>
+              {marketData.identity?.logo && (
+                <img
+                  src={marketData.identity.logo}
+                  alt=""
+                  onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                  style={{
+                    position: 'absolute',
+                    inset: 0,
+                    width: '100%',
+                    height: '100%',
+                    objectFit: 'contain',
+                    background: '#fff',
+                  }}
+                />
+              )}
+            </div>
+            <h3 style={{ margin: 0 }}>{companyName}</h3>
+          </div>
           <p style={{ color: '#555', marginBottom: 16 }}>
             <strong>Exchange:</strong> {marketData.identity?.exchange || '—'} ·{' '}
             <strong>Industry:</strong> {marketData.identity?.industry || '—'} ·{' '}

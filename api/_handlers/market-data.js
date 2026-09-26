@@ -13,6 +13,19 @@ async function safe(promise) {
   }
 }
 
+function getCompanyLogoUrl(website) {
+  if (typeof website !== 'string' || !website.trim()) return '';
+
+  try {
+    const value = website.trim();
+    const url = new URL(/^https?:\/\//i.test(value) ? value : `https://${value}`);
+    if (!['http:', 'https:'].includes(url.protocol)) return '';
+    return `https://www.google.com/s2/favicons?domain=${encodeURIComponent(url.hostname)}&sz=128`;
+  } catch {
+    return '';
+  }
+}
+
 async function readCache(key) {
   try {
     const l1 = getMem(key);
@@ -268,7 +281,7 @@ export default async function marketDataHandler(req, res) {
     const countryCode = String(rawCountryCode).trim().toUpperCase().replace(/[^A-Z]/g, '');
     const amCountry = String(rawAMCountry).trim().toUpperCase().replace(/[^A-Z]/g, '');
     const to = todayISO();
-    const key = `market:v3:${ticker}:${countryCode}:${amCountry}:${to}`;
+    const key = `market:v4:${ticker}:${countryCode}:${amCountry}:${to}`;
 
     const cached = await readCache(key);
     if (cached) return res.status(200).json(cached);
@@ -333,7 +346,7 @@ export default async function marketDataHandler(req, res) {
       identity: {
         companyName: q.longName || q.shortName || profile.longName || ticker,
         exchange: q.fullExchangeName || '',
-        logo: '',
+        logo: getCompanyLogoUrl(profile.website),
         industry: profile.industry || '',
         country: profile.country || '',
         marketCap: q.marketCap || finData.marketCap || null,
