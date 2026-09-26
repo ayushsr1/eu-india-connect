@@ -22,8 +22,23 @@ const app = express();
 const JWT_SECRET = process.env.JWT_SECRET;
 if (!JWT_SECRET) throw new Error('JWT_SECRET is not configured');
 
+const allowedOrigins = new Set([
+  'https://euindiaconnect.com',
+  'https://www.euindiaconnect.com',
+  'https://membership.euindiaconnect.com',
+  'http://localhost:5173',
+  'http://localhost:1337',
+  ...(process.env.ALLOWED_ORIGIN || '')
+    .split(',')
+    .map((origin) => origin.trim())
+    .filter(Boolean),
+]);
+
 app.use(cors({
-  origin: ['https://euindiaconnect.com', 'http://localhost:5173', 'http://localhost:1337'],
+  origin: (origin, callback) => {
+    if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+    return callback(new Error('Origin not allowed by CORS'));
+  },
   credentials: true
 }));
 app.use(express.json());
@@ -76,7 +91,7 @@ app.post('/api/auth/users-auth', async (req, res) => {
       // REGISTER FLOW
       if (userExists) return res.status(400).json({ error: 'Email is already registered' });
 
-      const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@\$!%*?&])[A-Za-z\d@\(!\%*?&]{8,}\)/;
+      const passwordRegex = /^(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@(!%*?&]{8,}\)/;
       if (!passwordRegex.test(password)) {
         return res.status(400).json({ error: 'Password must be 8+ characters and contain an uppercase letter, a number, and a special character.' });
       }

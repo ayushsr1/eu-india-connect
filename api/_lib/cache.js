@@ -1,7 +1,8 @@
 import { getDb, ensureTable } from './db.js';
 
-const TTL_MS = 60 * 1000;
-const CLEANUP_INTERVAL_MS = 5 * 60 * 1000;
+// ⏱️ Extended to 5 minutes to prevent continuous page reloading loops
+const TTL_MS = 5 * 60 * 1000; 
+const CLEANUP_INTERVAL_MS = 10 * 60 * 1000;
 
 const mem = new Map();
 let lastCleanup = 0;
@@ -24,10 +25,11 @@ export async function getDbCache(key) {
   if (!sql) return null;
   try {
     await ensureTable(sql);
+    // Updated SQL matching the 5 minute window rule
     const rows = await sql`
       SELECT data FROM api_cache
       WHERE key = ${key}
-      AND created_at > NOW() - INTERVAL '60 seconds'
+      AND created_at > NOW() - INTERVAL '5 minutes'
       LIMIT 1
     `;
     return rows[0]?.data ?? null;
@@ -42,9 +44,13 @@ export async function setDbCache(key, data) {
   if (!sql) return;
   try {
     await ensureTable(sql);
+    
+    // ⚡ FIXED: Explicitly stringify the object payload so Neon stores pristine JSON text
+    const stringifiedData = JSON.stringify(data);
+    
     await sql`
       INSERT INTO api_cache (key, data, created_at)
-      VALUES (${key}, ${data}, NOW())
+      VALUES (${key}, ${stringifiedData}, NOW())
       ON CONFLICT (key) DO UPDATE
       SET data = EXCLUDED.data, created_at = NOW()
     `;
@@ -52,6 +58,7 @@ export async function setDbCache(key, data) {
     console.warn('DB cache write failed:', e.message);
   }
 }
+
 
 export async function cleanupExpired() {
   const now = Date.now();
@@ -64,7 +71,7 @@ export async function cleanupExpired() {
     await ensureTable(sql);
     await sql`
       DELETE FROM api_cache
-      WHERE created_at < NOW() - INTERVAL '1 hour'
+      WHERE created_at < NOW() - INTERVAL '1 day'
     `;
   } catch (e) {
     console.warn('Cache cleanup failed:', e.message);

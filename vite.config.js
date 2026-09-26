@@ -13,14 +13,18 @@ export default defineConfig(({ mode }) => {
   Object.assign(process.env, env);
 
   return {
-    // ⬇️ ADD THIS DEFINE BLOCK TO EXPOSE THE KEY WITHOUT USING THE VITE_ PREFIX ⬇️
-    define: {
-      'import.meta.env.VITE_FINNHUB_API_KEY': JSON.stringify(env.VITE_FINNHUB_API_KEY),
-      'import.meta.env.FINNHUB_API_KEY': JSON.stringify(env.FINNHUB_API_KEY),
-    },
+    // ⚡ CLEANED: Removed front-facing token leaking definitions since Yahoo is server-side 
+    define: {},
     server: {
       watch: {
-        ignored: ['**/api/**', '**/.env**', '**/db.**']
+        // 🛡️ CRUCIAL FIX FOR FLICKERING: Ignored cache mechanisms so data updates never force browser reloads
+        ignored: [
+          '**/api/**', 
+          '**/.env**', 
+          '**/db.**', 
+          '**/_lib/cache.**', 
+          '**/.vercel/**'
+        ]
       }
     },
     plugins: [
@@ -34,9 +38,24 @@ export default defineConfig(({ mode }) => {
           server.middlewares.use(async (req, res, next) => {
             const url = new URL(req.url, `https://${req.headers.host || 'localhost'}`);
             if (url.pathname.startsWith('/api/')) {
+              const origin = req.headers.origin || '*';
+              res.setHeader('Access-Control-Allow-Origin', origin);
+              res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS, PUT, DELETE');
+              res.setHeader('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Requested-With');
+              res.setHeader('Access-Control-Allow-Credentials', 'true');
+
+              // ⚡ 2. CATCH BROWSER PRE-FLIGHT OPTIONS IMMEDIATELY AND RETURN STATUS 204
+              if (req.method === 'OPTIONS') {
+                res.statusCode = 204;
+                res.end();
+                return;
+              }
               try {
                 const routePath = url.pathname.replace(/^\/+/, '');
-                const handlerPath = path.join(process.cwd(), routePath + '.js');
+                const directHandlerPath = path.join(process.cwd(), routePath + '.js');
+                const handlerPath = fs.existsSync(directHandlerPath)
+                  ? directHandlerPath
+                  : path.join(process.cwd(), 'api', '_handlers', `${path.basename(routePath)}.js`);
 
                 if (fs.existsSync(handlerPath)) {
                   // Parse request body
@@ -53,16 +72,26 @@ export default defineConfig(({ mode }) => {
                   });
                   req.body = body;
 
-                  // Add Vercel helper methods to res
+                  // Inside your vite.config.js api-middleware plugin configuration block:
                   res.status = (code) => {
                     res.statusCode = code;
                     return res;
                   };
+
                   res.json = (data) => {
                     if (!res.headersSent) {
-                      res.setHeader('Content-Type', 'application/json');
+                      res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                      res.setHeader('X-Content-Type-Options', 'nosniff');
                     }
-                    res.end(JSON.stringify(data));
+                    // ⚡ ENHANCED SAFETIES: Prevent object parsing crashes and enforce absolute JSON structural transit
+                    const payloadString = typeof data === 'string' ? data : JSON.stringify(data ?? {});
+                    res.writeHead(res.statusCode || 200);
+                    res.end(payloadString);
+                    return res;
+                  };
+
+                  res.set = (headerName, headerValue) => {
+                    res.setHeader(headerName, headerValue);
                     return res;
                   };
 
@@ -83,6 +112,17 @@ export default defineConfig(({ mode }) => {
                   await handler(req, res);
                   return;
                 }
+
+                const staticFilePath = path.join(process.cwd(), routePath);
+                if (fs.existsSync(staticFilePath)) {
+                  next();
+                  return;
+                }
+
+                res.statusCode = 404;
+                res.setHeader('Content-Type', 'application/json; charset=utf-8');
+                res.end(JSON.stringify({ error: 'API route not found' }));
+                return;
               } catch (error) {
                 console.error('API Middleware Error:', error);
                 if (!res.headersSent) {
