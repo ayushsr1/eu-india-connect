@@ -33,7 +33,7 @@ const TARGET_LANGS = [
   "SV"  // Swedish
 ];
 
-const CALLBACK_URL = "https://euindiaconnect.com";
+const CALLBACK_URL = process.env.EU_DGT_CALLBACK_URL || "https://euindiaconnect.com/api/translation-callback";
 
 // 🌟 AUTOMATIC CREDENTIAL PACKAGING
 // This reads your raw strings and creates the 'Basic YXBwbGljYXRpb25f...' header automatically
