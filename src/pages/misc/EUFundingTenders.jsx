@@ -213,21 +213,21 @@ export default function EUFundingTenders() {
           setCalls(mapped);
           setApiSource('live');
         } else {
-          useFallback(queryText, page, size, prog, statusFilterVal);
+          applyFallback(queryText, page, size, prog, statusFilterVal);
         }
       } else {
-        useFallback(queryText, page, size, prog, statusFilterVal);
+        applyFallback(queryText, page, size, prog, statusFilterVal);
       }
     } catch (err) {
       console.warn("SEDIA Search API fallback to client layer (CORS/Network):", err);
-      useFallback(queryText, page, size, prog, statusFilterVal);
+      applyFallback(queryText, page, size, prog, statusFilterVal);
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [applyFallback]);
 
   // Fallback pagination & search handler
-  const useFallback = (queryText, page, size, prog, statusFilterVal) => {
+  function applyFallback(queryText, page, size, prog, statusFilterVal) {
     let filtered = FALLBACK_CALLS.filter(item => {
       const q = queryText.toLowerCase();
       const matchesQ = !q || item.title.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
@@ -240,7 +240,7 @@ export default function EUFundingTenders() {
     const start = (page - 1) * size;
     setCalls(filtered.slice(start, start + size));
     setApiSource('fallback');
-  };
+  }
 
   // Initial Load & Query Updates
   useEffect(() => {

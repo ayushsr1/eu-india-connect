@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import logo from "../../assets/images/Logo.webp";
 import SearchVisualizerModal from "../ui/SearchVisualizerModal";
+import LanguageSelector from "../ui/LanguageSelector";
 import { KNOWLEDGE_INDEX } from "../../content/searchKnowledge";
 import { getRegionFromHostname } from "../../utils/subdomain";
 
@@ -364,46 +365,8 @@ const handleKeyDown = (e) => {
             <span className="nav-underline" />
           </Link>
 
-          <Link to="/translate" className="nav-link group">
-            Translate
-            <span className="nav-underline" />
-          </Link>
-
-          <div className="flex items-center gap-4">
-            <select 
-              className={`bg-transparent text-sm border-none outline-none font-bold cursor-pointer transition-colors ${scrolled ? 'text-slate-800' : 'text-white'}`}
-              onChange={(e) => {
-                const url = new URL(window.location);
-                url.searchParams.set('lang', e.target.value);
-                window.location.href = url.toString();
-              }}
-              defaultValue={new URLSearchParams(window.location.search).get('lang') || 'EN'}
-            >
-              <option value="EN" className="text-black">EN</option>
-              <option value="BG" className="text-black">BG</option>
-              <option value="HR" className="text-black">HR</option>
-              <option value="CS" className="text-black">CS</option>
-              <option value="DA" className="text-black">DA</option>
-              <option value="NL" className="text-black">NL</option>
-              <option value="ET" className="text-black">ET</option>
-              <option value="FI" className="text-black">FI</option>
-              <option value="FR" className="text-black">FR</option>
-              <option value="DE" className="text-black">DE</option>
-              <option value="EL" className="text-black">EL</option>
-              <option value="HU" className="text-black">HU</option>
-              <option value="GA" className="text-black">GA</option>
-              <option value="IT" className="text-black">IT</option>
-              <option value="LV" className="text-black">LV</option>
-              <option value="LT" className="text-black">LT</option>
-              <option value="MT" className="text-black">MT</option>
-              <option value="PL" className="text-black">PL</option>
-              <option value="PT" className="text-black">PT</option>
-              <option value="RO" className="text-black">RO</option>
-              <option value="SK" className="text-black">SK</option>
-              <option value="SL" className="text-black">SL</option>
-              <option value="ES" className="text-black">ES</option>
-              <option value="SV" className="text-black">SV</option>
-            </select>
+          <div className="flex items-center gap-3">
+            <LanguageSelector scrolled={scrolled} />
 
             {!isAuthenticated && (
               <a
@@ -764,41 +727,8 @@ const handleKeyDown = (e) => {
             
             <div className="border-t border-border pt-4">
               <p className="text-[10px] font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 mb-3 uppercase">LANGUAGE</p>
-              <div className="flex flex-col gap-3 pl-2">
-                <select 
-                  className="bg-transparent text-slate-900 border border-slate-300 rounded-md p-2 w-full font-semibold outline-none"
-                  onChange={(e) => {
-                    const url = new URL(window.location);
-                    url.searchParams.set('lang', e.target.value);
-                    window.location.href = url.toString();
-                  }}
-                  defaultValue={new URLSearchParams(window.location.search).get('lang') || 'EN'}
-                >
-                  <option value="EN" className="text-black">EN</option>
-                  <option value="BG" className="text-black">BG</option>
-                  <option value="HR" className="text-black">HR</option>
-                  <option value="CS" className="text-black">CS</option>
-                  <option value="DA" className="text-black">DA</option>
-                  <option value="NL" className="text-black">NL</option>
-                  <option value="ET" className="text-black">ET</option>
-                  <option value="FI" className="text-black">FI</option>
-                  <option value="FR" className="text-black">FR</option>
-                  <option value="DE" className="text-black">DE</option>
-                  <option value="EL" className="text-black">EL</option>
-                  <option value="HU" className="text-black">HU</option>
-                  <option value="GA" className="text-black">GA</option>
-                  <option value="IT" className="text-black">IT</option>
-                  <option value="LV" className="text-black">LV</option>
-                  <option value="LT" className="text-black">LT</option>
-                  <option value="MT" className="text-black">MT</option>
-                  <option value="PL" className="text-black">PL</option>
-                  <option value="PT" className="text-black">PT</option>
-                  <option value="RO" className="text-black">RO</option>
-                  <option value="SK" className="text-black">SK</option>
-                  <option value="SL" className="text-black">SL</option>
-                  <option value="ES" className="text-black">ES</option>
-                  <option value="SV" className="text-black">SV</option>
-                </select>
+              <div className="flex items-center pl-2">
+                <LanguageSelector scrolled={true} />
               </div>
             </div>
 
