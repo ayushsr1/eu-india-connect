@@ -29,10 +29,10 @@ export default function ContactUs() {
     setMessage("");
 
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, type: "contact" }),
       });
 
       const data = await response.json();

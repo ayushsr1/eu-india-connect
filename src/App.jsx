@@ -47,6 +47,7 @@ import CredentialRequester from "./components/member-space/CredentialRequester";
 import VerifySession from "./components/member-space/candidate-screen/VerifySession";
 import NotificationWrapper from "./components/member-space/NotificationWrapper";
 import MarketDashboard from "./components/member-space/MarketDashboard";
+import Translate from "./pages/Translate";
 
 export default function App() {
   return (
@@ -150,6 +151,7 @@ export default function App() {
           <Route path="/about-us" element={<AboutUs />} />
           {/* Contact */}
           <Route path="/contact-us" element={<ContactUs />} />
+          <Route path="/translate" element={<Translate />} />
 
           {/* Legal & Meta */}
           <Route path="/privacy-policy" element={<PrivacyPolicy />} />

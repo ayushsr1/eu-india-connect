@@ -114,10 +114,10 @@ export default function Footer() {
     }
     setStatus("loading");
     try {
-      const response = await fetch("/api/subscribe", {
+      const response = await fetch("/api/lead", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email }),
+        body: JSON.stringify({ type: "subscribe", email }),
       });
       const data = await response.json().catch(() => ({}));
       if (response.ok) {

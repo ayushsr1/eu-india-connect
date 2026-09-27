@@ -13,10 +13,11 @@ import definitionsHandler from '../ebsi/services/definitions.js';
 import requestObjectHandler from '../ebsi/services/request-object.js';
 import requestToWalletHandler from '../ebsi/services/request-to-wallet.js';
 import chatHandler from '../chat.js';
-import contactHandler from '../contact.js';
-import subscribeHandler from '../subscribe.js';
+import leadHandler from '../lead.js';
 import getNotificationHandler from '../ebsi/services/get-notification.js';
 import marketDataHandler from '../_handlers/market-data.js';
+import translationHandler from '../translation.js';
+import translationCallbackHandler from '../translation-callback.js';
 
 const app = express();
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -45,6 +46,8 @@ app.use(express.json());
 
 // Market data mapping. Keep the internal path as a compatibility alias.
 app.all(['/api/market-data', '/api/_handlers/market-data'], marketDataHandler);
+app.all('/api/translation', translationHandler);
+app.all('/api/translation-callback', translationCallbackHandler);
 
 // JWT Middleware and Generators
 const generateToken = (user) => jwt.sign({ userId: user.id, email: user.email, persona: user.persona }, JWT_SECRET, { expiresIn: '1d' });
@@ -133,8 +136,7 @@ app.all(['/api/ebsi/services/request-object', '/api/ebsi/request-object'], reque
 app.all(['/api/ebsi/services/request-to-wallet', '/api/ebsi/request-to-wallet'], requestToWalletHandler);
 app.all(['/api/ebsi/services/get-notification', '/api/ebsi/get-notification'], getNotificationHandler);
 app.all('/api/chat', chatHandler);
-app.all('/api/contact', contactHandler);
-app.all('/api/subscribe', subscribeHandler);
+app.all('/api/lead', leadHandler);
 
 if (process.env.NODE_ENV !== 'production' && process.env.VERCEL !== '1') {
   const port = process.env.PORT || 1337;

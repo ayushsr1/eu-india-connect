@@ -1,3 +1,16 @@
+# eTranslation Setup
+
+The `/translate` page uses the European Commission eTranslation API. Configure these server-side variables in the deployment environment (never expose the credentials as `VITE_` variables):
+
+- `ETRANSLATION_USERNAME`: eTranslation application name.
+- `ETRANSLATION_PASSWORD`: eTranslation application password.
+- `DATABASE_URL`: Neon connection string for asynchronous translation job and callback storage.
+- `ETRANSLATION_CALLBACK_URL`: Public HTTPS URL for the callback endpoint, for example `https://euindiaconnect.com/api/translation-callback`. Defaults to that URL if unset. The callback must be reachable by the EU eTranslation service.
+- `ETRANSLATION_INSTITUTION`: Optional institution identifier in `eu.europa.*` format. Defaults to `eu.europa.dgt`.
+- `ETRANSLATION_API_BASE`: Optional API base URL. Defaults to `https://language-tools.ec.europa.eu/etranslation/api`.
+
+The text translation endpoint uses success/failure notifications to receive translated text asynchronously. It does not use the document-delivery callback.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

@@ -4,9 +4,15 @@ import http from "http";
 import { fileURLToPath } from "url";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
+import { dispatchLocalesToEU } from "./translation.js"; // Adjust the path if needed
+
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+
+// Add this right below your APP_SHELL declaration
+const ALL_EXTRACTED_TEXTS = new Set();
+const LOCALES_DIR = path.join(__dirname, "../public/locales");
 
 const PORT = 8080;
 const DIST_DIR = path.join(__dirname, "../dist");
@@ -134,6 +140,24 @@ async function prerender() {
         return document.documentElement.outerHTML;
       });
 
+      // 🌟 NEW: Extract clean visible text blocks from this specific route
+      const pageTexts = await page.evaluate(() => {
+        const textElements = document.querySelectorAll('h1, h2, h3, h4, p, span, a, button, li');
+        const collected = [];
+        textElements.forEach(el => {
+          const text = el.innerText ? el.innerText.trim() : '';
+          // Ignore structural code strings, single characters, or huge paragraphs
+          if (text.length > 1 && text.length < 500 && !text.includes('\n')) {
+            collected.push(text);
+          }
+        });
+        return collected;
+      });
+      
+      // Add this page's text strings to our global master set
+      pageTexts.forEach(text => ALL_EXTRACTED_TEXTS.add(text));
+      console.log(`📝 Extracted ${pageTexts.length} raw sentences from route: ${route}`);
+
       let targetFile = route === "/" ? path.join(DIST_DIR, "index.html") : path.join(DIST_DIR, route, "index.html");
       fs.mkdirSync(path.dirname(targetFile), { recursive: true });
 
@@ -155,8 +179,29 @@ async function prerender() {
   }
 
   await browser.close();
-  server.close(() => {
+  server.close(async () => {
     console.log("🏁 Prerendering complete. Local server shut down.");
+
+    // Convert our collected Set into a clean array
+    const absoluteUniqueTexts = [...ALL_EXTRACTED_TEXTS];
+    console.log(`✨ Found a grand total of ${absoluteUniqueTexts.length} unique English sentences across your whole site!`);
+
+    if (absoluteUniqueTexts.length === 0) return;
+
+    // Build the clean en.json structure automatically
+    const englishSourceStructure = {};
+    absoluteUniqueTexts.forEach(text => {
+      englishSourceStructure[text] = text; // Key matches the Value for clean fallback reading
+    });
+
+    // Save the English source file to your public folder for free tracking
+    fs.mkdirSync(LOCALES_DIR, { recursive: true });
+    fs.writeFileSync(path.join(LOCALES_DIR, "en.json"), JSON.stringify(englishSourceStructure, null, 2), "utf-8");
+    console.log(`💾 Automatically generated public/locales/en.json without changing your code!`);
+
+    // 🌟 2. NEW: Fire the stripped-down EU DGT dispatcher automatically!
+    console.log("✈ Initiating automated translation pipeline...");
+    await dispatchLocalesToEU(); 
   });
 }
 
