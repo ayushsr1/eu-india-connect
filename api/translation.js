@@ -76,77 +76,7 @@ export default async function handler(req, res) {
     });
   }
 
-  if (req.method === 'POST') {
-    const {
-      text,
-      sourceLanguage = 'EN',
-      targetLanguages ,
-    } = req.body || {};
-
-    if (!text) {
-      return res.status(400).json({
-        error: 'Missing text parameter',
-      });
-    }
-
-    try {
-      const externalReference =
-        `ref_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
-
-      const data = await callEtranslation('askTranslate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          callerInformation: {
-            externalReference,
-          },
-          textToTranslate: text,
-          sourceLanguage,
-          targetLanguages,
-          domain: 'GEN',
-        }),
-      });
-
-      const sql = await getTranslationDb();
-
-      await sql`
-        INSERT INTO translation_jobs (
-          external_reference,
-          request_id,
-          status,
-          source_language,
-          target_languages,
-          original_text
-        )
-        VALUES (
-          ${externalReference},
-          ${data?.requestId || externalReference},
-          'SUBMITTED',
-          ${sourceLanguage},
-          ${JSON.stringify(targetLanguages)}::jsonb,
-          ${text}
-        )
-      `;
-
-      return res.json({
-        success: true,
-        externalReference,
-        requestId: data?.requestId || externalReference,
-        status: 'SUBMITTED',
-      });
-
-    } catch (err) {
-      console.error('Translation POST error:', err);
-
-      return res.status(500).json({
-        error: err.message || 'Failed to submit translation job',
-      });
-    }
-  }
-
-  res.setHeader('Allow', ['GET', 'POST']);
+  res.setHeader('Allow', ['GET']);
 
   return res.status(405).json({
     error: `Method ${req.method} not allowed`,

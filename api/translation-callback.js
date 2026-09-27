@@ -9,51 +9,39 @@ export default async function handler(req, res) {
   }
 
   try {
-    const payload = req.body || {};
+  const sql = await getTranslationDb();
 
-    const externalReference =
-      payload.callerInformation?.externalReference ||
-      payload.externalReference;
+  const result = await sql`
+    UPDATE translation_jobs
+    SET
+      translations = translations ||
+        ${JSON.stringify([
+          {
+            language: targetLanguage,
+            text: translatedText,
+          },
+        ])}::jsonb,
+      status = 'COMPLETED',
+      updated_at = NOW()
+    WHERE external_reference = ${externalReference}
+  `;
 
-    const targetLanguage = payload.targetLanguage;
+  console.log('Callback DB update:', {
+    externalReference,
+    targetLanguage,
+    rowsUpdated: result.count,
+  });
 
-    const translatedText =
-      payload.translatedText ||
-      payload.result;
-
-    if (!externalReference || !targetLanguage || !translatedText) {
-      console.error('Invalid translation callback:', payload);
-
-      return res.status(400).json({
-        error: 'Missing callback translation data',
-      });
-    }
-
-    const sql = await getTranslationDb();
-
-    await sql`
-      UPDATE translation_jobs
-      SET
-        translations =
-          translations ||
-          ${JSON.stringify([
-            {
-              language: targetLanguage,
-              text: translatedText,
-            },
-          ])}::jsonb,
-        status = 'COMPLETED',
-        updated_at = NOW()
-      WHERE external_reference = ${externalReference}
-    `;
-
-    return res.status(200).send('OK');
-
-  } catch (err) {
-    console.error('Translation callback DB update FAILED:', err);
-
-    return res.status(500).json({
-      error: err.message || 'Callback database update failed',
-    });
+  if (result.count === 0) {
+    console.error(
+      'NO DB ROW MATCHED external_reference:',
+      externalReference
+    );
   }
+} catch (dbErr) {
+  console.error('CALLBACK DB UPDATE FAILED:', dbErr);
+  return res.status(500).json({
+    error: dbErr.message,
+  });
+}
 }

@@ -1,11 +1,11 @@
 import { getDb } from './db.js';
 
-const API_BASE = (process.env.ETRANSLATION_API_BASE || 'https://language-tools.ec.europa.eu/etranslation/api')
+const API_BASE = ('https://language-tools.ec.europa.eu/etranslation/api')
   .replace(/\/+$/, '');
 
 function getCredentials() {
-  const username = process.env.ETRANSLATION_USERNAME;
-  const password = process.env.ETRANSLATION_PASSWORD;
+  const username = process.env.EU_DGT_USERNAME;
+  const password = process.env.EU_DGT_PASSWORD;
   if (!username || !password) throw new Error('eTranslation credentials are not configured');
   return `Basic ${Buffer.from(`${username}:${password}`).toString('base64')}`;
 }
