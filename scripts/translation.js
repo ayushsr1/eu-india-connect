@@ -58,7 +58,9 @@ export async function dispatchLocalesToEU() {
     try {
       const trackingReference = Buffer.from(textSnippet).toString('base64');
 
-      await fetch('https://europa.eu', {
+      const ETRANSLATION_URL = process.env.EU_DGT_API_URL || 'https://language-tools.ec.europa.eu/etranslation/api/askTranslate';
+
+      await fetch(ETRANSLATION_URL, {
         method: 'POST',
         headers: { 
           'Content-Type': 'application/json',

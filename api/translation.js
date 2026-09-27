@@ -60,7 +60,7 @@ export default async function handler(req, res) {
       let data = null;
 
       try {
-        data = await callEtranslation('translate', {
+        data = await callEtranslation('askTranslate', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({
