@@ -2,21 +2,51 @@ import { callEtranslation, getTranslationDb, toPublicJob } from './_lib/etransla
 
 export default async function handler(req, res) {
   if (req.method === 'GET') {
-    const { reference } = req.query;
-    if (!reference) {
-      return res.status(400).json({ error: 'Missing reference parameter' });
-    }
-    try {
-      const sql = await getTranslationDb();
-      const rows = await sql`SELECT * FROM translation_jobs WHERE external_reference = ${reference}`;
-      if (rows.length === 0) {
-        return res.status(404).json({ error: 'Job not found' });
+    const { reference, lang } = req.query;
+
+    if (lang) {
+      try {
+        const sql = await getTranslationDb();
+        const targetLang = lang.toUpperCase();
+        
+        // Fetch all jobs with completed translations
+        const rows = await sql`
+          SELECT original_text, translations 
+          FROM translation_jobs 
+          WHERE status = 'COMPLETED' OR translations IS NOT NULL
+        `;
+
+        const dictionary = {};
+        for (const row of rows) {
+          const translations = Array.isArray(row.translations) ? row.translations : [];
+          const match = translations.find(t => t.language?.toUpperCase() === targetLang);
+          if (match && match.text) {
+            dictionary[row.original_text] = match.text;
+          }
+        }
+
+        return res.json({ lang: targetLang, dictionary });
+      } catch (err) {
+        console.error('Translation DB query error:', err.message);
+        return res.json({ lang, dictionary: {} });
       }
-      return res.json(toPublicJob(rows[0]));
-    } catch (err) {
-      console.error('Translation GET error:', err);
-      return res.status(500).json({ error: err.message || 'Internal server error' });
     }
+
+    if (reference) {
+      try {
+        const sql = await getTranslationDb();
+        const rows = await sql`SELECT * FROM translation_jobs WHERE external_reference = ${reference}`;
+        if (rows.length === 0) {
+          return res.status(404).json({ error: 'Job not found' });
+        }
+        return res.json(toPublicJob(rows[0]));
+      } catch (err) {
+        console.error('Translation GET error:', err);
+        return res.status(500).json({ error: err.message || 'Internal server error' });
+      }
+    }
+
+    return res.status(400).json({ error: 'Missing reference or lang parameter' });
   }
 
   if (req.method === 'POST') {

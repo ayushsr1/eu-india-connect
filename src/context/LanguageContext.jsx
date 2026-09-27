@@ -45,7 +45,7 @@ export function LanguageProvider({ children }) {
   const observerRef = useRef(null);
   const originalTextMap = useRef(new WeakMap());
 
-  // Load static language JSON file from public/locales/
+  // Load language dictionary (first from static file, fallback to DB API)
   useEffect(() => {
     let isMounted = true;
     if (currentLang === 'EN') {
@@ -59,26 +59,41 @@ export function LanguageProvider({ children }) {
 
     fetch(`/locales/${langLower}.json`)
       .then(res => {
-        if (!res.ok) throw new Error('Locale file not found');
+        if (!res.ok) throw new Error('Static locale file not found');
         return res.json();
       })
       .then(data => {
         if (isMounted) {
-          setDictionary(data || {});
-          setLoading(false);
+          if (data && Object.keys(data).length > 0) {
+            setDictionary(data);
+            setLoading(false);
+          } else {
+            throw new Error('Empty static dictionary');
+          }
         }
       })
       .catch(() => {
-        if (isMounted) {
-          setDictionary({});
-          setLoading(false);
-        }
+        // Fallback: Query production server API for completed database webhooks
+        fetch(`/api/translation?lang=${currentLang}`)
+          .then(res => res.json())
+          .then(apiData => {
+            if (isMounted) {
+              setDictionary(apiData?.dictionary || {});
+              setLoading(false);
+            }
+          })
+          .catch(() => {
+            if (isMounted) {
+              setDictionary({});
+              setLoading(false);
+            }
+          });
       });
 
     return () => { isMounted = false; };
   }, [currentLang]);
 
-  // DOM Text Walker & Replacer Engine using local dictionary ONLY
+  // DOM Text Walker & Replacer Engine using dictionary
   const applyTranslationsToDOM = useCallback(() => {
     const rootEl = document.getElementById('root');
     if (!rootEl) return;
