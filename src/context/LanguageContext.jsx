@@ -30,9 +30,6 @@ export const LANGUAGES = [
 
 const LanguageContext = createContext();
 
-// Memory cache for fallback translations to prevent duplicate network calls
-const translationCache = {};
-
 export function LanguageProvider({ children }) {
   const [currentLang, setCurrentLang] = useState(() => {
     const params = new URLSearchParams(window.location.search);
@@ -48,37 +45,7 @@ export function LanguageProvider({ children }) {
   const observerRef = useRef(null);
   const originalTextMap = useRef(new WeakMap());
 
-  // Function to translate a single text string
-  const translateText = useCallback(async (text, targetLang) => {
-    if (!text || !text.trim() || targetLang === 'EN') return text;
-    const cleanText = text.trim();
-    if (/^\d+$/.test(cleanText) || cleanText.length < 2) return text;
-
-    if (dictionary[cleanText]) {
-      return dictionary[cleanText];
-    }
-
-    const cacheKey = `${targetLang}:${cleanText}`;
-    if (translationCache[cacheKey]) {
-      return translationCache[cacheKey];
-    }
-
-    try {
-      const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(cleanText)}&langpair=en|${targetLang.toLowerCase()}`);
-      const data = await res.json();
-      if (data && data.responseData && data.responseData.translatedText) {
-        const result = data.responseData.translatedText;
-        translationCache[cacheKey] = result;
-        setDictionary(prev => ({ ...prev, [cleanText]: result }));
-        return result;
-      }
-    } catch (err) {
-      // Fallback: Return original
-    }
-    return text;
-  }, [dictionary]);
-
-  // Load language JSON file from public/locales/
+  // Load static language JSON file from public/locales/
   useEffect(() => {
     let isMounted = true;
     if (currentLang === 'EN') {
@@ -111,7 +78,7 @@ export function LanguageProvider({ children }) {
     return () => { isMounted = false; };
   }, [currentLang]);
 
-  // DOM Text Walker & Replacer Engine
+  // DOM Text Walker & Replacer Engine using local dictionary ONLY
   const applyTranslationsToDOM = useCallback(() => {
     const rootEl = document.getElementById('root');
     if (!rootEl) return;
@@ -142,16 +109,6 @@ export function LanguageProvider({ children }) {
           if (node.nodeValue !== newText) {
             node.nodeValue = newText;
           }
-        } else if (trimmed.length > 1 && trimmed.length < 300 && !/^\d+$/.test(trimmed)) {
-          // Trigger dynamic fetch for missing key
-          translateText(trimmed, currentLang).then(translated => {
-            if (translated && translated !== trimmed) {
-              const updatedText = originalText.replace(trimmed, translated);
-              if (node.nodeValue !== updatedText) {
-                node.nodeValue = updatedText;
-              }
-            }
-          });
         }
       } else if (node.nodeType === Node.ELEMENT_NODE) {
         // Skip script, style, textarea, input elements
@@ -165,13 +122,12 @@ export function LanguageProvider({ children }) {
     };
 
     walk(rootEl);
-  }, [currentLang, dictionary, translateText]);
+  }, [currentLang, dictionary]);
 
   // Run DOM replacement when dictionary, currentLang, or DOM updates
   useEffect(() => {
     applyTranslationsToDOM();
 
-    // Set up MutationObserver to translate dynamically added elements
     const rootEl = document.getElementById('root');
     if (!rootEl) return;
 
