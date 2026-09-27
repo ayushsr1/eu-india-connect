@@ -1,32 +1,66 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 
-// 🌐 Smart ticker normalizer for the EU-India Corridor
-const getDynamicTicker = (ticker, country) => {
-  if (!ticker) return '';
-  const clean = ticker.trim().toUpperCase();
+const MARKET_DASHBOARD_SELECTION_KEY = 'euIndiaMarketDashboardSelection';
 
-  // If the symbol already has an exchange suffix, leave it alone
-  if (clean.includes('.')) return clean;
+function readMarketDashboardSelection() {
+  try {
+    const saved = JSON.parse(window.localStorage.getItem(MARKET_DASHBOARD_SELECTION_KEY) || 'null');
+    const validCountries = ['IN', 'DE', 'FR', 'GB', 'US', 'CH'];
+    if (validCountries.includes(saved?.country) && typeof saved.ticker === 'string') return saved;
+  } catch {
+    return { country: 'IN', ticker: '' };
+  }
+  return { country: 'IN', ticker: '' };
+}
 
-  switch (country) {
-    case 'IN': return `${clean}.NS`;
-    case 'DE': return `${clean}.DE`;
-    case 'FR': return `${clean}.PA`;
-    case 'GB': return `${clean}.L`;
-    case 'CH': return `${clean}.SW`;
-    default:   return clean; // US and others stay raw
+function saveMarketDashboardSelection(country, ticker) {
+  try {
+    window.localStorage.setItem(MARKET_DASHBOARD_SELECTION_KEY, JSON.stringify({ country, ticker }));
+  } catch {
+    // Ignore unavailable browser storage and keep this session usable.
+  }
+}
+
+const formatCompactNumber = (value) => (
+  typeof value === 'number' && Number.isFinite(value)
+    ? new Intl.NumberFormat(undefined, { notation: 'compact', maximumFractionDigits: 1 }).format(value)
+    : '—'
+);
+
+const formatYear = (value) => {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '—' : date.getFullYear();
+};
+
+const formatMarketSession = (session, isMarketOpen) => {
+  switch (String(session || '').toUpperCase()) {
+    case 'REGULAR': return 'Market Open';
+    case 'PRE':
+    case 'PREPRE': return 'Pre-market';
+    case 'POST':
+    case 'POSTPOST': return 'After-hours';
+    case 'CLOSED': return 'Market Closed';
+    default: return isMarketOpen ? 'Market Open' : 'Market status unavailable';
   }
 };
 
 export default function DynamicMarketDashboard() {
-  const [selectedCountry, setSelectedCountry] = useState('IN');
+  const [savedSelection] = useState(readMarketDashboardSelection);
+  const [selectedCountry, setSelectedCountry] = useState(savedSelection.country);
   const [availableCompanies, setAvailableCompanies] = useState([]);
-  const [selectedTicker, setSelectedTicker] = useState('');
+  const [selectedTicker, setSelectedTicker] = useState(savedSelection.ticker);
   const [marketData, setMarketData] = useState(null);
 
   const [loadingCompanies, setLoadingCompanies] = useState(false);
   const [loadingAnalytics, setLoadingAnalytics] = useState(false);
   const [error, setError] = useState(null);
+  const restoringSavedTicker = useRef(Boolean(savedSelection.ticker));
+
+  const selectTicker = (ticker) => {
+    restoringSavedTicker.current = false;
+    setSelectedTicker(ticker);
+    saveMarketDashboardSelection(selectedCountry, ticker);
+  };
 
   // ──────────────────────────────────────────────
   // 1. Load top companies when country changes
@@ -38,7 +72,6 @@ export default function DynamicMarketDashboard() {
       setLoadingCompanies(true);
       setError(null);
       setAvailableCompanies([]);
-      setSelectedTicker('');
       setMarketData(null);
 
       try {
@@ -51,8 +84,14 @@ export default function DynamicMarketDashboard() {
 
         if (json?.companies?.length > 0) {
           setAvailableCompanies(json.companies);
-          // Auto-select first company
-          setSelectedTicker(json.companies[0].symbol);
+          const saved = readMarketDashboardSelection();
+          const hasSavedTicker = saved.country === selectedCountry && Boolean(saved.ticker);
+          const ticker = hasSavedTicker
+            ? saved.ticker
+            : json.companies[0].symbol;
+          restoringSavedTicker.current = hasSavedTicker;
+          setSelectedTicker(ticker);
+          saveMarketDashboardSelection(selectedCountry, ticker);
         } else {
           setError(json?.message || 'No companies found for this region.');
         }
@@ -74,19 +113,31 @@ export default function DynamicMarketDashboard() {
   // 2. Load full market analytics when ticker changes
   // ──────────────────────────────────────────────
   useEffect(() => {
-    if (!selectedTicker) return;
+    if (!selectedTicker || loadingCompanies || availableCompanies.length === 0) return;
 
     let cancelled = false;
 
     async function loadMarketAnalytics() {
       setLoadingAnalytics(true);
       setError(null);
-      setMarketData(null);
+
+      const targetedSymbol = selectedTicker.trim().toUpperCase();
+      const restoreRegionalDefault = () => {
+        const fallbackTicker = availableCompanies[0]?.symbol;
+        const isUnavailableSavedPeer = restoringSavedTicker.current
+          && !availableCompanies.some((company) => company.symbol === targetedSymbol);
+
+        if (!isUnavailableSavedPeer || !fallbackTicker) return false;
+
+        restoringSavedTicker.current = false;
+        setMarketData(null);
+        setError(null);
+        setSelectedTicker(fallbackTicker);
+        saveMarketDashboardSelection(selectedCountry, fallbackTicker);
+        return true;
+      };
 
       try {
-        // We already get fully-qualified symbols from the backend (e.g. RELIANCE.NS)
-        // but we still run the helper as a safety net
-        const targetedSymbol = getDynamicTicker(selectedTicker, selectedCountry);
 
         const res = await fetch(
           `/api/market-data?symbol=${encodeURIComponent(targetedSymbol)}&country=${selectedCountry}`
@@ -104,14 +155,19 @@ export default function DynamicMarketDashboard() {
         if (cancelled) return;
 
         if (data?.success) {
+          restoringSavedTicker.current = false;
           setMarketData(data);
         } else {
-          setError(data?.message || 'Failed to retrieve market data.');
+          if (!restoreRegionalDefault()) {
+            setError(data?.message || 'Failed to retrieve market data.');
+          }
         }
       } catch (err) {
         if (!cancelled) {
           console.error('Market analytics failed:', err);
-          setError(err.message || 'Error loading market indicators.');
+          if (!restoreRegionalDefault()) {
+            setError(err.message || 'Error loading market indicators.');
+          }
         }
       } finally {
         if (!cancelled) setLoadingAnalytics(false);
@@ -120,10 +176,24 @@ export default function DynamicMarketDashboard() {
 
     loadMarketAnalytics();
     return () => { cancelled = true; };
-  }, [selectedTicker, selectedCountry]);
+  }, [selectedTicker, selectedCountry, loadingCompanies, availableCompanies]);
 
   const isLoading = loadingCompanies || loadingAnalytics;
   const companyName = marketData?.identity?.companyName || selectedTicker;
+  const annualHistory = marketData?.fundamentals?.annualHistory || [];
+  const similarPeers = marketData?.identity?.similarPeers || [];
+  const industryCompanies = marketData
+    ? [
+      { symbol: marketData.ticker, name: marketData.identity?.companyName || marketData.ticker },
+      ...similarPeers,
+    ]
+    : [];
+  const industrySymbols = new Set(industryCompanies.map((company) => company.symbol));
+  const analystResearch = marketData?.analystResearch || {};
+  const companySnapshot = analystResearch.companySnapshot;
+  const snapshotMetrics = companySnapshot?.company
+    ? Object.entries(companySnapshot.company).filter(([, value]) => typeof value === 'number')
+    : [];
 
   return (
     <div className="dashboard-controls" style={{ padding: '20px', background: '#f5f7fb', borderRadius: '8px' }}>
@@ -137,7 +207,15 @@ export default function DynamicMarketDashboard() {
           </label>
           <select
             value={selectedCountry}
-            onChange={(e) => setSelectedCountry(e.target.value)}
+            onChange={(e) => {
+              const country = e.target.value;
+              setSelectedCountry(country);
+              restoringSavedTicker.current = false;
+              setSelectedTicker('');
+              setAvailableCompanies([]);
+              setMarketData(null);
+              saveMarketDashboardSelection(country, '');
+            }}
             disabled={loadingCompanies}
             style={{ padding: '8px', minWidth: '180px' }}
           >
@@ -156,18 +234,29 @@ export default function DynamicMarketDashboard() {
           </label>
           <select
             value={selectedTicker}
-            onChange={(e) => setSelectedTicker(e.target.value)}
+            onChange={(e) => selectTicker(e.target.value)}
             disabled={availableCompanies.length === 0 || loadingCompanies}
             style={{ padding: '8px', minWidth: '260px' }}
           >
-            {availableCompanies.length === 0 && (
+            {availableCompanies.length === 0 && industryCompanies.length === 0 && (
               <option value="">Loading companies…</option>
             )}
-            {availableCompanies.map((c) => (
-              <option key={c.symbol} value={c.symbol}>
-                {c.name} ({c.symbol})
-              </option>
-            ))}
+            {industryCompanies.length > 0 && (
+              <optgroup label={`Industry: ${marketData.identity?.industry || 'Related companies'}`}>
+                {industryCompanies.map((company) => (
+                  <option key={company.symbol} value={company.symbol}>
+                    {company.name} ({company.symbol})
+                  </option>
+                ))}
+              </optgroup>
+            )}
+            <optgroup label="All regional companies">
+              {availableCompanies.filter((company) => !industrySymbols.has(company.symbol)).map((company) => (
+                <option key={company.symbol} value={company.symbol}>
+                  {company.name} ({company.symbol})
+                </option>
+              ))}
+            </optgroup>
           </select>
         </div>
       </div>
@@ -186,7 +275,7 @@ export default function DynamicMarketDashboard() {
       )}
 
       {/* Main analytics panel */}
-      {marketData && !isLoading && (
+      {marketData && !loadingCompanies && (marketData.ticker === selectedTicker || loadingAnalytics) && (
         <div
           className="analytics-fragment-wrapper"
           style={{
@@ -237,9 +326,45 @@ export default function DynamicMarketDashboard() {
           </div>
           <p style={{ color: '#555', marginBottom: 16 }}>
             <strong>Exchange:</strong> {marketData.identity?.exchange || '—'} ·{' '}
+            <strong>Sector:</strong> {marketData.identity?.sector || '—'} ·{' '}
             <strong>Industry:</strong> {marketData.identity?.industry || '—'} ·{' '}
             <strong>Country:</strong> {marketData.identity?.country || '—'}
           </p>
+
+          <section style={{ marginBottom: 20 }}>
+            <h4 style={{ marginBottom: 8 }}>Related companies in {marketData.identity?.industry || 'this industry'}</h4>
+            {similarPeers.length > 0 ? (
+              <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(190px, 1fr))', gap: 8 }}>
+                {similarPeers.map((peer) => (
+                  <button
+                    type="button"
+                    key={peer.symbol}
+                    onClick={() => selectTicker(peer.symbol)}
+                    aria-pressed={selectedTicker === peer.symbol}
+                    style={{ display: 'flex', alignItems: 'center', gap: 10, minWidth: 0, padding: 10, border: '1px solid #ddd', borderRadius: 4, background: selectedTicker === peer.symbol ? '#e8f2ff' : '#fff', textAlign: 'left', cursor: 'pointer' }}
+                  >
+                    <span aria-hidden="true" style={{ position: 'relative', display: 'grid', placeItems: 'center', flex: '0 0 34px', width: 34, height: 34, overflow: 'hidden', border: '1px solid #ddd', borderRadius: 4, color: '#333', fontWeight: 700 }}>
+                      {(peer.name || peer.symbol).charAt(0).toUpperCase()}
+                      {peer.logo && (
+                        <img
+                          src={peer.logo}
+                          alt=""
+                          onError={(event) => { event.currentTarget.style.display = 'none'; }}
+                          style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'contain', background: '#fff' }}
+                        />
+                      )}
+                    </span>
+                    <span style={{ minWidth: 0 }}>
+                      <strong style={{ display: 'block' }}>{peer.name || peer.symbol}</strong>
+                      <small style={{ color: '#666' }}>{peer.symbol}</small>
+                    </span>
+                  </button>
+                ))}
+              </div>
+            ) : (
+              <p style={{ margin: 0, color: '#777' }}>No curated same-industry peers are available for this symbol.</p>
+            )}
+          </section>
 
           <div
             style={{
@@ -277,8 +402,11 @@ export default function DynamicMarketDashboard() {
                 {marketData.priceAction?.low ?? '—'} – {marketData.priceAction?.high ?? '—'}
               </p>
               <p>
-                <strong>Session:</strong>{' '}
-                {marketData.marketContext?.currentSession || 'UNKNOWN'}
+                <strong>Market status:</strong>{' '}
+                {formatMarketSession(
+                  marketData.marketContext?.currentSession,
+                  marketData.marketContext?.isMarketOpen
+                )}
               </p>
             </div>
 
@@ -304,6 +432,107 @@ export default function DynamicMarketDashboard() {
               </p>
             </div>
           </div>
+
+          {/* Annual Financial History */}
+          <section style={{ marginTop: 24 }}>
+            <h4>Annual Financial History</h4>
+            {annualHistory.length > 0 ? (
+              <div style={{ overflowX: 'auto' }}>
+                <table style={{ width: '100%', borderCollapse: 'collapse', textAlign: 'left' }}>
+                  <thead>
+                    <tr>
+                      <th style={{ padding: 8, borderBottom: '1px solid #ddd' }}>Year</th>
+                      <th style={{ padding: 8, borderBottom: '1px solid #ddd' }}>Revenue</th>
+                      <th style={{ padding: 8, borderBottom: '1px solid #ddd' }}>Operating income</th>
+                      <th style={{ padding: 8, borderBottom: '1px solid #ddd' }}>Net income</th>
+                      <th style={{ padding: 8, borderBottom: '1px solid #ddd' }}>Diluted EPS</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {annualHistory.map((entry, index) => (
+                      <tr key={entry.date || index}>
+                        <td style={{ padding: 8, borderBottom: '1px solid #eee' }}>{formatYear(entry.date)}</td>
+                        <td style={{ padding: 8, borderBottom: '1px solid #eee' }}>{formatCompactNumber(entry.annualTotalRevenue)}</td>
+                        <td style={{ padding: 8, borderBottom: '1px solid #eee' }}>{formatCompactNumber(entry.annualOperatingIncome)}</td>
+                        <td style={{ padding: 8, borderBottom: '1px solid #eee' }}>{formatCompactNumber(entry.annualNetIncome)}</td>
+                        <td style={{ padding: 8, borderBottom: '1px solid #eee' }}>
+                          {typeof entry.annualDilutedEPS === 'number' ? entry.annualDilutedEPS.toFixed(2) : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            ) : (
+              <p style={{ color: '#888' }}>Annual financial history is unavailable for this symbol.</p>
+            )}
+          </section>
+
+          {/* Analyst Research */}
+          <section style={{ marginTop: 24, borderTop: '1px solid #eee', paddingTop: 16 }}>
+            <h4 style={{ marginTop: 0 }}>Analyst Research</h4>
+            {analystResearch.recommendation && (
+              <p>
+                <strong>Rating:</strong> {analystResearch.recommendation.rating || '—'}
+                {analystResearch.recommendation.targetPrice != null && (
+                  <> · <strong>Target:</strong> {formatCompactNumber(analystResearch.recommendation.targetPrice)} {marketData.priceAction?.currency || ''}</>
+                )}
+                {analystResearch.recommendation.provider && ` · ${analystResearch.recommendation.provider}`}
+              </p>
+            )}
+
+            {analystResearch.reports?.length > 0 && (
+              <div style={{ marginBottom: 16 }}>
+                <strong>Recent reports</strong>
+                <ul style={{ paddingLeft: 20 }}>
+                  {analystResearch.reports.map((report, index) => (
+                    <li key={report.id || index} style={{ marginTop: 6 }}>
+                      {report.reportTitle || report.title || 'Research report'}
+                      {report.provider && ` · ${report.provider}`}
+                      {report.investmentRating && ` · ${report.investmentRating}`}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {analystResearch.significantDevelopments?.length > 0 && (
+              <div style={{ marginBottom: 16 }}>
+                <strong>Significant developments</strong>
+                <ul style={{ paddingLeft: 20 }}>
+                  {analystResearch.significantDevelopments.map((development, index) => (
+                    <li key={`${development.date || 'development'}-${index}`} style={{ marginTop: 6 }}>
+                      {formatYear(development.date)} · {development.headline || 'Market update'}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+
+            {snapshotMetrics.length > 0 && (
+              <div>
+                <strong>Company snapshot</strong>
+                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: 8, marginTop: 8 }}>
+                  {snapshotMetrics.map(([metric, score]) => (
+                    <div key={metric} style={{ padding: 8, background: '#f5f7fb', borderRadius: 4 }}>
+                      <span>{metric.replace(/([A-Z])/g, ' $1').replace(/^./, (letter) => letter.toUpperCase())}</span>
+                      <strong style={{ display: 'block' }}>
+                        {score.toFixed(1)}
+                        {typeof companySnapshot.sector?.[metric] === 'number' && ` · Sector ${companySnapshot.sector[metric].toFixed(1)}`}
+                      </strong>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {!analystResearch.recommendation
+              && !analystResearch.reports?.length
+              && !analystResearch.significantDevelopments?.length
+              && snapshotMetrics.length === 0 && (
+                <p style={{ color: '#888', marginBottom: 0 }}>Analyst research is unavailable for this symbol.</p>
+              )}
+          </section>
 
           {/* Governance / News */}
           <div style={{ marginTop: 24, borderTop: '1px solid #eee', paddingTop: 16 }}>

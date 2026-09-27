@@ -6,7 +6,7 @@ const yahooFinance = new YahooFinance();
 
 /**
  * Safe dynamic wrapper around yahoo-finance2
- * @param {'quote'|'quoteSummary'|'search'|'chart'|'historical'|'options'|'screener'|'trendingSymbols'} method
+ * @param {'quote'|'quoteSummary'|'search'|'chart'|'historical'|'options'|'screener'|'trendingSymbols'|'fundamentalsTimeSeries'|'recommendationsBySymbol'|'insights'} method
  * @param {string|string[]} tickerOrQuery
  * @param {object} [options={}]
  * @returns {Promise<any|null>}
@@ -40,6 +40,15 @@ export async function yf(method, tickerOrQuery, options = {}) {
 
       case 'trendingSymbols':
         return await yahooFinance.trendingSymbols(tickerOrQuery, options);
+
+      case 'fundamentalsTimeSeries':
+        return await yahooFinance.fundamentalsTimeSeries(tickerOrQuery, options);
+
+      case 'recommendationsBySymbol':
+        return await yahooFinance.recommendationsBySymbol(tickerOrQuery, options);
+
+      case 'insights':
+        return await yahooFinance.insights(tickerOrQuery, options);
 
       default:
         console.warn(`yf(): unsupported method "${method}"`);

@@ -2,6 +2,82 @@
 import { yf, todayISO } from '../_lib/yahoo.js';
 import { getMem, setMem, getDbCache, setDbCache, cleanupExpired } from '../_lib/cache.js';
 
+const PEER_GROUPS = {
+  IN_OIL: ['RELIANCE.NS', 'IOC.NS', 'BPCL.NS', 'HINDPETRO.NS', 'MRPL.NS'],
+  IN_TECH: ['TCS.NS', 'INFY.NS', 'HCLTECH.NS', 'WIPRO.NS', 'TECHM.NS', 'LTIM.NS'],
+  IN_BANKS: ['HDFCBANK.NS', 'ICICIBANK.NS', 'SBIN.NS', 'AXISBANK.NS', 'KOTAKBANK.NS', 'INDUSINDBK.NS'],
+  IN_TELECOM: ['BHARTIARTL.NS', 'IDEA.NS', 'TATACOMM.NS', 'MTNL.NS'],
+  IN_CONSUMER: ['ITC.NS', 'HINDUNILVR.NS', 'NESTLEIND.NS', 'BRITANNIA.NS', 'GODREJCP.NS', 'MARICO.NS'],
+  IN_INDUSTRIAL: ['LT.NS', 'SIEMENS.NS', 'ABB.NS', 'BHEL.NS', 'KEC.NS', 'RVNL.NS'],
+  SOFTWARE: ['SAP.DE', 'ORCL', 'MSFT', 'CRM', 'ADBE', 'NOW'],
+  INDUSTRIALS: ['SIE.DE', 'ABBN.SW', 'SU.PA', 'HON', 'GE'],
+  INSURERS: ['ALV.DE', 'MUV2.DE', 'HNR1.DE', 'ZURN.SW', 'SREN.SW'],
+  TELECOM: ['DTE.DE', 'VOD.L', 'ORAN.PA', 'TMUS', 'TEF.MC'],
+  CHEMICALS: ['BAS.DE', '1COV.DE', 'DOW', 'LYB', 'LIN.DE'],
+  AUTOMOTIVE: ['BMW.DE', 'MBG.DE', 'VOW3.DE', 'STLA.PA', 'RACE.MI'],
+  BANKS: ['DBK.DE', 'CBK.DE', 'BNP.PA', 'UBSG.SW', 'SAN.MC'],
+  LUXURY: ['MC.PA', 'KER.PA', 'RMS.PA', 'CFR.SW', 'CPRI'],
+  BEAUTY: ['OR.PA', 'EL.PA', 'PG', 'ULVR.L'],
+  ENERGY: ['TTE.PA', 'SHEL.L', 'BP.L', 'ENI.MI'],
+  PHARMA: ['SAN.PA', 'AZN.L', 'GSK.L', 'NOVN.SW', 'ROG.SW'],
+  AEROSPACE: ['AIR.PA', 'SAF.PA', 'BA.L', 'GE'],
+  INDUSTRIAL_GASES: ['AI.PA', 'LIN.DE', 'APD', 'DOV'],
+  FOOD: ['BN.PA', 'NESN.SW', 'ULVR.L', 'KHC'],
+  UK_BANKS: ['HSBA.L', 'BARC.L', 'LLOY.L', 'NWG.L', 'BNP.PA'],
+  BEVERAGES: ['DGE.L', 'RI.PA', 'BF.B', 'PDR.DU'],
+  MINING: ['RIO.L', 'GLEN.L', 'BHP.AX', 'VALE'],
+  TOBACCO: ['BATS.L', 'IMB.L', 'PM', 'MO'],
+  LUXURY_GOODS: ['CFR.SW', 'MC.PA', 'KER.PA', 'PRX.AS'],
+  SPECIALTY_CHEMICALS: ['GIVN.SW', 'SY1.DE', 'IFF', 'DSM-FIR.AS'],
+  BIOTECH: ['LONN.SW', 'MRK.DE', 'DHR', 'TMO'],
+  SEMICONDUCTORS: ['ASML.AS', 'TSM', 'NVDA', 'AVGO', 'AMAT'],
+  HARDWARE: ['AAPL', 'DELL', 'HPQ', 'SONY'],
+  INTERNET: ['GOOGL', 'META', 'SNAP', 'PINS', 'RDDT'],
+  ECOMMERCE: ['AMZN', 'WMT', 'EBAY', 'TGT', 'SHOP'],
+  CHIPS: ['NVDA', 'AMD', 'AVGO', 'QCOM', 'MRVL'],
+  ELECTRIC_VEHICLES: ['TSLA', 'RIVN', 'LCID', 'GM', 'F'],
+  US_BANKS: ['JPM', 'BAC', 'WFC', 'C', 'GS'],
+  PAYMENTS: ['V', 'MA', 'AXP', 'PYPL', 'DFS'],
+  HEALTHCARE: ['UNH', 'ELV', 'CI', 'CVS', 'HUM'],
+};
+
+const PEER_GROUP_BY_SYMBOL = {
+  'RELIANCE.NS': 'IN_OIL', 'TCS.NS': 'IN_TECH', 'INFY.NS': 'IN_TECH',
+  'HDFCBANK.NS': 'IN_BANKS', 'ICICIBANK.NS': 'IN_BANKS', 'SBIN.NS': 'IN_BANKS',
+  'AXISBANK.NS': 'IN_BANKS', 'BHARTIARTL.NS': 'IN_TELECOM', 'ITC.NS': 'IN_CONSUMER', 'LT.NS': 'IN_INDUSTRIAL',
+  'SAP.DE': 'SOFTWARE', 'SIE.DE': 'INDUSTRIALS', 'ALV.DE': 'INSURERS', 'DTE.DE': 'TELECOM',
+  'BAS.DE': 'CHEMICALS', 'BMW.DE': 'AUTOMOTIVE', 'MBG.DE': 'AUTOMOTIVE', 'VOW3.DE': 'AUTOMOTIVE',
+  'DBK.DE': 'BANKS', 'MUV2.DE': 'INSURERS',
+  'MC.PA': 'LUXURY', 'OR.PA': 'BEAUTY', 'TTE.PA': 'ENERGY', 'SAN.PA': 'PHARMA',
+  'AIR.PA': 'AEROSPACE', 'BNP.PA': 'BANKS', 'SU.PA': 'INDUSTRIALS', 'AI.PA': 'INDUSTRIAL_GASES',
+  'BN.PA': 'FOOD', 'EL.PA': 'BEAUTY',
+  'SHEL.L': 'ENERGY', 'AZN.L': 'PHARMA', 'HSBA.L': 'UK_BANKS', 'ULVR.L': 'FOOD',
+  'BP.L': 'ENERGY', 'GSK.L': 'PHARMA', 'DGE.L': 'BEVERAGES', 'RIO.L': 'MINING',
+  'BATS.L': 'TOBACCO', 'LLOY.L': 'UK_BANKS',
+  'NESN.SW': 'FOOD', 'ROG.SW': 'PHARMA', 'NOVN.SW': 'PHARMA', 'UBSG.SW': 'BANKS',
+  'CFR.SW': 'LUXURY_GOODS', 'ZURN.SW': 'INSURERS', 'ABBN.SW': 'INDUSTRIALS',
+  'SREN.SW': 'INSURERS', 'GIVN.SW': 'SPECIALTY_CHEMICALS', 'LONN.SW': 'BIOTECH',
+  AAPL: 'HARDWARE', MSFT: 'SOFTWARE', GOOGL: 'INTERNET', AMZN: 'ECOMMERCE',
+  NVDA: 'CHIPS', META: 'INTERNET', TSLA: 'ELECTRIC_VEHICLES', JPM: 'US_BANKS',
+  V: 'PAYMENTS', UNH: 'HEALTHCARE', 'ASML.AS': 'SEMICONDUCTORS',
+};
+
+const PEER_DISPLAY_NAMES = {
+  'HINDPETRO.NS': 'Hindustan Petroleum Corporation Limited',
+};
+
+const PEER_WEBSITES = {
+  'SBIN.NS': 'sbi.co.in',
+  'MRPL.NS': 'mrpl.co.in',
+};
+
+function getRelatedPeerSymbols(symbol) {
+  const groupName = PEER_GROUP_BY_SYMBOL[symbol]
+    || Object.entries(PEER_GROUPS).find(([, symbols]) => symbols.includes(symbol))?.[0];
+  const group = PEER_GROUPS[groupName] || [];
+  return group.filter((peerSymbol) => peerSymbol !== symbol).slice(0, 6);
+}
+
 // ---------- helpers ----------
 async function safe(promise) {
   try {
@@ -103,7 +179,7 @@ export default async function marketDataHandler(req, res) {
   if (mode === 'top-companies') {
     const country = requestedCountry || 'EU';
     const limit = Math.min(Math.max(Number(query.limit) || 8, 1), 12);
-    const cacheKey = `top-companies:v7:${country}:${limit}`;
+    const cacheKey = `top-companies:v9:${country}:${limit}`;
 
     const cached = await readCache(cacheKey);
     if (cached) return res.status(200).json(cached);
@@ -214,7 +290,9 @@ export default async function marketDataHandler(req, res) {
       // (non-blocking – if it fails we still return the curated list)
       try {
         const symbols = companies.map(c => c.symbol);
-        const quotes = await yf('quote', symbols);
+        const quotes = await yf('quote', symbols, {
+          fields: ['symbol', 'longName', 'shortName', 'marketCap', 'fullExchangeName', 'exchange', 'logoUrl', 'companyLogoUrl'],
+        });
         if (Array.isArray(quotes)) {
           const quoteMap = {};
           quotes.forEach(q => { if (q?.symbol) quoteMap[q.symbol] = q; });
@@ -225,6 +303,7 @@ export default async function marketDataHandler(req, res) {
             return {
               ...c,
               name: q.longName || q.shortName || c.name,
+              logo: q.logoUrl || q.companyLogoUrl || c.logo,
               marketCapitalization: q.marketCap || null,
               exchange: q.fullExchangeName || q.exchange || c.exchange,
               static: false,
@@ -281,16 +360,17 @@ export default async function marketDataHandler(req, res) {
     const countryCode = String(rawCountryCode).trim().toUpperCase().replace(/[^A-Z]/g, '');
     const amCountry = String(rawAMCountry).trim().toUpperCase().replace(/[^A-Z]/g, '');
     const to = todayISO();
-    const key = `market:v4:${ticker}:${countryCode}:${amCountry}:${to}`;
+    const key = `market:v12:${ticker}:${countryCode}:${amCountry}:${to}`;
 
     const cached = await readCache(key);
     if (cached) return res.status(200).json(cached);
 
-    // Only 2 parallel calls instead of many
-    const [summaryResult, liveQuoteResult] = await Promise.all([
+    const peerSymbols = getRelatedPeerSymbols(ticker);
+    const [summaryResult, liveQuoteResult, financialHistoryResult, peerQuotesResult, insightsResult] = await Promise.all([
       safe(
         yf('quoteSummary', ticker, {
           modules: [
+            'assetProfile',
             'summaryProfile',
             'defaultKeyStatistics',
             'financialData',
@@ -302,11 +382,66 @@ export default async function marketDataHandler(req, res) {
           ],
         })
       ),
-      safe(yf('quote', ticker)),
+      safe(yf('quote', ticker, {
+        fields: [
+          'symbol', 'marketState', 'exchangeTimezoneName', 'longName', 'shortName',
+          'fullExchangeName', 'marketCap', 'regularMarketPrice', 'regularMarketChange',
+          'regularMarketChangePercent', 'regularMarketDayHigh', 'regularMarketDayLow',
+          'regularMarketOpen', 'regularMarketPreviousClose', 'regularMarketTime', 'currency',
+          'trailingPE', 'epsTrailingTwelveMonths', 'fiftyTwoWeekHigh', 'fiftyTwoWeekLow',
+          'logoUrl', 'companyLogoUrl',
+        ],
+      })),
+      safe(yf('fundamentalsTimeSeries', ticker, {
+        period1: `${new Date().getFullYear() - 5}-01-01`,
+        type: 'annual',
+        module: 'financials',
+      })),
+      peerSymbols.length ? safe(yf('quote', peerSymbols, {
+        fields: ['symbol', 'longName', 'shortName', 'regularMarketPrice', 'logoUrl', 'companyLogoUrl'],
+      })) : Promise.resolve({ ok: false, value: null }),
+      safe(yf('insights', ticker)),
     ]);
 
     const sm = summaryResult.ok ? summaryResult.value : {};
     const q = liveQuoteResult.ok ? liveQuoteResult.value : {};
+    const financialHistory = financialHistoryResult.ok && Array.isArray(financialHistoryResult.value)
+      ? financialHistoryResult.value.slice(-5).map((entry) => ({
+        date: entry.date,
+        annualTotalRevenue: entry.totalRevenue ?? entry.operatingRevenue ?? null,
+        annualOperatingIncome: entry.operatingIncome ?? null,
+        annualNetIncome: entry.netIncome ?? entry.netIncomeCommonStockholders ?? null,
+        annualDilutedEPS: entry.dilutedEPS ?? entry.basicEPS ?? null,
+      })).filter((entry) => [
+        entry.annualTotalRevenue,
+        entry.annualOperatingIncome,
+        entry.annualNetIncome,
+        entry.annualDilutedEPS,
+      ].some((value) => typeof value === 'number'))
+      : [];
+    const peerQuoteMap = new Map(
+      (Array.isArray(peerQuotesResult.value) ? peerQuotesResult.value : [])
+        .filter((peerQuote) => peerQuote?.symbol)
+        .map((peerQuote) => [peerQuote.symbol, peerQuote])
+    );
+    const similarPeers = peerSymbols
+      .filter((peerSymbol) => {
+        const peerQuote = peerQuoteMap.get(peerSymbol);
+        return peerQuote && (
+          peerQuote.longName
+          || peerQuote.shortName
+          || typeof peerQuote.regularMarketPrice === 'number'
+        );
+      })
+      .map((peerSymbol) => {
+        const peerQuote = peerQuoteMap.get(peerSymbol);
+        return {
+          symbol: peerSymbol,
+          name: peerQuote.longName || peerQuote.shortName || PEER_DISPLAY_NAMES[peerSymbol] || peerSymbol,
+          logo: peerQuote.logoUrl || peerQuote.companyLogoUrl || getCompanyLogoUrl(PEER_WEBSITES[peerSymbol]),
+        };
+      });
+    const insights = insightsResult.ok ? insightsResult.value : {};
 
     if (!summaryResult.ok && !liveQuoteResult.ok) {
       return res.status(502).json({
@@ -315,7 +450,7 @@ export default async function marketDataHandler(req, res) {
       });
     }
 
-    const profile = sm.summaryProfile || {};
+    const profile = sm.assetProfile || sm.summaryProfile || {};
     const stats = sm.defaultKeyStatistics || {};
     const finData = sm.financialData || {};
     const earnings = sm.earnings || {};
@@ -344,13 +479,14 @@ export default async function marketDataHandler(req, res) {
       },
 
       identity: {
-        companyName: q.longName || q.shortName || profile.longName || ticker,
+        companyName: q.longName || q.shortName || profile.longName || profile.name || ticker,
         exchange: q.fullExchangeName || '',
-        logo: getCompanyLogoUrl(profile.website),
-        industry: profile.industry || '',
+        logo: q.logoUrl || q.companyLogoUrl || getCompanyLogoUrl(profile.website),
+        sector: profile.sectorDisp || profile.sector || '',
+        industry: profile.industryDisp || profile.industry || '',
         country: profile.country || '',
         marketCap: q.marketCap || finData.marketCap || null,
-        similarPeers: [],
+        similarPeers,
       },
 
       priceAction: {
@@ -369,10 +505,11 @@ export default async function marketDataHandler(req, res) {
 
       fundamentals: {
         peRatio: q.trailingPE || stats.trailingPE || null,
-        eps: q.trailingEps || stats.trailingEps || null,
+        eps: q.epsTrailingTwelveMonths || q.trailingEps || stats.trailingEps || null,
         fiftyTwoWeekHigh: q.fiftyTwoWeekHigh || stats.fiftyTwoWeekHigh || null,
         fiftyTwoWeekLow: q.fiftyTwoWeekLow || stats.fiftyTwoWeekLow || null,
         beta: stats.beta || null,
+        annualHistory: financialHistory,
         recommendationConsensus: Array.isArray(sm.recommendationTrend?.trend)
           ? sm.recommendationTrend.trend.slice(0, 1)
           : [],
@@ -396,6 +533,15 @@ export default async function marketDataHandler(req, res) {
           ? sm.secFilings.filings.slice(0, 5)
           : [],
         newsCoverage: [],
+      },
+
+      analystResearch: {
+        recommendation: insights.recommendation || null,
+        reports: Array.isArray(insights.reports) ? insights.reports.slice(0, 5) : [],
+        significantDevelopments: Array.isArray(insights.sigDevs)
+          ? insights.sigDevs.slice(0, 5)
+          : [],
+        companySnapshot: insights.companySnapshot || null,
       },
     };
 
