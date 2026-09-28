@@ -36,7 +36,7 @@ function getRoutes() {
   const xml = fs.readFileSync(SITEMAP_PATH, "utf-8");
 
   const regex =
-    /<loc>https?:\/\/euindiaconnect\.com([^<]*)<\/loc>/g;
+    /<loc>\s*https?:\/\/(?:www\.)?euindiaconnect\.com([^<]*)<\/loc>/gi;
 
   const routes = [];
 
@@ -44,6 +44,8 @@ function getRoutes() {
 
   while ((match = regex.exec(xml)) !== null) {
     let route = match[1].trim();
+
+    route = route.split("?")[0].split("#")[0];
 
     if (!route.startsWith("/")) {
       route = `/${route}`;
@@ -56,7 +58,21 @@ function getRoutes() {
     routes.push(route);
   }
 
-  return [...new Set(routes)].filter(Boolean);
+  const uniqueRoutes = [...new Set(routes)];
+
+  console.log(
+    `🔎 Found ${uniqueRoutes.length} routes to prerender`
+  );
+
+  console.log(uniqueRoutes);
+
+  if (uniqueRoutes.length === 0) {
+    throw new Error(
+      "No routes found in sitemap.xml"
+    );
+  }
+
+  return uniqueRoutes;
 }
 
 
@@ -72,9 +88,10 @@ function startServer() {
         `http://localhost:${PORT}`
       );
 
-      let requestPath = decodeURIComponent(url.pathname);
+      let requestPath = decodeURIComponent(
+        url.pathname
+      );
 
-      // Prevent path traversal
       requestPath = path.normalize(requestPath);
 
       let filePath = path.join(
@@ -86,20 +103,26 @@ function startServer() {
         fs.existsSync(filePath) &&
         fs.statSync(filePath).isDirectory()
       ) {
-        filePath = path.join(filePath, "index.html");
+        filePath = path.join(
+          filePath,
+          "index.html"
+        );
       }
 
       // SPA fallback
       if (!fs.existsSync(filePath)) {
         res.writeHead(200, {
-          "Content-Type": "text/html; charset=utf-8",
+          "Content-Type":
+            "text/html; charset=utf-8",
         });
 
         res.end(APP_SHELL);
         return;
       }
 
-      const ext = path.extname(filePath).toLowerCase();
+      const ext = path
+        .extname(filePath)
+        .toLowerCase();
 
       const contentTypes = {
         ".html": "text/html; charset=utf-8",
@@ -123,7 +146,9 @@ function startServer() {
       fs.readFile(filePath, (err, data) => {
         if (err) {
           res.writeHead(500);
-          res.end(`Error loading ${requestPath}`);
+          res.end(
+            `Error loading ${requestPath}`
+          );
           return;
         }
 
@@ -133,6 +158,7 @@ function startServer() {
 
         res.end(data);
       });
+
     } catch (err) {
       res.writeHead(500);
       res.end("Internal server error");
@@ -144,7 +170,7 @@ function startServer() {
 
     server.listen(PORT, () => {
       console.log(
-        `💻 Local preview server: http://localhost:${PORT}`
+        `💻 Local preview server running at http://localhost:${PORT}`
       );
 
       resolve(server);
@@ -189,12 +215,6 @@ async function extractPageTexts(page) {
 async function prerender() {
   const routes = getRoutes();
 
-  console.log(
-    `🔎 Found ${routes.length} routes to prerender`
-  );
-
-  console.log(routes);
-
   const server = await startServer();
 
   let browser;
@@ -211,16 +231,19 @@ async function prerender() {
     });
 
     console.log("🚀 Puppeteer started");
+
   } catch (err) {
     console.warn(
       "⚠️ Puppeteer failed to launch."
     );
 
     console.warn(
-      "⚠️ Skipping prerendering. Deploying as SPA."
+      "⚠️ Skipping prerendering."
     );
 
-    server.close();
+    await new Promise((resolve) =>
+      server.close(resolve)
+    );
 
     return;
   }
@@ -242,16 +265,18 @@ async function prerender() {
       const url =
         `http://localhost:${PORT}${route}`;
 
-      console.log(`🌐 Rendering ${url}`);
+      console.log(
+        `🌐 Rendering ${url}`
+      );
 
       await page.goto(url, {
         waitUntil: "domcontentloaded",
         timeout: 15000,
       });
 
-      // Give React hydration / rendering time
+      // Allow React to finish rendering
       await new Promise((resolve) =>
-        setTimeout(resolve, 300)
+        setTimeout(resolve, 500)
       );
 
 
@@ -262,9 +287,9 @@ async function prerender() {
       const pageTexts =
         await extractPageTexts(page);
 
-      pageTexts.forEach((text) =>
-        ALL_EXTRACTED_TEXTS.add(text)
-      );
+      pageTexts.forEach((text) => {
+        ALL_EXTRACTED_TEXTS.add(text);
+      });
 
       console.log(
         `📝 ${route}: ${pageTexts.length} texts`
@@ -276,7 +301,6 @@ async function prerender() {
       // --------------------------------------------
 
       const html = await page.evaluate(() => {
-        // Remove duplicate default title
         document
           .querySelectorAll("title")
           .forEach((title) => {
@@ -293,12 +317,15 @@ async function prerender() {
 
 
       // --------------------------------------------
-      // Output path
+      // Save prerendered HTML
       // --------------------------------------------
 
       const targetFile =
         route === "/"
-          ? path.join(DIST_DIR, "index.html")
+          ? path.join(
+              DIST_DIR,
+              "index.html"
+            )
           : path.join(
               DIST_DIR,
               route.replace(/^\/+/, ""),
@@ -310,12 +337,10 @@ async function prerender() {
         { recursive: true }
       );
 
-
       const outputHtml =
         html.startsWith("<!DOCTYPE")
           ? html
           : `<!DOCTYPE html>\n${html}`;
-
 
       fs.writeFileSync(
         targetFile,
@@ -326,11 +351,13 @@ async function prerender() {
       console.log(
         `✅ Saved ${targetFile}`
       );
+
     } catch (err) {
       console.error(
         `❌ Failed to prerender ${route}:`,
         err.message
       );
+
     } finally {
       await page.close();
     }
@@ -369,6 +396,10 @@ async function prerender() {
     server.close(resolve)
   );
 
+  console.log(
+    "🏁 Prerendering complete."
+  );
+
 
   // ------------------------------------------------
   // 7. Generate en.json
@@ -382,20 +413,16 @@ async function prerender() {
   );
 
   if (uniqueTexts.length === 0) {
-    console.warn(
-      "⚠️ No text extracted. Skipping translation dispatch."
+    throw new Error(
+      "No English text was extracted."
     );
-
-    return;
   }
-
 
   const englishSourceStructure = {};
 
   for (const text of uniqueTexts) {
     englishSourceStructure[text] = text;
   }
-
 
   fs.mkdirSync(
     LOCALES_DIR,
@@ -418,7 +445,6 @@ async function prerender() {
     "utf-8"
   );
 
-
   console.log(
     `💾 Generated ${englishLocalePath}`
   );
@@ -432,20 +458,11 @@ async function prerender() {
     "✈️ Starting EU eTranslation pipeline..."
   );
 
-  try {
-    await dispatchLocalesToEU();
+  await dispatchLocalesToEU();
 
-    console.log(
-      "✅ EU translation pipeline completed."
-    );
-  } catch (err) {
-    console.error(
-      "❌ EU translation pipeline failed:",
-      err.message
-    );
-
-    throw err;
-  }
+  console.log(
+    "✅ EU translation pipeline finished."
+  );
 }
 
 
