@@ -71,16 +71,25 @@ export default function Translate() {
     }
 
     setPolling(true);
+    let requestInFlight = false;
+
+    const stopPolling = () => {
+      if (pollingInterval.current) {
+        clearInterval(pollingInterval.current);
+        pollingInterval.current = null;
+      }
+      setPolling(false);
+    };
 
     const poll = async () => {
+      if (requestInFlight) return;
+      requestInFlight = true;
+
       try {
         const response = await fetch(`/api/translate/status/${id}`);
 
         if (!response.ok) {
-          console.error(
-            `Status endpoint returned ${response.status}`
-          );
-          return;
+          throw new Error(`Status endpoint returned ${response.status}.`);
         }
 
         const data = await response.json();
@@ -109,15 +118,14 @@ export default function Translate() {
           });
 
         if (allFinished) {
-          if (pollingInterval.current) {
-            clearInterval(pollingInterval.current);
-            pollingInterval.current = null;
-          }
-
-          setPolling(false);
+          stopPolling();
         }
       } catch (err) {
         console.error('Polling request failed:', err);
+        stopPolling();
+        setError('Unable to retrieve translation status. Please try again.');
+      } finally {
+        requestInFlight = false;
       }
     };
 

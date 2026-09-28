@@ -148,7 +148,7 @@ export default function App() {
             } 
           />
 
-          <Route path="/Translate" element={<Translate />} />
+          <Route path="/member-space/translate" element={<Translate />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />
