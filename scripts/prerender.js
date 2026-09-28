@@ -5,476 +5,163 @@ import { fileURLToPath } from "url";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
 
-import { dispatchLocalesToEU } from "./translation.js";
-
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-const DIST_DIR = path.join(__dirname, "../dist");
-const LOCALES_DIR = path.join(__dirname, "../public/locales");
-const SITEMAP_PATH = path.join(__dirname, "../public/sitemap.xml");
-
 const PORT = 8080;
+const DIST_DIR = path.join(__dirname, "../dist");
+const SITEMAP_PATH = path.join(__dirname, "../public/sitemap.xml");
+const APP_SHELL = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf-8");
 
-const ALL_EXTRACTED_TEXTS = new Set();
-
-const APP_SHELL = fs.readFileSync(
-  path.join(DIST_DIR, "index.html"),
-  "utf-8"
-);
-
-
-// --------------------------------------------------
-// 1. Get routes from sitemap.xml
-// --------------------------------------------------
-
+// 1. Get all routes from sitemap.xml
 function getRoutes() {
   if (!fs.existsSync(SITEMAP_PATH)) {
-    throw new Error(`Sitemap not found: ${SITEMAP_PATH}`);
+    console.error(`Sitemap not found at: ${SITEMAP_PATH}`);
+    process.exit(1);
   }
-
   const xml = fs.readFileSync(SITEMAP_PATH, "utf-8");
-
-  const regex =
-    /<loc>\s*https?:\/\/(?:www\.)?euindiaconnect\.com([^<]*)<\/loc>/gi;
-
-  const routes = [];
-
+  const locs = [];
+  const regex = /<loc>https?:\/\/euindiaconnect\.com([^<]*)<\/loc>/g;
   let match;
-
   while ((match = regex.exec(xml)) !== null) {
     let route = match[1].trim();
-
-    route = route.split("?")[0].split("#")[0];
-
     if (!route.startsWith("/")) {
-      route = `/${route}`;
+      route = "/" + route;
     }
-
-    if (route.length > 1 && route.endsWith("/")) {
+    // Normalize trailing slash if any (but keep root as "/")
+    if (route.endsWith("/") && route.length > 1) {
       route = route.slice(0, -1);
     }
-
-    routes.push(route);
+    locs.push(route);
   }
-
-  const uniqueRoutes = [...new Set(routes)];
-
-  console.log(
-    `🔎 Found ${uniqueRoutes.length} routes to prerender`
-  );
-
-  console.log(uniqueRoutes);
-
-  if (uniqueRoutes.length === 0) {
-    throw new Error(
-      "No routes found in sitemap.xml"
-    );
-  }
-
-  return uniqueRoutes;
+  // Deduplicate and filter empty/invalid routes
+  return [...new Set(locs)].filter(Boolean);
 }
 
-
-// --------------------------------------------------
-// 2. Static server
-// --------------------------------------------------
-
+// 2. Start a simple static file server for dist directory
 function startServer() {
   const server = http.createServer((req, res) => {
-    try {
-      const url = new URL(
-        req.url,
-        `http://localhost:${PORT}`
-      );
+    let safePath = decodeURI(req.url.split("?")[0]);
+    let filePath = path.join(DIST_DIR, safePath);
 
-      let requestPath = decodeURIComponent(
-        url.pathname
-      );
-
-      requestPath = path.normalize(requestPath);
-
-      let filePath = path.join(
-        DIST_DIR,
-        requestPath
-      );
-
-      if (
-        fs.existsSync(filePath) &&
-        fs.statSync(filePath).isDirectory()
-      ) {
-        filePath = path.join(
-          filePath,
-          "index.html"
-        );
-      }
-
-      // SPA fallback
-      if (!fs.existsSync(filePath)) {
-        res.writeHead(200, {
-          "Content-Type":
-            "text/html; charset=utf-8",
-        });
-
-        res.end(APP_SHELL);
-        return;
-      }
-
-      const ext = path
-        .extname(filePath)
-        .toLowerCase();
-
-      const contentTypes = {
-        ".html": "text/html; charset=utf-8",
-        ".js": "application/javascript",
-        ".css": "text/css",
-        ".json": "application/json",
-        ".png": "image/png",
-        ".jpg": "image/jpeg",
-        ".jpeg": "image/jpeg",
-        ".svg": "image/svg+xml",
-        ".ico": "image/x-icon",
-        ".woff": "font/woff",
-        ".woff2": "font/woff2",
-        ".webp": "image/webp",
-      };
-
-      const contentType =
-        contentTypes[ext] ||
-        "application/octet-stream";
-
-      fs.readFile(filePath, (err, data) => {
-        if (err) {
-          res.writeHead(500);
-          res.end(
-            `Error loading ${requestPath}`
-          );
-          return;
-        }
-
-        res.writeHead(200, {
-          "Content-Type": contentType,
-        });
-
-        res.end(data);
-      });
-
-    } catch (err) {
-      res.writeHead(500);
-      res.end("Internal server error");
+    // If directory, point to index.html
+    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
+      filePath = path.join(filePath, "index.html");
     }
+
+    // SPA routing fallback
+    if (!fs.existsSync(filePath)) {
+      res.writeHead(200, { "Content-Type": "text/html" });
+      res.end(APP_SHELL);
+      return;
+    }
+
+    let ext = path.extname(filePath);
+    let contentType = "text/html";
+    if (ext === ".js") contentType = "application/javascript";
+    else if (ext === ".css") contentType = "text/css";
+    else if (ext === ".json") contentType = "application/json";
+    else if (ext === ".png") contentType = "image/png";
+    else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
+    else if (ext === ".svg") contentType = "image/svg+xml";
+    else if (ext === ".ico") contentType = "image/x-icon";
+    else if (ext === ".woff2") contentType = "font/woff2";
+    else if (ext === ".woff") contentType = "font/woff";
+    else if (ext === ".webp") contentType = "image/webp";
+
+    fs.readFile(filePath, (err, data) => {
+      if (err) {
+        res.writeHead(500);
+        res.end(`Error loading ${safePath}`);
+      } else {
+        res.writeHead(200, { "Content-Type": contentType });
+        res.end(data);
+      }
+    });
   });
 
-  return new Promise((resolve, reject) => {
-    server.once("error", reject);
-
+  return new Promise((resolve) => {
     server.listen(PORT, () => {
-      console.log(
-        `💻 Local preview server running at http://localhost:${PORT}`
-      );
-
+      console.log(`💻 Local preview server running at http://localhost:${PORT}`);
       resolve(server);
     });
   });
 }
 
-
-// --------------------------------------------------
-// 3. Extract visible English text
-// --------------------------------------------------
-
-async function extractPageTexts(page) {
-  return page.evaluate(() => {
-    const elements = document.querySelectorAll(
-      "h1, h2, h3, h4, p, span, a, button, li"
-    );
-
-    const texts = [];
-
-    elements.forEach((el) => {
-      const text = el.innerText?.trim() || "";
-
-      if (
-        text.length > 1 &&
-        text.length < 500 &&
-        !text.includes("\n")
-      ) {
-        texts.push(text);
-      }
-    });
-
-    return texts;
-  });
-}
-
-
-// --------------------------------------------------
-// 4. Prerender
-// --------------------------------------------------
-
+// 3. Prerender all routes in parallel batches
 async function prerender() {
   const routes = getRoutes();
+  console.log(`🔎 Found ${routes.length} routes to prerender:`, routes);
 
   const server = await startServer();
-
   let browser;
-
   try {
-    const executablePath =
-      await chromium.executablePath();
-
+    const executablePath = await chromium.executablePath();
     browser = await puppeteer.launch({
       args: chromium.args,
       defaultViewport: chromium.defaultViewport,
-      executablePath,
+      executablePath: executablePath,
       headless: chromium.headless,
     });
-
-    console.log("🚀 Puppeteer started");
-
-  } catch (err) {
-    console.warn(
-      "⚠️ Puppeteer failed to launch."
-    );
-
-    console.warn(
-      "⚠️ Skipping prerendering."
-    );
-
-    await new Promise((resolve) =>
-      server.close(resolve)
-    );
-
+  } catch (launchErr) {
+    console.warn("\n⚠️ Puppeteer failed to launch.");
+    console.warn("⚠️ Skipping static pre-rendering. Deploying as SPA.");
+    server.close();
     return;
   }
 
-
-  // ------------------------------------------------
-  // Process one route
-  // ------------------------------------------------
-
+  // Helper function to process a single route
   const processRoute = async (route) => {
     const page = await browser.newPage();
+    await page.setViewport({ width: 1200, height: 800 });
 
     try {
-      await page.setViewport({
-        width: 1200,
-        height: 800,
-      });
-
-      const url =
-        `http://localhost:${PORT}${route}`;
-
-      console.log(
-        `🌐 Rendering ${url}`
-      );
-
-      await page.goto(url, {
+      // Changed from networkidle0 to domcontentloaded for instant completion
+      await page.goto(`http://localhost:${PORT}${route}`, {
         waitUntil: "domcontentloaded",
         timeout: 15000,
       });
 
-      // Allow React to finish rendering
-      await new Promise((resolve) =>
-        setTimeout(resolve, 500)
-      );
-
-
-      // --------------------------------------------
-      // Extract English text
-      // --------------------------------------------
-
-      const pageTexts =
-        await extractPageTexts(page);
-
-      pageTexts.forEach((text) => {
-        ALL_EXTRACTED_TEXTS.add(text);
-      });
-
-      console.log(
-        `📝 ${route}: ${pageTexts.length} texts`
-      );
-
-
-      // --------------------------------------------
-      // Get final rendered HTML
-      // --------------------------------------------
+      // Minimal safe buffer for hydration/rendering
+      await new Promise((r) => setTimeout(r, 100));
 
       const html = await page.evaluate(() => {
-        document
-          .querySelectorAll("title")
-          .forEach((title) => {
-            if (
-              title.textContent?.trim() ===
-              "EU India Connect"
-            ) {
-              title.remove();
-            }
-          });
-
+        document.querySelectorAll("title").forEach((title) => {
+          if (title.textContent === "EU India Connect") {
+            title.remove();
+          }
+        });
         return document.documentElement.outerHTML;
       });
 
+      let targetFile = route === "/" ? path.join(DIST_DIR, "index.html") : path.join(DIST_DIR, route, "index.html");
+      fs.mkdirSync(path.dirname(targetFile), { recursive: true });
 
-      // --------------------------------------------
-      // Save prerendered HTML
-      // --------------------------------------------
-
-      const targetFile =
-        route === "/"
-          ? path.join(
-              DIST_DIR,
-              "index.html"
-            )
-          : path.join(
-              DIST_DIR,
-              route.replace(/^\/+/, ""),
-              "index.html"
-            );
-
-      fs.mkdirSync(
-        path.dirname(targetFile),
-        { recursive: true }
-      );
-
-      const outputHtml =
-        html.startsWith("<!DOCTYPE")
-          ? html
-          : `<!DOCTYPE html>\n${html}`;
-
-      fs.writeFileSync(
-        targetFile,
-        outputHtml,
-        "utf-8"
-      );
-
-      console.log(
-        `✅ Saved ${targetFile}`
-      );
-
+      const outputHtml = html.startsWith("<!DOCTYPE") ? html : `<!DOCTYPE html>\n${html}`;
+      fs.writeFileSync(targetFile, outputHtml, "utf-8");
+      console.log(`✅ Saved prerendered page to: ${targetFile}`);
     } catch (err) {
-      console.error(
-        `❌ Failed to prerender ${route}:`,
-        err.message
-      );
-
+      console.error(`❌ Failed to prerender ${route}:`, err.message);
     } finally {
       await page.close();
     }
   };
 
-
-  // ------------------------------------------------
-  // 5. Process routes in batches
-  // ------------------------------------------------
-
+  // Run routes in parallel batches of 5 to avoid overloading memory
   const CONCURRENCY_LIMIT = 5;
-
-  for (
-    let i = 0;
-    i < routes.length;
-    i += CONCURRENCY_LIMIT
-  ) {
-    const batch = routes.slice(
-      i,
-      i + CONCURRENCY_LIMIT
-    );
-
-    await Promise.all(
-      batch.map(processRoute)
-    );
+  for (let i = 0; i < routes.length; i += CONCURRENCY_LIMIT) {
+    const batch = routes.slice(i, i + CONCURRENCY_LIMIT);
+    await Promise.all(batch.map((route) => processRoute(route)));
   }
-
-
-  // ------------------------------------------------
-  // 6. Close browser/server
-  // ------------------------------------------------
 
   await browser.close();
-
-  await new Promise((resolve) =>
-    server.close(resolve)
-  );
-
-  console.log(
-    "🏁 Prerendering complete."
-  );
-
-
-  // ------------------------------------------------
-  // 7. Generate en.json
-  // ------------------------------------------------
-
-  const uniqueTexts =
-    [...ALL_EXTRACTED_TEXTS];
-
-  console.log(
-    `✨ Found ${uniqueTexts.length} unique English texts`
-  );
-
-  if (uniqueTexts.length === 0) {
-    throw new Error(
-      "No English text was extracted."
-    );
-  }
-
-  const englishSourceStructure = {};
-
-  for (const text of uniqueTexts) {
-    englishSourceStructure[text] = text;
-  }
-
-  fs.mkdirSync(
-    LOCALES_DIR,
-    { recursive: true }
-  );
-
-  const englishLocalePath =
-    path.join(
-      LOCALES_DIR,
-      "en.json"
-    );
-
-  fs.writeFileSync(
-    englishLocalePath,
-    JSON.stringify(
-      englishSourceStructure,
-      null,
-      2
-    ),
-    "utf-8"
-  );
-
-  console.log(
-    `💾 Generated ${englishLocalePath}`
-  );
-
-
-  // ------------------------------------------------
-  // 8. Send English strings to eTranslation
-  // ------------------------------------------------
-
-  console.log(
-    "✈️ Starting EU eTranslation pipeline..."
-  );
-
-  await dispatchLocalesToEU();
-
-  console.log(
-    "✅ EU translation pipeline finished."
-  );
+  server.close(() => {
+    console.log("🏁 Prerendering complete. Local server shut down.");
+  });
 }
 
 
-// --------------------------------------------------
-// Run
-// --------------------------------------------------
-
 prerender().catch((err) => {
-  console.error(
-    "❌ Prerender script crashed:",
-    err
-  );
-
+  console.error("❌ Prerender script crashed:", err);
   process.exit(1);
 });

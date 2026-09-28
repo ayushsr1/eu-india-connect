@@ -1,123 +1,108 @@
-import {
-  getTranslationDb,
-  toPublicJob,
-} from './_lib/etranslation.js';
+import express from 'express';
+import { getDb } from './_lib/db.js'; // Imports your actual dynamic db initialization function
 
-export default async function handler(req, res) {
-  if (req.method !== 'GET') {
-    res.setHeader('Allow', ['GET']);
+const app = express();
+app.use(express.json());
 
-    return res.status(405).json({
-      error: `Method ${req.method} not allowed`,
+/**
+ * 1. Submit translation request to EU
+ */
+app.post('/api/translate/submit', async (req, res) => {
+  try {
+    const { text, sourceLang, targetLangs } = req.body;
+    
+    const APP_NAME = process.env.EU_DGT_USERNAME;
+    const APP_PASSWORD = process.env.EU_DGT_PASSWORD;
+    // Exactly matches the server URL + path defined in the YAML file
+    const ACCURATE_ENDPOINT = 'https://europa.eu';
+
+    const token = Buffer.from(`${APP_NAME}:${APP_PASSWORD}`).toString('base64');
+    const liveDomain = "https://euindaiconnect.com";
+
+    const payload = {
+      textToTranslate: text,
+      sourceLanguage: sourceLang,
+      targetLanguages: targetLangs,
+      domain: "GEN",
+      outputFormat: "text",
+      notifications: {
+        success: { http: `${liveDomain}/api/translate/callback-success` },
+        failure: { http: `${liveDomain}/api/translate/callback-failure` }
+      }
+    };
+
+    const response = await fetch(ACCURATE_ENDPOINT, {
+      method: 'POST',
+      headers: {
+        'Authorization': `Basic ${token}`,
+        'Content-Type': 'application/json'
+      },
+      body: JSON.stringify(payload)
     });
-  }
 
-  const { reference, lang } = req.query;
+    const data = await response.json();
 
-  // --------------------------------------------
-  // GET /api/translation?lang=FR
-  // --------------------------------------------
-
-  if (lang) {
-    try {
-      const targetLang = String(lang).trim().toUpperCase();
-
-      if (!/^[A-Z]{2}$/.test(targetLang)) {
-        return res.status(400).json({
-          error: 'Invalid language code',
-          dictionary: {},
-        });
-      }
-
-      const sql = await getTranslationDb();
-
-      const rows = await sql`
-        SELECT original_text, translations
-        FROM translation_jobs
-        WHERE translations IS NOT NULL
-          AND jsonb_array_length(translations) > 0
-      `;
-
-      const dictionary = {};
-
-      for (const row of rows) {
-        const translations = Array.isArray(row.translations)
-          ? row.translations
-          : [];
-
-        const match = translations.find(
-          (translation) =>
-            translation?.language?.toUpperCase() === targetLang
-        );
-
-        if (match?.text) {
-          dictionary[row.original_text] = match.text;
-        }
-      }
-
-      return res.status(200).json({
-        lang: targetLang,
-        dictionary,
-      });
-
-    } catch (err) {
-      console.error(
-        '❌ Translation DB query error:',
-        err
-      );
-
-      return res.status(500).json({
-        error: err.message || 'Translation DB query failed',
-        dictionary: {},
-      });
+    if (!response.ok) {
+      return res.status(response.status).json({ error: data });
     }
-  }
 
-  // --------------------------------------------
-  // GET /api/translation?reference=...
-  // --------------------------------------------
-
-  if (reference) {
-    try {
-      const sql = await getTranslationDb();
-
-      const rows = await sql`
-        SELECT *
-        FROM translation_jobs
-        WHERE external_reference = ${reference}
-        LIMIT 1
+    // Connects securely using your internal database driver helper
+    const sql = await getDb();
+    
+    // Setup tracking rows inside Neon DB for every target language requested
+    for (const lang of targetLangs) {
+      await sql`
+        INSERT INTO translations (request_id, source_lang, target_lang, status)
+        VALUES (${data.requestId}, ${sourceLang}, ${lang}, 'PENDING')
+        ON CONFLICT (request_id) DO NOTHING;
       `;
-
-      if (rows.length === 0) {
-        return res.status(404).json({
-          error: 'Job not found',
-        });
-      }
-
-      return res.status(200).json(
-        toPublicJob(rows[0])
-      );
-
-    } catch (err) {
-      console.error(
-        '❌ Translation GET error:',
-        err
-      );
-
-      return res.status(500).json({
-        error:
-          err.message ||
-          'Internal server error',
-      });
     }
+
+    return res.status(200).json({ requestId: data.requestId });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
   }
+});
 
-  // --------------------------------------------
-  // Missing parameters
-  // --------------------------------------------
+/**
+ * 2. Webhook called by the European Commission on Success
+ */
+app.post('/api/translate/callback-success', async (req, res) => {
+  const { requestId, sourceLanguage, targetLanguage, translatedText } = req.body;
 
-  return res.status(400).json({
-    error:
-      'Missing reference or lang parameter',
-  });
-}w
+  try {
+    const sql = await getDb();
+    await sql`
+      INSERT INTO translations (request_id, source_lang, target_lang, translated_text, status)
+      VALUES (${requestId}, ${sourceLanguage}, ${targetLanguage}, ${translatedText}, 'SUCCESS')
+      ON CONFLICT (request_id) 
+      DO UPDATE SET translated_text = ${translatedText}, status = 'SUCCESS';
+    `;
+    
+    return res.status(200).send();
+  } catch (dbError) {
+    console.error("Neon DB Write Error:", dbError);
+    return res.status(500).send(); 
+  }
+});
+
+/**
+ * 3. Webhook called by the European Commission on Failure
+ */
+app.post('/api/translate/callback-failure', async (req, res) => {
+  const { requestId, errorCode, errorMessage } = req.body;
+  
+  try {
+    const sql = await getDb();
+    await sql`
+      UPDATE translations 
+      SET status = 'FAILED', error_log = ${errorMessage} 
+      WHERE request_id = ${requestId};
+    `;
+    return res.status(200).send();
+  } catch (dbError) {
+    return res.status(500).send();
+  }
+});
+
+export default app;

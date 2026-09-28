@@ -2,7 +2,6 @@ import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import { HelmetProvider } from 'react-helmet-async'; 
 import App from './App.jsx';
-import { LanguageProvider } from './context/LanguageContext.jsx';
 import "./index.css";
 import "@fontsource/inter/400.css";
 import "@fontsource/inter/500.css";
@@ -16,9 +15,7 @@ if (container.hasChildNodes()) {
     container,
     <StrictMode>
       <HelmetProvider>
-        <LanguageProvider>
           <App />
-        </LanguageProvider>
       </HelmetProvider>
     </StrictMode>
   );
@@ -26,9 +23,7 @@ if (container.hasChildNodes()) {
   createRoot(container).render(
     <StrictMode>
       <HelmetProvider>
-        <LanguageProvider>
           <App />
-        </LanguageProvider>
       </HelmetProvider>
     </StrictMode>
   );

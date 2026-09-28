@@ -5,6 +5,7 @@ import bcrypt from 'bcryptjs';
 import jwt from 'jsonwebtoken';
 import cors from 'cors';
 import { getDb } from '../_lib/db.js'
+import axios from 'axios';
 
 // EBSI & API Route Handlers
 import resolveDidHandler from '../ebsi/resolveDid.js';
@@ -16,8 +17,6 @@ import chatHandler from '../chat.js';
 import leadHandler from '../lead.js';
 import getNotificationHandler from '../ebsi/services/get-notification.js';
 import marketDataHandler from '../_handlers/market-data.js';
-import translationHandler from '../translation.js';
-import translationCallbackHandler from '../translation-callback.js';
 
 const app = express();
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -46,8 +45,6 @@ app.use(express.json());
 
 // Market data mapping. Keep the internal path as a compatibility alias.
 app.all(['/api/market-data', '/api/_handlers/market-data'], marketDataHandler);
-app.all('/api/translation', translationHandler);
-app.all('/api/translation-callback', translationCallbackHandler);
 
 // JWT Middleware and Generators
 const generateToken = (user) => jwt.sign({ userId: user.id, email: user.email, persona: user.persona }, JWT_SECRET, { expiresIn: '1d' });
@@ -137,6 +134,90 @@ app.all(['/api/ebsi/services/request-to-wallet', '/api/ebsi/request-to-wallet'],
 app.all(['/api/ebsi/services/get-notification', '/api/ebsi/get-notification'], getNotificationHandler);
 app.all('/api/chat', chatHandler);
 app.all('/api/lead', leadHandler);
+
+
+/**
+ * 1. Submit translation request to EU
+ */
+app.post('/api/translate/submit', async (req, res) => {
+  try {
+    const { text, sourceLang, targetLangs } = req.body;
+    
+    const APP_NAME = process.env.EU_DGT_USERNAME;
+    const APP_PASSWORD = process.env.EU_DGT_PASSWORD;
+    const BASE_URL = 'https://europa.eu';
+
+    const token = Buffer.from(`${APP_NAME}:${APP_PASSWORD}`).toString('base64');
+    const liveDomain = "https://euindaiconnect.com";
+
+    const payload = {
+      textToTranslate: text,
+      sourceLanguage: sourceLang,
+      targetLanguages: targetLangs,
+      domain: "GEN",
+      outputFormat: "text",
+      notifications: {
+        success: { http: `${liveDomain}/api/translate/callback-success` },
+        failure: { http: `${liveDomain}/api/translate/callback-failure` }
+      }
+    };
+
+    const response = await axios.post(`${BASE_URL}/askTranslate`, payload, {
+      headers: {
+        'Authorization': `Basic ${token}`,
+        'Content-Type': 'application/json'
+      }
+    });
+
+    // OPTIONAL: Save the empty request row to Neon here so you can track its status
+    // await sql`INSERT INTO translations (request_id, status) VALUES (${response.data.requestId}, 'PENDING')`;
+
+    return res.status(200).json({ requestId: response.data.requestId });
+  } catch (error) {
+    return res.status(500).json({ error: error.message });
+  }
+});
+
+/**
+ * 2. Webhook called by the European Commission on Success
+ */
+app.post('/api/translate/callback-success', async (req, res) => {
+  const { requestId, sourceLanguage, targetLanguage, translatedText } = req.body;
+
+  try {
+    // Write the received translation directly to your Neon database instantly
+    await sql`
+      INSERT INTO translations (request_id, source_lang, target_lang, translated_text, status)
+      VALUES (${requestId}, ${sourceLanguage}, ${targetLanguage}, ${translatedText}, 'SUCCESS')
+      ON CONFLICT (request_id) 
+      DO UPDATE SET translated_text = ${translatedText}, status = 'SUCCESS';
+    `;
+    
+    // The eTranslation API specification strictly mandates a 200 OK return
+    return res.status(200).send();
+  } catch (dbError) {
+    console.error("Neon DB Write Error:", dbError);
+    return res.status(500).send(); 
+  }
+});
+
+/**
+ * 3. Webhook called by the European Commission on Failure
+ */
+app.post('/api/translate/callback-failure', async (req, res) => {
+  const { requestId, errorCode, errorMessage } = req.body;
+  
+  try {
+    await sql`
+      UPDATE translations 
+      SET status = 'FAILED', error_log = ${errorMessage} 
+      WHERE request_id = ${requestId};
+    `;
+    return res.status(200).send();
+  } catch (dbError) {
+    return res.status(500).send();
+  }
+});
 
 if (process.env.NODE_ENV !== 'production' && process.env.VERCEL !== '1') {
   const port = process.env.PORT || 1337;

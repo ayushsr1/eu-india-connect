@@ -146,7 +146,10 @@ export default function App() {
                 </NotificationWrapper>
               </ProtectedRoute>
             } 
-          />        
+          />
+
+          <Route path="/Translate" element={<Translate />} />
+
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />
           {/* Contact */}
