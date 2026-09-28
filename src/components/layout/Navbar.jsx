@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import logo from "../../assets/images/Logo.webp";
 import SearchVisualizerModal from "../ui/SearchVisualizerModal";
-import LanguageSelector from "../ui/LanguageSelector";
 import { KNOWLEDGE_INDEX } from "../../content/searchKnowledge";
 import { getRegionFromHostname } from "../../utils/subdomain";
 
@@ -366,7 +365,6 @@ const handleKeyDown = (e) => {
           </Link>
 
           <div className="flex items-center gap-3">
-            <LanguageSelector scrolled={scrolled} />
 
             {!isAuthenticated && (
               <a
@@ -727,9 +725,6 @@ const handleKeyDown = (e) => {
             
             <div className="border-t border-border pt-4">
               <p className="text-[10px] font-bold tracking-widest text-transparent bg-clip-text bg-gradient-to-r from-blue-700 to-orange-500 mb-3 uppercase">LANGUAGE</p>
-              <div className="flex items-center pl-2">
-                <LanguageSelector scrolled={true} />
-              </div>
             </div>
 
             {NAV_LINKS.map((category) => (
