@@ -165,6 +165,22 @@ export default function EUFundingTenders() {
     }
   }, []);
 
+  // Fallback pagination & search handler
+  const applyFallback = useCallback((queryText, page, size, prog, statusFilterVal) => {
+    const filtered = FALLBACK_CALLS.filter(item => {
+      const q = queryText.toLowerCase();
+      const matchesQ = !q || item.title.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
+      const matchesProg = prog === 'All' || item.programme.toLowerCase().includes(prog.toLowerCase());
+      const matchesStatus = statusFilterVal === 'All' || item.status.toLowerCase().includes(statusFilterVal.toLowerCase());
+      return matchesQ && matchesProg && matchesStatus;
+    });
+
+    setTotalResults(filtered.length);
+    const start = (page - 1) * size;
+    setCalls(filtered.slice(start, start + size));
+    setApiSource('fallback');
+  }, []);
+
   // 2. FETCH LIVE RESULTS FROM SEDIA SEARCH API
   const fetchSearchData = useCallback(async (queryText, page, size, prog, statusFilterVal, sort) => {
     setLoading(true);
@@ -225,22 +241,6 @@ export default function EUFundingTenders() {
       setLoading(false);
     }
   }, [applyFallback]);
-
-  // Fallback pagination & search handler
-  function applyFallback(queryText, page, size, prog, statusFilterVal) {
-    let filtered = FALLBACK_CALLS.filter(item => {
-      const q = queryText.toLowerCase();
-      const matchesQ = !q || item.title.toLowerCase().includes(q) || item.id.toLowerCase().includes(q) || item.description.toLowerCase().includes(q);
-      const matchesProg = prog === 'All' || item.programme.toLowerCase().includes(prog.toLowerCase());
-      const matchesStatus = statusFilterVal === 'All' || item.status.toLowerCase().includes(statusFilterVal.toLowerCase());
-      return matchesQ && matchesProg && matchesStatus;
-    });
-
-    setTotalResults(filtered.length);
-    const start = (page - 1) * size;
-    setCalls(filtered.slice(start, start + size));
-    setApiSource('fallback');
-  }
 
   // Initial Load & Query Updates
   useEffect(() => {
@@ -553,7 +553,7 @@ export default function EUFundingTenders() {
             {/* MAIN COLUMN: LIVE SEARCH RESULTS & PAGINATION */}
             <main className="lg:col-span-8 space-y-6">
 
-              {loading ? (
+              {loading && calls.length === 0 ? (
                 <div className="bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 p-16 text-center space-y-4">
                   <Loader2 className="w-10 h-10 text-blue-600 animate-spin mx-auto" />
                   <h3 className="text-base font-bold text-slate-900 dark:text-white">Querying SEDIA Search API...</h3>
