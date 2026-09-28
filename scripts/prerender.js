@@ -4,209 +4,460 @@ import http from "http";
 import { fileURLToPath } from "url";
 import puppeteer from "puppeteer-core";
 import chromium from "@sparticuz/chromium";
-import { dispatchLocalesToEU } from "./translation.js"; // Adjust the path if needed
 
+import { dispatchLocalesToEU } from "./translation.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-// Add this right below your APP_SHELL declaration
-const ALL_EXTRACTED_TEXTS = new Set();
+const DIST_DIR = path.join(__dirname, "../dist");
 const LOCALES_DIR = path.join(__dirname, "../public/locales");
+const SITEMAP_PATH = path.join(__dirname, "../public/sitemap.xml");
 
 const PORT = 8080;
-const DIST_DIR = path.join(__dirname, "../dist");
-const SITEMAP_PATH = path.join(__dirname, "../public/sitemap.xml");
-const APP_SHELL = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf-8");
 
-// 1. Get all routes from sitemap.xml
+const ALL_EXTRACTED_TEXTS = new Set();
+
+const APP_SHELL = fs.readFileSync(
+  path.join(DIST_DIR, "index.html"),
+  "utf-8"
+);
+
+
+// --------------------------------------------------
+// 1. Get routes from sitemap.xml
+// --------------------------------------------------
+
 function getRoutes() {
   if (!fs.existsSync(SITEMAP_PATH)) {
-    console.error(`Sitemap not found at: ${SITEMAP_PATH}`);
-    process.exit(1);
+    throw new Error(`Sitemap not found: ${SITEMAP_PATH}`);
   }
+
   const xml = fs.readFileSync(SITEMAP_PATH, "utf-8");
-  const locs = [];
-  const regex = /<loc>https?:\/\/euindiaconnect\.com([^<]*)<\/loc>/g;
+
+  const regex =
+    /<loc>https?:\/\/euindiaconnect\.com([^<]*)<\/loc>/g;
+
+  const routes = [];
+
   let match;
+
   while ((match = regex.exec(xml)) !== null) {
     let route = match[1].trim();
+
     if (!route.startsWith("/")) {
-      route = "/" + route;
+      route = `/${route}`;
     }
-    // Normalize trailing slash if any (but keep root as "/")
-    if (route.endsWith("/") && route.length > 1) {
+
+    if (route.length > 1 && route.endsWith("/")) {
       route = route.slice(0, -1);
     }
-    locs.push(route);
+
+    routes.push(route);
   }
-  // Deduplicate and filter empty/invalid routes
-  return [...new Set(locs)].filter(Boolean);
+
+  return [...new Set(routes)].filter(Boolean);
 }
 
-// 2. Start a simple static file server for dist directory
+
+// --------------------------------------------------
+// 2. Static server
+// --------------------------------------------------
+
 function startServer() {
   const server = http.createServer((req, res) => {
-    let safePath = decodeURI(req.url.split("?")[0]);
-    let filePath = path.join(DIST_DIR, safePath);
+    try {
+      const url = new URL(
+        req.url,
+        `http://localhost:${PORT}`
+      );
 
-    // If directory, point to index.html
-    if (fs.existsSync(filePath) && fs.statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, "index.html");
-    }
+      let requestPath = decodeURIComponent(url.pathname);
 
-    // SPA routing fallback
-    if (!fs.existsSync(filePath)) {
-      res.writeHead(200, { "Content-Type": "text/html" });
-      res.end(APP_SHELL);
-      return;
-    }
+      // Prevent path traversal
+      requestPath = path.normalize(requestPath);
 
-    let ext = path.extname(filePath);
-    let contentType = "text/html";
-    if (ext === ".js") contentType = "application/javascript";
-    else if (ext === ".css") contentType = "text/css";
-    else if (ext === ".json") contentType = "application/json";
-    else if (ext === ".png") contentType = "image/png";
-    else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
-    else if (ext === ".svg") contentType = "image/svg+xml";
-    else if (ext === ".ico") contentType = "image/x-icon";
-    else if (ext === ".woff2") contentType = "font/woff2";
-    else if (ext === ".woff") contentType = "font/woff";
-    else if (ext === ".webp") contentType = "image/webp";
+      let filePath = path.join(
+        DIST_DIR,
+        requestPath
+      );
 
-    fs.readFile(filePath, (err, data) => {
-      if (err) {
-        res.writeHead(500);
-        res.end(`Error loading ${safePath}`);
-      } else {
-        res.writeHead(200, { "Content-Type": contentType });
-        res.end(data);
+      if (
+        fs.existsSync(filePath) &&
+        fs.statSync(filePath).isDirectory()
+      ) {
+        filePath = path.join(filePath, "index.html");
       }
-    });
+
+      // SPA fallback
+      if (!fs.existsSync(filePath)) {
+        res.writeHead(200, {
+          "Content-Type": "text/html; charset=utf-8",
+        });
+
+        res.end(APP_SHELL);
+        return;
+      }
+
+      const ext = path.extname(filePath).toLowerCase();
+
+      const contentTypes = {
+        ".html": "text/html; charset=utf-8",
+        ".js": "application/javascript",
+        ".css": "text/css",
+        ".json": "application/json",
+        ".png": "image/png",
+        ".jpg": "image/jpeg",
+        ".jpeg": "image/jpeg",
+        ".svg": "image/svg+xml",
+        ".ico": "image/x-icon",
+        ".woff": "font/woff",
+        ".woff2": "font/woff2",
+        ".webp": "image/webp",
+      };
+
+      const contentType =
+        contentTypes[ext] ||
+        "application/octet-stream";
+
+      fs.readFile(filePath, (err, data) => {
+        if (err) {
+          res.writeHead(500);
+          res.end(`Error loading ${requestPath}`);
+          return;
+        }
+
+        res.writeHead(200, {
+          "Content-Type": contentType,
+        });
+
+        res.end(data);
+      });
+    } catch (err) {
+      res.writeHead(500);
+      res.end("Internal server error");
+    }
   });
 
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
+    server.once("error", reject);
+
     server.listen(PORT, () => {
-      console.log(`💻 Local preview server running at http://localhost:${PORT}`);
+      console.log(
+        `💻 Local preview server: http://localhost:${PORT}`
+      );
+
       resolve(server);
     });
   });
 }
 
-// 3. Prerender all routes in parallel batches
+
+// --------------------------------------------------
+// 3. Extract visible English text
+// --------------------------------------------------
+
+async function extractPageTexts(page) {
+  return page.evaluate(() => {
+    const elements = document.querySelectorAll(
+      "h1, h2, h3, h4, p, span, a, button, li"
+    );
+
+    const texts = [];
+
+    elements.forEach((el) => {
+      const text = el.innerText?.trim() || "";
+
+      if (
+        text.length > 1 &&
+        text.length < 500 &&
+        !text.includes("\n")
+      ) {
+        texts.push(text);
+      }
+    });
+
+    return texts;
+  });
+}
+
+
+// --------------------------------------------------
+// 4. Prerender
+// --------------------------------------------------
+
 async function prerender() {
   const routes = getRoutes();
-  console.log(`🔎 Found ${routes.length} routes to prerender:`, routes);
+
+  console.log(
+    `🔎 Found ${routes.length} routes to prerender`
+  );
+
+  console.log(routes);
 
   const server = await startServer();
+
   let browser;
+
   try {
-    const executablePath = await chromium.executablePath();
+    const executablePath =
+      await chromium.executablePath();
+
     browser = await puppeteer.launch({
       args: chromium.args,
       defaultViewport: chromium.defaultViewport,
-      executablePath: executablePath,
+      executablePath,
       headless: chromium.headless,
     });
-  } catch (launchErr) {
-    console.warn("\n⚠️ Puppeteer failed to launch.");
-    console.warn("⚠️ Skipping static pre-rendering. Deploying as SPA.");
+
+    console.log("🚀 Puppeteer started");
+  } catch (err) {
+    console.warn(
+      "⚠️ Puppeteer failed to launch."
+    );
+
+    console.warn(
+      "⚠️ Skipping prerendering. Deploying as SPA."
+    );
+
     server.close();
+
     return;
   }
 
-  // Helper function to process a single route
+
+  // ------------------------------------------------
+  // Process one route
+  // ------------------------------------------------
+
   const processRoute = async (route) => {
     const page = await browser.newPage();
-    await page.setViewport({ width: 1200, height: 800 });
 
     try {
-      // Changed from networkidle0 to domcontentloaded for instant completion
-      await page.goto(`http://localhost:${PORT}${route}`, {
+      await page.setViewport({
+        width: 1200,
+        height: 800,
+      });
+
+      const url =
+        `http://localhost:${PORT}${route}`;
+
+      console.log(`🌐 Rendering ${url}`);
+
+      await page.goto(url, {
         waitUntil: "domcontentloaded",
         timeout: 15000,
       });
 
-      // Minimal safe buffer for hydration/rendering
-      await new Promise((r) => setTimeout(r, 100));
+      // Give React hydration / rendering time
+      await new Promise((resolve) =>
+        setTimeout(resolve, 300)
+      );
+
+
+      // --------------------------------------------
+      // Extract English text
+      // --------------------------------------------
+
+      const pageTexts =
+        await extractPageTexts(page);
+
+      pageTexts.forEach((text) =>
+        ALL_EXTRACTED_TEXTS.add(text)
+      );
+
+      console.log(
+        `📝 ${route}: ${pageTexts.length} texts`
+      );
+
+
+      // --------------------------------------------
+      // Get final rendered HTML
+      // --------------------------------------------
 
       const html = await page.evaluate(() => {
-        document.querySelectorAll("title").forEach((title) => {
-          if (title.textContent === "EU India Connect") {
-            title.remove();
-          }
-        });
+        // Remove duplicate default title
+        document
+          .querySelectorAll("title")
+          .forEach((title) => {
+            if (
+              title.textContent?.trim() ===
+              "EU India Connect"
+            ) {
+              title.remove();
+            }
+          });
+
         return document.documentElement.outerHTML;
       });
 
-      // 🌟 NEW: Extract clean visible text blocks from this specific route
-      const pageTexts = await page.evaluate(() => {
-        const textElements = document.querySelectorAll('h1, h2, h3, h4, p, span, a, button, li');
-        const collected = [];
-        textElements.forEach(el => {
-          const text = el.innerText ? el.innerText.trim() : '';
-          // Ignore structural code strings, single characters, or huge paragraphs
-          if (text.length > 1 && text.length < 500 && !text.includes('\n')) {
-            collected.push(text);
-          }
-        });
-        return collected;
-      });
-      
-      // Add this page's text strings to our global master set
-      pageTexts.forEach(text => ALL_EXTRACTED_TEXTS.add(text));
-      console.log(`📝 Extracted ${pageTexts.length} raw sentences from route: ${route}`);
 
-      let targetFile = route === "/" ? path.join(DIST_DIR, "index.html") : path.join(DIST_DIR, route, "index.html");
-      fs.mkdirSync(path.dirname(targetFile), { recursive: true });
+      // --------------------------------------------
+      // Output path
+      // --------------------------------------------
 
-      const outputHtml = html.startsWith("<!DOCTYPE") ? html : `<!DOCTYPE html>\n${html}`;
-      fs.writeFileSync(targetFile, outputHtml, "utf-8");
-      console.log(`✅ Saved prerendered page to: ${targetFile}`);
+      const targetFile =
+        route === "/"
+          ? path.join(DIST_DIR, "index.html")
+          : path.join(
+              DIST_DIR,
+              route.replace(/^\/+/, ""),
+              "index.html"
+            );
+
+      fs.mkdirSync(
+        path.dirname(targetFile),
+        { recursive: true }
+      );
+
+
+      const outputHtml =
+        html.startsWith("<!DOCTYPE")
+          ? html
+          : `<!DOCTYPE html>\n${html}`;
+
+
+      fs.writeFileSync(
+        targetFile,
+        outputHtml,
+        "utf-8"
+      );
+
+      console.log(
+        `✅ Saved ${targetFile}`
+      );
     } catch (err) {
-      console.error(`❌ Failed to prerender ${route}:`, err.message);
+      console.error(
+        `❌ Failed to prerender ${route}:`,
+        err.message
+      );
     } finally {
       await page.close();
     }
   };
 
-  // Run routes in parallel batches of 5 to avoid overloading memory
+
+  // ------------------------------------------------
+  // 5. Process routes in batches
+  // ------------------------------------------------
+
   const CONCURRENCY_LIMIT = 5;
-  for (let i = 0; i < routes.length; i += CONCURRENCY_LIMIT) {
-    const batch = routes.slice(i, i + CONCURRENCY_LIMIT);
-    await Promise.all(batch.map((route) => processRoute(route)));
+
+  for (
+    let i = 0;
+    i < routes.length;
+    i += CONCURRENCY_LIMIT
+  ) {
+    const batch = routes.slice(
+      i,
+      i + CONCURRENCY_LIMIT
+    );
+
+    await Promise.all(
+      batch.map(processRoute)
+    );
   }
 
+
+  // ------------------------------------------------
+  // 6. Close browser/server
+  // ------------------------------------------------
+
   await browser.close();
-  server.close(async () => {
-    console.log("🏁 Prerendering complete. Local server shut down.");
 
-    // Convert our collected Set into a clean array
-    const absoluteUniqueTexts = [...ALL_EXTRACTED_TEXTS];
-    console.log(`✨ Found a grand total of ${absoluteUniqueTexts.length} unique English sentences across your whole site!`);
+  await new Promise((resolve) =>
+    server.close(resolve)
+  );
 
-    if (absoluteUniqueTexts.length === 0) return;
 
-    // Build the clean en.json structure automatically
-    const englishSourceStructure = {};
-    absoluteUniqueTexts.forEach(text => {
-      englishSourceStructure[text] = text; // Key matches the Value for clean fallback reading
-    });
+  // ------------------------------------------------
+  // 7. Generate en.json
+  // ------------------------------------------------
 
-    // Save the English source file to your public folder for free tracking
-    fs.mkdirSync(LOCALES_DIR, { recursive: true });
-    fs.writeFileSync(path.join(LOCALES_DIR, "en.json"), JSON.stringify(englishSourceStructure, null, 2), "utf-8");
-    console.log(`💾 Automatically generated public/locales/en.json without changing your code!`);
+  const uniqueTexts =
+    [...ALL_EXTRACTED_TEXTS];
 
-    // 🌟 2. NEW: Fire the stripped-down EU DGT dispatcher automatically!
-    console.log("✈ Initiating automated translation pipeline...");
-    await dispatchLocalesToEU(); 
-  });
+  console.log(
+    `✨ Found ${uniqueTexts.length} unique English texts`
+  );
+
+  if (uniqueTexts.length === 0) {
+    console.warn(
+      "⚠️ No text extracted. Skipping translation dispatch."
+    );
+
+    return;
+  }
+
+
+  const englishSourceStructure = {};
+
+  for (const text of uniqueTexts) {
+    englishSourceStructure[text] = text;
+  }
+
+
+  fs.mkdirSync(
+    LOCALES_DIR,
+    { recursive: true }
+  );
+
+  const englishLocalePath =
+    path.join(
+      LOCALES_DIR,
+      "en.json"
+    );
+
+  fs.writeFileSync(
+    englishLocalePath,
+    JSON.stringify(
+      englishSourceStructure,
+      null,
+      2
+    ),
+    "utf-8"
+  );
+
+
+  console.log(
+    `💾 Generated ${englishLocalePath}`
+  );
+
+
+  // ------------------------------------------------
+  // 8. Send English strings to eTranslation
+  // ------------------------------------------------
+
+  console.log(
+    "✈️ Starting EU eTranslation pipeline..."
+  );
+
+  try {
+    await dispatchLocalesToEU();
+
+    console.log(
+      "✅ EU translation pipeline completed."
+    );
+  } catch (err) {
+    console.error(
+      "❌ EU translation pipeline failed:",
+      err.message
+    );
+
+    throw err;
+  }
 }
 
 
+// --------------------------------------------------
+// Run
+// --------------------------------------------------
+
 prerender().catch((err) => {
-  console.error("❌ Prerender script crashed:", err);
+  console.error(
+    "❌ Prerender script crashed:",
+    err
+  );
+
   process.exit(1);
 });
