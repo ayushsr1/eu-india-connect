@@ -118,7 +118,7 @@ async function prerender() {
     try {
       // Changed from networkidle0 to domcontentloaded for instant completion
       await page.goto(`http://localhost:${PORT}${route}`, {
-        waitUntil: "domcontentloaded",
+        waitUntil: "networkidle0",
         timeout: 15000,
       });
 

@@ -47,7 +47,7 @@ import CredentialRequester from "./components/member-space/CredentialRequester";
 import VerifySession from "./components/member-space/candidate-screen/VerifySession";
 import NotificationWrapper from "./components/member-space/NotificationWrapper";
 import MarketDashboard from "./components/member-space/MarketDashboard";
-import Translate from "./pages/Translate";
+import Translate from "./components/member-space/Translate";
 
 export default function App() {
   return (

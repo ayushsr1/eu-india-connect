@@ -2,14 +2,13 @@
 
 The `/translate` page uses the European Commission eTranslation API. Configure these server-side variables in the deployment environment (never expose the credentials as `VITE_` variables):
 
-- `ETRANSLATION_USERNAME`: eTranslation application name.
-- `ETRANSLATION_PASSWORD`: eTranslation application password.
+- `ETRANSLATION_USERNAME`: eTranslation application name. `EU_DGT_USERNAME` is accepted as a legacy alias.
+- `ETRANSLATION_PASSWORD`: eTranslation application password. `EU_DGT_PASSWORD` is accepted as a legacy alias.
 - `DATABASE_URL`: Neon connection string for asynchronous translation job and callback storage.
-- `ETRANSLATION_CALLBACK_URL`: Public HTTPS URL for the callback endpoint, for example `https://euindiaconnect.com/api/translation-callback`. Defaults to that URL if unset. The callback must be reachable by the EU eTranslation service.
-- `ETRANSLATION_INSTITUTION`: Optional institution identifier in `eu.europa.*` format. Defaults to `eu.europa.dgt`.
+- `ETRANSLATION_CALLBACK_BASE_URL`: Public HTTP(S) callback base for the same environment and database, ending in `/api/translation` (for example, `https://euindiaconnect.com/api/translation`). Required so local requests do not accidentally write callbacks to production. For local development, expose the dev API through a public HTTPS tunnel and use its `/api/translation` URL.
 - `ETRANSLATION_API_BASE`: Optional API base URL. Defaults to `https://language-tools.ec.europa.eu/etranslation/api`.
 
-The text translation endpoint uses success/failure notifications to receive translated text asynchronously. It does not use the document-delivery callback.
+The app submits text to `/api/translation`, polls `/api/translation/status/:id`, and receives success and failure notifications under `/api/translation/`. Text snippets return translated text in the success notification, so a `deliveries` destination is not used.
 
 # React + Vite
 

@@ -6,7 +6,8 @@ import {
   FileKey,
   ArrowRight,
   BarChart3,
-  Zap
+  Zap,
+  Languages
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -50,6 +51,16 @@ export default function MemberSpace() {
       icon: FileKey,
       color: "from-violet-500 to-purple-600",
       path: "/member-space/credential-verifier",
+      badge: "Available",
+    },
+    {
+      id: "translate",
+      title: "Translation Tool",
+      description:
+        "Translate English text into multiple European languages.",
+      icon: Languages,
+      color: "from-cyan-500 to-blue-600",
+      path: "/member-space/translate",
       badge: "Available",
     },
   ];

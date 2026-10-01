@@ -86,7 +86,7 @@ export default function Translate() {
       requestInFlight = true;
 
       try {
-        const response = await fetch(`/api/translate/status/${id}`);
+        const response = await fetch(`/api/translation/status/${id}`);
 
         if (!response.ok) {
           throw new Error(`Status endpoint returned ${response.status}.`);
@@ -166,7 +166,7 @@ export default function Translate() {
     setCopiedIndex(null);
 
     try {
-      const response = await fetch('/api/translate/submit', {
+      const response = await fetch('/api/translation', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

@@ -55,6 +55,8 @@ export default defineConfig(({ mode }) => {
                 const directHandlerPath = path.join(process.cwd(), routePath + '.js');
                 const handlerPath = fs.existsSync(directHandlerPath)
                   ? directHandlerPath
+                  : url.pathname.startsWith('/api/translation/')
+                    ? path.join(process.cwd(), 'api', 'translation.js')
                   : path.join(process.cwd(), 'api', '_handlers', `${path.basename(routePath)}.js`);
 
                 if (fs.existsSync(handlerPath)) {
