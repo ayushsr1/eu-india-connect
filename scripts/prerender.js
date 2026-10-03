@@ -116,9 +116,9 @@ async function prerender() {
     await page.setViewport({ width: 1200, height: 800 });
 
     try {
-      // Changed from networkidle0 to domcontentloaded for instant completion
+      // Wait for document and module scripts, not a completely idle network.
       await page.goto(`http://localhost:${PORT}${route}`, {
-        waitUntil: "networkidle0",
+        waitUntil: "domcontentloaded",
         timeout: 15000,
       });
 

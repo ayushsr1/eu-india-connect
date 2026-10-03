@@ -11,14 +11,14 @@ const yahooFinance = new YahooFinance();
  * @param {object} [options={}]
  * @returns {Promise<any|null>}
  */
-export async function yf(method, tickerOrQuery, options = {}) {
+export async function yf(method, tickerOrQuery, options = {}, moduleOptions = {}) {
   try {
     switch (method) {
       case 'quote':
         return await yahooFinance.quote(tickerOrQuery, options);
 
       case 'quoteSummary':
-        return await yahooFinance.quoteSummary(tickerOrQuery, options);
+        return await yahooFinance.quoteSummary(tickerOrQuery, options, moduleOptions);
 
       case 'search':
         return await yahooFinance.search(tickerOrQuery, options);

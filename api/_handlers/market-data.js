@@ -89,6 +89,43 @@ async function safe(promise) {
   }
 }
 
+function normalizeSecFilings(result) {
+  const filings = result?.secFilings?.filings;
+  if (!Array.isArray(filings)) return [];
+
+  return filings.flatMap((filing) => {
+    if (!filing || typeof filing !== 'object' || Array.isArray(filing)) return [];
+
+    const type = typeof filing.type === 'string' ? filing.type.trim().slice(0, 32) : '';
+    const title = typeof filing.title === 'string' ? filing.title.trim().slice(0, 240) : '';
+    const date = filing.date instanceof Date
+      ? (Number.isNaN(filing.date.getTime()) ? '' : filing.date.toISOString())
+      : typeof filing.date === 'string' ? filing.date : '';
+    let edgarUrl = '';
+
+    if (typeof filing.edgarUrl === 'string') {
+      try {
+        const url = new URL(filing.edgarUrl);
+        if (url.protocol === 'https:' && ['sec.gov', 'www.sec.gov'].includes(url.hostname)) {
+          edgarUrl = url.toString();
+        }
+      } catch {
+        // Ignore invalid URLs from the unvalidated upstream response.
+      }
+    }
+
+    if (!type || !title || !date) return [];
+
+    return [{
+      date,
+      epochDate: Number.isFinite(filing.epochDate) ? filing.epochDate : null,
+      type,
+      title,
+      edgarUrl,
+    }];
+  });
+}
+
 function getCompanyLogoUrl(website) {
   if (typeof website !== 'string' || !website.trim()) return '';
 
@@ -185,6 +222,7 @@ export default async function marketDataHandler(req, res) {
     if (cached) return res.status(200).json(cached);
 
     // Reliable blue-chip lists with CORRECT exchange suffixes
+
     const LISTS = {
       IN: [
         { symbol: 'RELIANCE.NS', name: 'Reliance Industries' },
@@ -270,7 +308,176 @@ export default async function marketDataHandler(req, res) {
         { symbol: 'ALV.DE', name: 'Allianz' },
         { symbol: 'SAN.PA', name: 'Sanofi' },
       ],
+
+      // Netherlands (Euronext Amsterdam)
+      NL: [
+        { symbol: 'ASML.AS', name: 'ASML Holding' },
+        { symbol: 'PRX.AS', name: 'Prosus' },
+        { symbol: 'INGA.AS', name: 'ING Group' },
+        { symbol: 'ADYEN.AS', name: 'Adyen' },
+        { symbol: 'AHOLD.AS', name: 'Ahold Delhaize' },
+        { symbol: 'HEIA.AS', name: 'Heineken' },
+        { symbol: 'ASM.AS', name: 'ASM International' },
+        { symbol: 'AKZA.AS', name: 'AkzoNobel' },
+        { symbol: 'NN.AS', name: 'NN Group' },
+        { symbol: 'PHILIP.AS', name: 'Philips' },
+      ],
+
+      // Italy (Borsa Italiana)
+      IT: [
+        { symbol: 'RACE.MI', name: 'Ferrari' },
+        { symbol: 'ENEL.MI', name: 'Enel' },
+        { symbol: 'ISP.MI', name: 'Intesa Sanpaolo' },
+        { symbol: 'UCG.MI', name: 'UniCredit' },
+        { symbol: 'ENI.MI', name: 'Eni' },
+        { symbol: 'G.MI', name: 'Generali' },
+        { symbol: 'STLAM.MI', name: 'Stellantis' },
+        { symbol: 'PRY.MI', name: 'Prysmian' },
+        { symbol: 'MONC.MI', name: 'Moncler' },
+        { symbol: 'LDO.MI', name: 'Leonardo' },
+      ],
+
+      // Spain (Bolsa de Madrid)
+      ES: [
+        { symbol: 'SAN.MC', name: 'Banco Santander' },
+        { symbol: 'ITX.MC', name: 'Inditex' },
+        { symbol: 'IBE.MC', name: 'Iberdrola' },
+        { symbol: 'BBVA.MC', name: 'BBVA' },
+        { symbol: 'CABK.MC', name: 'CaixaBank' },
+        { symbol: 'REP.MC', name: 'Repsol' },
+        { symbol: 'FER.MC', name: 'Ferrovial' },
+        { symbol: 'AMS.MC', name: 'Amadeus IT Group' },
+        { symbol: 'TEF.MC', name: 'Telefónica' },
+        { symbol: 'AENA.MC', name: 'Aena' },
+      ],
+
+      // Sweden (Nasdaq Stockholm)
+      SE: [
+        { symbol: 'ATCO-A.ST', name: 'Atlas Copco' },
+        { symbol: 'VOLV-B.ST', name: 'Volvo Group' },
+        { symbol: 'INVE-B.ST', name: 'Investor AB' },
+        { symbol: 'AZN.ST', name: 'AstraZeneca (SE)' },
+        { symbol: 'SEB-A.ST', name: 'SEB' },
+        { symbol: 'SAND.ST', name: 'Sandvik' },
+        { symbol: 'ERIC-B.ST', name: 'Ericsson' },
+        { symbol: 'HM-B.ST', name: 'H&M' },
+        { symbol: 'SWED-A.ST', name: 'Swedbank' },
+        { symbol: 'ALFA.ST', name: 'Alfa Laval' },
+      ],
+
+      // Denmark (Nasdaq Copenhagen)
+      DK: [
+        { symbol: 'NOVO-B.CO', name: 'Novo Nordisk' },
+        { symbol: 'DSV.CO', name: 'DSV' },
+        { symbol: 'ORSTED.CO', name: 'Ørsted' },
+        { symbol: 'MAERSK-B.CO', name: 'AP Moeller - Maersk' },
+        { symbol: 'CARL-B.CO', name: 'Carlsberg' },
+        { symbol: 'DANSKE.CO', name: 'Danske Bank' },
+        { symbol: 'GEN.CO', name: 'Genmab' },
+        { symbol: 'COLO-B.CO', name: 'Coloplast' },
+        { symbol: 'NZYM-B.CO', name: 'Novozymes' },
+        { symbol: 'TRYG.CO', name: 'Tryg' },
+      ],
+
+      // Belgium (Euronext Brussels)
+      BE: [
+        { symbol: 'ABI.BR', name: 'Anheuser-Busch InBev' },
+        { symbol: 'KBC.BR', name: 'KBC Group' },
+        { symbol: 'UCB.BR', name: 'UCB' },
+        { symbol: 'SOLB.BR', name: 'Solvay' },
+        { symbol: 'ARGX.BR', name: 'argenx' },
+        { symbol: 'SYENS.BR', name: 'Syensqo' },
+        { symbol: 'ACKB.BR', name: 'Ackermans & van Haaren' },
+        { symbol: 'ELI.BR', name: 'Elia Group' },
+        { symbol: 'SOF.BR', name: 'Sofina' },
+        { symbol: 'AED.BR', name: 'Aedifica' },
+      ],
+
+      // Finland (Nasdaq Helsinki)
+      FI: [
+        { symbol: 'NOKIA.HE', name: 'Nokia' },
+        { symbol: 'NDA-FI.HE', name: 'Nordea Bank' },
+        { symbol: 'NESTE.HE', name: 'Neste' },
+        { symbol: 'UPM.HE', name: 'UPM-Kymmene' },
+        { symbol: 'SAMPO.HE', name: 'Sampo' },
+        { symbol: 'KONE.HE', name: 'KONE' },
+        { symbol: 'FORTUM.HE', name: 'Fortum' },
+        { symbol: 'STERV.HE', name: 'Stora Enso' },
+        { symbol: 'METSO.HE', name: 'Metso Outotec' },
+        { symbol: 'KESKOA.HE', name: 'Kesko' },
+      ],
+
+      // Norway (Oslo Børs)
+      NO: [
+        { symbol: 'EQNR.OL', name: 'Equinor' },
+        { symbol: 'DNB.OL', name: 'DNB Bank' },
+        { symbol: 'AKRBP.OL', name: 'Aker BP' },
+        { symbol: 'TEL.OL', name: 'Telenor' },
+        { symbol: 'NHY.OL', name: 'Norsk Hydro' },
+        { symbol: 'MOWI.OL', name: 'Mowi' },
+        { symbol: 'YAR.OL', name: 'Yara International' },
+        { symbol: 'ORK.OL', name: 'Orkla' },
+        { symbol: 'TOM.OL', name: 'Tomra Systems' },
+        { symbol: 'SALM.OL', name: 'SalMar' },
+      ],
+
+      // Poland (Warsaw Stock Exchange)
+      PL: [
+        { symbol: 'PKO.WA', name: 'PKO Bank Polski' },
+        { symbol: 'PKN.WA', name: 'ORLEN' },
+        { symbol: 'PEO.WA', name: 'Bank Pekao' },
+        { symbol: 'PZU.WA', name: 'PZU Group' },
+        { symbol: 'DNP.WA', name: 'Dino Polska' },
+        { symbol: 'LPP.WA', name: 'LPP' },
+        { symbol: 'KGH.WA', name: 'KGHM Polska Miedź' },
+        { symbol: 'CDR.WA', name: 'CD Projekt' },
+        { symbol: 'SPL.WA', name: 'Santander Bank Polska' },
+        { symbol: 'ALE.WA', name: 'Allegro' },
+      ],
+
+      // Austria (Vienna Stock Exchange)
+      AT: [
+        { symbol: 'EBS.VI', name: 'Erste Group Bank' },
+        { symbol: 'OMV.VI', name: 'OMV AG' },
+        { symbol: 'VOE.VI', name: 'voestalpine' },
+        { symbol: 'VER.VI', name: 'Verbund AG' },
+        { symbol: 'RBI.VI', name: 'Raiffeisen Bank' },
+        { symbol: 'ANDR.VI', name: 'Andritz' },
+        { symbol: 'WWB.VI', name: 'Wienerberger' },
+        { symbol: 'CAI.VI', name: 'CA Immobilien' },
+        { symbol: 'ATS.VI', name: 'AT&S' },
+        { symbol: 'EVN.VI', name: 'EVN Group' },
+      ],
+
+      // Ireland (Euronext Dublin)
+      IE: [
+        { symbol: 'CRH.IR', name: 'CRH plc' },
+        { symbol: 'FLTR.IR', name: 'Flutter Entertainment' },
+        { symbol: 'RYA.IR', name: 'Ryanair Holdings' },
+        { symbol: 'KRZ.IR', name: 'Kerry Group' },
+        { symbol: 'AIB.IR', name: 'AIB Group' },
+        { symbol: 'BIR.IR', name: 'Bank of Ireland' },
+        { symbol: 'SKG.IR', name: 'Smurfit Kappa Group' },
+        { symbol: 'KGX.IR', name: 'Kingspan Group' },
+        { symbol: 'GNC.IR', name: 'Glanbia' },
+        { symbol: 'GL9.IR', name: 'Glenveagh Properties' },
+      ],
+
+      // Portugal (Euronext Lisbon)
+      PT: [
+        { symbol: 'EDP.LS', name: 'EDP - Energias de Portugal' },
+        { symbol: 'JMT.LS', name: 'Jeronimo Martins' },
+        { symbol: 'GALP.LS', name: 'Galp Energia' },
+        { symbol: 'BCP.LS', name: 'Banco Comercial Português' },
+        { symbol: 'EDPR.LS', name: 'EDP Renováveis' },
+        { symbol: 'NVG.LS', name: 'The Navigator Company' },
+        { symbol: 'NOS.LS', name: 'NOS SGPS' },
+        { symbol: 'EGL.LS', name: 'Mota-Engil' },
+        { symbol: 'REN.LS', name: 'REN - Redes Energéticas Nacionais' },
+        { symbol: 'SEM.LS', name: 'Semapa' },
+      ]
     };
+    
 
     try {
       // Always start from the reliable local list
@@ -366,7 +573,7 @@ export default async function marketDataHandler(req, res) {
     if (cached) return res.status(200).json(cached);
 
     const peerSymbols = getRelatedPeerSymbols(ticker);
-    const [summaryResult, liveQuoteResult, financialHistoryResult, peerQuotesResult, insightsResult] = await Promise.all([
+    const [summaryResult, secFilingsResult, liveQuoteResult, financialHistoryResult, peerQuotesResult, insightsResult] = await Promise.all([
       safe(
         yf('quoteSummary', ticker, {
           modules: [
@@ -377,11 +584,11 @@ export default async function marketDataHandler(req, res) {
             'earnings',
             'calendarEvents',
             'insiderTransactions',
-            'secFilings',
             'recommendationTrend',
           ],
         })
       ),
+      safe(yf('quoteSummary', ticker, { modules: ['secFilings'] }, { validateResult: false })),
       safe(yf('quote', ticker, {
         fields: [
           'symbol', 'marketState', 'exchangeTimezoneName', 'longName', 'shortName',
@@ -529,9 +736,7 @@ export default async function marketDataHandler(req, res) {
         insiderActivity: Array.isArray(sm.insiderTransactions?.transactions)
           ? sm.insiderTransactions.transactions.slice(0, 5)
           : [],
-        recentSecFilings: Array.isArray(sm.secFilings?.filings)
-          ? sm.secFilings.filings.slice(0, 5)
-          : [],
+        recentSecFilings: normalizeSecFilings(secFilingsResult.value).slice(0, 5),
         newsCoverage: [],
       },
 

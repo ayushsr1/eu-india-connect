@@ -225,6 +225,16 @@ export default function DynamicMarketDashboard() {
             <option value="GB">🇬🇧 United Kingdom (LSE)</option>
             <option value="US">🇺🇸 United States (NYSE/NASDAQ)</option>
             <option value="CH">🇨🇭 Switzerland (SIX)</option>
+            <option value="DN">🇩🇰 Denmark (OMX)</option>
+            <option value="SW">🇸🇪 Sweden (OMX)</option>
+            <option value="NO">🇳🇴 Norway (Oslo Børs)</option>
+            <option value="NL">🇳🇱 Netherlands (Euronext Amsterdam)</option>
+            <option value="BE">🇧🇪 Belgium (Euronext Brussels)</option>
+            <option value="ES">🇪🇸 Spain (BME)</option>
+            <option value="IT">🇮🇹 Italy (Borsa Italiana)</option>
+            <option value="AT">🇦🇹 Austria (Wiener Börse)</option>
+            <option value="FI">🇫🇮 Finland (OMX)</option>
+            <option value="PT">🇵🇹 Portugal (Euronext Lisbon)</option> j
           </select>
         </div>
 
