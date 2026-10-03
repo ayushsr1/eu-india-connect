@@ -37,7 +37,6 @@ import EUDatasets from "./pages/misc/EUDatasets";
 import EurostatTeaser from "./pages/misc/EurostatTeaser";
 
 import Auth from "./pages/home/Auth"
-// import NetworkSandbox from "./pages/home/NetworkSandbox";
 import CredentialVerifier from "./components/member-space/CredentialVerifier";
 import ResolveDid from "./components/member-space/ResolveDid";
 import ProtectedRoute from "./components/auth/ProtectedRoute";
