@@ -4,6 +4,17 @@ import { getDb } from './_lib/db.js';
 const app = express();
 app.use(express.json());
 
+const PENDING_TRANSLATION_TIMEOUT_MINUTES = 30;
+const TRANSLATION_RETENTION_DAYS = 7;
+const isLanguageCode = (value) => typeof value === 'string' && /^[A-Z]{2}$/.test(value);
+const normalizeRequestId = (value) => {
+  if (typeof value !== 'string' && typeof value !== 'number') return null;
+  const requestId = String(value).trim();
+  return requestId && requestId.length <= 255 ? requestId : null;
+};
+const cleanErrorMessage = (value) =>
+  typeof value === 'string' ? value.trim().slice(0, 1000) : '';
+
 const ensureTranslationResultsTable = async (sql) => {
   await sql`
     CREATE TABLE IF NOT EXISTS translation_results (
@@ -132,19 +143,20 @@ app.post('/api/translation', async (req, res) => {
       return res.status(502).json({ error: data.errorMessage || data.error || 'eTranslation rejected the request.' });
     }
 
-    if (!data?.requestId) {
+    const requestId = normalizeRequestId(data?.requestId);
+    if (!requestId) {
       return res.status(502).json({ error: 'eTranslation returned no request ID.' });
     }
 
     for (const lang of targetLangs) {
       await sql`
         INSERT INTO translation_results (request_id, source_lang, target_lang, status)
-        VALUES (${String(data.requestId)}, ${sourceLang}, ${lang}, 'PENDING')
+        VALUES (${requestId}, ${sourceLang}, ${lang}, 'PENDING')
         ON CONFLICT (request_id, target_lang) DO NOTHING
       `;
     }
 
-    return res.status(200).json({ requestId: data.requestId });
+    return res.status(200).json({ requestId });
   } catch (error) {
     console.error('Translation submission failed:', error);
     return res.status(500).json({ error: error.message });
@@ -154,10 +166,17 @@ app.post('/api/translation', async (req, res) => {
 app.post('/api/translation/callback-success', async (req, res) => {
   try {
     const { requestId, sourceLanguage, targetLanguage, translatedText } = req.body;
-    if (!requestId || !targetLanguage) return res.status(400).send();
-    console.info('eTranslation success callback received', { requestId, targetLanguage });
+    const normalizedRequestId = normalizeRequestId(requestId);
+    if (
+      !normalizedRequestId ||
+      !isLanguageCode(targetLanguage) ||
+      (sourceLanguage != null && !isLanguageCode(sourceLanguage)) ||
+      typeof translatedText !== 'string' ||
+      !translatedText.trim()
+    ) return res.status(400).send();
+    console.info('eTranslation success callback received', { requestId: normalizedRequestId, targetLanguage });
     await saveTranslationResult({
-      requestId,
+      requestId: normalizedRequestId,
       sourceLanguage,
       targetLanguage,
       translatedText,
@@ -173,7 +192,13 @@ app.post('/api/translation/callback-success', async (req, res) => {
 app.post('/api/translation/callback-failure', async (req, res) => {
   try {
     const { requestId, targetLanguages = [], errorCode, errorMessage } = req.body;
-    if (!requestId) return res.status(400).send();
+    const normalizedRequestId = normalizeRequestId(requestId);
+    if (
+      !normalizedRequestId ||
+      !Array.isArray(targetLanguages) ||
+      targetLanguages.some((language) => !isLanguageCode(language))
+    ) return res.status(400).send();
+    const cleanError = cleanErrorMessage(errorMessage) || cleanErrorMessage(errorCode) || 'Translation failed';
     const sql = await getDb();
     if (!sql) throw new Error('Translation database is not configured.');
     await ensureTranslationResultsTable(sql);
@@ -181,17 +206,17 @@ app.post('/api/translation/callback-failure', async (req, res) => {
     if (targetLanguages.length) {
       for (const targetLanguage of targetLanguages) {
         await saveTranslationResult({
-          requestId,
+          requestId: normalizedRequestId,
           targetLanguage,
           status: 'FAILED',
-          errorLog: errorMessage || errorCode || 'Translation failed',
+          errorLog: cleanError,
         });
       }
     } else {
       await sql`
         UPDATE translation_results
-        SET status = 'FAILED', error_log = ${errorMessage || errorCode || 'Translation failed'}, updated_at = NOW()
-        WHERE request_id = ${String(requestId)} AND status = 'PENDING'
+        SET status = 'FAILED', error_log = ${cleanError}, updated_at = NOW()
+        WHERE request_id = ${normalizedRequestId} AND status = 'PENDING'
       `;
     }
     return res.status(200).send();
@@ -201,17 +226,70 @@ app.post('/api/translation/callback-failure', async (req, res) => {
   }
 });
 
-app.get('/api/translation/status/:id', async (req, res) => {
+app.get('/api/translation/cleanup', async (req, res) => {
+  if (!process.env.CRON_SECRET || req.headers.authorization !== `Bearer ${process.env.CRON_SECRET}`) {
+    return res.status(401).json({ error: 'Unauthorized.' });
+  }
+
   try {
     const sql = await getDb();
     if (!sql) throw new Error('Translation database is not configured.');
     await ensureTranslationResultsTable(sql);
-    const results = await sql`
+    await sql`
+      UPDATE translation_results
+      SET status = 'FAILED', error_log = 'Translation timed out.', updated_at = NOW()
+      WHERE status = 'PENDING'
+        AND updated_at < NOW() - (${PENDING_TRANSLATION_TIMEOUT_MINUTES} * INTERVAL '1 minute')
+    `;
+    const deletedRows = await sql`
+      DELETE FROM translation_results
+      WHERE status IN ('SUCCESS', 'FAILED')
+        AND updated_at < NOW() - (${TRANSLATION_RETENTION_DAYS} * INTERVAL '1 day')
+      RETURNING request_id
+    `;
+    return res.status(200).json({ deletedCount: deletedRows.length });
+  } catch (error) {
+    console.error('Translation cleanup failed:', error);
+    return res.status(500).json({ error: 'Unable to clean up translation results.' });
+  }
+});
+
+app.get('/api/translation/status/:id', async (req, res) => {
+  try {
+    const requestId = normalizeRequestId(req.params.id);
+    if (!requestId) return res.status(400).json({ error: 'Invalid translation request ID.' });
+    const sql = await getDb();
+    if (!sql) throw new Error('Translation database is not configured.');
+    await ensureTranslationResultsTable(sql);
+    await sql`
+      UPDATE translation_results
+      SET status = 'FAILED', error_log = 'Translation timed out.', updated_at = NOW()
+      WHERE request_id = ${requestId}
+        AND status = 'PENDING'
+        AND updated_at < NOW() - (${PENDING_TRANSLATION_TIMEOUT_MINUTES} * INTERVAL '1 minute')
+    `;
+    const rows = await sql`
       SELECT target_lang, status, translated_text, error_log
       FROM translation_results
-      WHERE request_id = ${req.params.id}
+      WHERE request_id = ${requestId}
       ORDER BY target_lang
     `;
+    const validStatuses = new Set(['PENDING', 'SUCCESS', 'FAILED']);
+    const results = rows
+      .filter((row) => isLanguageCode(row.target_lang) && validStatuses.has(row.status))
+      .map((row) => {
+        const translatedText = typeof row.translated_text === 'string' ? row.translated_text : null;
+        const hasTranslation = Boolean(translatedText?.trim());
+        const status = row.status === 'SUCCESS' && !hasTranslation ? 'FAILED' : row.status;
+        return {
+          target_lang: row.target_lang,
+          status,
+          translated_text: status === 'SUCCESS' ? translatedText : null,
+          error_log: status === 'FAILED'
+            ? cleanErrorMessage(row.error_log) || (row.status === 'SUCCESS' ? 'Translation result was empty.' : 'Translation failed.')
+            : null,
+        };
+      });
     return res.status(200).json({ results });
   } catch (error) {
     console.error('Translation status lookup failed:', error);
