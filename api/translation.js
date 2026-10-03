@@ -73,7 +73,7 @@ app.post('/api/translation', async (req, res) => {
         error: 'ETRANSLATION_CALLBACK_BASE_URL must point to the public translation API for this environment.',
       });
     }
-
+w
     let callbackBase;
     try {
       const callbackUrl = new URL(configuredCallbackBase);
