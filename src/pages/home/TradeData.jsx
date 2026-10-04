@@ -103,10 +103,7 @@ export default function TradeDataInsights() {
         canonical="https://euindiaconnect.com/tradedata"
       />
 
-      <section aria-labelledby="trade-facts-title" className="w-full bg-slate-800 border-t border-white/5 overflow-hidden py-24 relative shadow-2xl">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-primary/20 rounded-full blur-[100px] -translate-x-1/2 -translate-y-1/2 opacity-50" />
-        <div className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-secondary/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 opacity-60" />
-
+      <section aria-labelledby="trade-facts-title" className="w-full bg-[linear-gradient(112deg,#0b1d3a_0%,#123b79_35%,#1b345f_58%,#773d3a_80%,#c45a1d_100%)] border-t border-white/10 overflow-hidden py-24 relative shadow-2xl">
         <div className="section-container relative z-10">
           <header className="text-center mb-16 px-4">
             <div className="inline-flex items-center gap-2 bg-gradient-to-r from-primary/20 to-secondary/20 text-secondary px-6 py-2 rounded-full font-bold uppercase tracking-widest text-[11px] mb-8 border border-white/10 backdrop-blur-md shadow-2xl">
@@ -116,7 +113,7 @@ export default function TradeDataInsights() {
             <h2 id="trade-facts-title" className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
               Bilateral <span className="aura-text">Pillars & Milestones</span>
             </h2>
-            <p className="text-lg md:text-xl text-slate-400 max-w-3xl mx-auto font-medium leading-relaxed opacity-80">
+            <p className="text-lg md:text-xl text-slate00 max-w-3xl mx-auto font-medium leading-relaxed opacity-80">
               Discover the game-changing components, institutions, and business successes driving the historic EU-India strategic partnership.
             </p>
           </header>
@@ -173,7 +170,7 @@ export default function TradeDataInsights() {
 
                       <div className="pt-3 border-t border-white/5 flex items-center justify-between text-[9px] uppercase tracking-widest font-extrabold text-slate-500">
                         <span>Milestone</span>
-                        <span className="flex items-center gap-1 bg-white/10 dark:bg-white/5 text-[9px] text-secondary group-hover:text-primary group-hover:bg-primary/20 px-2.5 py-1 rounded-full border border-white/10 transition-all">
+                        <span className="flex items-center gap-1 bg-white/10 dark:bg-white/5 text-[9px] text-secondary group-hover:text-white group-hover:bg-primary/20 px-2.5 py-1 rounded-full border border-white/10 transition-all">
                           <span className="inline-block animate-pulse">↻</span> Reveal
                         </span>
                       </div>

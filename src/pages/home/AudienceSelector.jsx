@@ -296,7 +296,7 @@ export default function AudienceSelector() {
       </div>
 
       {/* Community Hub - Converted to Horizontal Banner */}
-      <div className="bg-slate-900 rounded-[2.5rem] border border-slate-800 shadow-2xl overflow-hidden text-white w-full relative group/card">
+      <div className="bg-gradient-to-br from-blue-500 via-blue-900 to-orange-700 rounded-[2.5rem] border border-slate-800 shadow-2xl overflow-hidden text-white w-full relative group/card">
       {/* Continuous Ambient Background Glows (Pulsing Animation) */}
       <div className="absolute -top-24 -left-24 w-96 h-96 bg-primary/20 rounded-full blur-3xl pointer-events-none animate-pulse duration-1000" />
       <div className="absolute -bottom-24 -right-24 w-96 h-96 bg-orange-500/20 rounded-full blur-3xl pointer-events-none animate-pulse duration-700 delay-500" />

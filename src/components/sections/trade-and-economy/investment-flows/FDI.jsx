@@ -188,7 +188,7 @@ export default function FDI() {
                 onClick={() => setSelectedSector(sector)}
                 className={`flex flex-col items-center justify-center p-5 rounded-2xl border text-center transition-all duration-300 ${
                   isSelected
-                    ? `bg-slate-900 dark:bg-white border-transparent text-white dark:text-slate-950 shadow-lg scale-105`
+                    ? `bg-blue-600 dark:bg-white border-transparent text-white dark:text-slate-950 shadow-lg scale-105`
                     : `bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-400 hover:border-orange-400 hover:text-orange-500`
                 }`}
               >
@@ -200,7 +200,7 @@ export default function FDI() {
         </div>
 
         {/* Dashboard Visualization Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white dark:bg-slate-900 p-8 md:p-12 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-xl">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 bg-white dark:bg-blue-600 p-8 md:p-12 rounded-[2rem] border border-slate-200 dark:border-slate-800 shadow-xl">
           
           {/* Left Column: Top EU Investors */}
           <div className="lg:col-span-5 space-y-6">
