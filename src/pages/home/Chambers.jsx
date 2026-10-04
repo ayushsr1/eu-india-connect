@@ -9,6 +9,7 @@ import {
   Phone, 
   MapPin, 
   ExternalLink,
+  ChevronLeft,
   ChevronRight,
   Search,
   Filter,
@@ -57,17 +58,17 @@ const chambers = [
   {
     id: 1,
     name: "Council of EU Chambers of Commerce in India",
-    shortName: "EU Chambers Council",
+    shortName: "EU Chambers",
     category: "council",
     country: "EU",
     flag: "🇪🇺",
-    description: "The focal point for European Business in India, providing a common platform where European Business comes together to discuss matters of common interest and represents in a broader way.",
-    services: ["Policy Advocacy", "Networking Events", "Market Intelligence", "Business Matching"],
-    website: "https://www.euchambers.in",
-    email: "info@euchambers.in",
-    location: "New Delhi, India",
-    founded: "2004",
-    members: "6000+ European companies",
+    description: "The apex organization representing all 27 EU Member States in India. Established under the patronage of the EU Delegation to India, it serves as the primary institutional platform for EU–India business, investment, innovation, and policy dialogue.",
+    services: ["Policy Advocacy", "Networking Events", "Market Intelligence", "Business Matching", "Trade Facilitation"],
+    website: "https://euindiachambers.com",
+    email: "info@euindiachambers.com",
+    location: "Mumbai, India",
+    founded: "1992",
+    members: "1,200+",
     icon: "🏢"
   },
   {
@@ -77,13 +78,13 @@ const chambers = [
     category: "bilateral",
     country: "Germany",
     flag: "🇩🇪",
-    description: "The largest bilateral chamber in India, promoting Indo-German business relations with over 7,000 member companies.",
-    services: ["Trade Fairs", "Business Delegations", "Legal Advisory", "Skill Development"],
-    website: "https://www.indogerman.com",
-    email: "info@indogerman.com",
-    location: "Mumbai, India",
+    description: "The largest German bilateral chamber abroad and the largest chamber of commerce in India. Part of the worldwide AHK network, it is the primary contact for companies seeking to do business between India and Germany.",
+    services: ["Trade Fairs", "Business Partner Search", "Legal Advisory", "Company Formation", "HR & Training", "Market Information"],
+    website: "https://indien.ahk.de/",
+    email: "sameer.itkyal@indo-german.com",
+    location: "Mumbai (HQ), with offices in Delhi, Chennai, Bengaluru, Kolkata, Pune & Düsseldorf",
     founded: "1956",
-    members: "7,000+",
+    members: "4,500+",
     icon: "🇩🇪"
   },
   {
@@ -93,13 +94,13 @@ const chambers = [
     category: "bilateral",
     country: "France",
     flag: "🇫🇷",
-    description: "The premier organization for French businesses in India, fostering bilateral trade and investment since 1977.",
-    services: ["Business Networking", "Market Entry Support", "Policy Advocacy", "Events & Conferences"],
-    website: "https://www.ifcci.org.in",
+    description: "One of the most active bilateral chambers in India and part of the worldwide CCI France International network. It promotes mutually beneficial trade and investment relations between India and France.",
+    services: ["Business Networking", "Market Entry Support", "Policy Advocacy", "Events & Conferences", "Business Centres"],
+    website: "https://ifcci.org.in",
     email: "contact@ifcci.org.in",
-    location: "Mumbai, India",
+    location: "Mumbai (HQ), with offices in New Delhi, Bengaluru, Chennai, Hyderabad & Pune",
     founded: "1977",
-    members: "600+",
+    members: "800+",
     icon: "🇫🇷"
   },
   {
@@ -109,13 +110,13 @@ const chambers = [
     category: "bilateral",
     country: "Italy",
     flag: "🇮🇹",
-    description: "Promoting business relations between Italy and India across manufacturing, design, and technology sectors.",
-    services: ["Trade Promotion", "Investment Facilitation", "B2B Meetings", "Sectoral Events"],
-    website: "https://www.iicci.in",
-    email: "info@iicci.in",
-    location: "Mumbai, India",
-    founded: "1969",
-    members: "400+",
+    description: "Officially recognized by the Italian Government and member of Assocamerestero. It supports the establishment and development of industrial and commercial collaborations between India and Italy.",
+    services: ["Trade Promotion", "Investment Facilitation", "B2B Meetings", "Education & Training", "Sectoral Events"],
+    website: "https://indiaitaly.com",
+    email: "iicci@indiaitaly.com",
+    location: "Mumbai (HQ), with offices in Delhi, Kolkata, Bengaluru, Chennai, Pune & Ahmedabad",
+    founded: "1966",
+    members: "700+",
     icon: "🇮🇹"
   },
   {
@@ -125,13 +126,13 @@ const chambers = [
     category: "bilateral",
     country: "Netherlands",
     flag: "🇳🇱",
-    description: "Bridging Dutch and Indian businesses, with a focus on agriculture, water management, and technology.",
-    services: ["Trade Missions", "Business Seminars", "Networking", "Advisory Services"],
-    website: "https://www.nicct.in",
-    email: "info@nicct.in",
-    location: "New Delhi, India",
-    founded: "1992",
-    members: "300+",
+    description: "A non-commercial voluntary association formed by the merger of the India Trade Council and the Indo-Dutch Chamber of Commerce. It promotes business and economic relations between India and the Netherlands.",
+    services: ["Trade Missions", "Business Seminars", "Networking", "Advisory Services", "Market Information"],
+    website: "https://www.nicct.nl",
+    email: "nicct@nicct.nl",
+    location: "The Netherlands (with India Chapter)",
+    founded: "2003",
+    members: "100+",
     icon: "🇳🇱"
   },
   {
@@ -141,11 +142,11 @@ const chambers = [
     category: "council",
     country: "United Kingdom",
     flag: "🇬🇧",
-    description: "The premier organization for UK businesses in India, helping companies navigate the Indian market and grow.",
-    services: ["Market Entry", "Policy Advocacy", "Sector Expertise", "Business Support"],
+    description: "The premier membership organisation helping UK businesses succeed in India and Indian businesses succeed in the UK through insights, networks, policy advocacy and market-entry support.",
+    services: ["Market Entry", "Policy Advocacy", "Sector Expertise", "Business Support", "Strategic Advisory"],
     website: "https://www.ukibc.com",
-    email: "contact@ukibc.com",
-    location: "New Delhi, India",
+    email: "enquiries@ukibc.com",
+    location: "London & Gurgaon (Delhi NCR)",
     founded: "2007",
     members: "300+",
     icon: "🇬🇧"
@@ -157,29 +158,29 @@ const chambers = [
     category: "bilateral",
     country: "Sweden",
     flag: "🇸🇪",
-    description: "Promoting Swedish-Indian business collaboration with focus on sustainability, innovation, and design.",
-    services: ["Business Networking", "Knowledge Sharing", "Policy Dialogue", "Events"],
+    description: "An independent non-profit organisation and the hub for Swedish companies in India. It enables and promotes long-term, sustainable and meaningful business between Sweden and India.",
+    services: ["Business Networking", "Knowledge Sharing", "Policy Dialogue", "Events", "Sustainability Initiatives"],
     website: "https://www.swedishchamber.in",
     email: "info@swedishchamber.in",
     location: "New Delhi, India",
-    founded: "2004",
-    members: "150+",
+    founded: "2008",
+    members: "130+",
     icon: "🇸🇪"
   },
   {
     id: 8,
-    name: "Indo-Belgian-Luxembourg Chamber of Commerce",
-    shortName: "IBLCCI",
+    name: "Belgo-Indian Chamber of Commerce & Industry",
+    shortName: "BICCI",
     category: "bilateral",
-    country: "Belgium-Luxembourg",
-    flag: "🇧🇪🇱🇺",
-    description: "Facilitating trade and investment between India and the Benelux region.",
-    services: ["Trade Promotion", "Investment Advisory", "Networking", "Market Intelligence"],
-    website: "https://www.iblcci.org",
-    email: "info@iblcci.org",
-    location: "Mumbai, India",
-    founded: "1996",
-    members: "200+",
+    country: "Belgium",
+    flag: "🇧🇪",
+    description: "Founded to promote commercial, industrial, scientific and financial cooperation between Belgium and India. It serves as a key platform for Belgian businesses active in India.",
+    services: ["Trade Promotion", "Investment Advisory", "Networking", "Market Intelligence", "Seminars & Delegations"],
+    website: "https://bicci.be/",
+    email: "contact-us@bicci.be",
+    location: "Belgium",
+    founded: "1954",
+    members: "150+",
     icon: "🇧🇪"
   },
   {
@@ -189,64 +190,241 @@ const chambers = [
     category: "bilateral",
     country: "Poland",
     flag: "🇵🇱",
-    description: "Strengthening economic ties between India and Poland across manufacturing, IT, and infrastructure.",
-    services: ["B2B Meetings", "Trade Delegations", "Market Research", "Events"],
-    website: "https://www.ipcci.org",
+    description: "Acts as an official and trusted gateway providing linkages between the Indian and Polish business communities across multiple sectors including manufacturing, IT, logistics and renewable energy.",
+    services: ["B2B Meetings", "Trade Delegations", "Market Research", "Events", "Business Facilitation"],
+    website: "https://www.ipcci.pl/",
     email: "contact@ipcci.org",
-    location: "Mumbai, India",
-    founded: "2012",
+    location: "Warsaw, Poland (with representation in India)",
+    founded: "2008",
     members: "100+",
     icon: "🇵🇱"
   },
   {
     id: 10,
-    name: "Joint Business Council - Nordic Countries",
-    shortName: "JBC Nordic",
-    category: "joint",
-    country: "Denmark, Finland, Sweden",
-    flag: "🇩🇰🇫🇮🇸🇪",
-    description: "Joint initiative promoting business collaboration between India and Nordic countries.",
-    services: ["Trade Promotion", "Sustainability Initiatives", "Innovation Partnerships", "Networking"],
-    website: "#",
+    name: "Norway India Chamber of Commerce and Industry",
+    shortName: "NICCI",
+    category: "bilateral",
+    country: "Norway",
+    flag: "🇳🇴",
+    description: "An independent member-driven association that promotes and deepens business collaboration between Norway and India through networking, events and knowledge sharing.",
+    services: ["Trade Promotion", "Networking", "Events & Delegations", "Market Insights", "Business Matching"],
+    website: "https://www.nicci.no",
     email: "info@jbc-nordic.com",
-    location: "New Delhi, India",
-    founded: "2015",
-    members: "300+",
-    icon: "🌍"
+    location: "Oslo, Norway",
+    founded: "2006",
+    members: "60+",
+    icon: "🇳🇴"
   },
   {
     id: 11,
-    name: "Indo-Spanish Joint Business Council",
-    shortName: "ISJBC",
-    category: "joint",
+    name: "Indo-Spanish Chamber of Commerce",
+    shortName: "ISCC",
+    category: "bilateral",
     country: "Spain",
     flag: "🇪🇸",
-    description: "Promoting trade and investment between India and Spain across infrastructure, renewable energy, and automotive sectors.",
-    services: ["Trade Missions", "Business Matching", "Sector Events", "Advisory"],
-    website: "#",
-    email: "info@isjbc.in",
+    description: "The official Chamber of Spain in India (recognised by the Spanish Government since 2019). It connects Spanish and Indian companies and supports market entry and business development in both directions.",
+    services: ["Trade Missions", "Business Matching", "Sector Events", "Advisory Services", "Market Information"],
+    website: "https://indospanishcc.org/",
+    email: "info@indospanishcc.org",
     location: "New Delhi, India",
-    founded: "2010",
-    members: "150+",
+    founded: "2016",
+    members: "100+",
     icon: "🇪🇸"
   },
   {
     id: 12,
-    name: "Indo-Czech, Hungarian, Slovak, Slovenian Chambers",
-    shortName: "V4 Chambers",
-    category: "joint",
-    country: "Czechia, Hungary, Slovakia, Slovenia",
-    flag: "🇨🇿🇭🇺🇸🇰🇸🇮",
-    description: "Joint platform for Visegrad Group countries to enhance business cooperation with India.",
-    services: ["Trade Facilitation", "Investment Promotion", "Cultural Exchange", "Business Forums"],
-    website: "#",
-    email: "info@v4chambers.in",
+    name: "Czech-Indian Chamber of Commerce",
+    shortName: "CZINCC",
+    category: "bilateral",
+    country: "Czechia",
+    flag: "🇨🇿",
+    description: "A newly established member-led non-profit platform connecting companies active in the Czech Republic and India. Formally founded at the Czech Ministry of Industry and Trade.",
+    services: ["Trade Facilitation", "Investment Promotion", "Business Forums", "Networking", "Advocacy"],
+    website: "https://czin.cc/",
+    email: "secretary@czechindianchamber.com",
+    location: "Prague, Czech Republic",
+    founded: "2026",
+    members: "20+",
+    icon: "🇨🇿"
+  },
+  {
+    id: 13,
+    name: "Finland Chamber of Commerce in India",
+    shortName: "FINCHAM",
+    category: "bilateral",
+    country: "Finland",
+    flag: "🇫🇮",
+    description: "Established to boost trade of Finnish companies and support investment and business operations of its members in India. It provides an organised platform for Finnish businesses in the country.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy", "Skills & Mentorship"],
+    website: "https://finchamindia.com/",
+    email: "info@finchamindia.com",
     location: "New Delhi, India",
-    founded: "2012",
-    members: "200+",
-    icon: "🌐"
+    founded: "2018",
+    members: "50+",
+    icon: "🇫🇮"
+  },
+  {
+    id: 14,
+    name: "Indian Danish Chamber of Commerce",
+    shortName: "IDCC",
+    category: "bilateral",
+    country: "Denmark",
+    flag: "🇩🇰",
+    description: "A hands-on non-profit organisation dedicated to servicing members and enhancing opportunities in Indian-Danish business relations, with a strong focus on sustainability and green technologies.",
+    services: ["Focus Networks", "Events & Seminars", "Trade Delegations", "Market Data", "Business Matching"],
+    website: "https://www.idcc.network/",
+    email: "info@idcc.network",
+    location: "Copenhagen, Denmark (with India chapter)",
+    founded: "2019",
+    members: "100+",
+    icon: "🇩🇰"
+  },
+  {
+    id: 15,
+    name: "ADVANTAGE AUSTRIA India",
+    shortName: "Advantage Austria",
+    category: "trade-promotion",
+    country: "Austria",
+    flag: "🇦🇹",
+    description: "The official trade promotion organisation of the Austrian Federal Economic Chamber in India. It has represented the Austrian business community in India for over 40 years and covers South Asia.",
+    services: ["Business Partner Search", "Market Entry Support", "Trade Missions", "Investment Promotion", "Economic Information"],
+    website: "https://www.advantageaustria.org/in",
+    email: "newdelhi@advantageaustria.org",
+    location: "New Delhi, India",
+    founded: "1980s",
+    members: "N/A (Trade Commission)",
+    icon: "🇦🇹"
+  },
+  {
+    id: 16,
+    name: "Indo-Belgian-Luxembourg Chamber of Commerce & Industry",
+    shortName: "IBLCCI",
+    category: "bilateral",
+    country: "Belgium / Luxembourg",
+    flag: "🇱🇺",
+    description: "A non-profit organisation recognised by the Belgian and Luxembourg Governments. Its main objective is to promote and enhance trade and economic relations between India, Belgium and Luxembourg.",
+    services: ["Business Networking", "Trade Services", "Events & Seminars", "Market Intelligence", "SME Support"],
+    website: "https://www.iblcci.net/",
+    email: "info@iblc.org",
+    location: "Mumbai, India",
+    founded: "1966",
+    members: "100+",
+    icon: "🇱🇺"
+  },
+  {
+    id: 17,
+    name: "Indian Chamber of Commerce in the Slovak Republic",
+    shortName: "ICCS",
+    category: "bilateral",
+    country: "Slovakia",
+    flag: "🇸🇰",
+    description: "Promotes business, trade and investment relations between India and Slovakia with a focus on technology, industry and innovation.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy"],
+    website: "https://www.indianchamber.sk/",
+    email: "welcome@indianchamber.sk",
+    location: "Bratislava, Slovakia",
+    founded: "2010",
+    members: "50+",
+    icon: "🇸🇰"
+  },
+  {
+    id: 18,
+    name: "Indo-Bulgarian Business Chamber",
+    shortName: "IBBC",
+    category: "bilateral",
+    country: "Bulgaria",
+    flag: "🇧🇬",
+    description: "Promotes economic and business cooperation between India and Bulgaria across various sectors including technology, manufacturing and services.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy"],
+    website: "https://ibbc.bg/",
+    email: "info@ibcc.bg",
+    location: "Sofia, Bulgaria",
+    founded: "2015",
+    members: "100+",
+    icon: "🇧🇬"
+  },
+  {
+    id: 19,
+    name: "Indo-Croatian Chamber of Commerce",
+    shortName: "ICCC",
+    category: "bilateral",
+    country: "Croatia",
+    flag: "🇭🇷",
+    description: "Promotes business relations between India and Croatia with a focus on trade, investment and sectoral cooperation.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy"],
+    website: "https://indocroatianchamberofcommerce.com/",
+    email: "info@indocroatianchamberofcommerce.com",
+    location: "Zagreb, Croatia",
+    founded: "2023",
+    members: "50+",
+    icon: "🇭🇷"
+  },
+  {
+    id: 20,
+    name: "Cyprus - India Business Association",
+    shortName: "CIBA",
+    category: "bilateral",
+    country: "Cyprus",
+    flag: "🇨🇾",
+    description: "Promotes business and economic relations between Cyprus and India, supporting companies interested in bilateral trade and investment opportunities.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy"],
+    website: "https://cyprusindia.org.cy",
+    email: "stavri@ccci.org.cy",
+    location: "Nicosia, Cyprus",
+    founded: "2023",
+    members: "50+",
+    icon: "🇨🇾"
+  },
+  {
+    id: 21,
+    name: "Indo-Balkan Chamber of Commerce",
+    shortName: "IBCCI",
+    category: "joint",
+    country: "Balkan States",
+    flag: "🌍",
+    description: "Promotes business relations between India and the Balkan region with a focus on technology, clean energy, infrastructure and innovation.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy"],
+    website: "https://ibcci.co.in",
+    email: "marcsadvisors@gmail.com",
+    location: "Delhi, India",
+    founded: "2011",
+    members: "50+",
+    icon: "🌍"
+  },
+  {
+    id: 22,
+    name: "Hellenic-Indian Chamber of Commerce & Economy",
+    shortName: "HICCI",
+    category: "bilateral",
+    country: "Greece",
+    flag: "🇬🇷",
+    description: "Promotes Greek-Indian business relations with a focus on trade, investment, shipping, tourism and technology sectors.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy"],
+    website: "https://hi-chamber.org/",
+    email: "info@hi-chamber.org",
+    location: "Piraeus, Greece",
+    founded: "2020",
+    members: "30+",
+    icon: "🇬🇷"
+  },
+  {
+    id: 23,
+    name: "Indo Baltic Chamber of Commerce & Industry",
+    shortName: "IBCCI Baltic",
+    category: "joint",
+    country: "Baltics",
+    flag: "🇪🇪 🇱🇹 🇱🇻",
+    description: "Promotes business collaboration between India and the Baltic states (Estonia, Latvia, Lithuania) with emphasis on technology, innovation and clean energy.",
+    services: ["Business Networking", "Market Research", "Trade Delegations", "Policy Advocacy"],
+    website: "https://ibcci.org/",
+    email: "support@ibcci.org",
+    location: "Tallinn, Estonia",
+    founded: "2023",
+    members: "50+",
+    icon: "🇪🇪"
   }
 ];
+
 
 // Resources from PDF
 const resources = [
@@ -254,7 +432,7 @@ const resources = [
     title: "Exporting to and Investing in India",
     description: "Sectoral barriers, market access studies, and trade information",
     icon: <FileText className="w-5 h-5" />,
-    link: "#"
+    link: "https://euindiaconnect.com/misc/hs-codes"
   },
   {
     title: "Applied Tariffs Database",
@@ -272,13 +450,13 @@ const resources = [
     title: "Statistical Database",
     description: "EU-India trade flows by HS code or product description",
     icon: <FileText className="w-5 h-5" />,
-    link: "#"
+    link: ""
   },
   {
     title: "EU Trade Portal",
     description: "EU-India initiative providing trade information for operators",
     icon: <Globe className="w-5 h-5" />,
-    link: "#"
+    link: "https://euindiaconnect.com/explore-trade-data"
   },
   {
     title: "Complaints Register",
@@ -288,9 +466,12 @@ const resources = [
   }
 ];
 
+const CHAMBERS_PER_PAGE = 9;
+
 export default function BusinessChambersNetwork() {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('all');
+  const [currentPage, setCurrentPage] = useState(1);
   const [selectedChamber, setSelectedChamber] = useState(null);
 
   const filteredChambers = chambers.filter(chamber => {
@@ -300,6 +481,11 @@ export default function BusinessChambersNetwork() {
     const matchesCategory = activeCategory === 'all' || chamber.category === activeCategory;
     return matchesSearch && matchesCategory;
   });
+  const totalPages = Math.ceil(filteredChambers.length / CHAMBERS_PER_PAGE);
+  const paginatedChambers = filteredChambers.slice(
+    (currentPage - 1) * CHAMBERS_PER_PAGE,
+    currentPage * CHAMBERS_PER_PAGE
+  );
 
   return (
     <>
@@ -381,7 +567,10 @@ export default function BusinessChambersNetwork() {
               type="search"
               placeholder="Search chamber, country, or keyword..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => {
+                setSearchQuery(e.target.value);
+                setCurrentPage(1);
+              }}
               className="w-full pl-11 pr-4 py-3 rounded-2xl bg-white border border-slate-200 text-slate-900 placeholder:text-slate-400 focus:border-blue-500/50 focus:ring-4 focus:ring-blue-500/5 outline-none transition-all text-xs font-semibold shadow-sm"
             />
           </div>
@@ -390,7 +579,10 @@ export default function BusinessChambersNetwork() {
             {chamberCategories.map((cat) => (
               <button
                 key={cat.id}
-                onClick={() => setActiveCategory(cat.id)}
+                onClick={() => {
+                  setActiveCategory(cat.id);
+                  setCurrentPage(1);
+                }}
                 className={`flex items-center gap-2 px-4 py-2.5 rounded-xl font-bold text-[10px] uppercase tracking-wider transition-all whitespace-nowrap border shadow-sm ${
                   activeCategory === cat.id
                     ? 'bg-aura-gradient text-white border-white/10 scale-105'
@@ -415,7 +607,7 @@ export default function BusinessChambersNetwork() {
 
         {/* Chambers Grid */}
         <ul className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {filteredChambers.map((chamber) => (
+          {paginatedChambers.map((chamber) => (
             <li key={chamber.id} className="h-full">
               <article
                 className="group bg-white border border-slate-200 rounded-3xl p-6 hover:border-blue-500/20 hover:shadow-xl transition-all duration-300 cursor-pointer h-full flex flex-col justify-between relative overflow-hidden shadow-sm"
@@ -468,6 +660,30 @@ export default function BusinessChambersNetwork() {
             </li>
           ))}
         </ul>
+
+        {totalPages > 1 && (
+          <nav aria-label="Chamber results pagination" className="flex items-center justify-between border-t border-slate-200 pt-5">
+            <button
+              type="button"
+              onClick={() => setCurrentPage(page => Math.max(page - 1, 1))}
+              disabled={currentPage === 1}
+              className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              <ChevronLeft className="w-4 h-4" /> Previous
+            </button>
+            <span aria-live="polite" className="text-xs font-bold text-slate-600">
+              Page <span className="text-blue-600">{currentPage}</span> of {totalPages}
+            </span>
+            <button
+              type="button"
+              onClick={() => setCurrentPage(page => Math.min(page + 1, totalPages))}
+              disabled={currentPage === totalPages}
+              className="flex items-center gap-1 rounded-xl border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-slate-700 transition-colors hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-40"
+            >
+              Next <ChevronRight className="w-4 h-4" />
+            </button>
+          </nav>
+        )}
 
         {/* Resources Section */}
         <section aria-labelledby="resources-title" className="bg-slate-100/60 border border-slate-200 rounded-[2.5rem] p-8 md:p-12 relative overflow-hidden">

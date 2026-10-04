@@ -234,7 +234,7 @@ export default function DynamicMarketDashboard() {
             <option value="IT">🇮🇹 Italy (Borsa Italiana)</option>
             <option value="AT">🇦🇹 Austria (Wiener Börse)</option>
             <option value="FI">🇫🇮 Finland (OMX)</option>
-            <option value="PT">🇵🇹 Portugal (Euronext Lisbon)</option> j
+            <option value="PT">🇵🇹 Portugal (Euronext Lisbon)</option>w j
           </select>
         </div>
 
