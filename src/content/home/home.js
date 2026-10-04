@@ -9,7 +9,7 @@ export const heroSlides = [
   {
     image: carousel1,
     title: "The Mother of all Deals",
-    fact: "EU–India FTA concluded January 27, 2026 : The largest trade deal ever signed by either side",
+    fact: "EU–India FTA concluded January 27, 2026 : The largest trade deal ever by either side",
     ctaText: "Read the deal",
     link: "/fta-2026",
     label: "Historic Milestone",
@@ -17,7 +17,7 @@ export const heroSlides = [
   {
     image: carousel2,
     title: "Bilateral trade doubled over last decade",
-    fact: "$136 billion in bilateral trade for 2024–25 : EU is India's largest trading partner",
+    fact: "$136 billion in bilateral trade for 2024–25 : EU is India's one of the largest trading partner",
     ctaText: "Explore trade data",
     link: "/explore-trade-data",
     label: "Economic Partnership",
