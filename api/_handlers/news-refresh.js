@@ -1,11 +1,15 @@
-// Daily news job (Vercel cron). Gemini searches Google for recent EU–India news,
+// News job (Vercel cron, with retries and an on-read fallback when a run is missed). Gemini searches Google for recent EU–India news,
 // every link is opened and checked against a list of trusted sources, and the
-// survivors are saved to Strapi as news items that link back to the original.
+// survivors are saved to the site's own database and link back to the original.
 import { GoogleGenAI } from '@google/genai';
 import { getGeminiApiKey } from '../chat.js';
+import { existingUrls, saveNews, getJobState, markJobSuccess } from '../_lib/news.js';
 
 const MODEL = process.env.GEMINI_NEWS_MODEL || 'gemini-3.6-flash';
-const MAX_AGE_DAYS = 10;
+const DEFAULT_WINDOW_DAYS = 7;
+const MAX_WINDOW_DAYS = 30;
+// A run is considered missed when nothing has succeeded for this long.
+export const STALE_AFTER_HOURS = 20;
 const TOPICS = ['trade', 'investment', 'policy', 'technology', 'mobility', 'climate-energy', 'other'];
 
 // Hostname suffixes we accept. Anything else is dropped, however plausible it looks.
@@ -69,14 +73,14 @@ export function parseItems(text) {
 
 const clip = (s, n) => (typeof s === 'string' ? s.trim().slice(0, n) : null);
 
-function isRecent(dateStr, now = new Date()) {
+function isRecent(dateStr, maxAgeDays, now = new Date()) {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr ?? '')) return false;
   const age = (now - new Date(`${dateStr}T00:00:00Z`)) / 86400000;
-  return age >= -1 && age <= MAX_AGE_DAYS;
+  return age >= -1 && age <= maxAgeDays;
 }
 
 /** Opens each link; keeps only reachable pages on trusted hosts with a recent date. */
-export async function verifyItems(items, { fetchImpl = fetch, now = new Date() } = {}) {
+export async function verifyItems(items, { fetchImpl = fetch, now = new Date(), maxAgeDays = DEFAULT_WINDOW_DAYS + 3 } = {}) {
   const kept = [];
   const rejected = [];
   const seen = new Set();
@@ -85,7 +89,7 @@ export async function verifyItems(items, { fetchImpl = fetch, now = new Date() }
     items.map(async (item) => {
       const title = clip(item?.title, 300);
       if (!title || !item?.url) return rejected.push({ url: item?.url, reason: 'missing title or url' });
-      if (!isRecent(item.publishedOn, now)) return rejected.push({ url: item.url, reason: 'no recent date' });
+      if (!isRecent(item.publishedOn, maxAgeDays, now)) return rejected.push({ url: item.url, reason: 'no recent date' });
 
       let finalUrl;
       try {
@@ -121,34 +125,61 @@ export async function verifyItems(items, { fetchImpl = fetch, now = new Date() }
   return { kept, rejected };
 }
 
-function buildPrompt(today) {
-  return `Today is ${today}. Use Google Search to find news published in the last ${MAX_AGE_DAYS - 3} days about relations between the European Union (or EU member states) and India: trade and the EU–India free trade agreement, investment, policy and diplomacy, technology and the Trade and Technology Council, mobility and talent, climate and energy.
+function buildPrompt(today, days) {
+  return `Today is ${today}. Use Google Search to find news published in the last ${days} days about relations between the European Union (or EU member states) and India: trade and the EU–India free trade agreement, investment, policy and diplomacy, technology and the Trade and Technology Council, mobility and talent, climate and energy.
 
 Search the official sources first, for example: site:ec.europa.eu India, site:eeas.europa.eu India, site:pib.gov.in European Union, site:mea.gov.in European Union, site:commerce.gov.in EU. Then search reputable outlets (Reuters, Financial Times, The Hindu, Mint, The Economic Times, Business Standard, Euractiv, Politico Europe).
 
-Return ONLY a JSON array, no other text. Up to 12 items, each:
+Return ONLY a JSON array, no other text. Up to ${days > 10 ? 20 : 12} items, each:
 {"title": "headline as published", "url": "direct link to the article on the publisher's site", "source": "publisher name", "publishedOn": "YYYY-MM-DD", "summary": "one or two factual sentences from the article, no opinion", "topic": one of ${JSON.stringify(TOPICS)}}
 
 Only include articles you actually found in search results. Never invent or guess a URL or a date. If you find nothing, return [].`;
 }
 
-async function strapiFetch(path, init = {}) {
-  const base = process.env.STRAPI_URL.replace(/\/+$/, '');
-  const token = process.env.STRAPI_WRITE_TOKEN || process.env.STRAPI_TOKEN;
-  return fetch(`${base}/api/${path}`, {
-    ...init,
-    signal: AbortSignal.timeout(20000),
-    headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}`, ...(init.headers ?? {}) },
-  });
+/** After an outage, look back far enough to fill the gap (7 to 30 days). */
+async function windowDays() {
+  const { lastSuccess } = await getJobState();
+  if (!lastSuccess) return MAX_WINDOW_DAYS;
+  const gap = Math.ceil((Date.now() - lastSuccess.getTime()) / 86400000) + 2;
+  return Math.min(Math.max(gap, DEFAULT_WINDOW_DAYS), MAX_WINDOW_DAYS);
 }
 
-async function existingUrls(urls) {
-  if (!urls.length) return new Set();
-  const qs = urls.map((u, i) => `filters[url][$in][${i}]=${encodeURIComponent(u)}`).join('&');
-  const res = await strapiFetch(`news-items?${qs}&status=draft&fields[0]=url&pagination[pageSize]=100`);
-  if (!res.ok) throw new Error(`Strapi lookup failed (${res.status})`);
-  const json = await res.json();
-  return new Set((json.data ?? []).map((n) => n.url));
+export async function isNewsStale() {
+  const { lastSuccess } = await getJobState();
+  return !lastSuccess || Date.now() - lastSuccess.getTime() > STALE_AFTER_HOURS * 3600000;
+}
+
+export async function runNewsJob() {
+  const apiKey = getGeminiApiKey();
+  if (!apiKey || !process.env.DATABASE_URL) throw new Error('Server configuration error');
+
+  const days = await windowDays();
+  const ai = new GoogleGenAI({ apiKey });
+  const response = await ai.models.generateContent({
+    model: MODEL,
+    contents: buildPrompt(new Date().toISOString().slice(0, 10), days),
+    config: { tools: [{ googleSearch: {} }], temperature: 0.2 },
+  });
+
+  const candidates = parseItems(response.text);
+  const { kept, rejected } = await verifyItems(candidates, { maxAgeDays: days + 3 });
+
+  const already = await existingUrls(kept.map((k) => k.url));
+  const fresh = kept.filter((k) => !already.has(k.url));
+
+  const created = [];
+  for (const item of fresh) {
+    try {
+      await saveNews(item);
+      created.push(item.url);
+    } catch (error) {
+      rejected.push({ url: item.url, reason: `save failed (${error.message})` });
+    }
+  }
+
+  await markJobSuccess();
+  console.log(`News job (${days}d window): ${candidates.length} found, ${kept.length} verified, ${created.length} saved.`);
+  return { windowDays: days, found: candidates.length, verified: kept.length, saved: created.length, rejected };
 }
 
 export default async function handler(req, res) {
@@ -156,48 +187,16 @@ export default async function handler(req, res) {
   if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
-  const apiKey = getGeminiApiKey();
-  if (!apiKey || !process.env.STRAPI_URL) {
+  if (!getGeminiApiKey() || !process.env.DATABASE_URL) {
     return res.status(500).json({ error: 'Server configuration error' });
   }
 
-  // Wake a sleeping Strapi instance while Gemini searches.
-  const wake = fetch(`${process.env.STRAPI_URL.replace(/\/+$/, '')}/_health`, { signal: AbortSignal.timeout(50000) }).catch(() => null);
-
   try {
-    const ai = new GoogleGenAI({ apiKey });
-    const response = await ai.models.generateContent({
-      model: MODEL,
-      contents: buildPrompt(new Date().toISOString().slice(0, 10)),
-      config: { tools: [{ googleSearch: {} }], temperature: 0.2 },
-    });
-
-    const candidates = parseItems(response.text);
-    const { kept, rejected } = await verifyItems(candidates);
-    await wake;
-
-    const already = await existingUrls(kept.map((k) => k.url));
-    const fresh = kept.filter((k) => !already.has(k.url));
-    const publish = process.env.NEWS_AUTOPUBLISH !== 'false';
-
-    const created = [];
-    for (const item of fresh) {
-      const r = await strapiFetch(`news-items${publish ? '?status=published' : ''}`, {
-        method: 'POST',
-        body: JSON.stringify({ data: item }),
-      });
-      if (r.ok) created.push(item.url);
-      else rejected.push({ url: item.url, reason: `Strapi save failed (${r.status})` });
+    // Retry runs (ifStale=1) do nothing when the morning run already succeeded.
+    if (req.query?.ifStale === '1' && !(await isNewsStale())) {
+      return res.status(200).json({ skipped: 'already fresh' });
     }
-
-    console.log(`News job: ${candidates.length} found, ${kept.length} verified, ${created.length} saved.`);
-    return res.status(200).json({
-      found: candidates.length,
-      verified: kept.length,
-      saved: created.length,
-      published: publish,
-      rejected,
-    });
+    return res.status(200).json(await runNewsJob());
   } catch (error) {
     console.error('News job failed:', error.message);
     return res.status(502).json({ error: 'News job failed' });

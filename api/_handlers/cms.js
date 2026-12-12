@@ -1,6 +1,9 @@
-// Read-only proxy for published Strapi content (profiles, columns, news).
+// Read-only proxy for published Strapi content (profiles and columns). News comes from the site's own database.
 // Public role reads are enough, so no token is sent. Responses are cached at the edge
 // so a sleeping Strapi instance does not slow the site down.
+
+import { waitUntil } from '@vercel/functions';
+import { listNews, PERIOD_DAYS, claimJobAttempt } from '../_lib/news.js';
 
 const TIMEOUT_MS = 20000;
 
@@ -110,26 +113,43 @@ function cleanColumn(a, withBody = false) {
   return out;
 }
 
-const cleanNews = (n) => ({
-  title: n.title,
-  url: n.url,
-  source: n.source,
-  publishedOn: n.publishedOn ?? null,
-  summary: n.summary ?? null,
-  topic: n.topic ?? 'other',
-  origin: n.origin ?? 'editor',
-});
+// If the scheduled runs were missed, refresh in the background after the response is sent.
+// Retried at most once an hour across all visitors.
+async function refreshNewsIfStale() {
+  if (!process.env.DATABASE_URL) return;
+  try {
+    const { isNewsStale, runNewsJob } = await import('./news-refresh.js');
+    if (!(await isNewsStale()) || !(await claimJobAttempt(60))) return;
+    await runNewsJob();
+  } catch (error) {
+    console.error('Background news refresh failed:', error.message);
+  }
+}
 
 const enc = encodeURIComponent;
 const clampLimit = (v, d, max) => Math.min(Math.max(parseInt(v, 10) || d, 1), max);
 
 export default async function handler(req, res) {
   if (req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
-  if (!baseUrl()) return res.status(503).json({ error: 'CMS not configured' });
 
   const url = new URL(req.url, 'http://localhost');
   const type = url.searchParams.get('type');
   const slug = url.searchParams.get('slug');
+
+  if (type === 'news') {
+    try {
+      const period = url.searchParams.get('period');
+      const data = await listNews(clampLimit(url.searchParams.get('limit'), 20, 100), Object.hasOwn(PERIOD_DAYS, period) ? period : null);
+      waitUntil(refreshNewsIfStale());
+      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+      return res.status(200).json({ data });
+    } catch (error) {
+      console.error('News lookup failed:', error.message);
+      return res.status(502).json({ error: 'News unavailable' });
+    }
+  }
+
+  if (!baseUrl()) return res.status(503).json({ error: 'CMS not configured' });
 
   try {
     let data;
@@ -159,12 +179,6 @@ export default async function handler(req, res) {
         if (!slug) return res.status(400).json({ error: 'slug is required' });
         const json = await strapiGet(`articles?${COLUMN_FULL_POPULATE}&filters[slug][$eq]=${enc(slug)}`);
         data = cleanColumn(json.data?.[0], true);
-        break;
-      }
-      case 'news': {
-        const limit = clampLimit(url.searchParams.get('limit'), 20, 100);
-        const json = await strapiGet(`news-items?sort[0]=publishedOn:desc&sort[1]=createdAt:desc&pagination[pageSize]=${limit}`);
-        data = (json.data ?? []).map(cleanNews);
         break;
       }
       default:

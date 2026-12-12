@@ -23,6 +23,7 @@
     "@google/genai": "^2.16.0",
     "@neondatabase/serverless": "^1.1.0",
     "@sparticuz/chromium": "^147.0.0",
+    "@vercel/functions": "^4.0.0",
     "base58-universal": "^2.0.0",
     "bcryptjs": "^3.0.3",
     "better-sqlite3": "^13.2.0",

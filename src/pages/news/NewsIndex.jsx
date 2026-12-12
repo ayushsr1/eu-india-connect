@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/common/SEO";
 import { useCms } from "../../content/consultants/fromCms";
@@ -13,8 +14,16 @@ const TOPIC_LABEL = {
   other: "Other",
 };
 
+const PERIODS = [
+  { id: "day", label: "Daily", heading: "Today and yesterday." },
+  { id: "week", label: "Weekly", heading: "What changed this week." },
+  { id: "month", label: "Monthly", heading: "The past month." },
+];
+
 export default function NewsIndex() {
-  const { data, loading, failed } = useCms({ type: "news", limit: 40 });
+  const [period, setPeriod] = useState("week");
+  const current = PERIODS.find((p) => p.id === period);
+  const { data, loading, failed } = useCms({ type: "news", period, limit: 60 });
   const items = Array.isArray(data) ? data : [];
 
   return (
@@ -30,20 +39,33 @@ export default function NewsIndex() {
           <div className="lg:col-span-8">
             <p className="eyebrow reveal">News · updated daily</p>
             <h1 className="display reveal reveal-2 mt-5 text-[clamp(2.75rem,7vw,5.5rem)] text-ink">
-              What changed this week.
+              {current.heading}
             </h1>
           </div>
           <p className="reveal reveal-3 self-end text-[17px] leading-relaxed text-ink-700 lg:col-span-4">
-            Collected each morning from the European Commission, Government of India sources and established publishers. Every link is opened and checked before it appears here. Read the original for the full story.
+            Collected every morning from the European Commission, Government of India sources and established publishers. Every link is opened and checked before it appears here. Read the original for the full story.
           </p>
         </div>
       </header>
 
       <section className="wrap py-14" aria-busy={loading}>
+        <div role="group" aria-label="News period" className="mb-8 flex gap-2">
+          {PERIODS.map((p) => (
+            <button
+              key={p.id}
+              type="button"
+              onClick={() => setPeriod(p.id)}
+              aria-pressed={period === p.id}
+              className={`border px-4 py-2 text-[14px] font-medium ${period === p.id ? "border-ink bg-ink text-paper" : "border-ink-400 text-ink hover:border-ink"}`}
+            >
+              {p.label}
+            </button>
+          ))}
+        </div>
         {loading && <p className="eyebrow">Loading…</p>}
         {!loading && items.length === 0 && (
           <div className="border border-dashed border-ink-400 bg-paper-3 p-10">
-            <p className="display text-3xl text-ink">{failed ? "News could not be loaded just now." : "No items yet."}</p>
+            <p className="display text-3xl text-ink">{failed ? "News could not be loaded just now." : "No news in this period yet."}</p>
             <p className="mt-3 max-w-xl text-[15px] text-ink-700">
               In the meantime, the <Link to="/framework-and-policy/partnership-timeline" className="link-u">partnership timeline</Link> covers the milestones so far.
             </p>

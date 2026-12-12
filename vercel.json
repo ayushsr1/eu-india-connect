@@ -19,6 +19,8 @@
   "crons": [
     { "path": "/api/translation/cleanup", "schedule": "0 4 * * *" },
     { "path": "/api/news-refresh", "schedule": "0 5 * * *" },
+    { "path": "/api/news-refresh?ifStale=1", "schedule": "0 11 * * *" },
+    { "path": "/api/news-refresh?ifStale=1", "schedule": "0 17 * * *" },
     { "path": "/api/tender-alerts/run", "schedule": "0 6 * * *" }
   ]
 }
