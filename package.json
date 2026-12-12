@@ -8,9 +8,7 @@
     "build": "node scripts/fetch-eu-data.js && node scripts/sync-notion.js && vite build && node scripts/prerender.js",
     "preview": "vite preview",
     "auth:dev": "nodemon --exec \"node --env-file=.env.local\" api/auth/users-auth.js",
-    "ebsi:dev": "node api/ebsi/resolveDid.js",
-    "request-indexing": "node scripts/request-indexing.js",
-    "get-refresh-token": "node scripts/get-refresh-token.js"
+    "ebsi:dev": "node api/ebsi/resolveDid.js"
   },
   "dependencies": {
     "@europeum-ebsi/ebsi-did-resolver": "^0.0.3",
@@ -35,7 +33,6 @@
     "elliptic": "^6.6.1",
     "europeana": "^2.1.0",
     "express": "^5.2.1",
-    "googleapis": "^173.0.0",
     "jose": "^6.2.12",
     "jsonwebtoken": "^9.0.3",
     "lucide-react": "^0.577.0",
