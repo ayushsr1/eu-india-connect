@@ -1,14 +1,16 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
+import { ArrowRight, Building2, Briefcase, Check, Compass, GraduationCap, X } from "lucide-react";
 import { PERSONAS, PERSONA_ORDER } from "../../content/guideTours";
 import { findMenuLink } from "../../content/navigation";
-import { markSeen, onOpenGuide, readTour, saveTour, shouldWelcome } from "../../utils/guide";
+import { markSeen, onOpenGuide, readTour, saveTour } from "../../utils/guide";
 import { useMembership } from "../../utils/membership";
 
 const noopSubscribe = () => () => {};
 const CARD_W = 360;
 const GAP = 46; // room between the card and the element for the pointing arrow
 const PAD = 6;
+const PERSONA_ICONS = { corporate: Building2, professional: Briefcase, academic: GraduationCap };
 
 const visible = (el) => Boolean(el) && el.getClientRects().length > 0;
 const pageName = (path) => findMenuLink(path)?.link.name ?? "the page";
@@ -307,94 +309,132 @@ function Welcome({ onPick, onClose }) {
 
   useEffect(() => {
     firstRef.current?.focus();
-  }, [persona]);
+  }, []);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-[1995] flex justify-center sm:inset-0 sm:items-center sm:bg-ink/45 sm:p-4" onClick={onClose}>
+    <div
+      className="fixed inset-0 z-[9997] flex items-end justify-center bg-ink/30 sm:p-6"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) onClose();
+      }}
+    >
       <div
         role="dialog"
         aria-modal="true"
         aria-labelledby="guide-h"
-        onClick={(e) => e.stopPropagation()}
         onKeyDown={(e) => e.key === "Escape" && onClose()}
-        className="max-h-[85vh] w-full overflow-y-auto border-t border-ink bg-paper-3 shadow-2xl animate-fade-in sm:max-w-xl sm:border"
+        className="relative max-h-[85dvh] w-full max-w-5xl overflow-y-auto rounded-t-3xl bg-paper shadow-2xl motion-safe:animate-rise sm:rounded-3xl"
       >
-        <div className="flex items-center justify-between gap-4 border-b border-ink px-6 py-3">
-          <p className="eyebrow !text-ink">Welcome to EU–India Connect</p>
-          <button type="button" onClick={onClose} className="font-mono text-[11px] uppercase tracking-wider text-ink-500 hover:text-ink" aria-label="Close the guide">
-            Close ✕
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={onClose}
+          className="absolute right-4 top-4 z-10 rounded-full bg-white/10 p-2 text-white transition-colors hover:bg-white/20 focus-visible:outline-saffron md:bg-paper-2 md:text-ink-600 md:hover:bg-ink-100"
+          aria-label="Close the guide"
+        >
+          <X size={18} aria-hidden="true" />
+        </button>
 
-        {!chosen ? (
-          <div className="px-6 pb-6 pt-5">
-            <h2 id="guide-h" className="display text-[clamp(1.75rem,4vw,2.25rem)] leading-tight text-ink">
-              Tell us who you are, and we’ll show you around.
+        <div className="md:grid md:grid-cols-[250px_1fr]">
+          <div className="bg-eu-900 px-6 py-6 text-white md:flex md:flex-col md:p-8">
+            <Compass size={32} className="mb-5 hidden text-saffron-400 md:block" strokeWidth={1.5} aria-hidden="true" />
+            <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-saffron-300">A tour, tailored to you</p>
+            <h2 id="guide-h" className="display mt-3 pr-8 text-[36px] leading-none md:pr-0 md:text-[42px]">
+              Choose<br className="hidden md:block" /> your route.
             </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-700">
-              We point at what to click, one step at a time, on the pages that matter to you.
+            <p className="mt-3 max-w-sm text-[14px] leading-relaxed text-eu-100">
+              Start with what brings you here. We’ll point you to the tools and ideas that matter to you.
             </p>
-            <ul className="mt-5 divide-y divide-rule border-y border-ink">
-              {PERSONA_ORDER.map((id, i) => (
-                <li key={id}>
-                  <button
-                    ref={i === 0 ? firstRef : undefined}
-                    type="button"
-                    onClick={() => setPersona(id)}
-                    className="group flex w-full items-center justify-between gap-4 px-1 py-4 text-left transition-colors hover:bg-paper-2 focus-visible:bg-paper-2"
-                  >
-                    <span>
-                      <span className="block font-display text-[22px] leading-tight text-ink group-hover:text-saffron-600">{PERSONAS[id].label}</span>
-                      <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">{PERSONAS[id].hint}</span>
-                    </span>
-                    <span aria-hidden="true" className="text-[20px] text-ink-400 transition-transform group-hover:translate-x-1 group-hover:text-ink">
-                      →
-                    </span>
-                  </button>
-                </li>
-              ))}
-            </ul>
-            <button type="button" onClick={onClose} className="link-u mt-4 text-[14px]">
-              I’ll look around on my own
-            </button>
-          </div>
-        ) : (
-          <div className="px-6 pb-6 pt-5">
-            <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-ink-500">{chosen.label}</p>
-            <h2 id="guide-h" className="display mt-1 text-[clamp(1.75rem,4vw,2.25rem)] leading-tight text-ink">
-              {chosen.title}
-            </h2>
-            <p className="mt-2 text-[15px] leading-relaxed text-ink-700">{chosen.intro}</p>
-            <ol className="mt-4 border-t border-ink">
-              {chosen.stops.map((stop, i) => (
-                <li key={stop.path} className="flex gap-4 border-b border-rule py-3">
-                  <span className="pt-0.5 font-mono text-[12px] text-saffron-700">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className="block text-[15px] font-medium text-ink">{stop.title}</span>
-                    <span className="block text-[13px] text-ink-500">{pageName(stop.path)}</span>
-                  </span>
-                </li>
-              ))}
-            </ol>
-            <div className="mt-5 flex flex-wrap items-center gap-3">
-              <button ref={firstRef} type="button" onClick={() => onPick(persona)} className="btn-ink">
-                Start the tour
-              </button>
-              <button type="button" onClick={() => setPersona(null)} className="btn-line">
-                Back
-              </button>
+            <div className="mt-auto hidden pt-10 md:block" aria-hidden="true">
+              <div className="flex items-center gap-2">
+                <span className="h-2.5 w-2.5 rounded-full border border-saffron-400 bg-saffron-400" />
+                <span className="h-px flex-1 bg-white/25" />
+                <span className="h-2.5 w-2.5 rounded-full border border-white/50" />
+                <span className="h-px flex-1 bg-white/25" />
+                <span className="h-2.5 w-2.5 rounded-full border border-white/50" />
+              </div>
+              <p className="mt-3 font-mono text-[10px] uppercase tracking-widest text-eu-200">Your next stop starts here</p>
             </div>
           </div>
-        )}
+
+          <div className="p-5 sm:p-6 md:p-8 md:pt-12">
+            <p className="mb-3 text-[13px] font-medium text-ink-600">Which sounds most like you?</p>
+            <ul className="grid gap-3 sm:grid-cols-3">
+              {PERSONA_ORDER.map((id, i) => {
+                const Icon = PERSONA_ICONS[id];
+                const selected = persona === id;
+                return (
+                  <li key={id}>
+                    <button
+                      ref={i === 0 ? firstRef : undefined}
+                      type="button"
+                      aria-pressed={selected}
+                      onClick={() => setPersona(id)}
+                      className={`group flex h-full w-full items-start gap-3 rounded-2xl border p-4 text-left transition-colors sm:flex-col ${
+                        selected ? "border-eu-600 bg-eu-50 ring-1 ring-eu-600" : "border-rule bg-paper hover:border-eu-300 hover:bg-paper-2"
+                      }`}
+                    >
+                      <span className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl ${selected ? "bg-eu-700 text-white" : "bg-paper-2 text-eu-700"}`}>
+                        <Icon size={19} aria-hidden="true" />
+                      </span>
+                      <span className="flex-1">
+                        <span className="block text-[15px] font-semibold leading-snug text-ink">{PERSONAS[id].label}</span>
+                        <span className="mt-1 block text-[12px] leading-relaxed text-ink-600">{PERSONAS[id].hint}</span>
+                      </span>
+                      <span className={`flex items-center gap-1.5 text-[11px] font-medium sm:mt-2 ${selected ? "text-eu-700" : "text-ink-500"}`}>
+                        {selected ? <Check size={14} aria-hidden="true" /> : <ArrowRight size={14} aria-hidden="true" />}
+                        <span className="hidden sm:inline">{selected ? "Selected" : "Preview route"}</span>
+                      </span>
+                    </button>
+                  </li>
+                );
+              })}
+            </ul>
+
+            <div className="mt-5" aria-live="polite" aria-atomic="true">
+              {chosen ? (
+                <div className="rounded-2xl bg-paper-2 p-4">
+                  <p className="font-mono text-[10px] uppercase tracking-widest text-saffron-700">Your itinerary · {chosen.stops.length} stops</p>
+                  <h3 className="mt-1 text-[16px] font-semibold text-ink">{chosen.title}</h3>
+                  <p className="mt-1 text-[13px] leading-relaxed text-ink-600">{chosen.intro}</p>
+                  <ol className="mt-4 grid gap-3 sm:grid-cols-2">
+                    {chosen.stops.map((stop, i) => (
+                      <li key={stop.path} className="flex items-start gap-2.5">
+                        <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-eu-200 bg-white font-mono text-[10px] text-eu-700">{String(i + 1).padStart(2, "0")}</span>
+                        <span>
+                          <span className="block text-[13px] font-medium leading-snug text-ink">{stop.title}</span>
+                          <span className="mt-0.5 block text-[11px] text-ink-500">{pageName(stop.path)}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ol>
+                </div>
+              ) : (
+                <p className="rounded-2xl border border-dashed border-ink-300 px-4 py-5 text-[13px] leading-relaxed text-ink-500">
+                  Pick a route to preview your stops. Just looking around? You can skip this and explore freely.
+                </p>
+              )}
+            </div>
+
+            <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+              <button type="button" onClick={onClose} className="text-[13px] text-ink-500 underline-offset-4 hover:text-ink hover:underline">
+                Explore on my own
+              </button>
+              {chosen && (
+                <button type="button" onClick={() => onPick(persona)} className="btn-ink">
+                  Let’s go <ArrowRight size={16} aria-hidden="true" />
+                </button>
+              )}
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
 }
 
-// First-visit welcome ("who are you?") and the guided tour that follows.
-// Mounted once in Layout; "Show me around" buttons open it with openGuide().
-// `paused` holds back the automatic welcome, e.g. while the cookie notice is open.
-export default function Guide({ paused = false }) {
+// WelcomeModal owns the automatic invitation; this route picker opens only on request.
+// Mounted once in Layout; "Show me around" buttons also open it with openGuide().
+export default function Guide() {
   const mounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const membership = useMembership();
   const [welcome, setWelcome] = useState(false);
@@ -405,17 +445,10 @@ export default function Guide({ paused = false }) {
     setTourState(next);
   };
 
-  useEffect(() => {
-    if (paused) return undefined;
-    const timer = setTimeout(() => {
-      if (shouldWelcome(window.location.pathname)) setWelcome(true);
-    }, 900);
-    return () => clearTimeout(timer);
-  }, [paused]);
-
   useEffect(
     () =>
       onOpenGuide(() => {
+        markSeen();
         saveTour(null);
         setTourState(null);
         setWelcome(true);

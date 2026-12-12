@@ -60,14 +60,14 @@ export default function Layout() {
         Skip to content
       </a>
       <CookieConsent onVisibilityChange={setCookieBannerActive} onPendingChange={setCookiePending} />
-      <WelcomeModal />
+      <WelcomeModal paused={cookiePending} />
 
       <Navbar />
       <main id="main-content" className="flex-1 w-full">
         <Outlet />
       </main>
       <Chatbot cookieBannerActive={cookieBannerActive} />
-      <Guide paused={cookiePending} />
+      <Guide />
       <Footer />
     </div>
   );

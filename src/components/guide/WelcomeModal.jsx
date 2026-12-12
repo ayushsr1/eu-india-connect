@@ -1,27 +1,30 @@
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { X, ArrowRight } from "lucide-react";
-import { readSeen, markSeen, openGuide } from "../../utils/guide";
+import { markSeen, openGuide, shouldWelcome } from "../../utils/guide";
 import { useMembership } from "../../utils/membership";
 
 const noopSubscribe = () => () => {};
 
-export default function WelcomeModal() {
+export default function WelcomeModal({ paused = false }) {
   const isMounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
   const [showModal, setShowModal] = useState(false);
+  const closeRef = useRef(null);
   const membership = useMembership();
 
   useEffect(() => {
-    if (!isMounted) return;
-    
-    // Show modal only if:
-    // 1. User is NOT logged in
-    // 2. User hasn't seen the guide before
-    // 3. User hasn't made a cookie choice yet
-    if (!membership.signedIn && !readSeen()) {
-      const timer = setTimeout(() => setShowModal(true), 800);
+    if (!isMounted || paused || membership.signedIn) return;
+
+    if (shouldWelcome(window.location.pathname)) {
+      const timer = setTimeout(() => {
+        if (shouldWelcome(window.location.pathname)) setShowModal(true);
+      }, 800);
       return () => clearTimeout(timer);
     }
-  }, [isMounted, membership.signedIn]);
+  }, [isMounted, paused, membership.signedIn]);
+
+  useEffect(() => {
+    if (showModal) closeRef.current?.focus();
+  }, [showModal]);
 
   if (!isMounted || !showModal) return null;
 
@@ -37,9 +40,17 @@ export default function WelcomeModal() {
   };
 
   return (
-    <div className="fixed inset-0 z-[9997] flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm">
+    <div
+      className="fixed inset-0 z-[9997] flex items-center justify-center bg-ink/40 p-4 backdrop-blur-sm"
+      onClick={(event) => {
+        if (event.target === event.currentTarget) handleClose();
+      }}
+      onKeyDown={(event) => {
+        if (event.key === "Escape") handleClose();
+      }}
+    >
       <div
-        className="relative max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-hidden rounded-3xl border border-white bg-white shadow-2xl"
+        className="relative max-h-[90dvh] max-w-sm animate-in fade-in slide-in-from-bottom-4 duration-500 overflow-y-auto rounded-3xl border border-white bg-white shadow-2xl"
         role="dialog"
         aria-modal="true"
         aria-label="Welcome tour"
@@ -49,6 +60,7 @@ export default function WelcomeModal() {
 
         {/* Close button */}
         <button
+          ref={closeRef}
           type="button"
           onClick={handleClose}
           className="absolute right-5 top-5 z-10 p-1.5 text-ink-500 hover:text-ink transition-colors"
@@ -109,7 +121,7 @@ export default function WelcomeModal() {
           </div>
 
           {/* Footer note */}
-          <p className="meta mt-5 text-center">You can start the tour anytime by clicking "Show me where to start"</p>
+          <p className="meta mt-5 text-center">You can start the tour anytime by clicking "Show me around"</p>
         </div>
       </div>
     </div>
