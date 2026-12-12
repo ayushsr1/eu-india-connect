@@ -284,7 +284,7 @@ function Finish({ persona, membership, onEnd }) {
         <p className="mt-3 text-[15px] leading-relaxed text-ink-700">
           {membership.isMember
             ? "Your membership covers everything on the route."
-            : "The first month of membership is free and needs no card. It opens every funding call with email alerts, unlimited company checks and every year of the duty schedules."}
+            : "The first month of membership is free and needs no card. It opens unlimited company checks and every year of the duty schedules."}
         </p>
         <p className="meta mt-3">To take the tour again, use “Show me around” at the top of any page.</p>
         <div className="mt-5 flex flex-wrap gap-2">

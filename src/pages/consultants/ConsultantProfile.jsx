@@ -2,8 +2,6 @@ import { useState } from "react";
 import { Link, Navigate, useParams } from "react-router-dom";
 import SEO from "../../components/common/SEO";
 import CompanyCheck from "../../components/consultants/CompanyCheck";
-import MemberGate from "../../components/membership/MemberGate";
-import { useMembership } from "../../utils/membership";
 import { Portrait } from "../../components/consultants/ConsultantCard";
 import { EU_REGIONS, KIND_LABEL, SERVICES, regionLabel, serviceLabel } from "../../content/consultants/consultants";
 import { useCms, useConsultant } from "../../content/consultants/fromCms";
@@ -165,7 +163,6 @@ function ProfileColumns({ slug }) {
 export default function ConsultantProfile() {
   const { slug } = useParams();
   const { consultant: c, loading } = useConsultant(slug);
-  const membership = useMembership();
   if (!c && loading) {
     return (
       <div className="wrap py-24" aria-busy="true">
@@ -378,19 +375,10 @@ export default function ConsultantProfile() {
         <Section id="intro" eyebrow="06 · Contact" title="Request an introduction">
           <div className="grid gap-10 lg:grid-cols-12">
             <p className="text-[16px] leading-relaxed text-ink-700 lg:col-span-4">
-              We pass your request to the consultant with the context you give us, and reply to you by email. Your details are stored in our contact list, as described in the privacy policy.
+              We pass your request to the consultant with the context you give us, and reply to you by email. Introductions are free. Your details are stored in our contact list, as described in the privacy policy.
             </p>
             <div className="lg:col-span-8">
-              {membership.isMember ? (
-                <IntroForm consultant={c} />
-              ) : (
-                <MemberGate
-                  membership={membership}
-                  title={`Members are introduced to ${c.name} directly.`}
-                  detail="Tell us what you need and we pass it on with your context, usually within two working days. The profile, verification and writing stay open to everyone."
-                  benefits={["Direct introductions to advisers", "Every EU funding call, with daily alerts", "Unlimited company checks", "Every column in full"]}
-                />
-              )}
+              <IntroForm consultant={c} />
             </div>
           </div>
         </Section>

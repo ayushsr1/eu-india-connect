@@ -109,7 +109,7 @@ export default function ExploreTradeData() {
       membership={membership}
       title="Year-by-year tables, product sections and downloads are for members."
       detail="Headline figures, the ten-year chart and broad product groups stay open. Members get the full tables behind them and CSV files to use in their own work."
-      benefits={['Full 2014–2024 tables with growth rates', 'Top HS and SITC product sections', 'CSV downloads', 'Every EU funding call, with daily alerts']}
+      benefits={['Full 2014–2024 tables with growth rates', 'Top HS and SITC product sections', 'CSV downloads']}
     />
   );
 

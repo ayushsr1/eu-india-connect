@@ -3,11 +3,9 @@
 // no invented budgets, dates or fallback records.
 //
 // GET /api/tenders?q=<keywords>&days=<7..90>
-//   Everyone: how many calls close in the window, and the soonest one.
-//   Members:  every call in the window.
+//   Free for everyone: every call in the window, soonest first.
 
 import { getDb, ensureTable } from '../_lib/db.js';
-import { readUser, isActive } from '../_lib/membership.js';
 
 const SEARCH_URL = 'https://api.tech.ec.europa.eu/search-api/prod/rest/search';
 const PORTAL = 'https://ec.europa.eu/info/funding-tenders/opportunities/portal/screen/opportunities';
@@ -176,8 +174,6 @@ export default async function handler(req, res) {
 
   const query = req.query ?? Object.fromEntries(new URL(req.url ?? '/', 'http://localhost').searchParams);
   const { q, days } = parseTenderQuery(query);
-  const member = isActive(readUser(req)?.memberUntil);
-
   try {
     const data = await cachedCalls({ q, days });
     // The cache can be hours old; never show a call whose deadline has passed since.
@@ -187,9 +183,7 @@ export default async function handler(req, res) {
     return res.status(200).json({
       ...data,
       total: calls.length,
-      calls: member ? calls : calls.slice(0, 1),
-      locked: member ? 0 : Math.max(0, calls.length - 1),
-      isMember: member,
+      calls,
     });
   } catch (err) {
     console.error('Tenders lookup failed:', err.message);

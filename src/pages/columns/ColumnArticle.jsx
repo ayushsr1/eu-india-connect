@@ -112,7 +112,7 @@ export default function ColumnArticle() {
               membership={membership}
               title={`You have read your ${reading.limit} free columns this month.`}
               detail="Free reading starts again on the 1st. Members read every column in full, as soon as it is published."
-              benefits={["Every column and analysis in full", "EU funding calls with daily alerts", "Unlimited company checks", "Direct contact with advisers"]}
+              benefits={["Every column and analysis in full", "Unlimited company checks", "Full trade tables and CSV downloads"]}
             />
           )}
           {reading.allowed && reading.metered && (

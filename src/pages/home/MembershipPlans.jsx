@@ -7,8 +7,8 @@ import { fmtPrice, payForMembership, usePaymentConfig } from "../../utils/paymen
 const ROWS = [
   {
     area: "EU funding calls",
-    free: "How many calls close in the next 30 days, and the soonest one.",
-    member: "Every open and forthcoming call up to 90 days ahead, keyword search, and daily email alerts for up to five searches.",
+    free: "Every open and forthcoming call up to 90 days ahead, with keyword search.",
+    member: "Nothing is held back: every call and free daily email alerts for up to five searches need only a free account.",
     link: "/misc/eu-funding-and-tenders",
   },
   {
@@ -37,8 +37,8 @@ const ROWS = [
   },
   {
     area: "Advisers",
-    free: "Every profile, with verification status and writing.",
-    member: "Introductions to the adviser you choose, usually within two working days.",
+    free: "Every profile, with verification status and writing, and introductions to the adviser you choose, usually within two working days.",
+    member: "Nothing is held back: advisers are free to find and contact.",
     link: "/consultants",
   },
 ];
@@ -158,7 +158,7 @@ export default function MembershipPlans() {
     <>
       <SEO
         title="Membership"
-        description="What EU-India Connect members get: every EU funding call with alerts, unlimited company checks, every column, full trade tables and introductions to advisers. First month free."
+        description="What EU-India Connect members get: unlimited company checks, every column and full trade tables. First month free."
         canonical="https://euindiaconnect.com/membership-plans"
       />
 
@@ -168,8 +168,8 @@ export default function MembershipPlans() {
             <p className="eyebrow">Membership</p>
             <h1 className="display mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] !leading-[1.05] text-ink">What membership adds</h1>
             <p className="mt-4 max-w-2xl text-[18px] leading-relaxed text-ink-700">
-              Free visitors see how many EU funding calls are closing, run {FREE_CHECKS} company checks a month and read {FREE_READS} columns.
-              Members see every call with daily alerts, check companies without limit, read everything and are introduced to advisers.
+              Every EU funding call, deadline alerts and adviser introductions are free. Free visitors run {FREE_CHECKS} company checks a month and read {FREE_READS} columns.
+              Members check companies without limit and read everything.
             </p>
           </div>
           <div className="lg:col-span-4">

@@ -1,15 +1,15 @@
-// Deadline alerts for members: saved keyword searches over EU funding calls.
-// A daily cron emails each member the calls that newly match one of their searches
+// Deadline alerts for signed-in users: saved keyword searches over EU funding calls.
+// A daily cron emails each user the calls that newly match one of their searches
 // and close within ALERT_DAYS. A call is never emailed twice for the same alert.
 //
-//   GET    /api/tender-alerts           the member's saved alerts
-//   POST   /api/tender-alerts  { q }    save an alert (members, up to MAX_ALERTS)
+//   GET    /api/tender-alerts           the user's saved alerts
+//   POST   /api/tender-alerts  { q }    save an alert (up to MAX_ALERTS)
 //   DELETE /api/tender-alerts?id=<id>   remove an alert
 //   GET    /api/tender-alerts/run       daily cron (Authorization: Bearer CRON_SECRET)
 
 import { BrevoClient } from '@getbrevo/brevo';
 import { getDb } from '../_lib/db.js';
-import { readUser, isActive, ensureMembershipSchema } from '../_lib/membership.js';
+import { readUser, ensureMembershipSchema } from '../_lib/membership.js';
 import { cachedCalls, parseTenderQuery } from './tenders.js';
 
 const ALERT_DAYS = 45;
@@ -53,11 +53,10 @@ export default async function handler(req, res) {
 
   if (req.method === 'GET') {
     const alerts = await sql`SELECT id, query, created_at FROM tender_alerts WHERE user_id = ${user.userId} ORDER BY created_at`;
-    return res.json({ alerts, isMember: isActive(user.memberUntil), max: MAX_ALERTS, days: ALERT_DAYS });
+    return res.json({ alerts, max: MAX_ALERTS, days: ALERT_DAYS });
   }
 
   if (req.method === 'POST') {
-    if (!isActive(user.memberUntil)) return res.status(402).json({ error: 'Deadline alerts are part of membership.' });
     const { q } = parseTenderQuery(req.body ?? {});
     if (!q) return res.status(400).json({ error: 'Enter a few keywords, for example “hydrogen” or “artificial intelligence”.' });
     const [{ count }] = await sql`SELECT COUNT(*)::int AS count FROM tender_alerts WHERE user_id = ${user.userId}`;
@@ -109,7 +108,6 @@ export async function runAlerts(req, res) {
   const rows = await sql`
     SELECT a.id, a.query, u.email
     FROM tender_alerts a JOIN users u ON u.id = a.user_id
-    WHERE u.member_until > NOW()
     ORDER BY u.email, a.id
   `;
 

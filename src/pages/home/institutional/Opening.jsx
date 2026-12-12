@@ -175,7 +175,7 @@ function MembershipLine({ membership }) {
         <Link to="/membership-plans" className="btn-line">Renew membership</Link>
         <p className="meta max-w-sm">
           {membership.memberUntil ? `Your membership ended on ${fmtDay(membership.memberUntil)}. ` : ""}
-          Free access continues: the soonest call, {FREE_CHECKS} checks a month and headline figures.
+          Free access continues: every EU funding call, {FREE_CHECKS} checks a month and headline figures.
         </p>
       </div>
     );
@@ -254,7 +254,7 @@ export default function Opening() {
             }
             figureNote={calls.phase === "error" ? "EU funding calls, sorted by closing date." : "EU funding calls close in the next 30 days."}
             link="/misc/eu-funding-and-tenders"
-            linkLabel={membership.isMember ? "See all calls" : calls.phase === "error" ? "See the calls" : "See the soonest call"}
+            linkLabel="See all calls"
             source="European Commission, Funding & Tenders Portal"
           >
             {calls.phase === "error" && "Search them by keyword and see which close first."}
@@ -291,8 +291,7 @@ export default function Opening() {
         </div>
         {!membership.isMember && (
           <p className="meta mt-8 rounded-2xl border border-ink-200/70 bg-white/70 px-5 py-4 backdrop-blur">
-            Free to use: the soonest call, {FREE_CHECKS} company checks a month and the headline figures. Members see every call
-            with email alerts, check without limit and download the full tables.{" "}
+            Free to use: every EU funding call, {FREE_CHECKS} company checks a month and the headline figures. Members check without limit and download the full tables.{" "}
             <Link to="/membership-plans" className="link-u">
               What members get
             </Link>

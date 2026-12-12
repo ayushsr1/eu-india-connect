@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/common/SEO";
-import MemberGate from "../../components/membership/MemberGate";
 import { apiJson } from "../../utils/api";
 import { useMembership } from "../../utils/membership";
 
@@ -73,16 +72,26 @@ function Alerts({ membership, defaultQuery }) {
   }
 
   useEffect(() => {
-    if (!membership.isMember) return;
+    if (!membership.signedIn) return;
     apiJson("/api/tender-alerts", { auth: true })
       .then((d) => {
         setAlerts(d.alerts ?? []);
         setMeta({ max: d.max, days: d.days });
       })
       .catch(() => {});
-  }, [membership.isMember]);
+  }, [membership.signedIn]);
 
-  if (!membership.isMember) return null;
+  if (!membership.signedIn) {
+    return (
+      <section className="border border-ink bg-paper-3 px-5 py-4">
+        <h2 className="eyebrow !text-ink">Deadline alerts</h2>
+        <p className="mt-2 text-[14px] text-ink-700">Get a free daily email when a new call matches your keywords.</p>
+        <Link to="/auth?mode=signup" className="link-u mt-2 inline-block text-[14px]">Create a free account</Link>
+        <span className="meta"> · </span>
+        <Link to="/auth?mode=login" className="link-u text-[14px]">Sign in</Link>
+      </section>
+    );
+  }
 
   const add = async (e) => {
     e.preventDefault();
@@ -148,7 +157,7 @@ export default function EUFundingTenders() {
     return () => {
       live = false;
     };
-  }, [query, membership.isMember]);
+  }, [query]);
 
   const search = (patch) => {
     setResult({ phase: "loading" });
@@ -229,22 +238,11 @@ export default function EUFundingTenders() {
 
                 {result.total === 0 && <p className="py-6 text-[15px] text-ink-700">No call{matching} has a deadline in this window. Try fewer keywords or a longer window.</p>}
 
-                {result.locked > 0 && (
-                  <>
-                    <LockedRows count={result.locked} />
-                    <MemberGate
-                      className="mt-6"
-                      membership={membership}
-                      title={`${result.locked} more ${result.locked === 1 ? "call closes" : "calls close"} in the next ${result.days} days${matching}.`}
-                      detail="Free access shows the soonest call. Members see every call, soonest first, with links to the official call pages."
-                      benefits={[
-                        "Every open and forthcoming call in the window",
-                        "Daily email when a new call matches your keywords",
-                        "Unlimited company checks against EU registers",
-                        "Signed records anyone can verify",
-                      ]}
-                    />
-                  </>
+                {result.total > 0 && (
+                  <p className="py-6 text-[15px] text-ink-700">
+                    Found a call worth applying to? Writing a strong proposal is specialist work.{" "}
+                    <Link to="/consultants" className="link-u">Find a funding adviser</Link>
+                  </p>
                 )}
               </>
             )}
