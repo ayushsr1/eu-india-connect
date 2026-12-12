@@ -122,7 +122,7 @@ async function main() {
       try {
         const u = new URL(parsedCode);
         parsedCode = u.searchParams.get('code');
-      } catch (e) {
+      } catch {
         const match = parsedCode.match(/[?&]code=([^&]+)/);
         if (match) parsedCode = match[1];
       }

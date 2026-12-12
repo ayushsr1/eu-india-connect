@@ -1,5 +1,6 @@
 "use client";
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { FileText } from 'lucide-react';
 import SEO from "../../../src/components/common/SEO"
 
@@ -65,8 +66,8 @@ export default function FTA2026() {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
               {[
                 { val: "2BN", label: "People Covered" },
-                { val: "$140BN", label: "Trade Doubled in Last Decade" },
-                { val: ">95%", label: "Goods Tariffs Scrapped/Reduced" },
+                { val: "€180BN+", label: "Goods & Services Trade per Year" },
+                { val: "96.6%", label: "EU Exports: Tariffs Cut or Removed" },
                 { val: "USD 24T", label: "Combined Market" }
               ].map((stat, i) => (
                 <div key={i} className="bg-white dark:bg-slate-900 p-8 rounded-3xl border border-border shadow-xl">
@@ -88,8 +89,12 @@ export default function FTA2026() {
                 </p>
               </div>
             </div>
-            <h2 className="text-4xl font-black tracking-tighter mb-6">Tariff Revolution</h2>
-            <p className="text-slate-500">Per PIB 04 SEP 2026, Belgian PM Bart De Wever noted tariffs on more than 95% of Indian and European goods exports would be scrapped or reduced. FTA was deftly negotiated while protecting sensitive sectors on both sides.</p>
+            <div className="max-w-4xl mx-auto border-t border-rule pt-6">
+              <p className="text-[16px] text-ink-700">
+                The negotiated EU and Indian tariff schedules can be searched line by line, with the rate in each year after entry into force.{" "}
+                <Link to="/tools/fta-duty-lookup" className="link-u font-medium">Open the FTA duty lookup</Link>
+              </p>
+            </div>
           </div>
         )}
 

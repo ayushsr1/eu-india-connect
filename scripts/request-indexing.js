@@ -44,7 +44,7 @@ function getRelativePath(urlStr) {
       pathname = pathname.slice(0, -1);
     }
     return pathname;
-  } catch (err) {
+  } catch {
     // If it's already a relative path
     let pathname = urlStr;
     if (!pathname.startsWith('/')) {
@@ -158,7 +158,7 @@ async function main() {
     deletedFiles = deletedOutput.split('\n').map(f => f.trim()).filter(Boolean);
 
     console.log(`ℹ️ Git Diff detected: ${modifiedFiles.length} modified/added files, ${deletedFiles.length} deleted files.`);
-  } catch (err) {
+  } catch {
     console.log('⚠️ Could not run git diff (this is normal if running locally outside git, or shallow clone on CI).');
     console.log('ℹ️ Defaulting to checking all sitemap URLs.');
     fetchAll = true;

@@ -120,12 +120,14 @@ const SECTORS_DATA = [
 ];
 
 export default function FDI() {
-  const { kpis, collaborationAreas, insights } = fdiData;
+  const { kpis } = fdiData;
   const [selectedSector, setSelectedSector] = useState(SECTORS_DATA[0]);
   const [animProgress, setAnimProgress] = useState(false);
 
   // Trigger progress bar animations on sector change
   useEffect(() => {
+    // Reset the transition before replaying it for the newly selected sector.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAnimProgress(false);
     const timer = setTimeout(() => setAnimProgress(true), 50);
     return () => clearTimeout(timer);

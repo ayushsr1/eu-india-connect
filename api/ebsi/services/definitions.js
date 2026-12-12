@@ -31,8 +31,8 @@ export default async function handler(req, res) {
           "fields": [
             {
               "path": [
-                "\$.credentialSchema.id",
-                "\$.vc.credentialSchema.id"
+                "$.credentialSchema.id",
+                "$.vc.credentialSchema.id"
               ],
               "filter": {
                 "type": "string",

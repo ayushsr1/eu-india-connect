@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
+import { goodsTradeSeries as decadeData, goodsTradeSource } from '../../content/trade-and-economy/eu-india-trade/goodsTradeSeries';
 import { Helmet } from 'react-helmet-async';
+import MemberGate from '../../components/membership/MemberGate';
+import { useMembership } from '../../utils/membership';
 import { 
   TrendingUp, 
   Globe2, 
@@ -42,19 +45,6 @@ ChartJS.register(
   Filler
 );
 
-const decadeData = [
-  { year: 2014, imports: 29716, impGrowth: null, impExtra: 1.7, exports: 30978, expGrowth: 6.3, expExtra: 1.9, balance: 1262, total: 60694 },
-  { year: 2015, imports: 31578, impGrowth: 6.3, impExtra: 1.9, exports: 32823, expGrowth: 6.0, expExtra: 1.7, balance: 1245, total: 64402 },
-  { year: 2016, imports: 31920, impGrowth: 1.1, impExtra: 2.0, exports: 33793, expGrowth: 3.0, expExtra: 1.8, balance: 1873, total: 65712 },
-  { year: 2017, imports: 36007, impGrowth: 12.8, impExtra: 2.0, exports: 37049, expGrowth: 9.6, expExtra: 1.9, balance: 1042, total: 73057 },
-  { year: 2018, imports: 37968, impGrowth: 5.4, impExtra: 2.0, exports: 40064, expGrowth: 8.1, expExtra: 1.9, balance: 2097, total: 78032 },
-  { year: 2019, imports: 39586, impGrowth: 4.3, impExtra: 2.0, exports: 38178, expGrowth: -4.7, expExtra: 1.8, balance: -1407, total: 77764 },
-  { year: 2020, imports: 32987, impGrowth: -16.7, impExtra: 1.9, exports: 32137, expGrowth: -15.8, expExtra: 1.7, balance: -850, total: 65124 },
-  { year: 2021, imports: 46202, impGrowth: 40.1, impExtra: 2.2, exports: 41806, expGrowth: 30.1, expExtra: 1.9, balance: -4397, total: 88008 },
-  { year: 2022, imports: 67769, impGrowth: 46.7, impExtra: 2.3, exports: 47450, expGrowth: 13.5, expExtra: 1.8, balance: -20319, total: 115218 },
-  { year: 2023, imports: 65408, impGrowth: -3.5, impExtra: 2.6, exports: 48432, expGrowth: 2.1, expExtra: 1.9, balance: -16975, total: 113840 },
-  { year: 2024, imports: 71281, impGrowth: 9.0, impExtra: 2.9, exports: 48771, expGrowth: 0.7, expExtra: 1.9, balance: -22510, total: 120052 }
-];
 
 const indiaWorldData = [
   { year: 2014, imports: 346527, impGrowth: null, exports: 239123, expGrowth: null, balance: -107404, total: 585649 },
@@ -85,6 +75,7 @@ const euWorldData = [
 ];
 
 export default function ExploreTradeData() {
+  const membership = useMembership();
   const [activeTab, setActiveTab] = useState('eu-india');
   const [keyFiguresTab, setKeyFiguresTab] = useState('groups');
   const [flowsChartView, setFlowsChartView] = useState('trends');
@@ -95,6 +86,32 @@ export default function ExploreTradeData() {
     : activeTab === 'india-world'
       ? indiaWorldData
       : euWorldData;
+
+  const downloadCsv = () => {
+    const note = activeTab === 'eu-india'
+      ? `# Source: ${goodsTradeSource}. Values in EUR million.`
+      : '# Values in EUR million, as published on euindiaconnect.com/explore-trade-data.';
+    const rows = activeData.map((d) =>
+      [d.year, d.imports, d.impGrowth ?? '', d.exports, d.expGrowth ?? '', d.balance, d.total].join(',')
+    );
+    const csv = [note, 'year,imports,imports_growth_pct,exports,exports_growth_pct,balance,total', ...rows].join('\n');
+    const url = URL.createObjectURL(new Blob([csv], { type: 'text/csv;charset=utf-8' }));
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${activeTab}-goods-trade-2014-2024.csv`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const tradeGate = (
+    <MemberGate
+      className="mt-2"
+      membership={membership}
+      title="Year-by-year tables, product sections and downloads are for members."
+      detail="Headline figures, the ten-year chart and broad product groups stay open. Members get the full tables behind them and CSV files to use in their own work."
+      benefits={['Full 2014–2024 tables with growth rates', 'Top HS and SITC product sections', 'CSV downloads', 'Every EU funding call, with daily alerts']}
+    />
+  );
 
   const chartOptions = {
     responsive: true,
@@ -176,48 +193,6 @@ export default function ExploreTradeData() {
     ]
   };
 
-  const mainSections = [
-    {
-      id: 'eu-india',
-      label: 'EU Trade with India',
-      icon: <ArrowRightLeft className="w-5 h-5" />,
-      subsections: [
-        { id: 'key-figures', label: 'Key Figures & 2024 Imports/Exports' },
-        { id: 'flows-balance', label: 'Trade Flows & Net Profile (2014-2024)' },
-        { id: 'sitc-flows', label: 'SITC Flows (2021-2024)' },
-        { id: 'hs-flows', label: 'HS Section Flows (2021-2024)' }
-      ]
-    },
-    {
-      id: 'india-world',
-      label: 'India Trade with World',
-      icon: <Globe2 className="w-5 h-5" />,
-      subsections: [
-        { id: 'india-balance', label: 'Trade Flows & Net Profile (2014-2024)' },
-        { id: 'india-partners', label: 'Top Trading Partners (2024)' }
-      ]
-    },
-    {
-      id: 'eu-world',
-      label: 'EU Trade with World',
-      icon: <TrendingUp className="w-5 h-5" />,
-      subsections: [
-        { id: 'eu-balance', label: 'Trade Flows & Net Profile (2014-2024)' },
-        { id: 'eu-partners', label: 'Top Trading Partners (2024)' },
-        { id: 'eu-products', label: 'Top Product Sections (2024)' }
-      ]
-    },
-    {
-      id: 'methodology',
-      label: 'Methodological Notes',
-      icon: <BookOpen className="w-5 h-5" />,
-      subsections: [
-        { id: 'notes-hs', label: 'HS Sections (Harmonized System)' },
-        { id: 'notes-sitc', label: 'SITC Sections & Groupings' }
-      ]
-    }
-  ];
-
   return (
     <>
       <Helmet>
@@ -252,7 +227,7 @@ export default function ExploreTradeData() {
         <div className="section-container space-y-16 pb-20">
           
           {/* Bilateral Indicators Grid */}
-          <section className="space-y-6">
+          <section className="space-y-6" data-guide="trade-indicators">
             <div className="flex items-center gap-3 text-primary dark:text-secondary font-extrabold text-sm tracking-widest uppercase">
               <Layers className="w-5 h-5" />
               <span>Bilateral Indicators (2024)</span>
@@ -363,17 +338,27 @@ export default function ExploreTradeData() {
               </div>
             </div>
 
-            <div className="flex justify-center pt-2">
+            <div className="flex flex-wrap justify-center gap-3 pt-2">
               <button
                 onClick={() => setShowRawDataTable(!showRawDataTable)}
                 className="inline-flex items-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-md"
               >
-                <FileSpreadsheet className="w-4 h-4 text-primary animate-pulse" />
+                <FileSpreadsheet className="w-4 h-4 text-primary" />
                 {showRawDataTable ? 'Hide Detailed Statistics Table' : 'View Full Historical Data Table (2014 - 2024)'}
               </button>
+              {membership.isMember && (
+                <button
+                  onClick={downloadCsv}
+                  className="inline-flex items-center gap-2 bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-6 py-3 rounded-xl text-xs font-bold transition-all shadow-md"
+                >
+                  Download CSV
+                </button>
+              )}
             </div>
 
-            {showRawDataTable && (
+            {showRawDataTable && !membership.isMember && tradeGate}
+
+            {showRawDataTable && membership.isMember && (
               <div className="space-y-3 animate-fade-in">
                 <div className="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40">
                   <table className="w-full text-left border-collapse text-xs font-semibold">
@@ -576,7 +561,8 @@ export default function ExploreTradeData() {
               )}
 
               {/* HS Sections Tab */}
-              {keyFiguresTab === 'hs-sections' && (
+              {keyFiguresTab !== 'groups' && !membership.isMember && tradeGate}
+              {keyFiguresTab === 'hs-sections' && membership.isMember && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in">
                   {/* Imports HS */}
                   <div className="bg-slate-50 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 space-y-4">
@@ -639,7 +625,7 @@ export default function ExploreTradeData() {
               )}
 
               {/* SITC Sections Tab */}
-              {keyFiguresTab === 'sitc-sections' && (
+              {keyFiguresTab === 'sitc-sections' && membership.isMember && (
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 animate-fade-in">
                   {/* Imports SITC */}
                   <div className="bg-slate-50 dark:bg-slate-950/40 border border-slate-200/80 dark:border-slate-800 rounded-2xl p-6 space-y-4">

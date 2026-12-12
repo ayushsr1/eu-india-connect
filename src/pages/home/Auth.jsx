@@ -1,5 +1,6 @@
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { setToken } from '../../utils/api';
 
 export default function Auth() {
   const location = useLocation();
@@ -7,16 +8,8 @@ export default function Auth() {
   const searchParams = new URLSearchParams(location.search);
 
   const planId = searchParams.get('plan') || location.state?.plan;
-  const planName = location.state?.planName;
-  const planPrice = location.state?.price;
   const modeParam = searchParams.get('mode') || location.state?.mode;
-
-  // Sign Up UI comes FIRST when selecting a tier plan or mode=signup
-  const [isLogin, setIsLogin] = useState(() => {
-    if (modeParam === 'login') return true;
-    if (modeParam === 'signup' || planId) return false;
-    return false;
-  });
+  const isLogin = modeParam === 'login';
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,12 +19,6 @@ export default function Auth() {
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
 
-  // Keep isLogin in sync if mode param changes
-  useEffect(() => {
-    if (modeParam === 'login') setIsLogin(true);
-    else if (modeParam === 'signup' || planId) setIsLogin(false);
-  }, [modeParam, planId]);
-
   const handleModeToggle = () => {
     const nextIsLogin = !isLogin;
     const nextParams = new URLSearchParams(location.search);
@@ -40,7 +27,6 @@ export default function Auth() {
     if (planId) nextParams.set('plan', planId);
 
     navigate(`${location.pathname}?${nextParams.toString()}`, { replace: true });
-    setIsLogin(nextIsLogin);
     setError('');
     setMessage('');
     setPassword('');
@@ -53,8 +39,9 @@ export default function Auth() {
     setMessage('');
     setLoading(true);
 
-    const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://localhost:1337';
-    const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || 'http://localhost:5173';
+    const API_BASE = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:1337' : '');
+    const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL
+      || (import.meta.env.DEV ? 'http://localhost:5173' : 'https://membership.euindiaconnect.com');
 
     const endpoint = `${API_BASE}/api/auth/users-auth`;
 
@@ -68,7 +55,7 @@ export default function Auth() {
       const response = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ email, password, isLogin, persona }),
+        body: JSON.stringify({ email, password, isLogin, persona, plan: planId || undefined }),
       });
 
       const data = await response.json();
@@ -79,15 +66,13 @@ export default function Auth() {
 
       // Store JWT token and persona on both Sign Up and Sign In
       let userPersona = persona;
-      let currentPlan = 'free'; // default tier
 
       if (data.token) {
-        localStorage.setItem('token', data.token);
+        setToken(data.token);
         try {
           const payload = JSON.parse(atob(data.token.split('.')[1]));
           userPersona = payload.persona || persona || 'business';
-          currentPlan = payload.planId || 'free'; // 🚀 Extract securely from JWT
-        } catch (err) {
+        } catch {
           // fallback
         }
       }

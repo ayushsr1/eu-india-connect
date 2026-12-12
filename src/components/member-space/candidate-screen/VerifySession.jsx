@@ -1,4 +1,4 @@
-import { useEffect, useState, useRef } from "react";
+import { useEffect, useMemo, useState, useRef } from "react";
 import { useParams } from "react-router-dom";
 import QRCode from "qrcode";
 import { ShieldCheck, QrCode, Smartphone, ExternalLink, Copy, Check } from "lucide-react";
@@ -8,22 +8,19 @@ export default function VerifySession() {
   const { sessionId } = useParams(); // Dynamic URL path parameter
   const canvasRef = useRef(null);
 
-  const [schemaId, setSchemaId] = useState("");
-  const [serviceName, setServiceName] = useState("");
-  const [sameDeviceUrl, setSameDeviceUrl] = useState("");
   const [copied, setCopied] = useState(false);
-  const [error, setError] = useState(false);
 
-  useEffect(() => {
+  const { schemaId, serviceName, error } = useMemo(() => {
     try {
       if (!sessionId) throw new Error("Missing session ID parameter");
 
       // 1. Direct key match from schemas.json
       if (schemasData[sessionId]) {
-        setSchemaId(schemasData[sessionId].schema_id);
-        setServiceName(schemasData[sessionId].name);
-        setError(false);
-        return;
+        return {
+          schemaId: schemasData[sessionId].schema_id,
+          serviceName: schemasData[sessionId].name,
+          error: false,
+        };
       }
 
       // 2. Base64 payload decoding fallback
@@ -34,28 +31,29 @@ export default function VerifySession() {
       
       if (!parsedData.s) throw new Error("Invalid Session Metadata Payload Context");
       
-      setSchemaId(parsedData.s);
-      setServiceName(parsedData.n || "EBSI Verifiable Credential");
-      setError(false);
+      return {
+        schemaId: parsedData.s,
+        serviceName: parsedData.n || "EBSI Verifiable Credential",
+        error: false,
+      };
     } catch (e) {
       console.error("Path processing structural decoding mismatch error:", e);
-      setError(true);
+      return { schemaId: "", serviceName: "", error: true };
     }
   }, [sessionId]);
+
+  const sameDeviceUrl = schemaId
+    ? "openid4vp://" +
+      `?client_id=${encodeURIComponent(window.location.origin + "/callback-page")}` +
+      `&response_type=vp_token` +
+      `&response_mode=fragment` +
+      `&presentation_definition_uri=${encodeURIComponent(window.location.origin + "/api/ebsi/definition?schema=" + schemaId)}`
+    : "";
 
   useEffect(() => {
     if (!schemaId) return;
 
     const baseDomain = window.location.origin;
-
-    // 1. Same-Device Flow [3.1]: Mobile switching utilizing client redirect targets
-    const sameDevicePayload = "openid4vp://" +
-      `?client_id=${encodeURIComponent(baseDomain + "/callback-page")}` +
-      `&response_type=vp_token` +
-      `&response_mode=fragment` +
-      `&presentation_definition_uri=${encodeURIComponent(baseDomain + "/api/ebsi/definition?schema=" + schemaId)}`;
-    
-    setSameDeviceUrl(sameDevicePayload);
 
     // 2. Cross-Device Flow [3.2]: Minimal matrix footprint using RFC9101 Request Object query configurations
     const crossDevicePayload = "openid4vp://" +

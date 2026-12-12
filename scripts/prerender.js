@@ -104,7 +104,7 @@ async function prerender() {
       headless: chromium.headless,
     });
   } catch (launchErr) {
-    console.warn("\n⚠️ Puppeteer failed to launch.");
+    console.warn("\n⚠️ Puppeteer failed to launch:", launchErr);
     console.warn("⚠️ Skipping static pre-rendering. Deploying as SPA.");
     server.close();
     return;
@@ -116,6 +116,10 @@ async function prerender() {
     await page.setViewport({ width: 1200, height: 800 });
 
     try {
+      // Lets client code skip visitor-only UI (the welcome guide) in the static snapshot.
+      await page.evaluateOnNewDocument(() => {
+        window.__PRERENDER__ = true;
+      });
       // Wait for document and module scripts, not a completely idle network.
       await page.goto(`http://localhost:${PORT}${route}`, {
         waitUntil: "domcontentloaded",

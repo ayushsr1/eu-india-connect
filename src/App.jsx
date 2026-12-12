@@ -12,6 +12,15 @@ import FTA2026 from "./pages/home/Fta2026";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
 import PillarDashboard from "./pages/pillars/PillarDashboard";
+import ConsultantsDirectory from "./pages/consultants/ConsultantsDirectory";
+import ConsultantProfile from "./pages/consultants/ConsultantProfile";
+import ColumnsIndex from "./pages/columns/ColumnsIndex";
+import ColumnArticle from "./pages/columns/ColumnArticle";
+import NewsIndex from "./pages/news/NewsIndex";
+import CompanyLookup from "./pages/tools/CompanyLookup";
+import FtaDutyLookup from "./pages/tools/FtaDutyLookup";
+import Verify from "./pages/tools/Verify";
+import Attestations from "./components/member-space/Attestations";
 
 // Economic Integration
 import EUIndiaTrade from "./pages/trade-and-economy/EUIndiaTrade";
@@ -58,6 +67,13 @@ export default function App() {
           <Route path="/fta-2026" element={<FTA2026 />} />
           <Route path="/tradedata" element={<TradeDataInsights />} />
           <Route path="/chambers" element={<BusinessChambersNetwork />} />
+          <Route path="/consultants" element={<ConsultantsDirectory />} />
+          <Route path="/consultants/:slug" element={<ConsultantProfile />} />
+          <Route path="/columns" element={<ColumnsIndex />} />
+          <Route path="/columns/:slug" element={<ColumnArticle />} />
+          <Route path="/news" element={<NewsIndex />} />
+          <Route path="/tools/company-lookup" element={<CompanyLookup />} />
+          <Route path="/tools/fta-duty-lookup" element={<FtaDutyLookup />} />
 
           {/* Economic Integration */}
           <Route path="/trade-and-economy/eu-india-trade" element={<EUIndiaTrade />} />
@@ -148,6 +164,9 @@ export default function App() {
           />
 
           <Route path="/member-space/translate" element={<Translate />} />
+          <Route path="/member-space/attestations" element={<ProtectedRoute><Attestations /></ProtectedRoute>} />
+          <Route path="/verify" element={<Verify />} />
+          <Route path="/verify/:id" element={<Verify />} />
 
           {/* About Us */}
           <Route path="/about-us" element={<AboutUs />} />

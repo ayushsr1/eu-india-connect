@@ -145,7 +145,6 @@ export default function StrategicNexus() {
                 </div>
 
                 <div className="mt-12 flex items-center gap-8 border-t border-border pt-8">
-                  <p className="text-sm text-slate-500 font-bold uppercase tracking-wider">Join 500+ policy experts reviewing this sector</p>
                   <Link 
                     to={active.link}
                     className="ml-auto btn btn-primary px-8 py-3.5 rounded-full text-sm text-center font-semibold transition-all hover:bg-secondary hover:text-white"

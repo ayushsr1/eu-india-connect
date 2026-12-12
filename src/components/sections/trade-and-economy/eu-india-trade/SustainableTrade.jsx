@@ -1,5 +1,5 @@
 import { sustainableTrade } from "../../../../content/trade-and-economy/eu-india-trade/sustainableTrade";
-import { useState, useEffect } from "react";
+import { createElement, useState } from "react";
 import { Globe, Leaf, Zap, RefreshCw, Cpu, ShieldCheck, ChevronRight } from "lucide-react";
 
 const ICON_MAP = {
@@ -17,13 +17,9 @@ const DOT = {
 };
 
 export default function SustainableTrade() {
-  const [activeIndex, setActiveIndex] = useState(0);
-
-  useEffect(() => {
-    if (typeof window !== "undefined" && window.innerWidth < 1024) {
-      setActiveIndex(-1); // Start collapsed on mobile so user sees all options
-    }
-  }, []);
+  const [activeIndex, setActiveIndex] = useState(() =>
+    typeof window !== "undefined" && window.innerWidth < 1024 ? -1 : 0
+  );
 
   const activeItem = sustainableTrade[activeIndex] || sustainableTrade[0];
   const ActiveIcon = ICON_MAP[activeItem?.tag] || Leaf;
@@ -32,12 +28,13 @@ export default function SustainableTrade() {
     const radius = 60;
     const circumference = 2 * Math.PI * radius;
     const strokeDashoffset = circumference - (item.heat / 100) * circumference;
+    const watermarkIcon = createElement(Icon, { size: 350, strokeWidth: 1 });
 
     return (
       <div className="bg-white rounded-[2rem] shadow-2xl border border-emerald-100/50 p-8 md:p-12 relative overflow-hidden transition-all duration-500 flex items-center w-full animate-fade-in mt-4 lg:mt-0 lg:h-full lg:min-h-0 flex-1">
         {/* Background watermark */}
         <div className="absolute -right-16 -bottom-16 opacity-[0.03] text-emerald-900 pointer-events-none transform rotate-12 transition-all duration-700">
-          <Icon size={350} strokeWidth={1} />
+          {watermarkIcon}
         </div>
 
         <div className="relative z-10 flex flex-col md:flex-row gap-12 items-center md:items-start w-full">

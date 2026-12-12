@@ -3,11 +3,7 @@ import { useState, useMemo, useEffect } from "react"
 import SEO from "../../../src/components/common/SEO"
 import cnData from "../../content/CN_Table.json"
 
-export default function HSCodeFinder() {
-  const [q, setQ] = useState("")
-  const [toast, setToast] = useState("")
-
-  const placeholders = [
+const placeholders = [
   "Try: basmati rice 100630...",
   "Try: pharma tablets 300490...",
   "Try: auto components 870899...",
@@ -18,11 +14,15 @@ export default function HSCodeFinder() {
   "Try: GPU 847180 processing units..."
 ]
 
-    const [phIndex, setPhIndex] = useState(0)
-    useEffect(()=>{
-    const id = setInterval(()=> setPhIndex(i=> (i+1)%placeholders.length), 2500)
+export default function HSCodeFinder() {
+  const [q, setQ] = useState("")
+  const [toast, setToast] = useState("")
+
+  const [phIndex, setPhIndex] = useState(0)
+  useEffect(() => {
+    const id = setInterval(() => setPhIndex((i) => (i + 1) % placeholders.length), 2500)
     return ()=>clearInterval(id)
-    }, [])
+  }, [])
 
   const results = useMemo(() => {
     if(!q || q.length < 2) return []

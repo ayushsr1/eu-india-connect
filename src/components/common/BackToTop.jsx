@@ -1,41 +1,29 @@
 import { useState, useEffect } from 'react';
 
+// Rendered inside the AI assistant launcher stack so the two never overlap.
 export default function BackToTop() {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    const toggleVisible = () => {
-      // Use window.scrollY (it's the modern standard over pageYOffset)
-      if (window.scrollY > 400) setVisible(true);
-      else setVisible(false);
-    };
-    window.addEventListener('scroll', toggleVisible);
-    return () => window.removeEventListener('scroll', toggleVisible);
+    const onScroll = () => setVisible(window.scrollY > 400);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
   }, []);
-
-  const scrollToTop = () => {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <button
-      onClick={scrollToTop}
+      type="button"
+      onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
       aria-label="Back to top"
-      className={`fixed bottom-6 right-6 z-10 p-3.5 rounded-full shadow-2xl transition-all duration-500 hover:scale-110 active:scale-95 ${
-        // Using 'bg-accent' keeps it tied to your central brand config
-        visible 
-          ? 'opacity-100 translate-y-0 bg-accent text-white' 
-          : 'opacity-0 translate-y-12 pointer-events-none'
+      tabIndex={visible ? 0 : -1}
+      aria-hidden={!visible}
+      className={`flex h-11 w-11 items-center justify-center rounded-full border border-ink-200 bg-white text-ink shadow-md transition-all duration-300 hover:bg-eu-700 hover:text-white ${
+        visible ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-3 opacity-0'
       }`}
     >
-      <svg 
-        className="w-5 h-5" 
-        fill="none" 
-        stroke="currentColor" 
-        viewBox="0 0 24 24" 
-        strokeWidth={2.5}
-      >
-        <path strokeLinecap="round" strokeLinejoin="round" d="M4.5 15.75l7.5-7.5 7.5 7.5" />
+      <svg className="h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" strokeWidth={2} aria-hidden="true">
+        <path strokeLinecap="square" d="M12 19V5M5 12l7-7 7 7" />
       </svg>
     </button>
   );

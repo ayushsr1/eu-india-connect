@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { tradeBodies } from "../../../../content/trade-and-economy/eu-india-trade/marketEntry";
 import { ExternalLink, MapPin, Building2, Search, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -66,9 +66,6 @@ export default function TradeBodiesDirectory() {
   const totalPages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
   const paginated = filtered.slice((page - 1) * PAGE_SIZE, page * PAGE_SIZE);
 
-  // Reset to page 1 whenever filter or search changes
-  useEffect(() => { setPage(1); setExpanded(null); }, [activeFilter, search]);
-
   return (
     <div className="w-full text-slate-900 dark:text-white">
 
@@ -98,7 +95,11 @@ export default function TradeBodiesDirectory() {
             type="text"
             placeholder="Search by country, sector, city..."
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => {
+              setSearch(e.target.value);
+              setPage(1);
+              setExpanded(null);
+            }}
             className="w-full pl-10 pr-4 py-3 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-sm font-medium text-slate-800 dark:text-slate-200 placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-400 transition-all"
           />
         </div>
@@ -108,7 +109,11 @@ export default function TradeBodiesDirectory() {
           {TYPE_FILTERS.map((f) => (
             <button
               key={f}
-              onClick={() => setActiveFilter(f)}
+              onClick={() => {
+                setActiveFilter(f);
+                setPage(1);
+                setExpanded(null);
+              }}
               className={`px-4 py-2 rounded-full text-xs font-bold border transition-all duration-200 cursor-pointer ${
                 activeFilter === f
                   ? "bg-blue-600 text-white border-transparent shadow-md"

@@ -223,12 +223,12 @@ export default function InvestmentOverview() {
       subtitle: "Removing bottlenecks, boosting ease of doing business",
       points: [
         "CETA offers duty-free access to 99% of India's exports to UK, covering nearly 100% trade value",
-        "EU FDI stock €140Bn+ · 6,005+ EU companies · 3.7Mn direct jobs in India",
+        "EU FDI stock €132.8Bn (2024) · some 6,000 EU companies · 3.7Mn direct jobs in India",
         "India–EFTA Desk: single-window for investors · Gateway to deeper engagement",
       ],
       metrics: [
-        { label: "FDI Stock", value: "€140Bn+" },
-        { label: "EU Companies", value: "6,005+" },
+        { label: "FDI Stock (2024)", value: "€132.8Bn" },
+        { label: "EU Companies", value: "~6,000" },
         { label: "Direct Jobs", value: "3.7Mn" }
       ]
     },

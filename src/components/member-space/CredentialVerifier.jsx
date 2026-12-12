@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
+import { apiJson } from "../../utils/api";
 import {
   ShieldCheck,
   FileKey,
@@ -21,43 +22,54 @@ import {
 
 export default function CredentialVerifier() {
   const navigate = useNavigate();
+
+  const [autoFill] = useState(() => {
+    if (typeof window === "undefined") return null;
+    const autoType = window.sessionStorage.getItem("autofill_type");
+    const autoVpJwt = window.sessionStorage.getItem("autofill_vpJwt");
+    const autoDid = window.sessionStorage.getItem("autofill_memberDid");
+    return autoVpJwt ? { type: autoType, token: autoVpJwt, did: autoDid } : null;
+  });
   
   // State variables for dropdown selector and text input fields
-  const [verifyType, setVerifyType] = useState("vc"); // Default selection path
-  const [tokenInput, setTokenInput] = useState("");
-  const [memberDid, setMemberDid] = useState("");
+  const [verifyType, setVerifyType] = useState(autoFill?.type || (autoFill ? "vp" : "vc")); // Default selection path
+  const [tokenInput, setTokenInput] = useState(autoFill?.token || "");
+  const [memberDid, setMemberDid] = useState(autoFill?.did || "");
   const [copied, setCopied] = useState(false);
   const [showRawJson, setShowRawJson] = useState(false);
   
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [attest, setAttest] = useState({ phase: "idle", path: "", error: "" });
+
+  const issueAttestation = async () => {
+    setAttest({ phase: "loading", path: "", error: "" });
+    const body = result?.type === "vp"
+      ? { vpJwt: tokenInput.trim(), ...(memberDid.trim() ? { holderDid: memberDid.trim() } : {}) }
+      : { vcJwt: tokenInput.trim() };
+    try {
+      const data = await apiJson("/api/attest/member-credential", { method: "POST", body, auth: true });
+      setAttest({ phase: "done", path: data.path, error: "" });
+    } catch (err) {
+      setAttest({ phase: "error", path: "", error: err.message });
+    }
+  };
 
   useEffect(() => {
-    // Check if real-time notification wrapper cached token credentials during navigation hops
-    const autoType = sessionStorage.getItem("autofill_type");
-    const autoVpJwt = sessionStorage.getItem("autofill_vpJwt");
-    const autoDid = sessionStorage.getItem("autofill_memberDid");
+    if (!autoFill) return;
 
-    if (autoVpJwt) {
-      // AUTO-FILL MAGIC: Populate values inside state values automatically
-      setVerifyType(autoType || "vp");
-      setTokenInput(autoVpJwt);
-      if (autoDid) setMemberDid(autoDid);
-
-      console.log("🎯 Automation pipeline success: Token credentials loaded cleanly into inputs!");
-
-      // Clear session entries immediately so inputs clear naturally if refreshed
-      sessionStorage.removeItem("autofill_type");
-      sessionStorage.removeItem("autofill_vpJwt");
-      sessionStorage.removeItem("autofill_memberDid");
-    }
-  }, []);
+    console.log("🎯 Automation pipeline success: Token credentials loaded cleanly into inputs!");
+    window.sessionStorage.removeItem("autofill_type");
+    window.sessionStorage.removeItem("autofill_vpJwt");
+    window.sessionStorage.removeItem("autofill_memberDid");
+  }, [autoFill]);
 
   async function handleVerify() {
     if (!tokenInput.trim()) return;
     setLoading(true);
     setResult(null);
     setShowRawJson(false);
+    setAttest({ phase: "idle", path: "", error: "" });
 
     // Assembling body configuration dynamically based on dropdown selection
     const payload = { type: verifyType };
@@ -77,7 +89,7 @@ export default function CredentialVerifier() {
       });
 
       const contentType = response.headers.get("content-type") || "";
-      if (!contentType.includes("application/json")) {
+      if (import.meta.env.DEV && !contentType.includes("application/json")) {
         try {
           response = await fetch("http://localhost:1337/api/ebsi/verify", {
             method: "POST",
@@ -414,6 +426,29 @@ export default function CredentialVerifier() {
                           </p>
                         </div>
                       )}
+                    </div>
+
+                    <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
+                      <p className="text-sm font-semibold text-white">Signed attestation</p>
+                      <p className="mt-1 text-xs text-slate-400">
+                        Create a public record that this credential checked out on EBSI today. Personal data in the credential is not included.
+                      </p>
+                      {attest.phase === "done" ? (
+                        <p className="mt-3 text-sm text-emerald-300">
+                          Created.{" "}
+                          <Link to={attest.path} className="underline underline-offset-4">Open the attestation</Link>
+                        </p>
+                      ) : (
+                        <button
+                          type="button"
+                          onClick={issueAttestation}
+                          disabled={attest.phase === "loading"}
+                          className="mt-3 px-4 py-2 rounded-xl bg-white text-slate-900 text-sm font-semibold disabled:opacity-60"
+                        >
+                          {attest.phase === "loading" ? "Signing…" : "Create signed attestation"}
+                        </button>
+                      )}
+                      {attest.phase === "error" && <p className="mt-2 text-xs text-red-300" role="alert">{attest.error}</p>}
                     </div>
 
                     {/* Raw JSON Debug View */}

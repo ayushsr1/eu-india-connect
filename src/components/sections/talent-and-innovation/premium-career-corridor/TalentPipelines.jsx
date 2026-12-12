@@ -75,6 +75,8 @@ export default function TalentPipelines() {
   const [animProgress, setAnimProgress] = useState(false);
 
   useEffect(() => {
+    // Reset the transition before replaying it for the newly selected profile.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setAnimProgress(false);
     const timer = setTimeout(() => setAnimProgress(true), 50);
     return () => clearTimeout(timer);

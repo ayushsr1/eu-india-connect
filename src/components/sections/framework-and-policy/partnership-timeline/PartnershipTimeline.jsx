@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useEffect, useRef } from "react";
 import { partnershipTimeline } from "../../../../content/framework-and-policy/partnership-timeline/partnershipTimeline";
 import { ChevronRight, Calendar, Users, Briefcase, Building2, GraduationCap } from "lucide-react";
 

@@ -243,8 +243,7 @@ app.get('/api/translation/cleanup', async (req, res) => {
     `;
     const deletedRows = await sql`
       DELETE FROM translation_results
-      WHERE status IN ('SUCCESS', 'FAILED')
-        AND updated_at < NOW() - (${TRANSLATION_RETENTION_DAYS} * INTERVAL '1 day')
+      WHERE updated_at < NOW() - (${TRANSLATION_RETENTION_DAYS} * INTERVAL '1 day')
       RETURNING request_id
     `;
     return res.status(200).json({ deletedCount: deletedRows.length });

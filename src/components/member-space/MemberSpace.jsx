@@ -7,7 +7,8 @@ import {
   ArrowRight,
   BarChart3,
   Zap,
-  Languages
+  Languages,
+  Stamp
 } from "lucide-react";
 import { Link } from "react-router-dom";
 
@@ -51,6 +52,16 @@ export default function MemberSpace() {
       icon: FileKey,
       color: "from-violet-500 to-purple-600",
       path: "/member-space/credential-verifier",
+      badge: "Available",
+    },
+    {
+      id: "attestations",
+      title: "Attestations",
+      description:
+        "Signed, shareable records of company register lookups and verified EBSI credentials. Revoke them at any time.",
+      icon: Stamp,
+      color: "from-slate-500 to-slate-700",
+      path: "/member-space/attestations",
       badge: "Available",
     },
     {

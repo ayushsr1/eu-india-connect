@@ -9,8 +9,26 @@ async function fetchDatasets() {
 
   const url = `https://data.europa.eu/api/hub/search/search?q=India+trade&filters=dataset&limit=100&page=0&sort=relevance+desc`;
 
-  const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
-  const data = await res.json();
+  let data;
+  try {
+    const res = await fetch(url, { headers: { 'Accept': 'application/json' } });
+    if (!res.ok) throw new Error(`EU data API returned status ${res.status}`);
+    data = await res.json();
+  } catch (fetchError) {
+    try {
+      const cachedData = JSON.parse(fs.readFileSync(OUTPUT, 'utf8'));
+      if (!Array.isArray(cachedData.datasets)) {
+        throw new Error('Cached EU data has no datasets array');
+      }
+
+      console.warn(`⚠️ EU data fetch failed (${fetchError.message}); using ${cachedData.datasets.length} cached datasets.`);
+      return;
+    } catch (cacheError) {
+      throw new Error(
+        `EU data fetch failed (${fetchError.message}) and no valid cached dataset is available (${cacheError.message}).`
+      );
+    }
+  }
 
   let results = data.result?.results || [];
   console.log(`Raw: ${results.length} / ${data.result?.count}`);

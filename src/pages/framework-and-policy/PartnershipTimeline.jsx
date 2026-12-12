@@ -153,8 +153,8 @@ const fullTimelineEvents = [
   {
     year: "2026",
     era: "2020s - Present",
-    title: "Historic FTA Signed",
-    desc: "A landmark Free Trade Agreement is concluded in New Delhi — creating the world's largest free trade zone by population, covering over 2 billion people and setting a new benchmark for global trade partnerships.",
+    title: "FTA Negotiations Concluded",
+    desc: "Negotiations on a landmark Free Trade Agreement are concluded in New Delhi on 27 January 2026 — creating the world's largest free trade zone by population, covering over 2 billion people and setting a new benchmark for global trade partnerships.",
     highlight: true,
     icon: <CheckCircle2 className="w-8 h-8" />,
   },

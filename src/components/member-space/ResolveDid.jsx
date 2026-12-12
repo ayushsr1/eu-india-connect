@@ -29,7 +29,7 @@ export default function ResolveDid() {
       });
 
       const contentType = response.headers.get("content-type") || "";
-      if (!contentType.includes("application/json")) {
+      if (import.meta.env.DEV && !contentType.includes("application/json")) {
         try {
           response = await fetch("http://localhost:1337/api/ebsi/resolveDid", {
             method: "POST",
@@ -44,7 +44,7 @@ export default function ResolveDid() {
       const text = await response.text();
       const data = JSON.parse(text);
       setResult(data);
-    } catch (error) {
+    } catch {
       setResult({ resolved: false, error: "Unable to resolve DID" });
     } finally {
       setLoading(false);

@@ -17,35 +17,46 @@ const BlueskyIcon = ({ size = 18, className = "" }) => (
 // Balanced footer navigation columns
 const FOOTER_SECTIONS = [
   {
-    title: "Explore",
+    title: "Topics and analysis",
     links: [
-      { name: "EU–India Trade", path: "/trade-and-economy/eu-india-trade" },
-      { name: "Investment Flows", path: "/trade-and-economy/investment-flows" },
-      { name: "Explore Trade Data", path: "/explore-trade-data" },
-      { name: "Strategic Agenda", path: "/framework-and-policy/strategic-agenda" },
-      { name: "Business Chambers", path: "/chambers" },
+      { name: "EU–India trade", path: "/trade-and-economy/eu-india-trade" },
+      { name: "Investment flows", path: "/trade-and-economy/investment-flows" },
+      { name: "Market access", path: "/trade-and-economy/market-access" },
+      { name: "News", path: "/news" },
+      { name: "Columns", path: "/columns" },
+      { name: "Strategic agenda", path: "/framework-and-policy/strategic-agenda" },
+      { name: "Policy briefs", path: "/framework-and-policy/policy-briefs" },
+      { name: "Talent and mobility", path: "/talent-and-innovation/talent-and-mobility" },
     ],
   },
   {
-    title: "Talent & Tech",
+    title: "Data and tools",
     links: [
-      { name: "Talent & Mobility", path: "/talent-and-innovation/talent-and-mobility" },
-      { name: "Premium Career Corridor", path: "/talent-and-innovation/premium-career-corridor" },
-      { name: "Industrial Tech & Innovation", path: "/talent-and-innovation/industrial-tech-innovation" },
-      { name: "Policy Briefs", path: "/framework-and-policy/policy-briefs" },
+      { name: "Trade data", path: "/explore-trade-data" },
+      { name: "HS code finder", path: "/misc/hs-codes" },
+      { name: "FTA duty lookup", path: "/tools/fta-duty-lookup" },
+      { name: "Funding and tenders", path: "/misc/eu-funding-and-tenders" },
+      { name: "Company lookup", path: "/tools/company-lookup" },
+      { name: "Verify an attestation", path: "/verify" },
+      { name: "Advisers", path: "/consultants" },
+      { name: "Business chambers", path: "/chambers" },
     ],
   },
   {
-    title: "Resources & Legal",
+    title: "About",
     links: [
-      { name: "About Us", path: "/about-us" },
-      { name: "Contact Us", path: "/contact-us" },
-      { name: "Privacy Policy", path: "/privacy-policy" },
-      { name: "Legal Disclaimers", path: "/legal" },
-      { name: "Terms & Rules", path: "/rules" },
+      { name: "About us", path: "/about-us" },
+      { name: "Contact", path: "/contact-us" },
+      { name: "Membership", path: "/membership-plans" },
+      { name: "Privacy policy", path: "/privacy-policy" },
+      { name: "Legal", path: "/legal" },
+      { name: "Terms", path: "/rules" },
     ],
   },
 ];
+
+const SOCIAL =
+  "grid place-items-center h-10 w-10 rounded-full bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-saffron hover:text-white hover:ring-saffron";
 
 // LinkedIn Follow Company component
 function LinkedInFollowButton({ companyId }) {
@@ -135,25 +146,21 @@ export default function Footer() {
   };
 
   return (
-    <footer className="relative bg-[#06080F] text-slate-300 border-t border-white/5 overflow-hidden">
-      {/* Decorative background glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-5xl h-[1px] bg-gradient-to-r from-transparent via-orange-500/70 to-transparent opacity-70"></div>
-      <div className="absolute -top-40 left-1/2 -translate-x-1/2 w-[800px] h-[400px] bg-gradient-to-r from-blue-600/20 to-orange-600/10 blur-[120px] rounded-full pointer-events-none"></div>
+    <footer className="relative isolate overflow-hidden bg-dark-mesh text-ink-200">
+      <div className="absolute left-0 top-0 h-1 w-full bg-brand" aria-hidden="true"></div>
 
-      <section className="container mx-auto px-6 py-16 lg:py-20 relative z-10">
+      <section className="wrap pt-20 pb-16 lg:pt-24 lg:pb-20 relative z-10">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-8">
           
           {/* Brand & Socials */}
           <div className="lg:col-span-3 space-y-6">
-            <h3 className="text-2xl font-bold tracking-tight text-white flex items-center gap-2">
-              <span className="aura-text">
-                EU–India
-              </span>
-              Connect
+            <h3 className="font-display text-4xl text-white flex items-baseline gap-2">
+              EU–India
+              <span className="bg-gradient-to-r from-saffron-300 to-saffron-500 bg-clip-text text-transparent">Connect</span>
             </h3>
             <p className="text-sm leading-relaxed text-slate-400">
-              A policy-focused platform analysing trade, digital cooperation,
-              mobility, and strategic relations between the EU and India.
+              Independent research, data and services on the partnership
+              between the European Union and India.
             </p>
 
             <div className="pt-2">
@@ -164,23 +171,23 @@ export default function Footer() {
                 </a>
               </p>
               
-              <div className="flex flex-wrap gap-3">
-                <a href="https://www.youtube.com/@EUIndiaConnect" target="_blank" rel="noreferrer" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="YouTube">
+              <div className="flex flex-wrap gap-2">
+                <a href="https://www.youtube.com/@EUIndiaConnect" target="_blank" rel="noreferrer" className={SOCIAL} aria-label="YouTube">
                   <Youtube size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="https://www.linkedin.com/company/eu-india-connect/" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="LinkedIn">
+                <a href="https://www.linkedin.com/company/eu-india-connect/" className={SOCIAL} aria-label="LinkedIn">
                   <Linkedin size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="https://www.facebook.com/euindiaconnect" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Facebook">
+                <a href="https://www.facebook.com/euindiaconnect" className={SOCIAL} aria-label="Facebook">
                   <Facebook size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="https://www.instagram.com/euindiaconnect/" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Instagram">
+                <a href="https://www.instagram.com/euindiaconnect/" className={SOCIAL} aria-label="Instagram">
                   <Instagram size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="https://x.com/EUIndiaConnect" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="X (Twitter)">
+                <a href="https://x.com/EUIndiaConnect" className={SOCIAL} aria-label="X (Twitter)">
                   <XIcon size={16} className="group-hover:scale-110 transition-transform" />
                 </a>
-                <a href="https://bsky.app/profile/euindiaconnect.bsky.social" className="p-2.5 rounded-full bg-slate-900 border border-slate-800 hover:border-orange-500/50 hover:bg-orange-500/10 hover:text-orange-400 transition-all text-slate-400 group" aria-label="Bluesky">
+                <a href="https://bsky.app/profile/euindiaconnect.bsky.social" className={SOCIAL} aria-label="Bluesky">
                   <BlueskyIcon size={18} className="group-hover:scale-110 transition-transform" />
                 </a>
               </div>
@@ -191,7 +198,7 @@ export default function Footer() {
           <div className="lg:col-span-6 grid grid-cols-1 sm:grid-cols-3 gap-8 md:gap-12">
             {FOOTER_SECTIONS.map((section) => (
               <div key={section.title} className="space-y-6">
-                <h4 className="text-slate-100 font-semibold text-sm uppercase tracking-wider">
+                <h4 className="text-[12px] font-semibold uppercase tracking-[0.08em] text-saffron-300">
                   {section.title}
                 </h4>
                 <ul className="space-y-3 text-sm">
@@ -199,7 +206,7 @@ export default function Footer() {
                     <li key={link.path}>
                       <Link 
                         to={link.path} 
-                        className="text-slate-400 hover:text-orange-400 hover:translate-x-1 inline-flex items-center gap-1.5 transition-all duration-300"
+                        className="text-white/70 hover:text-white inline-flex items-center gap-1.5 transition hover:translate-x-0.5"
                       >
                         {link.name}
                       </Link>
@@ -213,14 +220,13 @@ export default function Footer() {
           {/* Newsletter */}
           <div className="lg:col-span-3 space-y-6">
             <div>
-              <h4 className="text-slate-100 font-semibold text-sm uppercase tracking-wider mb-2">Stay Updated</h4>
-              <p className="text-sm text-slate-400">Subscribe for insights on EU–India cooperation.</p>
+              <h4 className="mb-2 text-[12px] font-semibold uppercase tracking-[0.08em] text-saffron-300">Newsletter</h4>
+              <p className="text-sm text-slate-400">Analysis and data on EU–India cooperation, by email.</p>
             </div>
 
             <form onSubmit={handleSubscribe} className="space-y-3">
-              <div className="relative group">
-                <div className="absolute -inset-0.5 bg-gradient-to-r from-blue-500 to-orange-500 rounded-lg blur opacity-25 group-hover:opacity-50 transition duration-500"></div>
-                <div className="relative flex rounded-lg overflow-hidden bg-slate-900 border border-slate-800 focus-within:border-orange-500/50 transition-all">
+              <div className="relative">
+                <div className="relative flex overflow-hidden rounded-full bg-white/[0.06] p-1 ring-1 ring-white/15 transition focus-within:ring-saffron">
                   <div className="pl-3 flex items-center justify-center text-slate-500">
                     <Mail size={16} />
                   </div>
@@ -228,16 +234,17 @@ export default function Footer() {
                     type="email"
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Enter your email..."
-                    className="bg-transparent px-3 py-2.5 text-sm outline-none flex-1 text-white placeholder:text-slate-600"
+                    placeholder="Email address"
+                    aria-label="Email address"
+                    className="min-w-0 flex-1 bg-transparent px-3 py-2.5 text-sm text-white outline-none placeholder:text-slate-500"
                     disabled={status === "loading"}
                   />
                   <button
                     type="submit"
                     disabled={status === "loading"}
-                    className="bg-aura-gradient text-white font-bold py-3 px-6 text-sm hover:shadow-lg transition-all active:bg-blue-600"
+                    className="shrink-0 rounded-full bg-saffron px-4 py-2.5 text-sm font-semibold text-white shadow-glow transition-colors hover:bg-white hover:text-ink"
                   >
-                    {status === "loading" ? "..." : "Join"}
+                    {status === "loading" ? "…" : "Subscribe"}
                   </button>
                 </div>
               </div>
@@ -249,7 +256,7 @@ export default function Footer() {
             </form>
 
             {/* LinkedIn Follow Company Widget */}
-            <div className="pt-4 border-t border-slate-800/80 mt-6 space-y-2">
+            <div className="pt-4 border-t border-white/10 mt-6 space-y-2">
               <span className="block text-xs font-semibold text-slate-400 uppercase tracking-wider">
                 Follow Us
               </span>
@@ -260,12 +267,12 @@ export default function Footer() {
       </section>
 
       {/* Bottom Bar */}
-      <div className="border-t border-white/5 bg-black/40 backdrop-blur-md relative z-10">
-        <div className="container mx-auto px-6 py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-slate-500">
+      <div className="border-t border-white/10 relative z-10">
+        <div className="wrap py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-white/50">
           <p>© {new Date().getFullYear()} EU–India Connect. Operated by DIALEKTIKA. All rights reserved.</p>
-          <div className="flex flex-wrap justify-center gap-4 md:gap-6 text-[10px] uppercase tracking-[0.2em] font-bold text-slate-500">
-            <span className="text-slate-600">Deepening cooperation through analysis</span>
-          </div>
+          <Link to="/sitemap" className="hover:text-white">
+            Sitemap
+          </Link>
         </div>
       </div>
     </footer>

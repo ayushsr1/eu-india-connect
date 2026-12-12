@@ -1,31 +1,19 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { Outlet, useLocation } from "react-router-dom";
 import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
-import BackToTop from "./components/common/BackToTop";
 import CookieConsent from "./components/common/CookieConsent";
 import Chatbot from "./components/Chatbot";
+import Guide from "./components/guide/Guide";
+import WelcomeModal from "./components/guide/WelcomeModal";
 import { trackPageView } from "./content/analytics";
 
 export default function Layout() {
-  const [openMenu, setOpenMenu] = useState(null);
-  const [lockedMenu, setLockedMenu] = useState(null);
   // Tracks when the minimized cookie widget is visible at bottom-right
   const [cookieBannerActive, setCookieBannerActive] = useState(false);
-  const navRef = useRef(null);
+  // The welcome guide waits until the visitor has answered the cookie notice.
+  const [cookiePending, setCookiePending] = useState(true);
   const location = useLocation();
-
-  // Close dropdown outside click
-  useEffect(() => {
-    const handleClickOutside = (e) => {
-      if (navRef.current && !navRef.current.contains(e.target)) {
-        setLockedMenu(null);
-        setOpenMenu(null);
-      }
-    };
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
 
   // Scroll to top + smooth behavior + track page views
   useEffect(() => {
@@ -54,7 +42,7 @@ export default function Layout() {
         if (targetPathname === currentPathname && !targetUrl.hash) {
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
-      } catch (err) {
+      } catch {
         // Safe fallback
       }
     };
@@ -64,22 +52,22 @@ export default function Layout() {
   }, []);
 
   return (
-    <div className="min-h-screen flex flex-col bg-surface font-sans">
-      <BackToTop />
-      <CookieConsent onVisibilityChange={setCookieBannerActive} />
+    <div className="min-h-screen flex flex-col bg-paper font-sans text-ink">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[3000] focus:bg-ink focus:px-4 focus:py-2 focus:text-paper"
+      >
+        Skip to content
+      </a>
+      <CookieConsent onVisibilityChange={setCookieBannerActive} onPendingChange={setCookiePending} />
+      <WelcomeModal />
 
-      <div className="sticky top-0 z-[999] w-full" ref={navRef}>
-        <Navbar
-          openMenu={openMenu}
-          setOpenMenu={setOpenMenu}
-          lockedMenu={lockedMenu}
-          setLockedMenu={setLockedMenu}
-        />
-      </div>
+      <Navbar />
       <main id="main-content" className="flex-1 w-full">
         <Outlet />
       </main>
       <Chatbot cookieBannerActive={cookieBannerActive} />
+      <Guide paused={cookiePending} />
       <Footer />
     </div>
   );

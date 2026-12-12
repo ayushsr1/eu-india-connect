@@ -74,6 +74,8 @@ export default function EUCultureAndHeritage() {
   }, [apiKey]);
 
   useEffect(() => {
+    // This effect owns the query-driven request lifecycle; the helper sets loading before fetching.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     searchEuropeana(query);
   }, [query, searchEuropeana]);
 

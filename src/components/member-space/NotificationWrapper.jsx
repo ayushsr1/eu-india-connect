@@ -13,8 +13,8 @@ export default function NotificationWrapper({ children }) {
         let res = await fetch("/api/ebsi/services/get-notification");
         const contentType = res.headers.get("content-type") || "";
         
-        if (!contentType.includes("application/json")) {
-          // Fallback to backend server on port 1337 if dev proxy doesn't handle it
+        if (import.meta.env.DEV && !contentType.includes("application/json")) {
+          // Dev only: fall back to the local backend on port 1337 if the dev proxy doesn't handle it
           try {
             res = await fetch("http://localhost:1337/api/ebsi/services/get-notification");
           } catch {
@@ -32,7 +32,7 @@ export default function NotificationWrapper({ children }) {
         if (data.hasNewNotification) {
           setActiveAlert(data.notification);
         }
-      } catch (err) {
+      } catch {
         // Silent catch for background notification poll
       }
     }, 3000);

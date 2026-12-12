@@ -1,198 +1,268 @@
-import React from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useState } from "react";
+import { Link } from "react-router-dom";
+import SEO from "../../components/common/SEO";
+import { FREE_CHECKS, FREE_READS, fmtDay, useMembership } from "../../utils/membership";
+import { fmtPrice, payForMembership, usePaymentConfig } from "../../utils/payments";
+
+const ROWS = [
+  {
+    area: "EU funding calls",
+    free: "How many calls close in the next 30 days, and the soonest one.",
+    member: "Every open and forthcoming call up to 90 days ahead, keyword search, and daily email alerts for up to five searches.",
+    link: "/misc/eu-funding-and-tenders",
+  },
+  {
+    area: "Company checks",
+    free: `${FREE_CHECKS} checks a month against EU VIES and the GLEIF register.`,
+    member: "Unlimited checks, and a signed record of each result you can show to others.",
+    link: "/tools/company-lookup",
+  },
+  {
+    area: "Columns and policy briefs",
+    free: `${FREE_READS} pieces a month in full.`,
+    member: "Every column, analysis, interview and policy brief, as soon as it is published.",
+    link: "/columns",
+  },
+  {
+    area: "Trade data",
+    free: "Headline figures, the ten-year chart and broad product groups.",
+    member: "Full 2014–2024 tables, top HS and SITC product sections, and CSV downloads.",
+    link: "/explore-trade-data",
+  },
+  {
+    area: "FTA duty lookup",
+    free: "Base rate, staging category, the year-1 rate and the end point for every line of both schedules.",
+    member: "The rate for each year until the end point, quota tables, and CSV download of any search.",
+    link: "/tools/fta-duty-lookup",
+  },
+  {
+    area: "Advisers",
+    free: "Every profile, with verification status and writing.",
+    member: "Introductions to the adviser you choose, usually within two working days.",
+    link: "/consultants",
+  },
+];
+
+const PLANS = [
+  { id: "academic", name: "Research and policy", who: "Universities, think tanks and policy teams following EU–India cooperation." },
+  { id: "professional", name: "Advisers and trade specialists", who: "Consultants, lawyers and trade specialists working between the two markets." },
+  { id: "corporate", name: "Companies and institutions", who: "Companies, chambers and public bodies entering the other market." },
+];
+
+const period = (days) => (days === 365 ? "one year" : `${days} days`);
+
+function PayButton({ plan, email, label, className, onPaid }) {
+  const [busy, setBusy] = useState(false);
+  const [error, setError] = useState("");
+  const pay = async () => {
+    setBusy(true);
+    setError("");
+    try {
+      const user = await payForMembership({ plan, email });
+      if (user) onPaid(user);
+    } catch (err) {
+      setError(err.status === 401 ? "Your session has ended. Sign in again to pay." : err.message || "The payment could not be completed.");
+    } finally {
+      setBusy(false);
+    }
+  };
+  return (
+    <>
+      <button type="button" onClick={pay} disabled={busy} className={`${className} disabled:cursor-wait disabled:opacity-60`}>
+        {busy ? "Opening payment…" : label}
+      </button>
+      {error && (
+        <p role="alert" className="mt-2 text-[14px] text-red-700">
+          {error}
+        </p>
+      )}
+    </>
+  );
+}
+
+function Status({ membership, pay, paid, onPaid }) {
+  const online = pay?.enabled;
+  const price = online ? fmtPrice(pay.amount, pay.currency) : null;
+  if (membership.isMember) {
+    return (
+      <div className="border border-verified bg-verified-soft p-6 text-verified">
+        <p className="eyebrow !text-verified">Your membership</p>
+        <p className="display mt-2 text-[28px] leading-tight">Active until {fmtDay(membership.memberUntil)}</p>
+        <p className="mt-1 text-[15px]">
+          {paid ? "Payment received. Thank you." : `${membership.daysLeft} ${membership.daysLeft === 1 ? "day" : "days"} left.`}
+        </p>
+        <Link to="/member-space" className="btn-ink mt-5">Open member space</Link>
+        {online && !paid && (
+          <div className="mt-5 border-t border-verified/30 pt-4 text-ink">
+            <p className="text-[15px]">
+              Pay now and {period(pay.days)} is added to the date above. {price}, paid once.
+            </p>
+            <PayButton plan={membership.plan} email={membership.email} label={`Pay ${price}`} className="btn-line mt-3" onPaid={onPaid} />
+          </div>
+        )}
+      </div>
+    );
+  }
+  if (membership.signedIn) {
+    return (
+      <div className="border border-ink bg-paper-3 p-6">
+        <p className="eyebrow">Your membership</p>
+        <p className="display mt-2 text-[28px] leading-tight text-ink">
+          {membership.memberUntil ? `Ended on ${fmtDay(membership.memberUntil)}` : "Not active"}
+        </p>
+        {online ? (
+          <>
+            <p className="mt-2 text-[15px] text-ink-700">
+              {price} for {period(pay.days)}, paid once. Nothing renews by itself.
+            </p>
+            <PayButton plan={membership.plan} email={membership.email} label={`Pay ${price}`} className="btn-ink mt-5" onPaid={onPaid} />
+            <p className="meta mt-3">
+              Paying for an organisation? <Link to="/contact-us" className="link-u">Ask for an invoice</Link>
+            </p>
+          </>
+        ) : (
+          <>
+            <p className="mt-2 text-[15px] text-ink-700">Your account has free access. Write to us and we will arrange membership by invoice.</p>
+            <Link to="/contact-us" className="btn-ink mt-5">Ask to renew</Link>
+          </>
+        )}
+      </div>
+    );
+  }
+  return (
+    <div className="border border-ink bg-paper-3 p-6">
+      <p className="eyebrow">First month</p>
+      <p className="display mt-2 text-[44px] leading-none text-ink">Free</p>
+      <p className="mt-3 text-[15px] text-ink-700">No card. Nothing renews by itself: after 30 days your account returns to free access.</p>
+      {online && <p className="mt-2 text-[15px] text-ink-700">After that, membership is {price} for {period(pay.days)}.</p>}
+      <a href="#join" className="btn-ink mt-5">Start your free month</a>
+      <p className="meta mt-3">
+        Already a member? <Link to="/auth?mode=login" className="link-u">Sign in</Link>
+      </p>
+    </div>
+  );
+}
 
 export default function MembershipPlans() {
-  const navigate = useNavigate();
-
-  // features: { label, highlight } — highlight = primary relevance for this type
-  const plans = [
-    {
-      id: 'academic',
-      name: 'Academic & Policy Researcher',
-      badge: 'Research Corridor',
-      emoji: '🎓',
-      color: 'border-slate-700 bg-slate-900/60',
-      buttonBg: 'bg-slate-700 hover:bg-slate-600 text-white',
-      features: [
-        { label: 'Strategic Policy Briefs & FTA 2026 Timelines',       highlight: true  },
-        { label: 'Bilateral Trade Datasets & Eurostat Intelligence',    highlight: true  },
-        { label: 'EBSI Verifiable Credential & Document Notarization',  highlight: true  },
-        { label: 'Schengen Tech Visa & Talent Mobility Corridors',      highlight: false },
-        { label: 'Full HS-Code Tariff Engine & Market Access Data',     highlight: false },
-        { label: 'Supply Chain Track & Trace Audit Streams',            highlight: false },
-        { label: 'Priority EU-India Business Chamber Networking',       highlight: false },
-        { label: 'Unlimited Community Forum Access',                    highlight: false },
-      ],
-    },
-    {
-      id: 'professional',
-      name: 'Trade Specialist & Consultant',
-      badge: 'Most Popular 🌟',
-      emoji: '💼',
-      popular: true,
-      color: 'border-blue-500 bg-gradient-to-b from-blue-950/80 to-slate-900 shadow-2xl scale-105',
-      buttonBg: 'bg-gradient-to-r from-orange-500 to-amber-600 hover:from-orange-600 hover:to-amber-700 text-white font-bold',
-      features: [
-        { label: 'Full HS-Code Tariff Engine & Market Access Data',     highlight: true  },
-        { label: 'Bilateral Trade Datasets & Eurostat Intelligence',    highlight: true  },
-        { label: 'Schengen Tech Visa & Talent Mobility Corridors',      highlight: true  },
-        { label: 'Priority EU-India Business Chamber Networking',       highlight: false },
-        { label: 'Supply Chain Track & Trace Audit Streams',            highlight: false },
-        { label: 'EBSI Verifiable Credential & Document Notarization',  highlight: false },
-        { label: 'Strategic Policy Briefs & FTA 2026 Timelines',        highlight: false },
-        { label: 'Unlimited Community Forum Access',                    highlight: false },
-      ],
-    },
-    {
-      id: 'corporate',
-      name: 'Corporate & Enterprise Network',
-      badge: 'Enterprise Institutional',
-      emoji: '🏢',
-      color: 'border-amber-500/50 bg-slate-900/80',
-      buttonBg: 'bg-blue-600 hover:bg-blue-700 text-white font-bold',
-      features: [
-        { label: 'Priority EU-India Business Chamber Networking',       highlight: true  },
-        { label: 'Supply Chain Track & Trace Audit Streams',            highlight: true  },
-        { label: 'EBSI Verifiable Credential & Document Notarization',  highlight: true  },
-        { label: 'Full HS-Code Tariff Engine & Market Access Data',     highlight: false },
-        { label: 'Bilateral Trade Datasets & Eurostat Intelligence',    highlight: false },
-        { label: 'Schengen Tech Visa & Talent Mobility Corridors',      highlight: false },
-        { label: 'Strategic Policy Briefs & FTA 2026 Timelines',        highlight: false },
-        { label: 'Unlimited Community Forum Access',                    highlight: false },
-      ],
-    },
-  ];
+  const membership = useMembership();
+  const pay = usePaymentConfig();
+  const [paid, setPaid] = useState(false);
+  const online = pay?.enabled;
+  const price = online ? fmtPrice(pay.amount, pay.currency) : null;
+  const onPaid = () => {
+    setPaid(true);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 font-sans py-16 px-4 sm:px-6 lg:px-8">
-      {/* 🏛️ Top Header */}
-      <div className="max-w-3xl mx-auto text-center mb-14">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/30 text-blue-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
-          <span>● Connect EU-India Trade with EBSI Mainnet</span>
-        </div>
+    <>
+      <SEO
+        title="Membership"
+        description="What EU-India Connect members get: every EU funding call with alerts, unlimited company checks, every column, full trade tables and introductions to advisers. First month free."
+        canonical="https://euindiaconnect.com/membership-plans"
+      />
 
-        <h1 className="text-4xl md:text-5xl font-extrabold text-white tracking-tight leading-tight">
-          Unlock EU-India Connect Membership
-        </h1>
-
-        {/* Free Trial Banner */}
-        <div className="mt-8 inline-flex flex-col items-center gap-2 px-8 py-5 rounded-2xl bg-gradient-to-r from-emerald-500/10 to-blue-500/10 border border-emerald-500/30 shadow-lg shadow-emerald-900/20">
-          <span className="text-3xl">🎁</span>
-          <p className="text-xl font-extrabold text-white tracking-tight">
-            Enjoy 1 month of the subscription for free
-          </p>
-          <p className="text-sm text-slate-400 font-medium">
-            No credit card needed &nbsp;·&nbsp; All features included &nbsp;·&nbsp; Cancel anytime
-          </p>
-        </div>
-
-        <div className="mt-6 flex justify-center items-center">
-          <div className="flex items-center gap-3 px-5 py-1.5 rounded-full border border-slate-800 bg-slate-900/50 backdrop-blur-sm text-sm shadow-sm shadow-black/10">
-            <span className="text-slate-400 font-medium">Already a member?</span>
-            <button
-              onClick={() => {
-                const token = localStorage.getItem('token');
-                if (token) {
-                  navigate('/member-space');
-                } else {
-                  navigate('/auth?mode=login', { state: { mode: 'login' } });
-                }
-              }}
-              className="group flex items-center gap-1.5 text-amber-400 hover:text-amber-300 font-bold transition-all duration-200 cursor-pointer select-none transform hover:scale-[1.02]"
-            >
-              <span>Sign In</span>
-              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1 text-xl leading-none">→</span>
-            </button>
+      <header className="border-b border-ink">
+        <div className="wrap grid gap-10 py-10 lg:grid-cols-12 lg:py-14">
+          <div className="lg:col-span-8">
+            <p className="eyebrow">Membership</p>
+            <h1 className="display mt-3 max-w-3xl text-[clamp(2rem,4vw,3.25rem)] !leading-[1.05] text-ink">What membership adds</h1>
+            <p className="mt-4 max-w-2xl text-[18px] leading-relaxed text-ink-700">
+              Free visitors see how many EU funding calls are closing, run {FREE_CHECKS} company checks a month and read {FREE_READS} columns.
+              Members see every call with daily alerts, check companies without limit, read everything and are introduced to advisers.
+            </p>
+          </div>
+          <div className="lg:col-span-4">
+            <Status membership={membership} pay={pay} paid={paid} onPaid={onPaid} />
           </div>
         </div>
-      </div>
+      </header>
 
-      {/* 💳 Plans Grid */}
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch mb-16 px-4">
-        {plans.map((plan) => (
-          <div
-            key={plan.id}
-            className={`rounded-3xl p-8 border transition-all duration-300 relative flex flex-col justify-between backdrop-blur-md hover:-translate-y-2 hover:shadow-2xl hover:shadow-black/30 group ${plan.color}`}
-          >
-            {/* Badge */}
-            {plan.badge && (
-              <div className="absolute -top-3.5 left-1/2 transform -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white text-[10px] font-black uppercase tracking-widest shadow-md shadow-orange-500/20 border border-orange-400/30 whitespace-nowrap">
-                {plan.badge}
-              </div>
-            )}
+      <section className="wrap py-12" aria-labelledby="compare-h">
+        <h2 id="compare-h" className="display text-[34px] text-ink">Free and member access</h2>
+        <div className="mt-6 border-y border-ink">
+          <div className="hidden grid-cols-[14rem_1fr_1fr] gap-6 border-b border-ink py-3 md:grid">
+            <span className="eyebrow">Area</span>
+            <span className="eyebrow">Free</span>
+            <span className="eyebrow !text-ink">Members</span>
+          </div>
+          <ul className="divide-y divide-rule">
+            {ROWS.map((r) => (
+              <li key={r.area} className="grid gap-3 py-5 md:grid-cols-[14rem_1fr_1fr] md:gap-6">
+                <Link to={r.link} className="font-display text-[22px] leading-tight text-ink hover:text-saffron-700">{r.area}</Link>
+                <p className="text-[15px] leading-relaxed text-ink-700">
+                  <span className="eyebrow mr-2 md:hidden">Free</span>
+                  {r.free}
+                </p>
+                <p className="flex gap-2 text-[15px] leading-relaxed text-ink">
+                  <span className="mt-[9px] h-1.5 w-1.5 shrink-0 bg-saffron" aria-hidden="true" />
+                  <span>
+                    <span className="eyebrow mr-2 !text-ink md:hidden">Members</span>
+                    {r.member}
+                  </span>
+                </p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
-            {/* Plan identity */}
-            <div className="mb-8">
-              <div className="text-4xl mb-3">{plan.emoji}</div>
-              <h3 className="text-xl font-bold text-white mb-1 tracking-tight group-hover:text-amber-400 transition-colors duration-200">
-                {plan.name}
-              </h3>
-
-              {/* Free trial pill */}
-              <div className="inline-flex items-center gap-1.5 mt-3 mb-5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-400 text-xs font-bold tracking-wide">
-                <span>✦</span> 1 month free — no credit card
-              </div>
-
-              <ul className="space-y-2.5 text-sm text-slate-300">
-                {/* Highlighted / primary features */}
-                {plan.features.filter(f => f.highlight).map((feat, idx) => (
-                  <li key={`h-${idx}`} className="flex items-start gap-3 leading-relaxed">
-                    <span className="flex-shrink-0 mt-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-amber-500/15 text-amber-400 text-[10px] font-bold border border-amber-500/30">
-                      ★
-                    </span>
-                    <span className="text-white font-semibold">{feat.label}</span>
-                  </li>
-                ))}
-
-                {/* Divider */}
-                <li className="pt-1 pb-0.5">
-                  <div className="flex items-center gap-2">
-                    <div className="flex-1 h-px bg-slate-800/70" />
-                    <span className="text-[10px] text-slate-600 font-semibold uppercase tracking-widest">also included</span>
-                    <div className="flex-1 h-px bg-slate-800/70" />
-                  </div>
+      {!membership.isMember && (
+        <section id="join" className="border-t border-ink bg-paper-3" aria-labelledby="join-h">
+          <div className="wrap py-12">
+            <h2 id="join-h" className="display text-[34px] text-ink">{membership.signedIn ? "Continue as a member" : "Start your free month"}</h2>
+            <p className="mt-3 max-w-2xl text-[16px] leading-relaxed text-ink-700">
+              Choose what describes you best. Access is the same for all three; your choice tells us what to cover next.
+              {membership.signedIn && online && ` Membership is ${price} for ${period(pay.days)}, paid once.`}
+            </p>
+            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+              {PLANS.map((p) => (
+                <li key={p.id} className="flex flex-col border border-ink bg-paper p-6">
+                  <p className="font-display text-[24px] leading-tight text-ink">{p.name}</p>
+                  <p className="mt-2 flex-1 text-[15px] leading-relaxed text-ink-700">{p.who}</p>
+                  {membership.signedIn && online ? (
+                    <div className="mt-6">
+                      <PayButton plan={p.id} email={membership.email} label={`Pay ${price}`} className="btn-ink" onPaid={onPaid} />
+                    </div>
+                  ) : membership.signedIn ? (
+                    <Link to="/contact-us" className="btn-line mt-6 self-start">Ask to renew</Link>
+                  ) : (
+                    <Link to={`/auth?mode=signup&plan=${p.id}`} state={{ mode: "signup", plan: p.id, planName: p.name }} className="btn-ink mt-6 self-start">
+                      Start free month
+                    </Link>
+                  )}
                 </li>
-
-                {/* Standard / secondary features */}
-                {plan.features.filter(f => !f.highlight).map((feat, idx) => (
-                  <li key={`s-${idx}`} className="flex items-start gap-3 leading-relaxed">
-                    <span className="flex-shrink-0 mt-0.5 flex h-4 w-4 items-center justify-center rounded-full bg-emerald-500/10 text-emerald-400 text-xs font-bold border border-emerald-500/20">
-                      <svg className="h-2.5 w-2.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="4">
-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
-                      </svg>
-                    </span>
-                    <span className="text-slate-400 font-medium">{feat.label}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            {/* CTA Button */}
-            <button
-              onClick={() => {
-                const token = localStorage.getItem('token');
-                if (token) {
-                  navigate('/member-space');
-                } else {
-                  navigate(`/auth?mode=signup&plan=${plan.id}`, {
-                    state: { mode: 'signup', plan: plan.id, planName: plan.name }
-                  });
-                }
-              }}
-              className={`w-full py-4 px-5 rounded-xl text-sm font-bold transition-all duration-200 shadow-lg cursor-pointer transform active:scale-[0.98] flex items-center justify-center gap-1.5 ${plan.buttonBg}`}
-            >
-              <span>Start Free — {plan.name.split(' ')[0]}</span>
-              <span className="inline-block transition-transform duration-200 group-hover:translate-x-1">→</span>
-            </button>
+              ))}
+            </ul>
           </div>
-        ))}
-      </div>
+        </section>
+      )}
 
-      {/* Bottom reassurance bar */}
-      <div className="max-w-2xl mx-auto text-center text-slate-500 text-xs space-y-1 pb-4">
-        <p>🔒 No payment details required during your free month</p>
-        <p>All three membership types receive identical access to every platform feature.</p>
-      </div>
-    </div>
+      <section className="border-t border-ink" aria-label="Questions">
+        <dl className="wrap grid gap-8 py-12 md:grid-cols-3">
+          <div>
+            <dt className="font-display text-[22px] text-ink">After 30 days</dt>
+            <dd className="mt-2 text-[15px] leading-relaxed text-ink-700">
+              {online
+                ? `Your account returns to free access. Nothing is charged automatically and nothing renews by itself. To stay a member, pay ${price} for ${period(pay.days)} on this page, or write to us for an invoice.`
+                : "Your account returns to free access. Nothing is charged and nothing renews by itself. To stay a member, write to us and we arrange membership by invoice."}
+            </dd>
+          </div>
+          <div>
+            <dt className="font-display text-[22px] text-ink">Where the data comes from</dt>
+            <dd className="mt-2 text-[15px] leading-relaxed text-ink-700">
+              Funding calls from the European Commission’s Funding &amp; Tenders Portal, company checks from EU VIES and GLEIF, trade figures from Eurostat.
+              Each page names its source.
+            </dd>
+          </div>
+          <div>
+            <dt className="font-display text-[22px] text-ink">Several people in one organisation</dt>
+            <dd className="mt-2 text-[15px] leading-relaxed text-ink-700">
+              Each person signs up with their own email. <Link to="/contact-us" className="link-u">Write to us</Link> and we will put the accounts on one invoice.
+            </dd>
+          </div>
+        </dl>
+      </section>
+    </>
   );
 }

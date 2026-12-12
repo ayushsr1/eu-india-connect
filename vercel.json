@@ -3,11 +3,22 @@
     { "handle": "filesystem" },
     { "src": "/api/translation/(.*)", "dest": "/api/translation.js" },
     { "src": "/api/market-data(.*)", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/metrics", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/company-check", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/tenders", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/tender-alerts(/.*)?", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/cms", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/news-refresh", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/ebsi/(.*)", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/attest(/.*)?", "dest": "/api/auth/users-auth.js" },
+    { "src": "/api/payments(/.*)?", "dest": "/api/auth/users-auth.js" },
+    { "src": "/.well-known/did.json", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/auth/(.*)", "dest": "/api/auth/users-auth.js" },
     { "src": "/.*", "dest": "/index.html" }
   ],
   "crons": [
-    { "path": "/api/translation/cleanup", "schedule": "0 3 * * *" }
+    { "path": "/api/translation/cleanup", "schedule": "0 4 * * *" },
+    { "path": "/api/news-refresh", "schedule": "0 5 * * *" },
+    { "path": "/api/tender-alerts/run", "schedule": "0 6 * * *" }
   ]
 }

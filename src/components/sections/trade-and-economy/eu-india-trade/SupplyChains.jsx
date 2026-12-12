@@ -37,7 +37,7 @@ export default function SupplyChains() {
     }, 1500);
   };
 
-  const getBentoBgClass = (id, index) => {
+  const getBentoBgClass = (id) => {
     if (id === "derisk") {
       return "md:col-span-2 lg:col-span-2 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-950 text-white border-slate-800 dark:border-slate-700 shadow-xl";
     }
@@ -93,9 +93,9 @@ export default function SupplyChains() {
 
         {/* Bento Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 auto-rows-min">
-          {supplyChains.map((item, i) => {
+          {supplyChains.map((item) => {
             const isDark = item.id === "derisk";
-            const bentoClass = getBentoBgClass(item.id, i);
+            const bentoClass = getBentoBgClass(item.id);
             const Icon = ICON_MAP[item.id] || Factory;
 
             return (
@@ -493,7 +493,7 @@ export default function SupplyChains() {
           0% { transform: translateX(0); }
           100% { transform: translateX(-33.33%); }
         }
-        .animate-\[ticker_25s_linear_infinite\] {
+        .animate-\\[ticker_25s_linear_infinite\\] {
           animation: ticker 25s linear infinite;
         }
       `}</style>

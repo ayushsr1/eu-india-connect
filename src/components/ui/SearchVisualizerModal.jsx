@@ -1,44 +1,88 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { X, Cpu, Sparkles, ArrowRight } from "lucide-react";
 import { KNOWLEDGE_INDEX } from "../../content/searchKnowledge";
+
+const LOADING_STEPS = [
+  { p: 20, text: "Scanning strategic policy index..." },
+  { p: 50, text: "Formatting bilateral alignment metrics..." },
+  { p: 80, text: "Preparing executive policy summary..." },
+  { p: 100, text: "Briefing Ready!" }
+];
+
+function checkOffTopic(query) {
+  const strategicTriggers = [
+    "trade", "tariff", "export", "import", "cbam", "bilateral", "fta", "market", "commerce", "economy", "goods", "services",
+    "talent", "mobility", "visa", "schengen", "blue card", "career", "jobs", "education", "student", "university", "exchange", "skills", "migration",
+    "startup", "venture", "investment", "funding", "incubator", "accelerator", "capital", "fdi", "investor", "founders", "unicorn", "co-investment",
+    "green", "hydrogen", "solar", "energy", "clean", "renewable", "carbon", "climate", "sustainability", "wind", "electric", "battery", "ev",
+    "digital", "regulation", "ai", "artificial intelligence", "tech", "data", "gdpr", "dpdp", "privacy", "ttc", "cyber", "semiconductor", "quantum", "standards",
+    "space", "satellites", "defense", "military", "security", "telecom", "maritime", "shipping", "agriculture", "pharma", "health", "cooperation", "policy",
+    "india", "eu", "europe", "hub", "connect", "agenda", "brief", "strategic", "partnership", "forum", "timeline", "framework", "action", "plan", "roadmap"
+  ];
+
+  const words = query.toLowerCase().split(/\s+/).filter((word) => word.length > 2);
+  const isStrategic = words.some((word) =>
+    strategicTriggers.some((trigger) => trigger.includes(word) || word.includes(trigger))
+  );
+  return !isStrategic && words.length > 0;
+}
+
+function synthesizeQuery(query) {
+  const normalized = query.trim().toLowerCase();
+  if (!normalized) return { data: KNOWLEDGE_INDEX[0], isOffTopic: false };
+
+  const matchedItem = KNOWLEDGE_INDEX.find((item) =>
+    item.keywords.some((keyword) =>
+      keyword.length > 0 &&
+      (normalized.includes(keyword) || (normalized.length >= 2 && keyword.includes(normalized)))
+    )
+  );
+  if (matchedItem) return { data: matchedItem, isOffTopic: false };
+
+  const isOffTopic = checkOffTopic(normalized);
+  if (isOffTopic) {
+    const tradeBaseline = KNOWLEDGE_INDEX.find((item) => item.id === "trade");
+    return {
+      data: {
+        ...tradeBaseline,
+        pivotTitle: `Bilateral Agricultural Regulations (Related to '${query}')`,
+        pivotText: `I noticed you searched for '${query}'. While our search corridor focuses on the EU-India Strategic Partnership, did you know that bilateral frameworks heavily govern agricultural imports (like cocoa tariffs or food security standards)? Let's explore how trade agreements govern cross-border commerce!`
+      },
+      isOffTopic: true
+    };
+  }
+
+  const capitalizedQuery = query.replace(/\b\w/g, (letter) => letter.toUpperCase());
+  let categoryName = "Strategic Bilateral Development Corridor";
+  if (normalized.match(/(tech|ai|quantum|digital|space|cyber|semiconductor|hardware)/)) {
+    categoryName = "Digital & DeepTech Collaboration";
+  } else if (normalized.match(/(green|energy|solar|hydrogen|climate|carbon|sustainability)/)) {
+    categoryName = "Clean Energy & Ecological Pact";
+  } else if (normalized.match(/(job|visa|career|student|exchange|education|mobility)/)) {
+    categoryName = "Bilateral Mobility Corridor";
+  }
+
+  return {
+    data: {
+      id: "synthesized",
+      title: `${capitalizedQuery} Strategic Alignment Hub`,
+      subtitle: `EU-India Co-innovation Blueprint • ${categoryName}`,
+      summary: `The EU and India are actively exploring strategic avenues for ${capitalizedQuery}. By aligning regional developmental goals, technical standards, and joint venture funds under the EU-India Trade & Technology Council (TTC) frameworks, both regions seek to scale security, efficiency, and sustainability in the ${capitalizedQuery} domain.`,
+      recommendations: [
+        `Formulate a shared standards guidelines paper under the next TTC summit.`,
+        `Initiate a dual-degree vocational exchange focusing on ${capitalizedQuery} architectures.`,
+        `Encourage joint venture syndication between EU VC and Indian tech accelerators.`
+      ]
+    },
+    isOffTopic: false
+  };
+}
 
 export default function SearchVisualizerModal({ query, onClose }) {
   const [loading, setLoading] = useState(true);
   const [progress, setProgress] = useState(0);
   const [loadingText, setLoadingText] = useState("Compiling bilateral policy parameters...");
-  const [synthesizedData, setSynthesizedData] = useState(null);
-  const [isOffTopic, setIsOffTopic] = useState(false);
-  const [originalQuery, setOriginalQuery] = useState(query);
-
-  const loaderIntervalRef = useRef(null);
-
-  // Status compilation steps
-  const loadingSteps = [
-    { p: 20, text: "Scanning strategic policy index..." },
-    { p: 50, text: "Formatting bilateral alignment metrics..." },
-    { p: 80, text: "Preparing executive policy summary..." },
-    { p: 100, text: "Briefing Ready!" }
-  ];
-
-  // Helper: check if a query is completely off-topic (joke queries or non-strategic terms)
-  const checkOffTopic = (q) => {
-    const strategicTriggers = [
-      "trade", "tariff", "export", "import", "cbam", "bilateral", "fta", "market", "commerce", "economy", "goods", "services",
-      "talent", "mobility", "visa", "schengen", "blue card", "career", "jobs", "education", "student", "university", "exchange", "skills", "migration",
-      "startup", "venture", "investment", "funding", "incubator", "accelerator", "capital", "fdi", "investor", "founders", "unicorn", "co-investment",
-      "green", "hydrogen", "solar", "energy", "clean", "renewable", "carbon", "climate", "sustainability", "wind", "electric", "battery", "ev",
-      "digital", "regulation", "ai", "artificial intelligence", "tech", "data", "gdpr", "dpdp", "privacy", "ttc", "cyber", "semiconductor", "quantum", "standards",
-      "space", "satellites", "defense", "military", "security", "telecom", "maritime", "shipping", "agriculture", "pharma", "health", "cooperation", "policy",
-      "india", "eu", "europe", "hub", "connect", "agenda", "brief", "strategic", "partnership", "forum", "timeline", "framework", "action", "plan", "roadmap"
-    ];
-    
-    const words = q.toLowerCase().split(/\s+/).filter(w => w.length > 2);
-    const isStrategic = words.some(word => 
-      strategicTriggers.some(trigger => trigger.includes(word) || word.includes(trigger))
-    );
-
-    return !isStrategic && words.length > 0;
-  };
+  const { data: synthesizedData, isOffTopic } = useMemo(() => synthesizeQuery(query), [query]);
 
   // Keyboard close trigger (Escape key)
   useEffect(() => {
@@ -61,82 +105,26 @@ export default function SearchVisualizerModal({ query, onClose }) {
   }, []);
 
   useEffect(() => {
-    const normalized = query.trim().toLowerCase();
-    
-    // Guard against empty queries
-    if (!normalized) {
-      setSynthesizedData(KNOWLEDGE_INDEX[0]); // default to trade
-      setIsOffTopic(false);
-      return;
-    }
-    
-    // 1. Search for a direct match in predefined indexes
-    let matchedItem = KNOWLEDGE_INDEX.find(item =>
-      item.keywords.some(keyword => 
-        keyword.length > 0 && 
-        (normalized.includes(keyword) || (normalized.length >= 2 && keyword.includes(normalized)))
-      )
-    );
-
-    if (matchedItem) {
-      setSynthesizedData(matchedItem);
-      setIsOffTopic(false);
-    } else {
-      const offTopic = checkOffTopic(normalized);
-      if (offTopic) {
-        setIsOffTopic(true);
-        const tradeBaseline = KNOWLEDGE_INDEX.find(item => item.id === "trade");
-        setSynthesizedData({
-          ...tradeBaseline,
-          pivotTitle: `Bilateral Agricultural Regulations (Related to '${query}')`,
-          pivotText: `I noticed you searched for '${query}'. While our search corridor focuses on the EU-India Strategic Partnership, did you know that bilateral frameworks heavily govern agricultural imports (like cocoa tariffs or food security standards)? Let's explore how trade agreements govern cross-border commerce!`
-        });
-      } else {
-        setIsOffTopic(false);
-        const capitalizedQuery = query.replace(/\b\w/g, l => l.toUpperCase());
-        
-        let categoryName = "Strategic Bilateral Development Corridor";
-        if (normalized.match(/(tech|ai|quantum|digital|space|cyber|semiconductor|hardware)/)) {
-          categoryName = "Digital & DeepTech Collaboration";
-        } else if (normalized.match(/(green|energy|solar|hydrogen|climate|carbon|sustainability)/)) {
-          categoryName = "Clean Energy & Ecological Pact";
-        } else if (normalized.match(/(job|visa|career|student|exchange|education|mobility)/)) {
-          categoryName = "Bilateral Mobility Corridor";
-        }
-
-        const compiledItem = {
-          id: "synthesized",
-          title: `${capitalizedQuery} Strategic Alignment Hub`,
-          subtitle: `EU-India Co-innovation Blueprint • ${categoryName}`,
-          summary: `The EU and India are actively exploring strategic avenues for ${capitalizedQuery}. By aligning regional developmental goals, technical standards, and joint venture funds under the EU-India Trade & Technology Council (TTC) frameworks, both regions seek to scale security, efficiency, and sustainability in the ${capitalizedQuery} domain.`,
-          recommendations: [
-            `Formulate a shared standards guidelines paper under the next TTC summit.`,
-            `Initiate a dual-degree vocational exchange focusing on ${capitalizedQuery} architectures.`,
-            `Encourage joint venture syndication between EU VC and Indian tech accelerators.`
-          ]
-        };
-        setSynthesizedData(compiledItem);
-      }
-    }
-
     let currentPct = 0;
-    loaderIntervalRef.current = setInterval(() => {
+    let completionTimeout;
+    const interval = setInterval(() => {
       currentPct += 2;
       setProgress(currentPct);
 
-      const matchedStep = loadingSteps.find(step => currentPct <= step.p);
+      const matchedStep = LOADING_STEPS.find(step => currentPct <= step.p);
       if (matchedStep) {
         setLoadingText(matchedStep.text);
       }
 
       if (currentPct >= 100) {
-        clearInterval(loaderIntervalRef.current);
-        setTimeout(() => setLoading(false), 150);
+        clearInterval(interval);
+        completionTimeout = setTimeout(() => setLoading(false), 150);
       }
     }, 12);
 
     return () => {
-      if (loaderIntervalRef.current) clearInterval(loaderIntervalRef.current);
+      clearInterval(interval);
+      clearTimeout(completionTimeout);
     };
   }, [query]);
 
@@ -187,7 +175,7 @@ export default function SearchVisualizerModal({ query, onClose }) {
             </div>
             <div>
               <h2 className="text-sm font-bold text-white leading-none">Bilateral Strategic Explorer</h2>
-              <p className="text-[10px] text-slate-400 mt-1">Topic: <span className="text-orange-400 font-mono font-semibold">"{originalQuery}"</span></p>
+              <p className="text-[10px] text-slate-400 mt-1">Topic: <span className="text-orange-400 font-mono font-semibold">"{query}"</span></p>
             </div>
           </div>
           <button 

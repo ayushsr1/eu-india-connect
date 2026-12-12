@@ -148,7 +148,7 @@ export default function InteractiveDashboard() {
     },
     {
       id: 4,
-      value: "€140B",
+      value: "€132.8B",
       label: "EU FDI Stock",
       subtitle: "Cumulative investment in India",
       change: "+100% Decade",
@@ -296,7 +296,7 @@ export default function InteractiveDashboard() {
   const centerTextPlugin = {
     id: 'centerText',
     beforeDraw(chart) {
-      const { ctx, width, height } = chart;
+      const { ctx } = chart;
       const meta = chart.getDatasetMeta(0);
       if (!meta.data[0]) return;
       const centerX = (chart.chartArea.left + chart.chartArea.right) / 2;
@@ -366,24 +366,7 @@ export default function InteractiveDashboard() {
     const fetchMetricsFromStrapi = async () => {
       console.log("Attempting to fetch metrics from Strapi API...");
       try {
-        const baseUrl = import.meta.env.VITE_STRAPI_URL;
-        const apiToken = import.meta.env.VITE_STRAPI_TOKEN;
-        console.log("Fetching metrics from Strapi API:", baseUrl, apiToken);
-
-        if (!baseUrl || !apiToken) {
-          console.warn("Missing environment variables inside production/local config!");
-          return;
-        }
-
-        const response = await fetch(
-          `${baseUrl}/api/metrics`,
-          {
-            headers: {
-              Authorization: `Bearer ${apiToken}`,
-              "Content-Type": "application/json",
-            },
-          }
-        );
+        const response = await fetch("/api/metrics");
         console.log("Strapi API response status:", response.status);
         const json = await response.json();
 
@@ -1105,7 +1088,7 @@ export default function InteractiveDashboard() {
                       </div>
                       <div className="p-2.5 bg-white dark:bg-slate-900 border border-secondary dark:border-secondary/80 rounded-xl bg-secondary/5 shadow-sm">
                         <div className="text-[9px] font-black text-secondary uppercase">2026</div>
-                        <div className="text-sm font-black text-secondary">€140 Billion</div>
+                        <div className="text-sm font-black text-secondary">€132.8 Billion</div>
                       </div>
                     </div>
                   </div>

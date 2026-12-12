@@ -156,6 +156,8 @@ export default function PillarDashboard({ pillar: propPillar }) {
   useEffect(() => {
     const countryKeys = Object.keys(data.countries || {});
     if (countryKeys.length > 0) {
+      // The selected country must follow the active pillar's available data.
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setSelectedCountryKey(countryKeys[0]);
     }
     setReadinessScore(null);

@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { Lightbulb, Euro, Globe2, Shield, Rocket, Building2, Scale, GraduationCap, Users } from 'lucide-react';
 import SEO from "../../../src/components/common/SEO"
 
-export default function TradeDataInsights() {
+export default function TradeDataInsights({ includeSeo = true }) {
 
   const [flippedCards, setFlippedCards] = useState({});
 
@@ -97,11 +97,13 @@ export default function TradeDataInsights() {
 
   return (
     <>
-      <SEO
-        title="Bilateral Pillars & Milestones"
-        description="Explore bilateral trade statistics, key milestones, commercial cooperation, and financial investments between the EU and India."
-        canonical="https://euindiaconnect.com/tradedata"
-      />
+      {includeSeo && (
+        <SEO
+          title="Bilateral Pillars & Milestones"
+          description="Explore bilateral trade statistics, key milestones, commercial cooperation, and financial investments between the EU and India."
+          canonical="https://euindiaconnect.com/tradedata"
+        />
+      )}
 
       <section aria-labelledby="trade-facts-title" className="w-full bg-[linear-gradient(112deg,#0b1d3a_0%,#123b79_35%,#1b345f_58%,#773d3a_80%,#c45a1d_100%)] border-t border-white/10 overflow-hidden py-24 relative shadow-2xl">
         <div className="section-container relative z-10">

@@ -1,23 +1,17 @@
-import { createContext, useContext, useState, useEffect } from "react";
-
-const AuthContext = createContext(null);
+import { useState } from "react";
+import { clearToken, getToken, setToken } from "../../utils/api";
+import { AuthContext } from "./auth-context-value";
 
 export function AuthProvider({ children }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-
-  // Check token on first load
-  useEffect(() => {
-    const token = localStorage.getItem("token");
-    setIsAuthenticated(!!token);
-  }, []);
+  const [isAuthenticated, setIsAuthenticated] = useState(() => !!getToken());
 
   const login = (token) => {
-    localStorage.setItem("token", token);
+    setToken(token);
     setIsAuthenticated(true);
   };
 
   const logout = () => {
-    localStorage.removeItem("token");
+    clearToken();
     setIsAuthenticated(false);
   };
 
@@ -26,8 +20,4 @@ export function AuthProvider({ children }) {
       {children}
     </AuthContext.Provider>
   );
-}
-
-export function useAuth() {
-  return useContext(AuthContext);
 }

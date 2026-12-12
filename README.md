@@ -10,6 +10,22 @@ The `/translate` page uses the European Commission eTranslation API. Configure t
 
 The app submits text to `/api/translation`, polls `/api/translation/status/:id`, and receives success and failure notifications under `/api/translation/`. Text snippets return translated text in the success notification, so a `deliveries` destination is not used.
 
+# Membership payments (Razorpay)
+
+Membership can be paid online with Razorpay Standard Checkout (`api/_lib/payments.js`). One payment adds `MEMBERSHIP_DAYS` to the member's current end date; it is a one-time order and nothing renews. Until the key, secret and price are set, the membership page keeps the "Ask to renew" (invoice) route.
+
+- `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`: API keys from the Razorpay Dashboard. Use test keys (`rzp_test_…`) first.
+- `RAZORPAY_WEBHOOK_SECRET`: secret of a Dashboard webhook pointing to `https://euindiaconnect.com/api/payments/webhook` with the `payment.captured` and `order.paid` events. The webhook credits payments whose browser closed before confirmation.
+- `MEMBERSHIP_PRICE`: price in the smallest currency unit (paise for INR, cents for EUR).
+- `MEMBERSHIP_CURRENCY`: optional, defaults to `INR`. Other currencies need international payments enabled on the Razorpay account.
+- `MEMBERSHIP_DAYS`: optional, defaults to `365`.
+
+Orders are recorded in the `payment_orders` table, created on first use. Staff can still set a membership by hand with `POST /api/auth/membership`.
+
+# FTA duty lookup data
+
+`/tools/fta-duty-lookup` reads `public/data/fta/*.json`, generated from the European Commission's published draft schedules of the EU–India agreement. To regenerate after a new text is published, run `python scripts/build-fta-schedules.py` (needs `pypdf`; downloads the PDFs, or pass `--eu` and `--india` with local files). Staging rules live in `src/utils/ftaStaging.js`.
+
 # React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.

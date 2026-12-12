@@ -89,7 +89,7 @@ export const marketAccessData = {
         "European investment continues to expand across manufacturing, clean energy, digital technologies, and advanced industrial sectors in India.",
 
       metrics: [
-        { value: "€140B", label: "EU FDI stock" },
+        { value: "€132.8B", label: "EU FDI stock (2024)" },
         { value: "3.7M", label: "Direct jobs supported" },
         { value: "35%", label: "Companies planning major investments" },
       ],

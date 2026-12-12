@@ -18,7 +18,9 @@ export default function SEO({
   const pageDescription =
     description ?? "Explore EU-India trade, investment, policy developments, and market intelligence.";
 
-  const pageUrl = canonical || url;
+  const pageUrl =
+    canonical ||
+    `https://euindiaconnect.com${typeof window !== "undefined" ? window.location.pathname : ""}`;
 
   if (import.meta.env.DEV) {
     if (!description) console.warn(`SEO: Missing description for "${pageTitle}"`);

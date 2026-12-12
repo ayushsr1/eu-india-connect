@@ -35,7 +35,7 @@ export default function AudienceSelector() {
           title: 'Investment Opportunities',
           desc: 'New FDI channels, joint ventures in manufacturing, renewables, and tech sectors.',
           highlight: 'FDI Simplified',
-          stats: '€132B FDI Stock'
+          stats: '€132.8B FDI Stock (2024)'
         },
         {
           icon: '🔗',
