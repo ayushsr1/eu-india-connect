@@ -6,6 +6,7 @@ import { getGeminiApiKey } from '../chat.js';
 import { existingUrls, saveNews, getJobState, markJobSuccess } from '../_lib/news.js';
 
 const MODEL = process.env.GEMINI_NEWS_MODEL || 'gemini-3.6-flash';
+const BOT_BLOCKED = new Set([401, 403, 429]);
 const DEFAULT_WINDOW_DAYS = 7;
 const MAX_WINDOW_DAYS = 30;
 // A run is considered missed when nothing has succeeded for this long.
@@ -98,7 +99,8 @@ export async function verifyItems(items, { fetchImpl = fetch, now = new Date(), 
           signal: AbortSignal.timeout(8000),
           headers: { 'User-Agent': 'EU-India-Connect-NewsCheck/1.0 (+https://euindiaconnect.com)' },
         });
-        if (!res.ok) return rejected.push({ url: item.url, reason: `HTTP ${res.status}` });
+        // Big publishers answer scripts with 401/403/429 even for live articles, so those count as reachable.
+        if (!res.ok && !BOT_BLOCKED.has(res.status)) return rejected.push({ url: item.url, reason: `HTTP ${res.status}` });
         finalUrl = normaliseUrl(res.url || item.url);
       } catch (error) {
         return rejected.push({ url: item.url, reason: `unreachable (${error.name})` });

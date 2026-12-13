@@ -1,4 +1,7 @@
 {
+  "functions": {
+    "api/auth/users-auth.js": { "maxDuration": 60 }
+  },
   "routes": [
     { "handle": "filesystem" },
     { "src": "/api/translation/(.*)", "dest": "/api/translation.js" },
