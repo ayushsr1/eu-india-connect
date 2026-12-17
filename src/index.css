@@ -223,6 +223,14 @@ body {
 .reveal-3 { animation-delay: .16s; }
 .reveal-4 { animation-delay: .24s; }
 
+/* homepage live-news strip */
+@keyframes ticker-in {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+.ticker-in { animation: ticker-in .4s ease-out both; }
+@media (prefers-reduced-motion: reduce) { .ticker-in { animation: none; } }
+
 /* hero slideshow */
 @keyframes kenburns {
   from { transform: scale(1.02); }

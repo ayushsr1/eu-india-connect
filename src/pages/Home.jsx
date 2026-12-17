@@ -1,7 +1,9 @@
 import SEO from "../components/common/SEO";
 import { getPillarFromHostname } from "../utils/subdomain";
 import PillarDashboard from "./pillars/PillarDashboard";
+import NewsTicker from "./home/institutional/NewsTicker";
 import Opening from "./home/institutional/Opening";
+import LiveBriefing from "./home/institutional/LiveBriefing";
 import Lead from "./home/institutional/Lead";
 import KeyFigures from "./home/institutional/KeyFigures";
 import LatestWork from "./home/institutional/LatestWork";
@@ -26,7 +28,9 @@ export default function Home() {
         canonical="https://euindiaconnect.com/"
       />
 
+      <NewsTicker />
       <Opening />
+      <LiveBriefing />
       <Lead />
       <KeyFigures />
       <LatestFromCms />
