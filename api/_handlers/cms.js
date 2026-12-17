@@ -141,7 +141,7 @@ export default async function handler(req, res) {
       const period = url.searchParams.get('period');
       const data = await listNews(clampLimit(url.searchParams.get('limit'), 20, 100), Object.hasOwn(PERIOD_DAYS, period) ? period : null);
       waitUntil(refreshNewsIfStale());
-      res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+      res.setHeader('Cache-Control', data.length ? 'public, s-maxage=300, stale-while-revalidate=86400' : 'no-store');
       return res.status(200).json({ data });
     } catch (error) {
       console.error('News lookup failed:', error.message);

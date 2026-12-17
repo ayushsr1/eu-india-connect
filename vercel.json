@@ -1,8 +1,12 @@
 {
   "functions": {
-    "api/auth/users-auth.js": { "maxDuration": 60 }
+    "api/auth/users-auth.js": { "maxDuration": 60 },
+    "api/cms.js": { "maxDuration": 300 },
+    "api/news-refresh.js": { "maxDuration": 300 }
   },
   "routes": [
+    { "src": "/api/cms", "dest": "/api/cms.js" },
+    { "src": "/api/news-refresh", "dest": "/api/news-refresh.js" },
     { "handle": "filesystem" },
     { "src": "/api/translation/(.*)", "dest": "/api/translation.js" },
     { "src": "/api/market-data(.*)", "dest": "/api/auth/users-auth.js" },
@@ -10,8 +14,6 @@
     { "src": "/api/company-check", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/tenders", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/tender-alerts(/.*)?", "dest": "/api/auth/users-auth.js" },
-    { "src": "/api/cms", "dest": "/api/auth/users-auth.js" },
-    { "src": "/api/news-refresh", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/ebsi/(.*)", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/attest(/.*)?", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/payments(/.*)?", "dest": "/api/auth/users-auth.js" },
