@@ -1,12 +1,11 @@
 {
   "functions": {
     "api/auth/users-auth.js": { "maxDuration": 60 },
-    "api/cms.js": { "maxDuration": 300 },
-    "api/news-refresh.js": { "maxDuration": 300 }
+    "api/news.js": { "maxDuration": 300 }
   },
   "routes": [
-    { "src": "/api/cms", "dest": "/api/cms.js" },
-    { "src": "/api/news-refresh", "dest": "/api/news-refresh.js" },
+    { "src": "/api/cms", "dest": "/api/news.js" },
+    { "src": "/api/news-refresh", "dest": "/api/news.js" },
     { "handle": "filesystem" },
     { "src": "/api/translation/(.*)", "dest": "/api/translation.js" },
     { "src": "/api/market-data(.*)", "dest": "/api/auth/users-auth.js" },
