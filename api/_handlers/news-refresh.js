@@ -1,17 +1,25 @@
-// News job (Vercel cron, with retries and an on-read fallback when a run is missed). Gemini searches Google for recent EU–India news,
-// every link is opened and checked against a list of trusted sources, and the
-// survivors are saved to the site's own database and link back to the original.
-import { GoogleGenAI } from '@google/genai';
-import { getGeminiApiKey } from '../chat.js';
+// News job (Vercel cron, with retries and an on-read fallback when a run is missed).
+// Official RSS feeds provide recent EU–India news; every link is checked against
+// a list of trusted sources before the survivors are saved to the site's database.
 import { existingUrls, saveNews, getJobState, markJobSuccess } from '../_lib/news.js';
 
-const MODEL = process.env.GEMINI_NEWS_MODEL || 'gemini-3.6-flash';
 const BOT_BLOCKED = new Set([401, 403, 429]);
 const DEFAULT_WINDOW_DAYS = 7;
 const MAX_WINDOW_DAYS = 30;
+const MAX_FEED_BYTES = 1_000_000;
 // A run is considered missed when nothing has succeeded for this long.
 export const STALE_AFTER_HOURS = 20;
 const TOPICS = ['trade', 'investment', 'policy', 'technology', 'mobility', 'climate-energy', 'other'];
+const NEWS_FEEDS = [
+  {
+    name: 'European Commission',
+    url: 'https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=100&pagenumber=0',
+  },
+  {
+    name: 'Press Information Bureau, India',
+    url: 'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3',
+  },
+];
 
 // Hostname suffixes we accept. Anything else is dropped, however plausible it looks.
 const TRUSTED_SOURCES = {
@@ -59,17 +67,73 @@ export function normaliseUrl(raw) {
   return u.toString();
 }
 
-export function parseItems(text) {
-  if (!text) return [];
-  const start = text.indexOf('[');
-  const end = text.lastIndexOf(']');
-  if (start === -1 || end <= start) return [];
-  try {
-    const parsed = JSON.parse(text.slice(start, end + 1));
-    return Array.isArray(parsed) ? parsed : [];
-  } catch {
-    return [];
-  }
+function decodeXml(value) {
+  const named = {
+    amp: '&',
+    apos: "'",
+    gt: '>',
+    lt: '<',
+    mdash: '—',
+    nbsp: ' ',
+    ndash: '–',
+    quot: '"',
+    rsquo: '’',
+    lsquo: '‘',
+    rdquo: '”',
+    ldquo: '“',
+  };
+  return value
+    .replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1')
+    .replace(/&#(?:x([0-9a-f]+)|([0-9]+));/gi, (match, hex, decimal) => {
+      const codePoint = Number.parseInt(hex || decimal, hex ? 16 : 10);
+      return codePoint <= 0x10ffff ? String.fromCodePoint(codePoint) : match;
+    })
+    .replace(/&([a-z]+);/gi, (match, name) => named[name.toLowerCase()] ?? match);
+}
+
+function xmlText(block, tag) {
+  const expression = new RegExp(`<${tag}\\b[^>]*>([\\s\\S]*?)<\\/${tag}\\s*>`, 'i');
+  const match = block.match(expression);
+  return match ? decodeXml(match[1]).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim() : '';
+}
+
+function feedDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? '' : date.toISOString().slice(0, 10);
+}
+
+export function parseFeed(xml, source) {
+  if (typeof xml !== 'string' || !/<rss\b/i.test(xml)) throw new Error('Unsupported or invalid RSS feed');
+  const blocks = [...xml.matchAll(/<item\b[^>]*>([\s\S]*?)<\/item\s*>/gi)];
+  return blocks.map(([, block]) => {
+    const url = xmlText(block, 'link');
+    const description = xmlText(block, 'description');
+    return {
+      title: xmlText(block, 'title'),
+      url,
+      source,
+      publishedOn: feedDate(xmlText(block, 'pubDate')),
+      summary: description || null,
+    };
+  });
+}
+
+export function isRelevant(item) {
+  const text = `${item.title} ${item.summary ?? ''}`.toLowerCase();
+  const mentionsIndia = /\b(india|indian)\b/.test(text);
+  const mentionsEurope = /\b(european union|european commission|european parliament|european|eu)\b/.test(text);
+  return mentionsIndia && mentionsEurope;
+}
+
+function topicFor(item) {
+  const text = `${item.title} ${item.summary ?? ''}`.toLowerCase();
+  if (/\b(trade|tariff|export|import|customs|free trade|fta)\b/.test(text)) return 'trade';
+  if (/\b(investment|investor|investors|capital)\b/.test(text)) return 'investment';
+  if (/\b(technology|digital|artificial intelligence|semiconductor|telecom)\b/.test(text)) return 'technology';
+  if (/\b(mobility|talent|visa|visas|student|students|migration)\b/.test(text)) return 'mobility';
+  if (/\b(climate|energy|renewable|hydrogen|green transition)\b/.test(text)) return 'climate-energy';
+  if (/\b(policy|diplomacy|summit|agreement|minister|commission|council)\b/.test(text)) return 'policy';
+  return 'other';
 }
 
 const clip = (s, n) => (typeof s === 'string' ? s.trim().slice(0, n) : null);
@@ -127,15 +191,21 @@ export async function verifyItems(items, { fetchImpl = fetch, now = new Date(), 
   return { kept, rejected };
 }
 
-function buildPrompt(today, days) {
-  return `Today is ${today}. Use Google Search to find news published in the last ${days} days about relations between the European Union (or EU member states) and India: trade and the EU–India free trade agreement, investment, policy and diplomacy, technology and the Trade and Technology Council, mobility and talent, climate and energy.
-
-Search the official sources first, for example: site:ec.europa.eu India, site:eeas.europa.eu India, site:pib.gov.in European Union, site:mea.gov.in European Union, site:commerce.gov.in EU. Then search reputable outlets (Reuters, Financial Times, The Hindu, Mint, The Economic Times, Business Standard, Euractiv, Politico Europe).
-
-Return ONLY a JSON array, no other text. Up to ${days > 10 ? 20 : 12} items, each:
-{"title": "headline as published", "url": "direct link to the article on the publisher's site", "source": "publisher name", "publishedOn": "YYYY-MM-DD", "summary": "one or two factual sentences from the article, no opinion", "topic": one of ${JSON.stringify(TOPICS)}}
-
-Only include articles you actually found in search results. Never invent or guess a URL or a date. If you find nothing, return [].`;
+async function fetchFeed(feed, fetchImpl = fetch) {
+  const response = await fetchImpl(feed.url, {
+    redirect: 'follow',
+    signal: AbortSignal.timeout(15000),
+    headers: {
+      Accept: 'application/rss+xml, application/xml, text/xml;q=0.9',
+      'User-Agent': 'EU-India-Connect-NewsCheck/1.0 (+https://euindiaconnect.com)',
+    },
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const length = Number(response.headers.get('content-length'));
+  if (Number.isFinite(length) && length > MAX_FEED_BYTES) throw new Error('Feed exceeds size limit');
+  const xml = await response.text();
+  if (new TextEncoder().encode(xml).byteLength > MAX_FEED_BYTES) throw new Error('Feed exceeds size limit');
+  return parseFeed(xml, feed.name);
 }
 
 /** After an outage, look back far enough to fill the gap (7 to 30 days). */
@@ -152,18 +222,28 @@ export async function isNewsStale() {
 }
 
 export async function runNewsJob() {
-  const apiKey = getGeminiApiKey();
-  if (!apiKey || !process.env.DATABASE_URL) throw new Error('Server configuration error');
+  if (!process.env.DATABASE_URL) throw new Error('Server configuration error');
 
   const days = await windowDays();
-  const ai = new GoogleGenAI({ apiKey });
-  const response = await ai.models.generateContent({
-    model: MODEL,
-    contents: buildPrompt(new Date().toISOString().slice(0, 10), days),
-    config: { tools: [{ googleSearch: {} }], temperature: 0.2 },
-  });
+  const feeds = await Promise.allSettled(NEWS_FEEDS.map((feed) => fetchFeed(feed)));
+  const feedErrors = [];
+  const candidates = [];
+  for (const [index, result] of feeds.entries()) {
+    if (result.status === 'fulfilled') {
+      candidates.push(...result.value.filter(isRelevant).map((item) => ({
+        ...item,
+        topic: topicFor(item),
+      })));
+    } else {
+      const failure = { source: NEWS_FEEDS[index].name, reason: result.reason.message };
+      feedErrors.push(failure);
+      console.warn(`News feed failed (${failure.source}): ${failure.reason}`);
+    }
+  }
+  if (feedErrors.length === NEWS_FEEDS.length) {
+    throw new Error(`All news feeds failed: ${feedErrors.map(({ source, reason }) => `${source}: ${reason}`).join('; ')}`);
+  }
 
-  const candidates = parseItems(response.text);
   const { kept, rejected } = await verifyItems(candidates, { maxAgeDays: days + 3 });
 
   const already = await existingUrls(kept.map((k) => k.url));
@@ -180,8 +260,15 @@ export async function runNewsJob() {
   }
 
   await markJobSuccess();
-  console.log(`News job (${days}d window): ${candidates.length} found, ${kept.length} verified, ${created.length} saved.`);
-  return { windowDays: days, found: candidates.length, verified: kept.length, saved: created.length, rejected };
+  console.log(`News job (${days}d window): ${candidates.length} relevant feed items, ${kept.length} verified, ${created.length} saved.`);
+  return {
+    windowDays: days,
+    found: candidates.length,
+    verified: kept.length,
+    saved: created.length,
+    feedErrors,
+    rejected,
+  };
 }
 
 export default async function handler(req, res) {
@@ -189,7 +276,7 @@ export default async function handler(req, res) {
   if (!secret || req.headers.authorization !== `Bearer ${secret}`) {
     return res.status(401).json({ error: 'Unauthorized' });
   }
-  if (!getGeminiApiKey() || !process.env.DATABASE_URL) {
+  if (!process.env.DATABASE_URL) {
     return res.status(500).json({ error: 'Server configuration error' });
   }
 
