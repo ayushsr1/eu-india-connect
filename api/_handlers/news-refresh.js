@@ -15,10 +15,15 @@ const NEWS_FEEDS = [
     name: 'European Commission',
     url: 'https://ec.europa.eu/commission/presscorner/api/rss?language=en&pagesize=100&pagenumber=0',
   },
+  // PIB's CDN often refuses non-browser clients; the publisher feeds below keep Indian coverage when it does.
   {
     name: 'Press Information Bureau, India',
     url: 'https://pib.gov.in/RssMain.aspx?ModId=6&Lang=1&Regid=3',
   },
+  { name: 'The Hindu', url: 'https://www.thehindu.com/news/international/feeder/default.rss' },
+  { name: 'The Hindu', url: 'https://www.thehindu.com/business/Economy/feeder/default.rss' },
+  { name: 'BusinessLine', url: 'https://www.thehindubusinessline.com/economy/feeder/default.rss' },
+  { name: 'Mint', url: 'https://www.livemint.com/rss/economy' },
 ];
 
 // Hostname suffixes we accept. Anything else is dropped, however plausible it looks.
