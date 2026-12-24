@@ -14,11 +14,11 @@ const didResolver = new Resolver({
 });
 
 export async function resolveDid(did) {
-  if (!did || typeof did !== "string") {
+  if (!did || typeof did !== "string" || !did.trim()) {
     throw new Error("A DID is required");
   }
 
-  return await didResolver.resolve(did);
+  return didResolver.resolve(did.trim());
 }
 
 export default async function handler(req, res) {
@@ -32,14 +32,22 @@ export default async function handler(req, res) {
   try {
     const { did } = req.body || {};
 
-    if (!did || typeof did !== "string") {
+    if (!did || typeof did !== "string" || !did.trim()) {
       return res.status(400).json({
         resolved: false,
         error: "A DID is required",
       });
     }
 
-    const didDocument = await resolveDid(did.trim());
+    const didDocument = await resolveDid(did);
+    const resolutionError = didDocument?.didResolutionMetadata?.error;
+    if (resolutionError) {
+      return res.status(resolutionError === "notFound" ? 404 : 422).json({
+        resolved: false,
+        error: resolutionError,
+        didDocument,
+      });
+    }
 
     return res.status(200).json({
       resolved: true,
@@ -48,9 +56,10 @@ export default async function handler(req, res) {
   } catch (error) {
     console.error("DID resolution failed:", error);
 
-    return res.status(400).json({
+    const message = error instanceof Error ? error.message : "Unable to resolve DID";
+    return res.status(message === "A DID is required" ? 422 : 502).json({
       resolved: false,
-      error: error instanceof Error ? error.message : "Unable to resolve DID",
+      error: message,
     });
   }
 }

@@ -63,6 +63,8 @@ function cleanProfile(p) {
         clientVerified: Boolean(clientVerified),
       })),
     identityStatus: p.identityStatus ?? 'pending',
+    identityVerificationMethod: p.identityVerificationMethod ?? null,
+    identityVerifiedAt: p.identityVerifiedAt ?? null,
     vatId: p.vatId ?? null,
     lei: p.lei ?? null,
     linkedin: p.linkedin ?? null,

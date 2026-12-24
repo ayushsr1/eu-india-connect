@@ -82,6 +82,8 @@ export function profileToConsultant(p) {
     })),
     verification: {
       identity: p.identityStatus === "verified" ? "verified" : "pending",
+      identityMethod: p.identityVerificationMethod ?? null,
+      identityVerifiedAt: p.identityVerifiedAt ?? null,
       company: { vatId: p.vatId ?? null, lei: p.lei ?? null },
     },
     links: { linkedin: safeUrl(p.linkedin), website: safeUrl(p.website) },

@@ -174,12 +174,21 @@ export default function ConsultantProfile() {
 
   const company = c.verification?.company ?? {};
   const hasCompanyIds = Boolean(company.vatId || company.lei);
+  const identitySource = c.verification.identityMethod === "ebsi_credential"
+    ? "EBSI credential"
+    : c.verification.identityMethod === "manual_review"
+      ? "EU–India Connect staff review"
+      : c.verification.identity === "verified"
+        ? "Method not recorded"
+        : "Pending";
   const checks = [
     {
       label: "Identity and documents",
-      source: "DigiLocker (India) · EBSI (EU)",
+      source: identitySource,
       done: c.verification.identity === "verified",
-      note: c.verification.identity === "verified" ? "Identity confirmed from government-issued records." : "Not yet connected. Verification opens as members are onboarded.",
+      note: c.verification.identity === "verified"
+        ? `${identitySource === "Method not recorded" ? "Verified; method not recorded" : "Verified"}${c.verification.identityVerifiedAt ? ` on ${new Date(c.verification.identityVerifiedAt).toLocaleDateString("en-GB")}` : ""}.`
+        : "Not yet verified. Verification is completed by EU–India Connect staff or an approved EBSI credential.",
     },
     {
       label: "Company registration",

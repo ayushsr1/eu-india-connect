@@ -40,18 +40,18 @@ export default function CredentialVerifier() {
   
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [attest, setAttest] = useState({ phase: "idle", path: "", error: "" });
+  const [attest, setAttest] = useState({ phase: "idle", path: "", error: "", identitySync: null });
 
   const issueAttestation = async () => {
-    setAttest({ phase: "loading", path: "", error: "" });
+    setAttest({ phase: "loading", path: "", error: "", identitySync: null });
     const body = result?.type === "vp"
       ? { vpJwt: tokenInput.trim(), ...(memberDid.trim() ? { holderDid: memberDid.trim() } : {}) }
       : { vcJwt: tokenInput.trim() };
     try {
       const data = await apiJson("/api/attest/member-credential", { method: "POST", body, auth: true });
-      setAttest({ phase: "done", path: data.path, error: "" });
+      setAttest({ phase: "done", path: data.path, error: "", identitySync: data.identitySync?.status ?? null });
     } catch (err) {
-      setAttest({ phase: "error", path: "", error: err.message });
+      setAttest({ phase: "error", path: "", error: err.message, identitySync: null });
     }
   };
 
@@ -69,7 +69,7 @@ export default function CredentialVerifier() {
     setLoading(true);
     setResult(null);
     setShowRawJson(false);
-    setAttest({ phase: "idle", path: "", error: "" });
+    setAttest({ phase: "idle", path: "", error: "", identitySync: null });
 
     // Assembling body configuration dynamically based on dropdown selection
     const payload = { type: verifyType };
@@ -434,10 +434,25 @@ export default function CredentialVerifier() {
                         Create a public record that this credential checked out on EBSI today. Personal data in the credential is not included.
                       </p>
                       {attest.phase === "done" ? (
-                        <p className="mt-3 text-sm text-emerald-300">
-                          Created.{" "}
-                          <Link to={attest.path} className="underline underline-offset-4">Open the attestation</Link>
-                        </p>
+                        <div className="mt-3 space-y-2 text-sm">
+                          <p className="text-emerald-300">
+                            Created.{" "}
+                            <Link to={attest.path} className="underline underline-offset-4">Open the attestation</Link>
+                          </p>
+                          {attest.identitySync && (
+                            <p className={attest.identitySync === "verified" || attest.identitySync === "already_manually_verified" ? "text-emerald-300" : "text-amber-300"} role="status">
+                              {{
+                                verified: "Your linked profile identity status was updated.",
+                                already_manually_verified: "Your profile is already verified by staff; that record was preserved.",
+                                profile_not_linked: "Your account is not linked to a Strapi profile. Staff must link it before automatic identity verification.",
+                                credential_not_approved: "This credential is valid, but its type or schema is not approved for identity verification.",
+                                holder_not_bound: "The credential is valid, but a matching signed presentation is required to verify profile identity.",
+                                not_configured: "Automatic profile verification is not configured yet; the signed attestation was still created.",
+                                failed: "The signed attestation was created, but the profile status could not be updated. Please contact staff.",
+                              }[attest.identitySync] ?? "The attestation was created, but profile identity was not updated."}
+                            </p>
+                          )}
+                        </div>
                       ) : (
                         <button
                           type="button"

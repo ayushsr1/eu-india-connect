@@ -18,6 +18,7 @@ import {
 } from './attest-store.js';
 import { parseCompanyQuery, lookupCompany } from '../_handlers/company-check.js';
 import { isActive } from './membership.js';
+import { syncApprovedIdentity } from './identity-verification.js';
 
 const DAILY_LIMIT = 50;
 const ID_RE = /^[A-Za-z0-9_-]{6,32}$/;
@@ -89,11 +90,12 @@ function fail(res, err, fallback) {
   return res.status(500).json({ error: fallback });
 }
 
-async function issue(res, { type, subject, expiresAt = null, userId }) {
+async function issue(res, { type, subject, expiresAt = null, userId }, afterSave) {
   const id = newAttestationId();
   const { jwt, issuedAt, url } = await signAttestation({ id, type, subject, expiresAt });
   await saveAttestation({ id, type, subject, jwt, issuedBy: userId, issuedAt, expiresAt });
-  return res.status(201).json({ id, url, path: `/verify/${id}`, jwt });
+  const extra = afterSave ? await afterSave({ id }) : {};
+  return res.status(201).json({ id, url, path: `/verify/${id}`, jwt, ...extra });
 }
 
 async function withinLimit(req, res) {
@@ -272,7 +274,24 @@ export function registerAttestationRoutes(app, { authenticateToken }) {
         network: 'EBSI pilot',
         verifiedAt: new Date().toISOString(),
       });
-      return await issue(res, { type: 'member_credential', subject, expiresAt, userId: req.user.userId });
+      return await issue(
+        res,
+        { type: 'member_credential', subject, expiresAt, userId: req.user.userId },
+        async () => {
+          try {
+            const identitySync = await syncApprovedIdentity({
+              userId: req.user.userId,
+              credential,
+              holderDid: bound ? holder : null,
+              subjectDid,
+            });
+            return { identitySync };
+          } catch (err) {
+            console.error('Automatic identity verification failed:', err.message);
+            return { identitySync: { status: 'failed' } };
+          }
+        }
+      );
     } catch (err) {
       return fail(res, err, 'Could not create the credential attestation.');
     }

@@ -22,6 +22,17 @@ Membership can be paid online with Razorpay Standard Checkout (`api/_lib/payment
 
 Orders are recorded in the `payment_orders` table, created on first use. Staff can still set a membership by hand with `POST /api/auth/membership`.
 
+# Identity verification
+
+Profile identity fields are editor-only in Strapi. After deploying the backend schema update, staff can link a website account to a profile by setting the profile's `websiteUserId`. Find the website account ID in the private Neon `users` table; never expose or accept this mapping from a public client.
+
+Automatic identity verification is deliberately disabled until an administrator configures both:
+
+- `STRAPI_URL` in the website deployment and the same long random `STRAPI_IDENTITY_TOKEN` secret in both the website and Strapi deployments. The token protects a narrow identity-sync endpoint; do not use a `VITE_` variable.
+- At least one EBSI allowlist in the website deployment: comma-separated `EBSI_IDENTITY_CREDENTIAL_TYPES` and/or `EBSI_IDENTITY_CREDENTIAL_SCHEMA_IDS`. If both are set, a credential must match at least one configured type and at least one configured schema. Empty allowlists never auto-verify.
+
+The website only updates a linked profile after EBSI verifies the credential and a signed presentation proves the holder DID matches the credential subject DID. A valid but unapproved credential still gets an attestation, but does not change profile identity status; the response's `identitySync.status` reports the reason. Manual reviews should set `identityStatus`, `identityVerificationMethod=manual_review`, `identityVerifiedAt`, and `identityVerifiedBy` in Strapi. The public profile displays the method and date, not the staff identity or account link.
+
 # FTA duty lookup data
 
 `/tools/fta-duty-lookup` reads `public/data/fta/*.json`, generated from the European Commission's published draft schedules of the EU–India agreement. To regenerate after a new text is published, run `python scripts/build-fta-schedules.py` (needs `pypdf`; downloads the PDFs, or pass `--eu` and `--india` with local files). Staging rules live in `src/utils/ftaStaging.js`.
