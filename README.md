@@ -24,7 +24,7 @@ Orders are recorded in the `payment_orders` table, created on first use. Staff c
 
 # Identity verification
 
-Profile identity fields are editor-only in Strapi. After deploying the backend schema update, staff can link a website account to a profile by setting the profile's `websiteUserId`. Find the website account ID in the private Neon `users` table; never expose or accept this mapping from a public client.
+Profile identity fields are editor-only in Strapi. Profiles created through partner registration are linked to the signed-in website account automatically (the server takes the account ID from the session, never from the form). For other profiles, staff can link a website account by setting the profile's `websiteUserId`. Find the website account ID in the private Neon `users` table; never expose or accept this mapping from a public client.
 
 Automatic identity verification is deliberately disabled until an administrator configures both:
 
@@ -32,6 +32,17 @@ Automatic identity verification is deliberately disabled until an administrator 
 - At least one EBSI allowlist in the website deployment: comma-separated `EBSI_IDENTITY_CREDENTIAL_TYPES` and/or `EBSI_IDENTITY_CREDENTIAL_SCHEMA_IDS`. If both are set, a credential must match at least one configured type and at least one configured schema. Empty allowlists never auto-verify.
 
 The website only updates a linked profile after EBSI verifies the credential and a signed presentation proves the holder DID matches the credential subject DID. A valid but unapproved credential still gets an attestation, but does not change profile identity status; the response's `identitySync.status` reports the reason. Manual reviews should set `identityStatus`, `identityVerificationMethod=manual_review`, `identityVerifiedAt`, and `identityVerifiedBy` in Strapi. The public profile displays the method and date, not the staff identity or account link.
+
+# Partner registration
+
+Advisers register for free at `/consultants/register`. They must be signed in to a website account. The form is checked in the browser and again on the server (`api/_lib/partner-registration.js`), then `POST /api/partners/register` sends it to Strapi, which saves it as an unpublished draft. Each website account can register once; `GET /api/partners/registration` reports `none`, `in_review` or `published`.
+
+Nothing is public until an editor publishes the draft in Strapi (Content Manager → Profile). Strapi refuses to publish a profile whose required fields are empty. Email and phone are private and never shown on the website.
+
+The website deployment needs:
+
+- `STRAPI_URL` and `STRAPI_IDENTITY_TOKEN`, the same secret as in Strapi. Registration returns 503 until both are set.
+- `BREVO_API_KEY` to email editors a review link for each new registration, sent to `ADMIN_EMAIL` when set, otherwise to the site address.
 
 # FTA duty lookup data
 

@@ -183,10 +183,11 @@ export default function ConsultantsDirectory() {
             <h2 className="display mt-2 text-4xl text-ink md:text-5xl">Work the corridor? Get listed.</h2>
             <p className="mt-4 max-w-2xl text-[16px] text-ink-700">
               A profile states your services by region, your track record, and what we have verified about you. Clients see evidence, not adjectives.
+              Registration is free; our editors review every profile before it is published.
             </p>
           </div>
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-end">
-            <Link to="/auth?mode=signup" className="btn-ink">Create a profile</Link>
+            <Link to="/consultants/register" className="btn-ink">Register as a partner (free)</Link>
             <Link to="/contact-us" className="btn-line">Ask us first</Link>
           </div>
         </div>

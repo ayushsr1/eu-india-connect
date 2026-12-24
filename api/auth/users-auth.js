@@ -25,6 +25,7 @@ import newsRefreshHandler from '../_handlers/news-refresh.js';
 import { registerPublicAttestationRoutes, registerAttestationRoutes, isAdmin } from '../_lib/attest-routes.js';
 import { ensureMembershipSchema, membershipOf, PLANS, TRIAL_DAYS } from '../_lib/membership.js';
 import { registerPaymentRoutes } from '../_lib/payments.js';
+import { registerPartnerRoutes } from '../_lib/partner-routes.js';
 
 const app = express();
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -144,6 +145,7 @@ app.post('/api/auth/membership', authenticateToken, async (req, res) => {
 
 registerAttestationRoutes(app, { authenticateToken });
 registerPaymentRoutes(app, { authenticateToken, generateToken, publicUser });
+registerPartnerRoutes(app, { authenticateToken });
 
 // CONSOLIDATED USER AUTHENTICATION
 app.post('/api/auth/users-auth', async (req, res) => {

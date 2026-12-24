@@ -14,6 +14,7 @@ import BusinessChambersNetwork from "./pages/home/Chambers";
 import PillarDashboard from "./pages/pillars/PillarDashboard";
 import ConsultantsDirectory from "./pages/consultants/ConsultantsDirectory";
 import ConsultantProfile from "./pages/consultants/ConsultantProfile";
+import PartnerRegistration from "./pages/consultants/PartnerRegistration";
 import ColumnsIndex from "./pages/columns/ColumnsIndex";
 import ColumnArticle from "./pages/columns/ColumnArticle";
 import NewsIndex from "./pages/news/NewsIndex";
@@ -68,6 +69,7 @@ export default function App() {
           <Route path="/tradedata" element={<TradeDataInsights />} />
           <Route path="/chambers" element={<BusinessChambersNetwork />} />
           <Route path="/consultants" element={<ConsultantsDirectory />} />
+          <Route path="/consultants/register" element={<PartnerRegistration />} />
           <Route path="/consultants/:slug" element={<ConsultantProfile />} />
           <Route path="/columns" element={<ColumnsIndex />} />
           <Route path="/columns/:slug" element={<ColumnArticle />} />

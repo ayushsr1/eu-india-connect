@@ -10,11 +10,17 @@ export default function Auth() {
   const planId = searchParams.get('plan') || location.state?.plan;
   const modeParam = searchParams.get('mode') || location.state?.mode;
   const isLogin = modeParam === 'login';
+  // Return to a page on this site after signing in, e.g. ?next=/consultants/register.
+  const nextParam = searchParams.get('next');
+  const nextPath = nextParam && /^\/(?!\/)[^\s\\]*$/.test(nextParam) ? nextParam : null;
+  const personaParam = searchParams.get('persona');
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
-  const [persona, setPersona] = useState('business');
+  const [persona, setPersona] = useState(
+    ['business', 'consultant', 'professional', 'policy', 'student'].includes(personaParam) ? personaParam : 'business'
+  );
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
@@ -82,8 +88,7 @@ export default function Auth() {
 
       setLoading(false);
 
-      // Redirect user directly into the NetworkSandbox
-      window.location.href = `${MEMBERSHIP_URL}/member-space`;
+      window.location.href = nextPath || `${MEMBERSHIP_URL}/member-space`;
 
     } catch (err) {
       setLoading(false);
