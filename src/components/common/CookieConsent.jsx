@@ -56,7 +56,7 @@ function Switch({ checked, locked, onChange, label }) {
 
 const noopSubscribe = () => () => {};
 
-export default function CookieConsent({ onVisibilityChange, onPendingChange }) {
+export default function CookieConsent({ onVisibilityChange }) {
   // False during server render/hydration, true afterwards, so the prerendered
   // HTML never contains the notice.
   const isMounted = useSyncExternalStore(noopSubscribe, () => true, () => false);
@@ -79,16 +79,11 @@ export default function CookieConsent({ onVisibilityChange, onPendingChange }) {
     if (getStoredConsent()?.analytics) initializeGA();
   }, []);
 
-  // The compact notice sits bottom-right, so tell the layout to lift the chat button.
+  // The slim bar sits along the bottom edge, so tell the layout to lift the chat button.
   useEffect(() => {
     if (!onVisibilityChange) return;
     onVisibilityChange(isMounted && consentGiven === null && !showSettings);
   }, [isMounted, consentGiven, showSettings, onVisibilityChange]);
-
-  // True until a choice is saved, including while the settings dialog is open.
-  useEffect(() => {
-    onPendingChange?.(isMounted && consentGiven === null);
-  }, [isMounted, consentGiven, onPendingChange]);
 
   if (!isMounted || consentGiven !== null) return null;
 
@@ -115,23 +110,24 @@ export default function CookieConsent({ onVisibilityChange, onPendingChange }) {
       <div
         role="region"
         aria-label="Cookie notice"
-        className="fixed bottom-4 left-4 right-4 z-[9998] border border-ink bg-paper-3 p-5 shadow-xl sm:left-auto sm:right-6 sm:bottom-6 sm:max-w-sm"
+        className="fixed inset-x-0 bottom-0 z-[9998] border-t border-ink-200 bg-white shadow-[0_-8px_28px_rgba(14,21,41,0.10)]"
       >
-        <p className="eyebrow !text-ink">Cookies</p>
-        <p className="mt-2 text-[14px] leading-relaxed text-ink-700">
-          We use a few cookies to remember your preferences and measure how the site is used. You decide which.
-        </p>
-        <div className="mt-4 grid grid-cols-2 gap-2">
-          <button type="button" onClick={rejectAll} className="btn-line !px-3 !py-2.5 text-[13px]">
-            Reject optional
-          </button>
-          <button type="button" onClick={acceptAll} className="btn-ink !px-3 !py-2.5 text-[13px]">
-            Accept all
-          </button>
+        <div className="wrap flex flex-col gap-3 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-6">
+          <p className="text-[14px] leading-snug text-ink-700">
+            We use cookies to remember your choices and measure how the site is used.{" "}
+            <button type="button" onClick={() => setShowSettings(true)} className="link-u whitespace-nowrap">
+              Choose individually
+            </button>
+          </p>
+          <div className="flex shrink-0 gap-2">
+            <button type="button" onClick={rejectAll} className="btn-line flex-1 !px-4 !py-2 text-[13px] sm:flex-none">
+              Reject optional
+            </button>
+            <button type="button" onClick={acceptAll} className="btn-ink flex-1 !px-4 !py-2 text-[13px] sm:flex-none">
+              Accept all
+            </button>
+          </div>
         </div>
-        <button type="button" onClick={() => setShowSettings(true)} className="link-u mt-3 text-[13px]">
-          Choose individually
-        </button>
       </div>
     );
   }

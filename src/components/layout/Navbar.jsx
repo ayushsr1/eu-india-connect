@@ -1,16 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "../../assets/images/Logo.webp";
 import SearchPalette from "../ui/SearchPalette";
-import { FxStrip } from "../common/FxStrip";
 import { clearToken, getToken } from "../../utils/api";
-import { MENUS, MEMBERSHIP_URL, isExternal } from "../../content/navigation";
-import { openGuide } from "../../utils/guide";
-import { ArrowRight, ChevronDown, Menu, Search, X } from "lucide-react";
+import { MENUS, PRIMARY_NAV, MEMBERSHIP_URL, isExternal } from "../../content/navigation";
+import { ChevronDown, Menu, Search, X } from "lucide-react";
 
-const CLOSED = { path: "", panel: false, mobile: false, user: false };
-const inSection = (menu, pathname) =>
-  menu.groups.some((g) => g.links.some((l) => !isExternal(l.path) && (pathname === l.path || pathname.startsWith(`${l.path}/`))));
+const CLOSED = { path: "", more: false, mobile: false, user: false };
 
 function MenuLink({ link, className, children, ...rest }) {
   return isExternal(link.path) ? (
@@ -24,60 +20,33 @@ function MenuLink({ link, className, children, ...rest }) {
   );
 }
 
-function MenuPanel({ menu }) {
+// The whole site map in one panel, five short columns. It is one click away, not in the way.
+function MorePanel() {
   return (
-    <div className="wrap grid grid-cols-12 gap-10 py-9">
-      <div className="col-span-3 rounded-2xl bg-aura-gradient p-6 text-white">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-saffron-300">{menu.label}</p>
-        <p className="mt-4 font-display text-[26px] leading-[1.15]">{menu.intro}</p>
-      </div>
-      <div className={`col-span-9 grid gap-10 ${menu.groups.length === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
-        {menu.groups.map((group) => (
-          <div key={group.title}>
-            <p className="eyebrow mb-3 px-3">{group.title}</p>
-            <ul className="space-y-1">
-              {group.links.map((link) => (
+    <div className="wrap grid grid-cols-5 gap-8 py-8">
+      {MENUS.map((menu) => (
+        <div key={menu.id}>
+          <p className="eyebrow mb-3">{menu.label}</p>
+          <ul className="space-y-1.5">
+            {menu.groups
+              .flatMap((g) => g.links)
+              .map((link) => (
                 <li key={link.path}>
-                  <MenuLink link={link} className="group block rounded-xl px-3 py-2.5 transition-colors hover:bg-eu-50" data-guide-link={link.path}>
-                    <span className="text-[16px] font-semibold leading-tight text-ink transition-colors group-hover:text-eu-700">
-                      {link.name}
-                      {isExternal(link.path) && <span className="ml-1.5 text-[15px]">↗</span>}
-                    </span>
-                    {link.desc && <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">{link.desc}</span>}
+                  <MenuLink link={link} className="block py-0.5 text-[15px] text-ink-700 transition-colors hover:text-eu-700">
+                    {link.name}
+                    {isExternal(link.path) && <span className="ml-1">↗</span>}
                   </MenuLink>
                 </li>
               ))}
-            </ul>
-          </div>
-        ))}
-      </div>
+          </ul>
+        </div>
+      ))}
     </div>
   );
 }
 
-function UtilityBar({ membershipUrl, isAuthenticated }) {
-  return (
-    <div className="bg-aura-dark text-white/80">
-      <div className="wrap flex h-9 items-center justify-between text-[12px] font-medium">
-        <FxStrip />
-        <div className="hidden items-center gap-6 sm:flex">
-          <button type="button" onClick={openGuide} className="text-white/70 transition-colors hover:text-white">
-            Show me around
-          </button>
-          <Link to="/contact-us" className="text-white/70 transition-colors hover:text-white">
-            Contact
-          </Link>
-          <a
-            href={isAuthenticated ? `${membershipUrl}/member-space` : `${membershipUrl}/membership-plans`}
-            className="rounded-full bg-white/10 px-3 py-0.5 text-saffron-200 ring-1 ring-white/15 transition-colors hover:bg-white/20 hover:text-white"
-          >
-            Member portal →
-          </a>
-        </div>
-      </div>
-    </div>
-  );
-}
+const navClass = ({ isActive }) =>
+  `rounded-full px-4 py-2 text-[15px] font-medium transition ${isActive ? "bg-eu-50 text-eu-700" : "text-ink-700 hover:bg-ink-50 hover:text-ink"}`;
 
 export default function Navbar() {
   const membershipUrl = MEMBERSHIP_URL;
@@ -94,13 +63,11 @@ export default function Navbar() {
       }),
     [pathname],
   );
-  const setPanelOpen = useCallback((v) => update((b) => ({ panel: typeof v === "function" ? v(b.panel) : v })), [update]);
+  const setMoreOpen = useCallback((v) => update((b) => ({ more: typeof v === "function" ? v(b.more) : v })), [update]);
   const setMobileOpen = useCallback((v) => update((b) => ({ mobile: typeof v === "function" ? v(b.mobile) : v })), [update]);
   const setUserMenuOpen = useCallback((v) => update((b) => ({ user: typeof v === "function" ? v(b.user) : v })), [update]);
   const open = ui.path === pathname ? ui : CLOSED;
-  const panelOpen = open.panel;
-  const openMenu = MENUS.find((m) => m.id === panelOpen);
-  const currentSection = MENUS.find((m) => inSection(m, pathname))?.id;
+  const moreOpen = open.more;
   const mobileOpen = open.mobile;
   const userMenuOpen = open.user;
 
@@ -134,12 +101,12 @@ export default function Navbar() {
   // Click outside closes the contents panel and user menu.
   useEffect(() => {
     const onDown = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) setPanelOpen(false);
+      if (headerRef.current && !headerRef.current.contains(e.target)) setMoreOpen(false);
       if (userMenuRef.current && !userMenuRef.current.contains(e.target)) setUserMenuOpen(false);
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
-  }, [setPanelOpen, setUserMenuOpen]);
+  }, [setMoreOpen, setUserMenuOpen]);
 
   // Cmd/Ctrl+K or "/" opens search; Escape closes panels.
   useEffect(() => {
@@ -152,14 +119,14 @@ export default function Navbar() {
         e.preventDefault();
         setSearchOpen(true);
       } else if (e.key === "Escape") {
-        setPanelOpen(false);
+        setMoreOpen(false);
         setMobileOpen(false);
         setUserMenuOpen(false);
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [setPanelOpen, setMobileOpen, setUserMenuOpen]);
+  }, [setMoreOpen, setMobileOpen, setUserMenuOpen]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -180,9 +147,7 @@ export default function Navbar() {
 
   return (
     <>
-      <UtilityBar membershipUrl={membershipUrl} isAuthenticated={isAuthenticated} />
-
-      <div className="sticky top-0 z-[999] border-b border-ink-200/70 bg-white/85 backdrop-blur-xl supports-[backdrop-filter]:bg-white/75" ref={headerRef}>
+      <div className="sticky top-0 z-[999] border-b border-ink-200/70 bg-white/90 backdrop-blur-xl supports-[backdrop-filter]:bg-white/80" ref={headerRef}>
         <div className="wrap flex h-[72px] items-center justify-between gap-6">
           <Link to="/" className="flex shrink-0 items-center gap-3" aria-label="EU–India Connect, home">
             <img src={logo} alt="" className="h-9 w-auto" width="48" height="36" />
@@ -191,44 +156,44 @@ export default function Navbar() {
             </span>
           </Link>
 
-          <nav className="hidden items-center gap-1 rounded-full border border-ink-200/70 bg-ink-50/70 p-1 lg:flex" aria-label="Primary">
-            {MENUS.map((menu) => {
-              const isOpen = panelOpen === menu.id;
-              const marked = panelOpen ? isOpen : currentSection === menu.id;
-              return (
-                <button
-                  key={menu.id}
-                  onClick={() => setPanelOpen((v) => (v === menu.id ? false : menu.id))}
-                  onMouseEnter={() => setPanelOpen((v) => (v ? menu.id : v))}
-                  aria-expanded={isOpen}
-                  aria-controls="nav-panel"
-                  data-guide-tab={menu.id}
-                  className={`relative flex items-center gap-1.5 rounded-full px-4 py-2 text-[14px] font-medium transition ${
-                    marked ? "bg-white text-eu-700 shadow-sm ring-1 ring-ink-200/70" : "text-ink-600 hover:bg-white/70 hover:text-ink"
-                  }`}
-                >
-                  {menu.label}
-                  <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />
-                </button>
-              );
-            })}
+          <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
+            {PRIMARY_NAV.map((item) => (
+              <NavLink key={item.path} to={item.path} className={navClass}>
+                {item.label}
+              </NavLink>
+            ))}
+            <button
+              onClick={() => setMoreOpen((v) => !v)}
+              aria-expanded={moreOpen}
+              aria-controls="nav-panel"
+              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition ${
+                moreOpen ? "bg-ink-50 text-ink" : "text-ink-700 hover:bg-ink-50 hover:text-ink"
+              }`}
+            >
+              More
+              <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${moreOpen ? "rotate-180" : ""}`} />
+            </button>
           </nav>
 
           <div className="flex items-center gap-3">
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden items-center gap-2.5 rounded-full border border-ink-200 bg-white px-3.5 py-2 text-[13px] text-ink-500 shadow-sm transition hover:border-eu-200 hover:text-ink md:flex"
+              className="hidden items-center gap-2 rounded-full border border-ink-200 bg-white px-3.5 py-2 text-[14px] text-ink-600 transition hover:border-eu-200 hover:text-ink md:flex"
               aria-label="Search the site"
             >
               <Search size={15} aria-hidden="true" />
               Search
-              <kbd className="rounded-md border border-ink-200 bg-ink-50 px-1.5 py-0.5 font-sans text-[11px] text-ink-500">⌘K</kbd>
             </button>
 
             {!isAuthenticated ? (
-              <a href={`${membershipUrl}/membership-plans`} className="btn-saffron hidden !px-5 !py-2.5 text-[13px] sm:inline-flex">
-                Join
-              </a>
+              <>
+                <Link to="/auth?mode=login" className="hidden px-2 py-2 text-[15px] font-medium text-ink-700 transition hover:text-ink sm:inline-flex">
+                  Sign in
+                </Link>
+                <a href={`${membershipUrl}/membership-plans`} className="btn-saffron hidden !px-5 !py-2.5 text-[14px] sm:inline-flex">
+                  Join
+                </a>
+              </>
             ) : (
               <div className="relative hidden sm:block" ref={userMenuRef}>
                 <button
@@ -278,20 +243,9 @@ export default function Navbar() {
           </div>
         </div>
 
-        {openMenu && (
+        {moreOpen && (
           <div id="nav-panel" className="hidden border-t border-ink-200/70 bg-white shadow-xl animate-fade-in lg:block">
-            <MenuPanel menu={openMenu} />
-            <div className="border-t border-ink-100 bg-aura-soft">
-              <div className="wrap flex items-center justify-between py-3 text-[13px]">
-                <span className="text-ink-600">
-                  The EU–India FTA was concluded on 27 January 2026.
-                </span>
-                <Link to="/fta-2026" className="inline-flex items-center gap-1.5 font-semibold text-eu-700 hover:text-eu-900">
-                  Read what it contains
-                  <ArrowRight size={14} aria-hidden="true" />
-                </Link>
-              </div>
-            </div>
+            <MorePanel />
           </div>
         )}
       </div>
@@ -308,42 +262,43 @@ export default function Navbar() {
             </button>
           </div>
 
-          <div className="wrap py-8">
-            <div className="space-y-10">
+          <div className="wrap py-6">
+            <ul className="divide-y divide-ink-100 border-y border-ink-100">
+              {PRIMARY_NAV.map((item) => (
+                <li key={item.path}>
+                  <Link to={item.path} className="flex items-center justify-between py-4 font-display text-[28px] leading-none text-ink">
+                    {item.label}
+                    <span aria-hidden="true" className="text-[20px] text-ink-400">→</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+
+            <p className="eyebrow mb-1 mt-8">More</p>
+            <div className="divide-y divide-ink-100">
               {MENUS.map((menu) => (
-                <section key={menu.id} className="rounded-3xl border border-ink-200/70 bg-paper-2 p-5">
-                  <h2 className="font-display text-4xl text-ink">{menu.label}</h2>
-                  <div className="mt-5 grid gap-6 sm:grid-cols-2">
-                    {menu.groups.map((group) => (
-                      <div key={group.title}>
-                        <p className="eyebrow mb-3">{group.title}</p>
-                        <ul className="space-y-2">
-                          {group.links.map((link) => (
-                            <li key={link.path}>
-                              <MenuLink link={link} className="text-[17px] font-medium text-ink hover:text-eu-700">
-                                {link.name}
-                              </MenuLink>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
-                    ))}
-                  </div>
-                </section>
+                <details key={menu.id} className="group py-1">
+                  <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-[17px] font-medium text-ink">
+                    {menu.label}
+                    <ChevronDown size={18} aria-hidden="true" className="text-ink-500 transition-transform group-open:rotate-180" />
+                  </summary>
+                  <ul className="space-y-1 pb-3 pl-1">
+                    {menu.groups
+                      .flatMap((g) => g.links)
+                      .map((link) => (
+                        <li key={link.path}>
+                          <MenuLink link={link} className="block py-2 text-[16px] text-ink-700 hover:text-eu-700">
+                            {link.name}
+                            {isExternal(link.path) && <span className="ml-1">↗</span>}
+                          </MenuLink>
+                        </li>
+                      ))}
+                  </ul>
+                </details>
               ))}
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
-              <button
-                type="button"
-                onClick={() => {
-                  setMobileOpen(false);
-                  openGuide();
-                }}
-                className="btn-line"
-              >
-                Show me around
-              </button>
               {isAuthenticated ? (
                 <>
                   <a href={`${membershipUrl}/member-space`} className="btn-ink">
@@ -354,9 +309,14 @@ export default function Navbar() {
                   </button>
                 </>
               ) : (
-                <a href={`${membershipUrl}/membership-plans`} className="btn-saffron">
-                  Join the network
-                </a>
+                <>
+                  <a href={`${membershipUrl}/membership-plans`} className="btn-saffron">
+                    Join
+                  </a>
+                  <Link to="/auth?mode=login" className="btn-line">
+                    Sign in
+                  </Link>
+                </>
               )}
             </div>
           </div>

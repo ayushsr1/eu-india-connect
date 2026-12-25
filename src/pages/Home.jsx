@@ -1,18 +1,13 @@
 import SEO from "../components/common/SEO";
 import { getPillarFromHostname } from "../utils/subdomain";
 import PillarDashboard from "./pillars/PillarDashboard";
-import NewsTicker from "./home/institutional/NewsTicker";
-import Opening from "./home/institutional/Opening";
-import LiveBriefing from "./home/institutional/LiveBriefing";
-import Lead from "./home/institutional/Lead";
-import KeyFigures from "./home/institutional/KeyFigures";
-import LatestWork from "./home/institutional/LatestWork";
-import LatestFromCms from "./home/institutional/LatestFromCms";
-import Events from "./home/institutional/Events";
-import DataTools from "./home/institutional/DataTools";
-import Services from "./home/institutional/Services";
-import AboutBlock from "./home/institutional/AboutBlock";
+import Start from "./home/start/Start";
+import WhatsNew from "./home/start/WhatsNew";
+import NextSteps from "./home/start/NextSteps";
 
+// The homepage does one job: send each visitor to the right tool in one click.
+// The older sections (ticker, briefing, slideshow, key figures, latest work, events,
+// data tools, services, about) are still in ./home/institutional but no longer shown here.
 export default function Home() {
   const activePillar = getPillarFromHostname();
 
@@ -28,17 +23,9 @@ export default function Home() {
         canonical="https://euindiaconnect.com/"
       />
 
-      <NewsTicker />
-      <Opening />
-      <LiveBriefing />
-      <Lead />
-      <KeyFigures />
-      <LatestFromCms />
-      <LatestWork />
-      <Events />
-      <DataTools />
-      <Services />
-      <AboutBlock />
+      <Start />
+      <WhatsNew />
+      <NextSteps />
     </>
   );
 }

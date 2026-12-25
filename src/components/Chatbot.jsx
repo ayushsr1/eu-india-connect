@@ -65,9 +65,9 @@ export default function Chatbot({ cookieBannerActive = false }) {
     }
   };
 
-  // While the compact cookie notice is visible at bottom-right, lift the chat button above it.
-  const MOBILE_OFFSET = '17rem';
-  const DESKTOP_OFFSET = '16.5rem';
+  // While the slim cookie bar is showing, lift the chat button above it.
+  const MOBILE_OFFSET = '9rem';
+  const DESKTOP_OFFSET = '5.5rem';
   const bottomOffset = cookieBannerActive
     ? (isDesktop ? DESKTOP_OFFSET : MOBILE_OFFSET)
     : '1.5rem';
@@ -82,14 +82,13 @@ export default function Chatbot({ cookieBannerActive = false }) {
         <BackToTop />
         <button
           onClick={() => setIsOpen(true)}
-          className="group flex items-center gap-2.5 rounded-full bg-aura-gradient py-2 pl-2 pr-4 text-white shadow-glow-eu ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:shadow-xl"
+          className="group flex items-center gap-2 rounded-full bg-aura-gradient py-1.5 pl-1.5 pr-4 text-white shadow-glow-eu ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:shadow-xl"
           aria-label="Open the AI assistant"
         >
           <span className="grid h-8 w-8 place-items-center rounded-full bg-white/15 transition group-hover:bg-saffron" aria-hidden="true">
             <Sparkles size={16} />
           </span>
           <span className="text-[14px] font-semibold">Ask</span>
-          <span className="hidden text-[13px] text-white/70 sm:inline">AI assistant</span>
         </button>
       </div>
 

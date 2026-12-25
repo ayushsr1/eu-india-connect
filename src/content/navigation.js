@@ -1,9 +1,18 @@
 export const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
 
-// The site's main navigation. The navbar, the sitemap page and the welcome guide
-// all read from here, so a tab or link renamed here is renamed everywhere.
-// Every top-level item opens a panel with the same structure: a short intro,
-// then two or three groups of links.
+// What visitors come to do, named in plain words. The header shows these directly,
+// with no dropdown to open first. Everything else sits under "More" (MENUS below).
+export const PRIMARY_NAV = [
+  { label: "EU funding", path: "/misc/eu-funding-and-tenders" },
+  { label: "Check a company", path: "/tools/company-lookup" },
+  { label: "Import duties", path: "/tools/fta-duty-lookup" },
+  { label: "News", path: "/news" },
+  { label: "Advisers", path: "/consultants" },
+];
+
+// The full site map. The "More" menu, the mobile menu and the sitemap page read
+// from here, so a link renamed here is renamed everywhere.
+// Every top-level item has a short intro, then two or three groups of links.
 export const MENUS = [
   {
     id: "topics",

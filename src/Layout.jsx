@@ -4,15 +4,11 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import CookieConsent from "./components/common/CookieConsent";
 import Chatbot from "./components/Chatbot";
-import Guide from "./components/guide/Guide";
-import WelcomeModal from "./components/guide/WelcomeModal";
 import { trackPageView } from "./content/analytics";
 
 export default function Layout() {
-  // Tracks when the minimized cookie widget is visible at bottom-right
+  // Tracks when the slim cookie bar is showing, so the floating buttons sit above it
   const [cookieBannerActive, setCookieBannerActive] = useState(false);
-  // The welcome guide waits until the visitor has answered the cookie notice.
-  const [cookiePending, setCookiePending] = useState(true);
   const location = useLocation();
 
   // Scroll to top + smooth behavior + track page views
@@ -59,15 +55,13 @@ export default function Layout() {
       >
         Skip to content
       </a>
-      <CookieConsent onVisibilityChange={setCookieBannerActive} onPendingChange={setCookiePending} />
-      <WelcomeModal paused={cookiePending} />
+      <CookieConsent onVisibilityChange={setCookieBannerActive} />
 
       <Navbar />
       <main id="main-content" className="flex-1 w-full">
         <Outlet />
       </main>
       <Chatbot cookieBannerActive={cookieBannerActive} />
-      <Guide />
       <Footer />
     </div>
   );
