@@ -1,17 +1,43 @@
 export const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
 
-// What visitors come to do, named in plain words. The header shows these directly,
-// with no dropdown to open first. Everything else sits under "More" (MENUS below).
-export const PRIMARY_NAV = [
-  { label: "EU funding", path: "/misc/eu-funding-and-tenders" },
-  { label: "Check a company", path: "/tools/company-lookup" },
-  { label: "Import duties", path: "/tools/fta-duty-lookup" },
+// The header keeps to one menu ("Explore") and two plain links. The menu is grouped by
+// what visitors came to do, not by how the site is organised.
+export const HEADER_LINKS = [
   { label: "News", path: "/news" },
   { label: "Advisers", path: "/consultants" },
 ];
 
-// The full site map. The "More" menu, the mobile menu and the sitemap page read
-// from here, so a link renamed here is renamed everywhere.
+export const EXPLORE = [
+  {
+    title: "Find opportunities",
+    links: [
+      { name: "EU funding and tenders", path: "/misc/eu-funding-and-tenders", desc: "Open calls, soonest deadline first" },
+      { name: "The EU–India trade deal", path: "/fta-2026", desc: "What the agreement changes, in plain language" },
+      { name: "Trade data", path: "/explore-trade-data", desc: "What each side buys from the other" },
+      { name: "Career corridor", path: "/talent-and-innovation/premium-career-corridor", desc: "Routes for Indian talent into Europe" },
+    ],
+  },
+  {
+    title: "Avoid costly mistakes",
+    links: [
+      { name: "Check a company", path: "/tools/company-lookup", desc: "Is it really registered? Ask the official registers" },
+      { name: "Import duties", path: "/tools/fta-duty-lookup", desc: "Your rate under the agreement, today and when the cuts finish" },
+      { name: "HS code finder", path: "/misc/hs-codes", desc: "Find the customs code for your product" },
+      { name: "Verify an attestation", path: "/verify", desc: "Check a document is genuine and not revoked" },
+    ],
+  },
+  {
+    title: "Get help",
+    links: [
+      { name: "Advisers", path: "/consultants", desc: "Consultants who work between the EU and India" },
+      { name: "Business chambers", path: "/chambers", desc: "European chambers and trade offices in India" },
+      { name: "Membership", path: "/membership-plans", desc: "Unlimited checks and full downloads" },
+      { name: "Contact us", path: "/contact-us", desc: "Write to the team" },
+    ],
+  },
+];
+
+// The full site map. The sitemap page reads from here, so a link renamed here is renamed there.
 // Every top-level item has a short intro, then two or three groups of links.
 export const MENUS = [
   {

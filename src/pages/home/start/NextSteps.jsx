@@ -14,7 +14,7 @@ function Card({ title, text, children }) {
   );
 }
 
-// Where to go when the free tools are not enough. Two options, side by side.
+// For visitors who would rather not handle the rules alone. Two options, side by side.
 export default function NextSteps() {
   const membership = useMembership();
 
@@ -22,7 +22,7 @@ export default function NextSteps() {
     <section aria-labelledby="next-h" className="bg-paper-2 py-14 lg:py-20">
       <div className="wrap">
         <h2 id="next-h" className="display text-[clamp(1.9rem,3vw,2.6rem)] text-ink">
-          Need more than the free tools?
+          Rather not do it alone?
         </h2>
 
         <div className={`mt-8 grid gap-6 ${membership.isMember ? "" : "md:grid-cols-2"}`}>

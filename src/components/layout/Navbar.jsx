@@ -3,10 +3,10 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "../../assets/images/Logo.webp";
 import SearchPalette from "../ui/SearchPalette";
 import { clearToken, getToken } from "../../utils/api";
-import { MENUS, PRIMARY_NAV, MEMBERSHIP_URL, isExternal } from "../../content/navigation";
+import { EXPLORE, HEADER_LINKS, MEMBERSHIP_URL, isExternal } from "../../content/navigation";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 
-const CLOSED = { path: "", more: false, mobile: false, user: false };
+const CLOSED = { path: "", explore: false, mobile: false, user: false };
 
 function MenuLink({ link, className, children, ...rest }) {
   return isExternal(link.path) ? (
@@ -20,33 +20,39 @@ function MenuLink({ link, className, children, ...rest }) {
   );
 }
 
-// The whole site map in one panel, five short columns. It is one click away, not in the way.
-function MorePanel() {
+// One panel, three short columns grouped by what the visitor came to do.
+function ExplorePanel() {
   return (
-    <div className="wrap grid grid-cols-5 gap-8 py-8">
-      {MENUS.map((menu) => (
-        <div key={menu.id}>
-          <p className="eyebrow mb-3">{menu.label}</p>
-          <ul className="space-y-1.5">
-            {menu.groups
-              .flatMap((g) => g.links)
-              .map((link) => (
+    <div className="wrap py-8">
+      <div className="grid grid-cols-3 gap-8">
+        {EXPLORE.map((group) => (
+          <div key={group.title}>
+            <p className="eyebrow mb-2 px-3">{group.title}</p>
+            <ul>
+              {group.links.map((link) => (
                 <li key={link.path}>
-                  <MenuLink link={link} className="block py-0.5 text-[15px] text-ink-700 transition-colors hover:text-eu-700">
-                    {link.name}
-                    {isExternal(link.path) && <span className="ml-1">↗</span>}
+                  <MenuLink link={link} className="group block rounded-xl px-3 py-2.5 transition-colors hover:bg-eu-50">
+                    <span className="block text-[15px] font-semibold leading-tight text-ink group-hover:text-eu-700">{link.name}</span>
+                    <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">{link.desc}</span>
                   </MenuLink>
                 </li>
               ))}
-          </ul>
-        </div>
-      ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <p className="mt-6 border-t border-ink-100 px-3 pt-4 text-[13px] text-ink-500">
+        Looking for topics, analysis or policy?{" "}
+        <Link to="/sitemap" className="link-u font-medium text-ink-700">
+          See every page
+        </Link>
+      </p>
     </div>
   );
 }
 
 const navClass = ({ isActive }) =>
-  `rounded-full px-4 py-2 text-[15px] font-medium transition ${isActive ? "bg-eu-50 text-eu-700" : "text-ink-700 hover:bg-ink-50 hover:text-ink"}`;
+  `rounded-full px-4 py-2 text-[15px] font-medium transition ${isActive ? "text-eu-700" : "text-ink-700 hover:bg-ink-50 hover:text-ink"}`;
 
 export default function Navbar() {
   const membershipUrl = MEMBERSHIP_URL;
@@ -63,11 +69,11 @@ export default function Navbar() {
       }),
     [pathname],
   );
-  const setMoreOpen = useCallback((v) => update((b) => ({ more: typeof v === "function" ? v(b.more) : v })), [update]);
+  const setExploreOpen = useCallback((v) => update((b) => ({ explore: typeof v === "function" ? v(b.explore) : v })), [update]);
   const setMobileOpen = useCallback((v) => update((b) => ({ mobile: typeof v === "function" ? v(b.mobile) : v })), [update]);
   const setUserMenuOpen = useCallback((v) => update((b) => ({ user: typeof v === "function" ? v(b.user) : v })), [update]);
   const open = ui.path === pathname ? ui : CLOSED;
-  const moreOpen = open.more;
+  const exploreOpen = open.explore;
   const mobileOpen = open.mobile;
   const userMenuOpen = open.user;
 
@@ -101,12 +107,12 @@ export default function Navbar() {
   // Click outside closes the contents panel and user menu.
   useEffect(() => {
     const onDown = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) setMoreOpen(false);
+      if (headerRef.current && !headerRef.current.contains(e.target)) setExploreOpen(false);
       if (userMenuRef.current && !userMenuRef.current.contains(e.target)) setUserMenuOpen(false);
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
-  }, [setMoreOpen, setUserMenuOpen]);
+  }, [setExploreOpen, setUserMenuOpen]);
 
   // Cmd/Ctrl+K or "/" opens search; Escape closes panels.
   useEffect(() => {
@@ -119,14 +125,14 @@ export default function Navbar() {
         e.preventDefault();
         setSearchOpen(true);
       } else if (e.key === "Escape") {
-        setMoreOpen(false);
+        setExploreOpen(false);
         setMobileOpen(false);
         setUserMenuOpen(false);
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [setMoreOpen, setMobileOpen, setUserMenuOpen]);
+  }, [setExploreOpen, setMobileOpen, setUserMenuOpen]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -157,32 +163,32 @@ export default function Navbar() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            {PRIMARY_NAV.map((item) => (
+            <button
+              onClick={() => setExploreOpen((v) => !v)}
+              aria-expanded={exploreOpen}
+              aria-controls="nav-panel"
+              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition ${
+                exploreOpen ? "bg-ink-50 text-ink" : "text-ink-700 hover:bg-ink-50 hover:text-ink"
+              }`}
+            >
+              Explore
+              <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${exploreOpen ? "rotate-180" : ""}`} />
+            </button>
+            {HEADER_LINKS.map((item) => (
               <NavLink key={item.path} to={item.path} className={navClass}>
                 {item.label}
               </NavLink>
             ))}
-            <button
-              onClick={() => setMoreOpen((v) => !v)}
-              aria-expanded={moreOpen}
-              aria-controls="nav-panel"
-              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition ${
-                moreOpen ? "bg-ink-50 text-ink" : "text-ink-700 hover:bg-ink-50 hover:text-ink"
-              }`}
-            >
-              More
-              <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${moreOpen ? "rotate-180" : ""}`} />
-            </button>
           </nav>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2">
             <button
               onClick={() => setSearchOpen(true)}
-              className="hidden items-center gap-2 rounded-full border border-ink-200 bg-white px-3.5 py-2 text-[14px] text-ink-600 transition hover:border-eu-200 hover:text-ink md:flex"
+              className="hidden h-10 w-10 place-items-center rounded-full text-ink-600 transition hover:bg-ink-50 hover:text-ink md:grid"
               aria-label="Search the site"
+              title="Search (/)"
             >
-              <Search size={15} aria-hidden="true" />
-              Search
+              <Search size={18} aria-hidden="true" />
             </button>
 
             {!isAuthenticated ? (
@@ -243,9 +249,9 @@ export default function Navbar() {
           </div>
         </div>
 
-        {moreOpen && (
+        {exploreOpen && (
           <div id="nav-panel" className="hidden border-t border-ink-200/70 bg-white shadow-xl animate-fade-in lg:block">
-            <MorePanel />
+            <ExplorePanel />
           </div>
         )}
       </div>
@@ -263,39 +269,31 @@ export default function Navbar() {
           </div>
 
           <div className="wrap py-6">
-            <ul className="divide-y divide-ink-100 border-y border-ink-100">
-              {PRIMARY_NAV.map((item) => (
-                <li key={item.path}>
-                  <Link to={item.path} className="flex items-center justify-between py-4 font-display text-[28px] leading-none text-ink">
-                    {item.label}
-                    <span aria-hidden="true" className="text-[20px] text-ink-400">→</span>
-                  </Link>
-                </li>
-              ))}
-            </ul>
+            {EXPLORE.map((group) => (
+              <div key={group.title} className="mb-7">
+                <p className="eyebrow mb-1">{group.title}</p>
+                <ul className="divide-y divide-ink-100">
+                  {group.links.map((link) => (
+                    <li key={link.path}>
+                      <MenuLink link={link} className="block py-3">
+                        <span className="block text-[17px] font-medium text-ink">{link.name}</span>
+                        <span className="block text-[14px] text-ink-500">{link.desc}</span>
+                      </MenuLink>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
 
-            <p className="eyebrow mb-1 mt-8">More</p>
-            <div className="divide-y divide-ink-100">
-              {MENUS.map((menu) => (
-                <details key={menu.id} className="group py-1">
-                  <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-[17px] font-medium text-ink">
-                    {menu.label}
-                    <ChevronDown size={18} aria-hidden="true" className="text-ink-500 transition-transform group-open:rotate-180" />
-                  </summary>
-                  <ul className="space-y-1 pb-3 pl-1">
-                    {menu.groups
-                      .flatMap((g) => g.links)
-                      .map((link) => (
-                        <li key={link.path}>
-                          <MenuLink link={link} className="block py-2 text-[16px] text-ink-700 hover:text-eu-700">
-                            {link.name}
-                            {isExternal(link.path) && <span className="ml-1">↗</span>}
-                          </MenuLink>
-                        </li>
-                      ))}
-                  </ul>
-                </details>
+            <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-ink-100 pt-5 text-[16px] font-medium">
+              {HEADER_LINKS.map((item) => (
+                <Link key={item.path} to={item.path} className="text-ink-700 hover:text-eu-700">
+                  {item.label}
+                </Link>
               ))}
+              <Link to="/sitemap" className="text-ink-700 hover:text-eu-700">
+                Every page
+              </Link>
             </div>
 
             <div className="mt-8 flex flex-wrap gap-3">
