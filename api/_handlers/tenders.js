@@ -1,6 +1,7 @@
 // EU funding calls with a deadline coming up, from the European Commission's
 // Funding & Tenders Portal search API (SEDIA). Only what the portal returns is shown:
-// no invented budgets, dates or fallback records.
+// no invented budgets, dates or fallback records. If the portal is down, the last list
+// it returned is shown (up to two weeks old) and marked `stale: true`.
 //
 // GET /api/tenders?q=<keywords>&days=<7..90>
 //   Free for everyone: every call in the window, soonest first.
@@ -13,7 +14,13 @@ const STATUS = { 31094501: 'Forthcoming', 31094502: 'Open' };
 const PAGE_SIZE = 50;
 const MAX_CALLS = 300;
 const CACHE_HOURS = 6;
-const TIMEOUT_MS = 30000;
+// When the portal is down, the last list we fetched is shown for up to this long,
+// labelled as older, instead of an error.
+const KEEP_DAYS = 14;
+const RETRY_MINUTES = 5;
+const TIMEOUT_MS = 15000;
+// With an older list to fall back on, do not keep the visitor waiting.
+const REFRESH_TIMEOUT_MS = 8000;
 
 const PROGRAMMES = {
   HORIZON: 'Horizon Europe', DIGITAL: 'Digital Europe', CEF: 'Connecting Europe Facility',
@@ -67,7 +74,7 @@ function toCall(item, from, to) {
   };
 }
 
-async function fetchPage({ q, from, to, page }) {
+async function fetchPage({ q, from, to, page, timeoutMs }) {
   const query = {
     bool: {
       must: [
@@ -83,20 +90,20 @@ async function fetchPage({ q, from, to, page }) {
   form.append('sort', new Blob([JSON.stringify({ field: 'deadlineDate', order: 'ASC' })], { type: 'application/json' }));
 
   const params = new URLSearchParams({ apiKey: 'SEDIA', text: q || '***', pageSize: String(PAGE_SIZE), pageNumber: String(page) });
-  const res = await fetch(`${SEARCH_URL}?${params}`, { method: 'POST', body: form, signal: AbortSignal.timeout(TIMEOUT_MS) });
+  const res = await fetch(`${SEARCH_URL}?${params}`, { method: 'POST', body: form, signal: AbortSignal.timeout(timeoutMs) });
   if (!res.ok) throw new Error(`SEDIA answered ${res.status}`);
   return res.json();
 }
 
 // All calls with a deadline in the next `days` days, soonest first.
-export async function searchCalls({ q = '', days = 30 } = {}) {
+export async function searchCalls({ q = '', days = 30, timeoutMs = TIMEOUT_MS } = {}) {
   const from = new Date();
   const to = new Date(from.getTime() + days * 86400000);
-  const firstPage = await fetchPage({ q, from, to, page: 1 });
+  const firstPage = await fetchPage({ q, from, to, page: 1, timeoutMs });
   const reported = Number(firstPage.totalResults) || 0;
   const pages = Math.min(Math.ceil(reported / PAGE_SIZE), Math.ceil(MAX_CALLS / PAGE_SIZE));
   const rest = await Promise.all(
-    Array.from({ length: Math.max(0, pages - 1) }, (_, i) => fetchPage({ q, from, to, page: i + 2 })),
+    Array.from({ length: Math.max(0, pages - 1) }, (_, i) => fetchPage({ q, from, to, page: i + 2, timeoutMs })),
   );
 
   const seen = new Set();
@@ -117,30 +124,36 @@ export async function searchCalls({ q = '', days = 30 } = {}) {
   };
 }
 
+const ageMs = (data) => Date.now() - Date.parse(data.fetchedAt);
+
+// The last saved list for this search, whatever its age. Age comes from `fetchedAt`,
+// not from when the row was written, so a retry note never makes an old list look new.
 async function readCache(key) {
   const hit = mem.get(key);
-  if (hit && Date.now() - hit.ts < CACHE_HOURS * 3600000) return hit.data;
+  if (hit && ageMs(hit) < CACHE_HOURS * 3600000) return hit;
   try {
     const sql = await getDb();
-    if (!sql) return null;
+    if (!sql) return hit ?? null;
     await ensureTable(sql);
     const rows = await sql`
       SELECT data FROM api_cache
-      WHERE key = ${key} AND created_at > NOW() - make_interval(hours => ${CACHE_HOURS})
+      WHERE key = ${key} AND created_at > NOW() - make_interval(days => ${KEEP_DAYS})
       LIMIT 1
     `;
     const data = rows[0]?.data ?? null;
     const parsed = typeof data === 'string' ? JSON.parse(data) : data;
-    if (parsed) mem.set(key, { ts: Date.parse(parsed.fetchedAt) || Date.now(), data: parsed });
-    return parsed;
+    // Another instance may have refreshed the list since this one last did.
+    const newest = hit && parsed ? (Date.parse(parsed.fetchedAt) > Date.parse(hit.fetchedAt) ? parsed : hit) : (parsed ?? hit ?? null);
+    if (newest) mem.set(key, newest);
+    return newest;
   } catch (err) {
     console.warn('Tenders cache read failed:', err.message);
-    return null;
+    return hit ?? null;
   }
 }
 
 async function writeCache(key, data) {
-  mem.set(key, { ts: Date.now(), data });
+  mem.set(key, data);
   try {
     const sql = await getDb();
     if (!sql) return;
@@ -154,13 +167,35 @@ async function writeCache(key, data) {
   }
 }
 
+// Never show a call whose deadline has passed since the list was fetched.
+function withoutPassed(data) {
+  const now = new Date().toISOString();
+  const calls = data.calls.filter((c) => c.deadline >= now);
+  return { ...data, calls, total: calls.length };
+}
+
 export async function cachedCalls({ q = '', days = 30 } = {}) {
   const key = `tenders:v1:${days}:${q.toLowerCase()}`;
   const cached = await readCache(key);
-  if (cached) return cached;
-  const fresh = await searchCalls({ q, days });
-  await writeCache(key, fresh);
-  return fresh;
+  const now = Date.now();
+  // Past KEEP_DAYS the list is too old to show, even as a fallback.
+  const saved = cached && ageMs(cached) < KEEP_DAYS * 86400000 ? cached : null;
+  if (saved) {
+    if (ageMs(saved) < CACHE_HOURS * 3600000) return withoutPassed(saved);
+    // The portal failed a moment ago: do not make every visitor wait for it again.
+    if (saved.retryAfter && Date.parse(saved.retryAfter) > now) return { ...withoutPassed(saved), stale: true };
+  }
+
+  try {
+    const fresh = await searchCalls({ q, days, timeoutMs: saved ? REFRESH_TIMEOUT_MS : TIMEOUT_MS });
+    await writeCache(key, fresh);
+    return fresh;
+  } catch (err) {
+    if (!saved) throw err;
+    console.warn('Tenders refresh failed, showing the last saved list:', err.message);
+    await writeCache(key, { ...saved, retryAfter: new Date(now + RETRY_MINUTES * 60000).toISOString() });
+    return { ...withoutPassed(saved), stale: true };
+  }
 }
 
 export function parseTenderQuery(query = {}) {
@@ -175,16 +210,10 @@ export default async function handler(req, res) {
   const query = req.query ?? Object.fromEntries(new URL(req.url ?? '/', 'http://localhost').searchParams);
   const { q, days } = parseTenderQuery(query);
   try {
-    const data = await cachedCalls({ q, days });
-    // The cache can be hours old; never show a call whose deadline has passed since.
-    const now = new Date().toISOString();
-    const calls = data.calls.filter((c) => c.deadline >= now);
-    res.setHeader('Cache-Control', 'private, max-age=300');
-    return res.status(200).json({
-      ...data,
-      total: calls.length,
-      calls,
-    });
+    // eslint-disable-next-line no-unused-vars
+    const { retryAfter, ...data } = await cachedCalls({ q, days });
+    res.setHeader('Cache-Control', data.stale ? 'private, max-age=60' : 'private, max-age=300');
+    return res.status(200).json(data);
   } catch (err) {
     console.error('Tenders lookup failed:', err.message);
     return res.status(502).json({ error: 'The Commission’s portal did not answer. Try again shortly.' });

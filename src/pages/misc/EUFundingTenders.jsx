@@ -228,6 +228,12 @@ export default function EUFundingTenders() {
                     <a href={result.source?.url ?? PORTAL} target="_blank" rel="noopener noreferrer" className="link-u">Funding &amp; Tenders Portal</a>.
                   </span>
                 </p>
+                {result.stale && (
+                  <p className="pb-3 text-[14px] text-saffron-800" role="status">
+                    The Commission’s portal isn’t answering right now, so this is the last list we saved. New calls may be missing.{" "}
+                    <a href={PORTAL} target="_blank" rel="noopener noreferrer" className="link-u">Check the portal directly</a>
+                  </p>
+                )}
                 {!result.complete && <p className="meta pb-3">Showing the first {result.calls.length} by deadline.</p>}
 
                 <ul className="border-t border-rule">
