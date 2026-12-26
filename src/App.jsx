@@ -8,6 +8,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Legal from "./pages/Legal";
 import Rules from "./pages/Rules";
 import Sitemap from "./pages/Sitemap";
+import Services from "./pages/Services";
 import FTA2026 from "./pages/home/Fta2026";
 import TradeDataInsights from "./pages/home/TradeData";
 import BusinessChambersNetwork from "./pages/home/Chambers";
@@ -76,6 +77,10 @@ export default function App() {
           <Route path="/news" element={<NewsIndex />} />
           <Route path="/tools/company-lookup" element={<CompanyLookup />} />
           <Route path="/tools/fta-duty-lookup" element={<FtaDutyLookup />} />
+          <Route path="/tools/credential-check" element={<CredentialVerifier />} />
+          <Route path="/tools/did-resolver" element={<ResolveDid />} />
+          <Route path="/tools/markets" element={<MarketDashboard />} />
+          <Route path="/services" element={<Services />} />
 
           {/* Economic Integration */}
           <Route path="/trade-and-economy/eu-india-trade" element={<EUIndiaTrade />} />

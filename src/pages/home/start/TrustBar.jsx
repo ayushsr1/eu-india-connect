@@ -4,13 +4,13 @@ import { FREE_CHECKS } from "../../../utils/membership";
 const POINTS = [
   {
     icon: <ShieldCheck size={20} />,
-    title: "Official sources only",
-    text: "European Commission, Eurostat, EU VIES and GLEIF. Every figure names where it comes from.",
+    title: "Official sources first",
+    text: "European Commission, Eurostat, EU VIES, GLEIF and EBSI. Every figure names where it comes from.",
   },
   {
     icon: <BadgeCheck size={20} />,
     title: "Free to start",
-    text: `No sign-up and no card for funding calls, duty rates or your first ${FREE_CHECKS} company checks each month.`,
+    text: `No card needed. Funding calls, advisers, translation, EBSI checks and markets are free, and so are ${FREE_CHECKS} company checks a month.`,
   },
   {
     icon: <FileText size={20} />,

@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import {
   Search,
   ArrowLeft,
@@ -12,6 +12,7 @@ import {
 
 export default function ResolveDid() {
   const navigate = useNavigate();
+  const inMemberSpace = useLocation().pathname.startsWith("/member-space");
   const [did, setDid] = useState("");
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -57,11 +58,11 @@ export default function ResolveDid() {
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <button
-            onClick={() => navigate("/member-space")}
+            onClick={() => navigate(inMemberSpace ? "/member-space" : "/services")}
             className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Member Space
+            {inMemberSpace ? "Back to Member Space" : "All services"}
           </button>
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center">
@@ -74,12 +75,18 @@ export default function ResolveDid() {
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
-            ● EBSI Tool
+            ● EBSI verification · free
           </div>
-          <h1 className="text-3xl font-extrabold text-white tracking-tight">Resolve DID</h1>
+          <h1 className="text-3xl font-extrabold text-white tracking-tight">Look up an identifier (DID)</h1>
           <p className="mt-2 text-slate-400">
-            Fetch the DID Document for any did:ebsi or did:key identifier.
+            See the public record behind any did:ebsi or did:key identifier: who controls it and which keys it uses.
           </p>
+          <Link
+            to={inMemberSpace ? "/member-space/credential-verifier" : "/tools/credential-check"}
+            className="mt-3 inline-block text-sm font-medium text-emerald-300 underline underline-offset-4 hover:text-white"
+          >
+            Check a digital credential instead
+          </Link>
         </div>
 
         <div className="bg-slate-900/80 border border-slate-700/60 rounded-3xl p-6 sm:p-8">

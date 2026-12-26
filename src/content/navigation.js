@@ -1,8 +1,9 @@
 export const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
 
-// The header keeps to one menu ("Explore") and two plain links. The menu is grouped by
+// The header keeps to one menu ("Explore") and three plain links. The menu is grouped by
 // what visitors came to do, not by how the site is organised.
 export const HEADER_LINKS = [
+  { label: "Services", path: "/services" },
   { label: "News", path: "/news" },
   { label: "Advisers", path: "/consultants" },
 ];
@@ -29,6 +30,7 @@ export const EXPLORE = [
   {
     title: "Get help",
     links: [
+      { name: "All services, free to start", path: "/services", desc: "Advisers, EBSI, translation, markets and more" },
       { name: "Advisers", path: "/consultants", desc: "Consultants who work between the EU and India" },
       { name: "Business chambers", path: "/chambers", desc: "European chambers and trade offices in India" },
       { name: "Membership", path: "/membership-plans", desc: "Unlimited checks and full downloads" },
@@ -116,6 +118,9 @@ export const MENUS = [
           { name: "Company lookup", path: "/tools/company-lookup", desc: "Check a VAT number in VIES or an LEI in GLEIF" },
           { name: "Funding & tenders", path: "/misc/eu-funding-and-tenders", desc: "European Commission calls and tenders" },
           { name: "Translate", path: "/translate", desc: "Translation through the Commission's eTranslation" },
+          { name: "Live stock markets", path: "/tools/markets", desc: "Quotes and charts for listed companies in Europe and India" },
+          { name: "EBSI credential check", path: "/tools/credential-check", desc: "Check a digital credential on the European Blockchain Services Infrastructure" },
+          { name: "EBSI identifier lookup", path: "/tools/did-resolver", desc: "Look up a did:ebsi or did:key identifier" },
           { name: "Verify an attestation", path: "/verify", desc: "Check that an attestation is genuine and not revoked" },
         ],
       },

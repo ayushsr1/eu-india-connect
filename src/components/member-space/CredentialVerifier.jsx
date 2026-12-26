@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { apiJson } from "../../utils/api";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { apiJson, getToken } from "../../utils/api";
 import {
   ShieldCheck,
   FileKey,
@@ -22,6 +22,8 @@ import {
 
 export default function CredentialVerifier() {
   const navigate = useNavigate();
+  const inMemberSpace = useLocation().pathname.startsWith("/member-space");
+  const signedIn = Boolean(getToken());
 
   const [autoFill] = useState(() => {
     if (typeof window === "undefined") return null;
@@ -192,11 +194,11 @@ export default function CredentialVerifier() {
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
           <button
-            onClick={() => navigate("/member-space")}
+            onClick={() => navigate(inMemberSpace ? "/member-space" : "/services")}
             className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            Back to Member Space
+            {inMemberSpace ? "Back to Member Space" : "All services"}
           </button>
 
           <div className="flex items-center gap-2">
@@ -216,14 +218,20 @@ export default function CredentialVerifier() {
         {/* Page Header Titles */}
         <div className="mb-8">
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
-            ● VaaS Validation Hub
+            ● EBSI verification · free
           </div>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">
-            Ecosystem Credential Verifier
+            Check a digital credential
           </h1>
           <p className="mt-2 text-slate-400 max-w-xl">
-            Cryptographically validate tokens and presentation envelopes against public EBSI blockchain registries.
+            Paste a verifiable credential or presentation (a JWT). We check its signature and issuer with EBSI, the European Blockchain Services Infrastructure.
           </p>
+          <Link
+            to={inMemberSpace ? "/member-space/did-resolver" : "/tools/did-resolver"}
+            className="mt-3 inline-block text-sm font-medium text-blue-300 underline underline-offset-4 hover:text-white"
+          >
+            Look up an identifier (DID) instead
+          </Link>
         </div>
 
         {/* Primary Input Panel */}
@@ -234,9 +242,9 @@ export default function CredentialVerifier() {
               <ShieldCheck className="w-6 h-6 text-blue-400" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">Verification Engine</h2>
+              <h2 className="text-xl font-bold text-white">Verify</h2>
               <p className="text-sm text-slate-400 mt-1">
-                Select validation profile maps to open up verifiable tokens.
+                Choose what you have, then paste it below.
               </p>
             </div>
           </div>
@@ -244,7 +252,7 @@ export default function CredentialVerifier() {
           {/* Verification Type Selector Dropdown */}
           <div className="mb-5">
             <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-              Select Validation Protocol Layer
+              What are you checking?
             </label>
             <div className="relative">
               <select
@@ -255,8 +263,8 @@ export default function CredentialVerifier() {
                 }}
                 className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none cursor-pointer font-medium"
               >
-                <option value="vc">Verifiable Credential (VC JWT Mode) — Direct Document Check</option>
-                <option value="vp">Verifiable Presentation (VP JWT Mode) — Envelope & Holder Check</option>
+                <option value="vc">A credential (VC JWT)</option>
+                <option value="vp">A presentation from a wallet (VP JWT)</option>
               </select>
               <ChevronDown className="w-4 h-4 text-slate-500 absolute right-4 top-4.5 pointer-events-none" />
             </div>
@@ -266,7 +274,7 @@ export default function CredentialVerifier() {
           {verifyType === "vp" && (
             <div className="mb-5 animate-in fade-in slide-in-from-top-2 duration-200">
               <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2 flex items-center gap-1.5">
-                <Fingerprint className="w-3.5 h-3.5 text-blue-400" /> Target Holder DID
+                <Fingerprint className="w-3.5 h-3.5 text-blue-400" /> Holder DID (optional)
               </label>
               <input
                 type="text"
@@ -276,7 +284,7 @@ export default function CredentialVerifier() {
                 className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-200 placeholder:text-slate-700 focus:outline-none focus:ring-2 focus:ring-blue-500/50 font-mono text-xs"
               />
               <p className="text-[11px] text-slate-500 mt-1.5 pl-1">
-                Leave completely blank to let our backend extractor layer attempt an automated Base64 decode string pull.
+                Leave blank and we read it from the presentation.
               </p>
             </div>
           )}
@@ -284,7 +292,7 @@ export default function CredentialVerifier() {
           {/* Token String Payload Input Textarea */}
           <div className="mb-6">
             <label className="block text-xs font-semibold text-slate-400 uppercase tracking-wider mb-2">
-              Paste Raw Token String Payload (JWT)
+              Paste the JWT
             </label>
             <textarea
               value={tokenInput}
@@ -304,12 +312,12 @@ export default function CredentialVerifier() {
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Interrogating EBSI Network...
+                Checking with EBSI…
               </>
             ) : (
               <>
                 <FileKey className="w-4 h-4" />
-                Execute Verification Loop
+                Verify
               </>
             )}
           </button>
@@ -453,6 +461,13 @@ export default function CredentialVerifier() {
                             </p>
                           )}
                         </div>
+                      ) : !signedIn ? (
+                        <Link
+                          to={`/auth?mode=login&next=${encodeURIComponent(inMemberSpace ? "/member-space/credential-verifier" : "/tools/credential-check")}`}
+                          className="mt-3 inline-block px-4 py-2 rounded-xl bg-white text-slate-900 text-sm font-semibold"
+                        >
+                          Sign in to create one
+                        </Link>
                       ) : (
                         <button
                           type="button"
