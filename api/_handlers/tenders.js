@@ -6,6 +6,7 @@
 // GET /api/tenders?q=<keywords>&days=<7..90>
 //   Free for everyone: every call in the window, soonest first.
 
+import { waitUntil } from '@vercel/functions';
 import { getDb, ensureTable } from '../_lib/db.js';
 
 const SEARCH_URL = 'https://api.tech.ec.europa.eu/search-api/prod/rest/search';
@@ -174,7 +175,24 @@ function withoutPassed(data) {
   return { ...data, calls, total: calls.length };
 }
 
-export async function cachedCalls({ q = '', days = 30 } = {}) {
+const refreshing = new Map();
+
+async function refresh(key, { q, days }, saved, timeoutMs) {
+  try {
+    const fresh = await searchCalls({ q, days, timeoutMs });
+    await writeCache(key, fresh);
+    return fresh;
+  } catch (err) {
+    if (!saved) throw err;
+    console.warn('Tenders refresh failed, showing the last saved list:', err.message);
+    await writeCache(key, { ...saved, retryAfter: new Date(Date.now() + RETRY_MINUTES * 60000).toISOString() });
+    return { ...withoutPassed(saved), stale: true };
+  }
+}
+
+// `background: true` (visitors): an older saved list is returned at once and refreshed after
+// the response, so nobody waits for a slow portal. Without it (the daily job), the refresh is awaited.
+export async function cachedCalls({ q = '', days = 30, background = false } = {}) {
   const key = `tenders:v1:${days}:${q.toLowerCase()}`;
   const cached = await readCache(key);
   const now = Date.now();
@@ -184,18 +202,18 @@ export async function cachedCalls({ q = '', days = 30 } = {}) {
     if (ageMs(saved) < CACHE_HOURS * 3600000) return withoutPassed(saved);
     // The portal failed a moment ago: do not make every visitor wait for it again.
     if (saved.retryAfter && Date.parse(saved.retryAfter) > now) return { ...withoutPassed(saved), stale: true };
+    if (background) {
+      if (!refreshing.has(key)) {
+        const job = refresh(key, { q, days }, saved, TIMEOUT_MS).catch(() => {}).finally(() => refreshing.delete(key));
+        refreshing.set(key, job);
+        waitUntil(job);
+      }
+      // `stale` only when the portal has already failed; otherwise the list is just a few hours old.
+      return saved.retryAfter ? { ...withoutPassed(saved), stale: true } : withoutPassed(saved);
+    }
   }
 
-  try {
-    const fresh = await searchCalls({ q, days, timeoutMs: saved ? REFRESH_TIMEOUT_MS : TIMEOUT_MS });
-    await writeCache(key, fresh);
-    return fresh;
-  } catch (err) {
-    if (!saved) throw err;
-    console.warn('Tenders refresh failed, showing the last saved list:', err.message);
-    await writeCache(key, { ...saved, retryAfter: new Date(now + RETRY_MINUTES * 60000).toISOString() });
-    return { ...withoutPassed(saved), stale: true };
-  }
+  return refresh(key, { q, days }, saved, saved ? REFRESH_TIMEOUT_MS : TIMEOUT_MS);
 }
 
 export function parseTenderQuery(query = {}) {
@@ -211,8 +229,13 @@ export default async function handler(req, res) {
   const { q, days } = parseTenderQuery(query);
   try {
     // eslint-disable-next-line no-unused-vars
-    const { retryAfter, ...data } = await cachedCalls({ q, days });
-    res.setHeader('Cache-Control', data.stale ? 'private, max-age=60' : 'private, max-age=300');
+    const { retryAfter, ...data } = await cachedCalls({ q, days, background: true });
+    // The same list for everyone, so Vercel's CDN keeps a copy near the visitor and
+    // refreshes it in the background instead of sending each visitor to the function.
+    res.setHeader(
+      'Cache-Control',
+      data.stale ? 'public, max-age=60, s-maxage=120, stale-while-revalidate=86400' : 'public, max-age=300, s-maxage=600, stale-while-revalidate=86400',
+    );
     return res.status(200).json(data);
   } catch (err) {
     console.error('Tenders lookup failed:', err.message);

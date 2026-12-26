@@ -151,8 +151,14 @@ export default function EUFundingTenders() {
     let live = true;
     const params = new URLSearchParams({ days: String(query.days) });
     if (query.q) params.set("q", query.q);
-    apiJson(`/api/tenders?${params}`, { auth: true })
-      .then((data) => live && setResult({ phase: "done", ...data }))
+    apiJson(`/api/tenders?${params}`)
+      .then((data) => {
+        if (!live) return;
+        // The list can come from a cached copy up to a day old: drop calls that have closed since.
+        const calls = (Array.isArray(data.calls) ? data.calls : []).filter((c) => !c.deadline || Date.parse(c.deadline) > Date.now());
+        const closed = (data.calls?.length ?? 0) - calls.length;
+        setResult({ phase: "done", ...data, calls, total: Math.max(0, (data.total ?? calls.length) - closed) });
+      })
       .catch((err) => live && setResult({ phase: "error", error: err.message }));
     return () => {
       live = false;

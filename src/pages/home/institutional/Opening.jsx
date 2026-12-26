@@ -199,7 +199,7 @@ export default function Opening() {
 
   useEffect(() => {
     let live = true;
-    apiJson("/api/tenders?days=30", { auth: true })
+    apiJson("/api/tenders?days=30")
       .then((data) => live && setCalls({ phase: "done", ...data }))
       .catch(() => live && setCalls({ phase: "error" }));
     return () => {

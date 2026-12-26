@@ -13,13 +13,14 @@ function useClosingCalls() {
   const [state, setState] = useState({ phase: "loading" });
   useEffect(() => {
     let live = true;
-    apiJson("/api/tenders?days=30", { auth: true })
+    apiJson("/api/tenders?days=30")
       .then((data) => {
         if (!live) return;
-        const calls = (Array.isArray(data.calls) ? data.calls : [])
+        const all = Array.isArray(data.calls) ? data.calls : [];
+        const calls = all
           .filter((c) => c.deadline && Date.parse(c.deadline) > Date.now())
           .sort((a, b) => Date.parse(a.deadline) - Date.parse(b.deadline));
-        setState({ phase: "done", calls, total: data.total ?? calls.length });
+        setState({ phase: "done", calls, total: Math.max(0, (data.total ?? all.length) - (all.length - calls.length)) });
       })
       .catch(() => live && setState({ phase: "error" }));
     return () => {
