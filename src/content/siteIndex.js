@@ -22,6 +22,7 @@ const PAGES = [
   { title: "Translation tool", path: "/translate", group: "Tools", keywords: "etranslation languages" },
   { title: "Services", path: "/services", group: "Tools", keywords: "free services advisers partners ebsi translation markets company check one stop" },
   { title: "Live stock markets", path: "/tools/markets", group: "Tools", keywords: "stocks shares prices quotes nse bse dax listed companies equity" },
+  { title: "Ask for a Doctor or Engineer ID", path: "/tools/id-request", group: "Tools", keywords: "doctor engineer physician id wallet eudi ebsi request credential hire hiring verify identity" },
   { title: "EBSI credential check", path: "/tools/credential-check", group: "Tools", keywords: "ebsi verifiable credential presentation jwt blockchain verify" },
   { title: "EBSI identifier lookup", path: "/tools/did-resolver", group: "Tools", keywords: "ebsi did resolve identifier did:ebsi did:key" },
   { title: "Become a partner", path: "/consultants/register", group: "Network", keywords: "register partner adviser consultant join free profile" },

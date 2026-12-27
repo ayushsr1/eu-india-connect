@@ -193,7 +193,7 @@ export default function CredentialRequester() {
         </div>
       </header>
 
-      <main className="mx-auto max-w-4xl px-4 py-10">
+      <div className="mx-auto max-w-4xl px-4 py-10">
         <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
           <Wallet className="h-3.5 w-3.5" /> EBSI · free with an account
         </div>
@@ -340,7 +340,7 @@ export default function CredentialRequester() {
             </ul>
           </section>
         )}
-      </main>
+      </div>
     </div>
   );
 }

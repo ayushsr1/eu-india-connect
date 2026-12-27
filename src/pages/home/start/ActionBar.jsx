@@ -71,6 +71,11 @@ const ACTIONS = [
   },
 ];
 
+const ID_ASKS = [
+  ["Ask a doctor for their wallet ID", "doctor_id"],
+  ["Ask an engineer for their wallet ID", "engineer_id"],
+];
+
 const DUTY_EXAMPLES = [
   ["T-shirts into the EU", "eu", "6109"],
   ["Shrimps into the EU", "eu", "shrimp"],
@@ -236,13 +241,19 @@ export default function ActionBar() {
             {active === "company" && <FreeChecksMeter />}
             {active === "translate" && <span className="text-[13px] text-ink-600">The European Commission’s eTranslation service. No account needed.</span>}
             {active === "ebsi" && (
-              <span className="text-[13px] text-ink-600">
-                Or{" "}
-                <Link to="/tools/credential-check" className="font-semibold text-eu-700 hover:text-eu-800">
-                  check a digital credential
-                </Link>{" "}
-                on the European Blockchain Services Infrastructure.
-              </span>
+              <>
+                {ID_ASKS.map(([label, type]) => (
+                  <Link key={type} to={`/tools/id-request?type=${type}`} className="chip-soft hover:border-eu-200 hover:bg-eu-50 hover:text-eu-700">
+                    {label}
+                  </Link>
+                ))}
+                <span className="text-[13px] text-ink-600">
+                  or{" "}
+                  <Link to="/tools/credential-check" className="font-semibold text-eu-700 hover:text-eu-800">
+                    check a digital credential
+                  </Link>
+                </span>
+              </>
             )}
           </div>
         </form>

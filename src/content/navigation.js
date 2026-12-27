@@ -119,6 +119,7 @@ export const MENUS = [
           { name: "Funding & tenders", path: "/misc/eu-funding-and-tenders", desc: "European Commission calls and tenders" },
           { name: "Translate", path: "/translate", desc: "Translation through the Commission's eTranslation" },
           { name: "Live stock markets", path: "/tools/markets", desc: "Quotes and charts for listed companies in Europe and India" },
+          { name: "Ask for a Doctor or Engineer ID", path: "/tools/id-request", desc: "Send a link; they share the ID from their EU digital identity wallet" },
           { name: "EBSI credential check", path: "/tools/credential-check", desc: "Check a digital credential on the European Blockchain Services Infrastructure" },
           { name: "EBSI identifier lookup", path: "/tools/did-resolver", desc: "Look up a did:ebsi or did:key identifier" },
           { name: "Verify an attestation", path: "/verify", desc: "Check that an attestation is genuine and not revoked" },

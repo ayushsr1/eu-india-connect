@@ -1,4 +1,4 @@
-import { FREE_CHECKS } from "../utils/membership";
+import { FREE_CHECKS, FREE_ID_REQUESTS } from "../utils/membership";
 
 // The core services, in one place. The homepage, the Services page, the header menu and
 // the site search all read from here, so what is free is stated once and stays the same.
@@ -26,12 +26,12 @@ export const SERVICES = [
   {
     id: "ebsi",
     name: "EBSI verification",
-    pitch: "Check a digital credential, or look up an identifier, on EBSI, the European Blockchain Services Infrastructure.",
-    free: "Check any credential and look up any did:ebsi or did:key identifier.",
-    more: null,
+    pitch: "Ask a doctor or engineer to share their ID from their digital identity wallet, then check who issued it on EBSI, the European Blockchain Services Infrastructure.",
+    free: `Check any credential and look up any identifier. A free account adds ${FREE_ID_REQUESTS} wallet ID requests a month.`,
+    more: "Unlimited wallet ID requests.",
     path: "/tools/credential-check",
     cta: "Check a credential",
-    second: { label: "Look up an identifier", path: "/tools/did-resolver" },
+    second: { label: "Ask for a Doctor or Engineer ID", path: "/tools/id-request" },
   },
   {
     id: "translate",

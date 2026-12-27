@@ -102,7 +102,7 @@ function ClosingSoon({ state }) {
 const ALSO = [
   ["Find an adviser", "/consultants"],
   ["Live stock markets", "/tools/markets"],
-  ["Check a credential", "/tools/credential-check"],
+  ["Ask for a Doctor or Engineer ID", "/tools/id-request"],
 ];
 
 // The opportunity in one line, one box to start any task, and the next deadlines.
