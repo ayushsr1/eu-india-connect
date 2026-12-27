@@ -5,22 +5,22 @@ import { AUDIENCES, INDEPENDENCE_NOTE, SERVICES } from "../content/services";
 import { MEMBERSHIP_URL } from "../content/navigation";
 import { SERVICE_ICONS } from "../content/serviceIcons";
 
-// Every service in one list, with what is free and what membership adds.
+// Every service in one list, with what everyone gets and what membership adds.
 export default function Services() {
   return (
     <>
       <SEO
         title="Services | EU-India Connect"
-        description="Vetted advisers and partners, EU funding, EBSI verification, EU translation, live stock markets, company checks and import duties. Free to start."
+        description="Vetted advisers and partners, EU funding, partner verification with EBSI, EU translation, live stock markets, company checks and import duties."
         canonical="https://euindiaconnect.com/services"
       />
       <div className="wrap py-12 lg:py-16">
         <p className="kicker">Services</p>
         <h1 className="display mt-2 max-w-3xl text-[clamp(2.25rem,4.5vw,3.5rem)] text-ink">
-          One place for EU–India business. <span className="text-gradient italic">Free to start.</span>
+          One place for EU–India business.
         </h1>
         <p className="mt-4 max-w-2xl text-[18px] leading-relaxed text-ink-700">
-          Everything below works without a card, and most of it without an account. Membership only adds depth: more checks, more detail and downloads.
+          Most of it works without an account. Membership adds depth: more checks, more detail and downloads.
         </p>
         <p className="mt-4 text-[14px] text-ink-600">
           <span className="font-semibold text-ink">Built for:</span> {AUDIENCES.join(" · ")}
@@ -42,9 +42,7 @@ export default function Services() {
                 </div>
                 <dl className="space-y-3 text-[15px] leading-snug">
                   <div className="rounded-2xl bg-verified-soft/60 p-4">
-                    <dt>
-                      <span className="rounded-full bg-verified px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-[0.1em] text-white">Free</span>
-                    </dt>
+                    <dt className="text-[11px] font-bold uppercase tracking-[0.1em] text-verified">For everyone</dt>
                     <dd className="mt-2 flex gap-2 text-ink-800">
                       <Check size={16} className="mt-0.5 shrink-0 text-verified" aria-hidden="true" />
                       {s.free}

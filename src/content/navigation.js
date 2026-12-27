@@ -3,7 +3,7 @@ export const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://me
 // The header keeps to one menu ("Explore") and three plain links. The menu is grouped by
 // what visitors came to do, not by how the site is organised.
 export const HEADER_LINKS = [
-  { label: "Services", path: "/services", badge: "Free" },
+  { label: "Services", path: "/services" },
   { label: "News", path: "/news" },
   { label: "Advisers", path: "/consultants" },
 ];
@@ -30,7 +30,7 @@ export const EXPLORE = [
   {
     title: "Get help",
     links: [
-      { name: "All services, free to start", path: "/services", desc: "Advisers, EBSI, translation, markets and more" },
+      { name: "All services", path: "/services", desc: "Advisers, EBSI, translation, markets and more" },
       { name: "Advisers", path: "/consultants", desc: "Consultants who work between the EU and India" },
       { name: "Business chambers", path: "/chambers", desc: "European chambers and trade offices in India" },
       { name: "Membership", path: "/membership-plans", desc: "Unlimited checks and full downloads" },
@@ -119,9 +119,9 @@ export const MENUS = [
           { name: "Funding & tenders", path: "/misc/eu-funding-and-tenders", desc: "European Commission calls and tenders" },
           { name: "Translate", path: "/translate", desc: "Translation through the Commission's eTranslation" },
           { name: "Live stock markets", path: "/tools/markets", desc: "Quotes and charts for listed companies in Europe and India" },
-          { name: "Ask for a Doctor or Engineer ID", path: "/tools/id-request", desc: "Send a link; they share the ID from their EU digital identity wallet" },
+          { name: "Verify a business partner", path: "/tools/id-request", desc: "Company identity, authority to sign or a professional licence, from their EU wallet" },
           { name: "EBSI credential check", path: "/tools/credential-check", desc: "Check a digital credential on the European Blockchain Services Infrastructure" },
-          { name: "EBSI identifier lookup", path: "/tools/did-resolver", desc: "Look up a did:ebsi or did:key identifier" },
+          { name: "EBSI identifier lookup", path: "/tools/did-resolver", desc: "Whether an identifier is a trusted issuer, and who accredited it" },
           { name: "Verify an attestation", path: "/verify", desc: "Check that an attestation is genuine and not revoked" },
         ],
       },

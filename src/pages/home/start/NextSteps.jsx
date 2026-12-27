@@ -4,7 +4,7 @@ import { FREE_CHECKS, useMembership } from "../../../utils/membership";
 
 const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
 
-const FREE = [
+const EVERYONE = [
   "Every EU funding call, with search",
   "Every adviser profile and introductions",
   "EBSI credential and identifier checks",
@@ -37,7 +37,7 @@ function Panel({ title, intro, items, children, tone, locked = false }) {
   );
 }
 
-// Freemium, stated plainly: what is free for everyone, and what membership adds.
+// Freemium, stated once: what everyone gets, and what membership adds.
 export default function NextSteps() {
   const membership = useMembership();
 
@@ -45,11 +45,11 @@ export default function NextSteps() {
     <section aria-labelledby="next-h" className="bg-paper-2 py-14 lg:py-20">
       <div className="wrap">
         <h2 id="next-h" className="display max-w-2xl text-[clamp(1.9rem,3vw,2.6rem)] text-ink">
-          Free to start. Pay only when you need more.
+          Start without an account. Join when your team needs more.
         </h2>
 
         <div className={`mt-8 grid gap-6 ${membership.isMember ? "" : "md:grid-cols-2"}`}>
-          <Panel title="Free, for everyone" intro="No card. Most of it needs no account." items={FREE}>
+          <Panel title="For everyone" intro="Most of it needs no account." items={EVERYONE}>
             <Link to="/services" className="btn-ink">
               Start with the services
               <ArrowRight size={16} aria-hidden="true" />

@@ -2,7 +2,6 @@ import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, Building2, CalendarClock, Languages, Percent, ShieldCheck } from "lucide-react";
 import { VAT_COUNTRIES } from "../../../components/consultants/vatCountries";
-import { useFreeChecks } from "../../../utils/freeChecks";
 
 const VAT_CODES = new Set(VAT_COUNTRIES.map(([code]) => code));
 const enc = encodeURIComponent;
@@ -71,9 +70,11 @@ const ACTIONS = [
   },
 ];
 
+// What a business most often needs a partner to prove, asked for from their EU wallet.
 const ID_ASKS = [
-  ["Ask a doctor for their wallet ID", "doctor_id"],
-  ["Ask an engineer for their wallet ID", "engineer_id"],
+  ["Company identity", "lpid"],
+  ["Authority to sign", "power_of_attorney"],
+  ["Professional licence", "professional_id"],
 ];
 
 const DUTY_EXAMPLES = [
@@ -95,21 +96,6 @@ function useReducedMotion() {
     return () => mq.removeEventListener("change", update);
   }, []);
   return reduced;
-}
-
-function FreeChecksMeter() {
-  const { limit, remaining, renews } = useFreeChecks();
-  return (
-    <span className="flex items-center gap-2 text-[13px] text-ink-600">
-      <span className="flex gap-0.5" aria-hidden="true">
-        {Array.from({ length: limit }, (_, i) => (
-          <span key={i} className={`h-2 w-4 rounded-full ${i < remaining ? "bg-verified" : "bg-ink-200"}`} />
-        ))}
-      </span>
-      {remaining} of {limit} free checks this month · renews{" "}
-      {renews.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}
-    </span>
-  );
 }
 
 // One box for the five things visitors come to do. Whatever is typed goes straight into the tool.
@@ -238,21 +224,16 @@ export default function ActionBar() {
                   {label}
                 </Link>
               ))}
-            {active === "company" && <FreeChecksMeter />}
+            {active === "company" && <span className="text-[13px] text-ink-600">From the EU VIES and GLEIF registers.</span>}
             {active === "translate" && <span className="text-[13px] text-ink-600">The European Commission’s eTranslation service. No account needed.</span>}
             {active === "ebsi" && (
               <>
+                <span className="text-[13px] text-ink-600">Ask a partner to prove</span>
                 {ID_ASKS.map(([label, type]) => (
                   <Link key={type} to={`/tools/id-request?type=${type}`} className="chip-soft hover:border-eu-200 hover:bg-eu-50 hover:text-eu-700">
                     {label}
                   </Link>
                 ))}
-                <span className="text-[13px] text-ink-600">
-                  or{" "}
-                  <Link to="/tools/credential-check" className="font-semibold text-eu-700 hover:text-eu-800">
-                    check a digital credential
-                  </Link>
-                </span>
               </>
             )}
           </div>

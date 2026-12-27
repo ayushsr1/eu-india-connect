@@ -1,6 +1,8 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { apiJson, getToken } from "../../utils/api";
+import IssuerStanding from "../ebsi/IssuerStanding";
+import EbsiNote from "../ebsi/EbsiNote";
 import {
   ShieldCheck,
   FileKey,
@@ -217,15 +219,16 @@ export default function CredentialVerifier() {
         
         {/* Page Header Titles */}
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-blue-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
-            ● EBSI verification · free
-          </div>
+          <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-blue-300">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Checked with EBSI
+          </p>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">
             Check a digital credential
           </h1>
           <p className="mt-2 text-slate-400 max-w-xl">
-            Paste a verifiable credential or presentation (a JWT). We check its signature and issuer with EBSI, the European Blockchain Services Infrastructure.
+            Paste a verifiable credential or presentation (a JWT). We check its signature, its dates, and whether its issuer is on EBSI's list of trusted issuers.
           </p>
+          <EbsiNote className="mt-3 text-slate-400" />
           <Link
             to={inMemberSpace ? "/member-space/did-resolver" : "/tools/did-resolver"}
             className="mt-3 inline-block text-sm font-medium text-blue-300 underline underline-offset-4 hover:text-white"
@@ -336,10 +339,10 @@ export default function CredentialVerifier() {
                       </div>
                       <div>
                         <h3 className="text-lg font-bold text-emerald-300">
-                          Signature Validation Success
+                          The signature checks out
                         </h3>
                         <p className="text-xs text-emerald-200/80 font-mono">
-                          EBSI Blockchain Ledger • {result.type === "vp" ? "Verifiable Presentation Envelope" : "Verifiable Credential"} Validated
+                          {result.type === "vp" ? "Presentation" : "Credential"} checked against EBSI
                         </p>
                       </div>
                     </div>
@@ -379,6 +382,13 @@ export default function CredentialVerifier() {
                         </div>
                       </div>
                     )}
+
+                    <section aria-labelledby="issuer-h">
+                      <p id="issuer-h" className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+                        Who issued it
+                      </p>
+                      <IssuerStanding did={getIssuerDid()} lookupPath={inMemberSpace ? "/member-space/did-resolver" : "/tools/did-resolver"} />
+                    </section>
 
                     {/* Metadata Grid */}
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

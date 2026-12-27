@@ -1,17 +1,21 @@
-// Asking someone for a credential (a Doctor ID, an Engineer ID…) from their digital identity wallet,
-// with OpenID4VP: the wallet reads a request object, then posts its presentation back (direct_post).
+// Asking someone for a credential (company identity, authority to sign, a professional licence…) from
+// their digital identity wallet, with OpenID4VP: the wallet reads a request object, then posts its
+// presentation back (direct_post).
 //   POST   /api/wallet-requests              create a request link (signed in; free accounts get FREE_ALLOWANCE['wallet-request'] a month)
 //   GET    /api/wallet-requests              the signed-in user's requests and allowance
 //   GET    /api/wallet-requests/:id          one of them, with the presentation once it has arrived
 //   DELETE /api/wallet-requests/:id          delete it, with anything received
 //   GET    /api/wallet-requests/:id/public   for the person asked: which credential, and whether it was sent
 // Every request has its own id, sent to the wallet as `state`, and its own nonce. The answer is stored
-// against that id, so it reaches only the account that created the request.
+// against that id, so it reaches only the account that created the request. Each answer is checked
+// against EBSI when it arrives (presentation-check.js): an answer that is not a valid presentation is
+// refused and the link stays open; otherwise the answer is kept with the outcome of the check.
 // Uses Postgres (Neon) when DATABASE_URL is set; local development without one falls back to memory.
 
 import crypto from 'node:crypto';
 import { getDb } from './db.js';
 import { publicAllowance, readAllowance, spendAllowance } from './membership.js';
+import { checkPresentation } from './presentation-check.js';
 import schemas from '../ebsi/services/schemas.json' with { type: 'json' };
 
 export const ANSWER_WITHIN_DAYS = 7;
@@ -51,6 +55,7 @@ async function db() {
         seen_at TIMESTAMPTZ
       )
     `;
+    await sql`ALTER TABLE wallet_requests ADD COLUMN IF NOT EXISTS verdict TEXT`;
     await sql`CREATE INDEX IF NOT EXISTS idx_wallet_requests_owner ON wallet_requests (owner, created_at DESC)`;
     tableReady = true;
   }
@@ -58,6 +63,14 @@ async function db() {
 }
 
 const iso = (v) => (v ? new Date(v).toISOString() : null);
+
+function parseVerdict(text) {
+  try {
+    return text ? JSON.parse(text) : null;
+  } catch {
+    return null;
+  }
+}
 
 const fromRow = (r) => r && ({
   id: r.id,
@@ -72,6 +85,7 @@ const fromRow = (r) => r && ({
   vpToken: r.vp_token ?? null,
   holder: r.holder ?? null,
   seenAt: iso(r.seen_at),
+  verdict: parseVerdict(r.verdict),
 });
 
 export function statusOf(request, now = Date.now()) {
@@ -91,7 +105,7 @@ export async function createRequest({ owner, type, now = new Date() }) {
     nonce: crypto.randomBytes(16).toString('base64url'),
     created_at: now.toISOString(),
     expires_at: new Date(now.getTime() + ANSWER_WITHIN_DAYS * DAY).toISOString(),
-    answered_at: null, vp_token: null, holder: null, seen_at: null,
+    answered_at: null, vp_token: null, holder: null, seen_at: null, verdict: null,
   };
   const sql = await db();
   if (!sql) {
@@ -147,8 +161,9 @@ function jwtPayload(token) {
   }
 }
 
-// The wallet's answer, posted to the response_uri. Returns { ok } or { status, error }.
-export async function answerRequest(state, vpToken, now = new Date()) {
+// The wallet's answer, posted to the response_uri. `audience` is the client_id the request object
+// gave the wallet. Returns { ok, verdict } or { status, error }.
+export async function answerRequest(state, vpToken, { audience, now = new Date(), check = checkPresentation } = {}) {
   const request = await getRequest(state);
   if (!request) return { status: 404, error: 'Unknown request.' };
   if (request.answeredAt) return { status: 409, error: 'This request has already been answered.' };
@@ -160,19 +175,23 @@ export async function answerRequest(state, vpToken, now = new Date()) {
   if (payload.nonce !== request.nonce) return { status: 400, error: 'This presentation was not made for this request.' };
   const holder = payload.iss || payload.sub || payload.vp?.holder || null;
 
+  const verdict = await check(token, audience);
+  if (verdict.outcome === 'refused') return { status: 400, error: `This presentation could not be verified: ${verdict.reason}` };
+  const stored = JSON.stringify(verdict);
+
   const sql = await db();
   if (!sql) {
     const row = memory.get(request.id);
     if (row.answered_at) return { status: 409, error: 'This request has already been answered.' };
-    Object.assign(row, { answered_at: now.toISOString(), vp_token: token, holder });
-    return { ok: true };
+    Object.assign(row, { answered_at: now.toISOString(), vp_token: token, holder, verdict: stored });
+    return { ok: true, verdict };
   }
   const rows = await sql`
-    UPDATE wallet_requests SET answered_at = ${now.toISOString()}, vp_token = ${token}, holder = ${holder}
+    UPDATE wallet_requests SET answered_at = ${now.toISOString()}, vp_token = ${token}, holder = ${holder}, verdict = ${stored}
     WHERE id = ${request.id} AND answered_at IS NULL
     RETURNING id
   `;
-  return rows.length ? { ok: true } : { status: 409, error: 'This request has already been answered.' };
+  return rows.length ? { ok: true, verdict } : { status: 409, error: 'This request has already been answered.' };
 }
 
 // The owner's oldest answer not yet announced, marked as announced.
@@ -199,6 +218,14 @@ export async function takeAnswered(owner) {
   return fromRow(rows[0]) ?? null;
 }
 
+// This site's origin as the wallet sees it: the request object's client_id, and the audience a
+// presentation must name.
+export function originOf(req) {
+  const protocol = req.headers['x-forwarded-proto'] || 'http';
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  return `${protocol}://${host}`;
+}
+
 // The OpenID4VP request object the wallet fetches through request_uri.
 export function requestObject(request, origin) {
   return {
@@ -222,6 +249,7 @@ const ownerView = (r, { withToken = false } = {}) => ({
   expiresAt: r.expiresAt,
   answeredAt: r.answeredAt,
   holder: r.holder,
+  verdict: r.verdict,
   ...(withToken ? { vpToken: r.vpToken } : {}),
 });
 

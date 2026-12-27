@@ -1,5 +1,4 @@
-import { BadgeCheck, FileText, ShieldCheck } from "lucide-react";
-import { FREE_CHECKS } from "../../../utils/membership";
+import { FileText, Landmark, ShieldCheck } from "lucide-react";
 
 const POINTS = [
   {
@@ -8,9 +7,9 @@ const POINTS = [
     text: "European Commission, Eurostat, EU VIES, GLEIF and EBSI. Every figure names where it comes from.",
   },
   {
-    icon: <BadgeCheck size={20} />,
-    title: "Free to start",
-    text: `No card needed. Funding calls, advisers, translation, EBSI checks and markets are free, and so are ${FREE_CHECKS} company checks a month.`,
+    icon: <Landmark size={20} />,
+    title: "Independent",
+    text: "Not run by the EU or the Government of India. Our editors review every adviser profile before it goes live.",
   },
   {
     icon: <FileText size={20} />,
@@ -19,7 +18,7 @@ const POINTS = [
   },
 ];
 
-// Three reasons not to worry about trust, rules or cost, answered before the visitor asks.
+// Three reasons to rely on the site, answered before the visitor asks.
 export default function TrustBar() {
   return (
     <section aria-label="Why you can rely on this site" className="border-y border-ink-100 bg-white">

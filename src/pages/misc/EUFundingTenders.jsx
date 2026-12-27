@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Bookmark } from "lucide-react";
 import SEO from "../../components/common/SEO";
-import LiveCountdown from "../../components/funding/LiveCountdown";
+import SoonNote from "../../components/funding/SoonNote";
 import SaveCallButton from "../../components/funding/SaveCallButton";
 import { apiJson } from "../../utils/api";
 import { useMembership } from "../../utils/membership";
@@ -19,7 +19,7 @@ function CallRow({ call }) {
       <div className="flex items-start justify-between gap-3">
         <div>
           <p className="text-[15px] font-medium tabular text-ink">{fmtDate(call.deadline)}</p>
-          <LiveCountdown iso={call.deadline} variant="plain" className="font-mono text-[12px]" />
+          <SoonNote iso={call.deadline} className="block" />
         </div>
         <SaveCallButton call={call} className="sm:hidden" />
       </div>

@@ -1,6 +1,6 @@
 // The OpenID4VP request object a wallet fetches (request_uri) for one wallet request (?request=<id>).
 
-import { getRequest, requestObject, statusOf } from '../../_lib/wallet-requests.js';
+import { getRequest, originOf, requestObject, statusOf } from '../../_lib/wallet-requests.js';
 
 export default async function handler(req, res) {
   // Wallets read this from anywhere.
@@ -16,10 +16,8 @@ export default async function handler(req, res) {
     if (!request) return res.status(404).json({ error: 'Unknown request. Ask for a new link.' });
     if (statusOf(request) !== 'waiting') return res.status(410).json({ error: 'This request has already been answered or has expired.' });
 
-    const protocol = req.headers['x-forwarded-proto'] || 'http';
-    const host = req.headers['x-forwarded-host'] || req.headers.host;
     res.setHeader('Cache-Control', 'no-store');
-    return res.status(200).json(requestObject(request, `${protocol}://${host}`));
+    return res.status(200).json(requestObject(request, originOf(req)));
   } catch (error) {
     console.error('Failed to serve the request object:', error);
     return res.status(500).json({ error: 'Could not prepare the request.' });

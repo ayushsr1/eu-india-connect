@@ -1,7 +1,8 @@
 // The response_uri: a wallet posts its presentation here (OpenID4VP direct_post), with the
-// request id as `state`. It is stored against that request, for the account that created it.
+// request id as `state`. It is checked against EBSI, then stored against that request, for the
+// account that created it.
 
-import { answerRequest } from '../../_lib/wallet-requests.js';
+import { answerRequest, originOf } from '../../_lib/wallet-requests.js';
 
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
@@ -13,7 +14,9 @@ export default async function handler(req, res) {
 
   try {
     const body = typeof req.body === 'string' ? Object.fromEntries(new URLSearchParams(req.body)) : (req.body ?? {});
-    const result = await answerRequest(body.state ?? req.query?.state, body.vp_token ?? body.verifiable_presentations);
+    const result = await answerRequest(body.state ?? req.query?.state, body.vp_token ?? body.verifiable_presentations, {
+      audience: originOf(req),
+    });
     if (!result.ok) return res.status(result.status).json({ error: result.error });
     return res.status(200).json({});
   } catch (error) {

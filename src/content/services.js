@@ -1,7 +1,7 @@
 import { FREE_CHECKS, FREE_ID_REQUESTS } from "../utils/membership";
 
 // The core services, in one place. The homepage, the Services page, the header menu and
-// the site search all read from here, so what is free is stated once and stays the same.
+// the site search all read from here, so each service is described once.
 // `free` says what anyone gets without paying; `more` says what membership adds, if anything.
 export const SERVICES = [
   {
@@ -12,26 +12,26 @@ export const SERVICES = [
     more: null,
     path: "/consultants",
     cta: "Find an adviser",
-    second: { label: "Join as a partner, free", path: "/consultants/register" },
+    second: { label: "Join as a partner", path: "/consultants/register" },
   },
   {
     id: "funding",
     name: "EU funding and tenders",
     pitch: "Every open and forthcoming call from the European Commission, soonest deadline first.",
-    free: "All calls up to 90 days ahead, with search. A free account adds email alerts.",
+    free: "All calls up to 90 days ahead, with search. Sign in for email alerts.",
     more: null,
     path: "/misc/eu-funding-and-tenders",
     cta: "See open calls",
   },
   {
     id: "ebsi",
-    name: "EBSI verification",
-    pitch: "Ask a doctor or engineer to share their ID from their digital identity wallet, then check who issued it on EBSI, the European Blockchain Services Infrastructure.",
-    free: `Check any credential and look up any identifier. A free account adds ${FREE_ID_REQUESTS} wallet ID requests a month.`,
-    more: "Unlimited wallet ID requests.",
-    path: "/tools/credential-check",
-    cta: "Check a credential",
-    second: { label: "Ask for a Doctor or Engineer ID", path: "/tools/id-request" },
+    name: "Partner verification with EBSI",
+    pitch: "Ask a supplier, agent or new hire to prove who they are from their EU digital wallet, and see who vouches for it on EBSI, the trust network run by EU member states.",
+    free: `Check any credential and look up any EBSI identifier. With an account, send ${FREE_ID_REQUESTS} requests a month.`,
+    more: "Unlimited requests.",
+    path: "/tools/id-request",
+    cta: "Verify a partner",
+    second: { label: "Check a credential you have", path: "/tools/credential-check" },
   },
   {
     id: "translate",

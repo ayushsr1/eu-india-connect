@@ -1,12 +1,8 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Bookmark, Check } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { AUDIENCES, SERVICES } from "../../../content/services";
 import ServiceCard from "./ServiceCard";
 import IdRequestCard from "./IdRequestCard";
-import { useClosingCalls } from "../../../utils/closingCalls";
-import { LIVE_WITHIN, clock, daysLeft, spoken, useTimeLeft } from "../../../utils/deadlines";
-import { useSavedCalls } from "../../../utils/savedCalls";
-import { useFreeChecks } from "../../../utils/freeChecks";
 
 const byId = Object.fromEntries(SERVICES.map((s) => [s.id, s]));
 
@@ -27,87 +23,46 @@ const MARKETS = [
   ["US", "United States"],
 ];
 
-const WEEKS = [
-  [0, 7, "Next 7 days"],
-  [8, 14, "8–14 days"],
-  [15, 21, "15–21 days"],
-  [22, 30, "22–30 days"],
+const TOPICS = ["Hydrogen", "Artificial intelligence", "Health", "Climate", "Digital", "Agriculture", "Culture"];
+const REGISTERS = [
+  ["EU VIES", "VAT numbers in all 27 member states"],
+  ["GLEIF", "Legal Entity Identifiers, worldwide"],
 ];
 
-function FundingPanel({ calls, total, saved }) {
-  const next = calls[0];
-  const { ms, now } = useTimeLeft(next.deadline);
-  const live = ms < LIVE_WITHIN;
-  const weeks = WEEKS.map(([from, to, label]) => ({
-    label,
-    count: calls.filter((c) => {
-      const d = daysLeft(c.deadline, now);
-      return d >= from && d <= to;
-    }).length,
-  }));
-  const most = Math.max(1, ...weeks.map((w) => w.count));
+function FundingTopics() {
   return (
-    <div className="grid gap-4 rounded-2xl bg-white/[0.06] p-4 ring-1 ring-white/10 sm:grid-cols-2 sm:p-5">
-      <div className="min-w-0">
-        <p className="text-[12px] font-semibold uppercase tracking-[0.12em] text-saffron-300">Next deadline</p>
-        <p role="timer" aria-label={spoken(ms)} className="mt-1 font-mono text-[34px] font-semibold leading-none tracking-tight text-white tabular">
-          {live ? (clock(ms) ?? "Closed") : `${daysLeft(next.deadline, now)} days`}
-        </p>
-        <a href={next.url} target="_blank" rel="noopener noreferrer" className="mt-2 line-clamp-2 text-[14px] text-white/80 hover:text-white">
-          {next.title}
-        </a>
-        {saved > 0 && (
-          <p className="mt-3 flex items-center gap-1 text-[13px] text-saffron-300">
-            <Bookmark size={12} fill="currentColor" aria-hidden="true" />
-            {saved} saved
-          </p>
-        )}
-      </div>
-      <div className="min-w-0 border-t border-white/10 pt-4 sm:border-l sm:border-t-0 sm:pl-5 sm:pt-0">
-        <p className="text-[13px] text-white/75">
-          <strong className="text-[15px] font-semibold text-white">{total}</strong> calls close in the next 30 days
-        </p>
-        <ul className="mt-3 space-y-2">
-          {weeks.map((w, i) => (
-            <li key={w.label} className="grid grid-cols-[5.5rem_1fr_1.75rem] items-center gap-2 text-[12px]">
-              <span className="text-white/65">{w.label}</span>
-              <span className="h-2 overflow-hidden rounded-full bg-white/10">
-                <span className={`block h-full rounded-full ${i === 0 ? "bg-saffron-400" : "bg-white/45"}`} style={{ width: `${(w.count / most) * 100}%` }} />
-              </span>
-              <span className="text-right font-semibold text-white tabular">{w.count}</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-    </div>
+    <ul className="flex flex-wrap gap-2" aria-label="Search calls by topic">
+      {TOPICS.map((t) => (
+        <li key={t}>
+          <Link
+            to={`/misc/eu-funding-and-tenders?q=${encodeURIComponent(t.toLowerCase())}`}
+            className="inline-block rounded-full bg-white/10 px-3.5 py-1.5 text-[13px] font-medium text-white ring-1 ring-white/15 transition hover:bg-white/20"
+          >
+            {t}
+          </Link>
+        </li>
+      ))}
+    </ul>
   );
-}
-
-function FundingLive() {
-  const closing = useClosingCalls();
-  const { list } = useSavedCalls();
-  if (closing.phase === "error" || (closing.phase === "done" && !closing.calls.length)) return null;
-  if (closing.phase === "loading") return <div className="h-[150px] animate-pulse rounded-2xl bg-white/[0.06]" />;
-  return <FundingPanel calls={closing.calls} total={closing.total} saved={list.length} />;
 }
 
 function DutyLive() {
   return (
     <>
-      <ul className="space-y-2">
+      <ul className="grid gap-2 sm:grid-cols-3">
         {DUTY_EXAMPLES.map((d) => (
           <li key={d.label}>
-            <Link to={d.to} className="flex items-center justify-between gap-3 rounded-xl bg-white px-3.5 py-2.5 ring-1 ring-saffron-100 transition hover:ring-saffron-300">
+            <Link to={d.to} className="flex h-full flex-col justify-between gap-3 rounded-xl bg-white px-4 py-3 ring-1 ring-saffron-100 transition hover:ring-saffron-300">
               <span className="min-w-0">
                 <span className="block text-[14px] font-semibold text-ink">{d.label}</span>
                 <span className="block truncate text-[12px] text-ink-500">
                   {d.route} · {d.when}
                 </span>
               </span>
-              <span className="flex shrink-0 items-baseline gap-1.5 tabular">
+              <span className="flex items-baseline gap-1.5 tabular">
                 <s className="text-[14px] font-semibold text-saffron-700 decoration-2">{d.base}</s>
                 <ArrowRight size={12} className="self-center text-ink-400" aria-hidden="true" />
-                <span className="text-[18px] font-bold text-verified">{d.end}</span>
+                <span className="text-[20px] font-bold text-verified">{d.end}</span>
               </span>
             </Link>
           </li>
@@ -118,35 +73,16 @@ function DutyLive() {
   );
 }
 
-function CompanyLive() {
-  const { limit, remaining, renews } = useFreeChecks();
+function Registers() {
   return (
-    <div className="rounded-2xl bg-verified-soft/60 p-4 ring-1 ring-verified/15">
-      <div className="flex items-baseline justify-between gap-3">
-        <span className="text-[13px] font-semibold text-ink">Your free checks</span>
-        <span className="text-[12px] text-ink-500">renew {renews.toLocaleDateString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" })}</span>
-      </div>
-      <div className="mt-2.5 flex gap-1" aria-hidden="true">
-        {Array.from({ length: limit }, (_, i) => (
-          <span key={i} className={`h-2.5 flex-1 rounded-full ${i < remaining ? "bg-verified" : "bg-ink-200"}`} />
-        ))}
-      </div>
-      <p className="mt-2 text-[13px] text-ink-600">
-        <strong className="font-semibold text-ink">
-          {remaining} of {limit}
-        </strong>{" "}
-        left this month
-      </p>
-    </div>
-  );
-}
-
-function FreeLine({ text }) {
-  return (
-    <p className="flex gap-2 rounded-2xl bg-verified-soft/60 p-4 text-[14px] leading-snug text-ink-700">
-      <Check size={16} className="mt-0.5 shrink-0 text-verified" aria-hidden="true" />
-      {text}
-    </p>
+    <ul className="space-y-2">
+      {REGISTERS.map(([name, what]) => (
+        <li key={name} className="flex items-baseline gap-2 text-[13px] text-ink-600">
+          <span className="rounded-md bg-verified-soft px-2 py-0.5 text-[12px] font-semibold text-verified">{name}</span>
+          {what}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -177,8 +113,7 @@ function MarketsLive() {
   );
 }
 
-// The core services, up front and free to use: the pitch is one place for everything
-// EU–India, for businesses and for public bodies on both sides.
+// The core services, each with one look at what it does and one way in.
 export default function Services() {
   return (
     <section aria-labelledby="svc-h" className="bg-paper-2 py-14 lg:py-20">
@@ -186,34 +121,26 @@ export default function Services() {
         <div className="max-w-3xl">
           <p className="eyebrow">One place for EU–India business</p>
           <h2 id="svc-h" className="display mt-3 text-[clamp(1.9rem,3vw,2.6rem)] text-ink">
-            Everything you need to work across both markets. <span className="text-gradient italic">Free to start.</span>
+            Everything you need to work across both markets.
           </h2>
-          <p className="mt-4 text-[17px] leading-relaxed text-ink-600">
-            Advisers, funding, verification, wallet ID requests, translation, markets, company checks and import duties. No card, and most of it needs no account.
-          </p>
         </div>
 
         <ul className="mt-10 grid gap-5 sm:grid-cols-2 sm:grid-flow-row-dense lg:grid-cols-3">
-          <ServiceCard service={byId.funding} tone="dark" className="sm:col-span-2">
-            <FundingLive />
-          </ServiceCard>
-          <ServiceCard service={byId.duties} tone="warm">
+          <ServiceCard service={byId.duties} tone="warm" className="sm:col-span-2">
             <DutyLive />
+          </ServiceCard>
+          <ServiceCard service={byId.funding} tone="dark">
+            <FundingTopics />
           </ServiceCard>
           <IdRequestCard />
           <ServiceCard service={byId.company}>
-            <CompanyLive />
+            <Registers />
           </ServiceCard>
-          <ServiceCard service={byId.advisers}>
-            <FreeLine text={byId.advisers.free} />
-          </ServiceCard>
+          <ServiceCard service={byId.advisers} />
           <ServiceCard service={byId.translate}>
             <TranslateLive />
           </ServiceCard>
-          <ServiceCard service={byId.ebsi}>
-            <FreeLine text={byId.ebsi.free} />
-          </ServiceCard>
-          <ServiceCard service={byId.markets} className="lg:col-span-2">
+          <ServiceCard service={byId.markets} className="sm:col-span-2 lg:col-span-3">
             <MarketsLive />
           </ServiceCard>
         </ul>
@@ -223,7 +150,7 @@ export default function Services() {
             <span className="font-semibold text-ink">Built for:</span> {AUDIENCES.join(" · ")}
           </p>
           <Link to="/services" className="btn-line self-start lg:self-auto">
-            See every service and what is free
+            See all services
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
         </div>

@@ -8,7 +8,7 @@ const TONES = {
   dark: "bg-dark-mesh text-white ring-1 ring-white/10 shadow-xl hover:shadow-2xl",
 };
 
-// One service: what it does, that it is free, and one clear way in. The whole card is clickable;
+// One service: what it does and one clear way in. The whole card is clickable;
 // anything interactive inside `children` sits above the card link.
 export default function ServiceCard({ service, tone = "light", className = "", children }) {
   const Icon = SERVICE_ICONS[service.id];
@@ -27,7 +27,6 @@ export default function ServiceCard({ service, tone = "light", className = "", c
         >
           <Icon size={22} />
         </span>
-        <span className="rounded-full bg-verified px-3 py-1 text-[11px] font-bold uppercase tracking-[0.1em] text-white shadow-sm">Free</span>
       </div>
       <h3 className={`pointer-events-none relative mt-5 text-[20px] font-semibold leading-snug ${dark ? "text-white" : "text-ink"}`}>{service.name}</h3>
       <p className={`pointer-events-none relative mt-2 text-[15px] leading-relaxed ${dark ? "text-white/75" : "text-ink-600"}`}>{service.pitch}</p>

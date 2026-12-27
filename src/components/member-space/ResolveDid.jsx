@@ -8,14 +8,21 @@ import {
   XCircle,
   Loader2,
   FileJson,
+  ShieldCheck,
 } from "lucide-react";
+import IssuerStanding from "../ebsi/IssuerStanding";
+import EbsiNote from "../ebsi/EbsiNote";
 
-export default function ResolveDid() {
+// A new ?did= (from the homepage box, or an "Accredited by" link) starts a fresh lookup.
+export default function ResolveDidPage() {
+  const [params] = useSearchParams();
+  const did = (params.get("did") || "").trim().slice(0, 500);
+  return <ResolveDid key={did} initialDid={did} />;
+}
+
+function ResolveDid({ initialDid }) {
   const navigate = useNavigate();
   const inMemberSpace = useLocation().pathname.startsWith("/member-space");
-  // ?did= (from the homepage box) fills the field and resolves once.
-  const [params] = useSearchParams();
-  const [initialDid] = useState(() => (params.get("did") || "").trim().slice(0, 500));
   const [did, setDid] = useState(initialDid);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -85,13 +92,14 @@ export default function ResolveDid() {
 
       <main className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 text-xs font-mono font-bold tracking-widest uppercase mb-4">
-            ● EBSI verification · free
-          </div>
+          <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-emerald-300">
+            <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Checked with EBSI
+          </p>
           <h1 className="text-3xl font-extrabold text-white tracking-tight">Look up an identifier (DID)</h1>
           <p className="mt-2 text-slate-400">
-            See the public record behind any did:ebsi or did:key identifier: who controls it and which keys it uses.
+            See where a did:ebsi or did:key identifier stands on EBSI: whether it is a trusted issuer, who accredited it, and which keys it uses.
           </p>
+          <EbsiNote className="mt-3 text-slate-400" />
           <Link
             to={inMemberSpace ? "/member-space/credential-verifier" : "/tools/credential-check"}
             className="mt-3 inline-block text-sm font-medium text-emerald-300 underline underline-offset-4 hover:text-white"
@@ -106,9 +114,9 @@ export default function ResolveDid() {
               <Search className="w-6 h-6 text-emerald-400" />
             </div>
             <div>
-              <h2 className="text-xl font-bold text-white">DID Resolver</h2>
+              <h2 className="text-xl font-bold text-white">Identifier</h2>
               <p className="text-sm text-slate-400 mt-1">
-                Returns the full DID Document from the network
+                For example the issuer shown on a credential
               </p>
             </div>
           </div>
@@ -134,12 +142,12 @@ export default function ResolveDid() {
             {loading ? (
               <>
                 <Loader2 className="w-4 h-4 animate-spin" />
-                Resolving...
+                Looking up…
               </>
             ) : (
               <>
-                <FileJson className="w-4 h-4" />
-                Resolve DID
+                <Search className="w-4 h-4" />
+                Look up
               </>
             )}
           </button>
@@ -154,14 +162,20 @@ export default function ResolveDid() {
                       <CheckCircle2 className="w-5 h-5 text-white" />
                     </div>
                     <div>
-                      <h3 className="text-lg font-bold text-emerald-300">DID Resolved</h3>
-                      <p className="text-xs text-emerald-200/80">Document retrieved successfully</p>
+                      <h3 className="text-lg font-bold text-emerald-300">Identifier found</h3>
+                      <p className="text-xs text-emerald-200/80 font-mono break-all">{result.didDocument?.didDocument?.id || did.trim()}</p>
                     </div>
                   </div>
-                  <div className="p-6">
-                    <pre className="text-xs text-slate-300 overflow-x-auto bg-slate-900 border border-slate-700 rounded-2xl p-4 font-mono">
-                      {JSON.stringify(result.didDocument || result, null, 2)}
-                    </pre>
+                  <div className="space-y-5 p-6">
+                    <IssuerStanding did={result.didDocument?.didDocument?.id || did.trim()} lookupPath={inMemberSpace ? "/member-space/did-resolver" : "/tools/did-resolver"} />
+                    <details className="group">
+                      <summary className="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-300 hover:text-white">
+                        <FileJson className="h-4 w-4" aria-hidden="true" /> Technical record (DID document)
+                      </summary>
+                      <pre className="mt-3 text-xs text-slate-300 overflow-x-auto bg-slate-900 border border-slate-700 rounded-2xl p-4 font-mono">
+                        {JSON.stringify(result.didDocument || result, null, 2)}
+                      </pre>
+                    </details>
                   </div>
                 </div>
               ) : (
@@ -170,7 +184,7 @@ export default function ResolveDid() {
                     <div className="p-2 bg-red-500 rounded-xl">
                       <XCircle className="w-5 h-5 text-white" />
                     </div>
-                    <h3 className="text-lg font-bold text-red-300">Resolution Failed</h3>
+                    <h3 className="text-lg font-bold text-red-300">Identifier not found</h3>
                   </div>
                   <p className="text-sm text-red-200">
                     {result.error || "Could not resolve the provided DID."}

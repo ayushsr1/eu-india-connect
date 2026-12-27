@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Bookmark, CalendarPlus, ChevronUp, X } from "lucide-react";
-import LiveCountdown from "./LiveCountdown";
+import SoonNote from "./SoonNote";
 import { downloadCalendar, useSavedCalls } from "../../utils/savedCalls";
 import { shortDay } from "../../utils/deadlines";
 import { useMembership } from "../../utils/membership";
@@ -66,7 +66,7 @@ export default function SavedCallsDock({ cookieBannerActive }) {
                   </a>
                   <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[12px] text-ink-500">
                     <span>Closes {shortDay(call.deadline)}</span>
-                    <LiveCountdown iso={call.deadline} variant="plain" />
+                    <SoonNote iso={call.deadline} />
                   </p>
                 </div>
                 <button type="button" onClick={() => remove(call.key)} className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full text-ink-400 hover:bg-ink-50 hover:text-ink" aria-label={`Remove ${call.title}`}>
@@ -88,7 +88,7 @@ export default function SavedCallsDock({ cookieBannerActive }) {
             ) : (
               <p className="text-center text-[13px] text-ink-600">
                 <Link to="/auth?mode=signup" onClick={() => setOpen(false)} className="font-semibold text-eu-700 hover:text-eu-800">
-                  Create a free account
+                  Create an account
                 </Link>{" "}
                 to get new calls like these by email.
               </p>
@@ -113,8 +113,7 @@ export default function SavedCallsDock({ cookieBannerActive }) {
             {list.length === 1 ? "1 saved call" : `${list.length} saved calls`}
           </span>
           <span className="flex items-center gap-1 overflow-hidden whitespace-nowrap text-[12px] leading-tight text-ink-500">
-            <span className="shrink-0">Next:</span>
-            <LiveCountdown iso={next.deadline} variant="plain" />
+            Next closes {shortDay(next.deadline)}
           </span>
         </span>
         <ChevronUp size={16} className={`shrink-0 text-ink-400 transition-transform ${open ? "" : "rotate-180"}`} aria-hidden="true" />

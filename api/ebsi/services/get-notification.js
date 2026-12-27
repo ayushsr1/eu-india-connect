@@ -19,6 +19,7 @@ export default async function handler(req, res) {
         id: request.id,
         credential: request.name,
         receivedAt: request.answeredAt,
+        verdict: request.verdict,
         extractedData: { type: 'vp', vpJwt: request.vpToken, memberDid: request.holder },
       },
     });

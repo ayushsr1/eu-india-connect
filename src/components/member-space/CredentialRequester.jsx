@@ -1,72 +1,98 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Building2, Check, ChevronDown, Copy, HardHat, Loader2, Lock, Mail, MessageCircle, Stethoscope, Trash2, Wallet } from "lucide-react";
+import { ArrowLeft, ArrowRight, BadgeCheck, Building2, Check, ChevronDown, Copy, FileSignature, Loader2, Lock, Mail, MessageCircle, ShieldCheck, Trash2 } from "lucide-react";
 import schemasData from "../../../api/ebsi/services/schemas.json";
 import { apiJson } from "../../utils/api";
 import { FREE_ID_REQUESTS, useMembership } from "../../utils/membership";
 import { MEMBERSHIP_URL } from "../../content/navigation";
-import { loadIntoVerifier, sharePath } from "../../utils/walletRequests";
+import { loadIntoVerifier, sharePath, verdictOf } from "../../utils/walletRequests";
 
 const TYPES = Object.entries(schemasData).map(([id, s]) => ({ id, name: s.name }));
 const PRESETS = [
-  { id: "doctor_id", label: "Doctor ID", note: "A physician's identity credential", Icon: Stethoscope },
-  { id: "engineer_id", label: "Engineer ID", note: "An engineer's identity credential", Icon: HardHat },
+  { id: "lpid", label: "Company identity", note: "The company's registered name and number", Icon: Building2 },
+  { id: "power_of_attorney", label: "Authority to sign", note: "That this person may act for the company", Icon: FileSignature },
+  { id: "professional_id", label: "Professional licence", note: "A doctor's, engineer's or other professional's ID", Icon: BadgeCheck },
 ];
-const OTHERS = TYPES.filter((t) => !PRESETS.some((p) => p.id === t.id)).sort((a, b) => a.name.localeCompare(b.name));
 
-const USES = [
-  { Icon: Stethoscope, title: "Hiring a doctor", text: "Confirm a physician's identity credential before the interview, not after the offer." },
-  { Icon: HardHat, title: "Bringing in an engineer", text: "See who issued their Engineer ID, and that nobody has changed it since." },
-  { Icon: Building2, title: "Onboarding a partner", text: "Ask for a company ID (LPID) or a power of attorney in the same way." },
+// The rest of the list, grouped so a business finds its credential without reading all fifty.
+const GROUPS = [
+  {
+    label: "Company and trade",
+    ids: ["legal_entity_id", "organization_id", "verifiable_business_card", "importer_poa", "customs_clearance_poa", "vat_representation", "commercial_invoice", "euipo_trademark", "delegated_authorisation"],
+  },
+  {
+    label: "People and professions",
+    ids: [
+      "doctor_id",
+      "engineer_id",
+      "certificate_professional_competence",
+      "medical_certifications",
+      "professional_suitability",
+      "training_certificate",
+      "cpd_credentials",
+      "pid_natural_person",
+      "natural_person_id",
+      "europass_edc",
+      "educational_id",
+      "pda1_document",
+      "ehic_card",
+    ],
+  },
 ];
-const STEPS = ["Choose what to ask for.", "Send them the link, by email or WhatsApp.", "They share it from their wallet. It arrives here and you check it on EBSI in one click."];
+const named = (ids) => ids.map((id) => TYPES.find((t) => t.id === id)).filter(Boolean);
+const GROUPED = new Set([...PRESETS.map((p) => p.id), ...GROUPS.flatMap((g) => g.ids)]);
+const OPTION_GROUPS = [
+  ...GROUPS.map((g) => ({ label: g.label, types: named(g.ids) })),
+  { label: "Other EBSI credentials", types: TYPES.filter((t) => !GROUPED.has(t.id)).sort((a, b) => a.name.localeCompare(b.name)) },
+];
+
+const STEPS = ["Choose what they should prove.", "Send them the link, by email or WhatsApp.", "They share it from their wallet. It arrives here, already checked against EBSI."];
 
 const day = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short" });
 
-const STATUS = {
-  waiting: { label: "Waiting", className: "bg-saffron-500/15 text-saffron-300 ring-saffron-400/30" },
-  received: { label: "Received", className: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30" },
-  expired: { label: "Expired", className: "bg-slate-500/15 text-slate-400 ring-slate-500/30" },
+const CHIP = {
+  waiting: "bg-saffron-500/15 text-saffron-300 ring-saffron-400/30",
+  expired: "bg-slate-500/15 text-slate-400 ring-slate-500/30",
+  good: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30",
+  bad: "bg-red-500/15 text-red-300 ring-red-400/30",
+  plain: "bg-blue-500/15 text-blue-200 ring-blue-400/30",
 };
+
+function statusChip(r) {
+  if (r.status === "waiting") return { label: "Waiting", className: CHIP.waiting };
+  if (r.status === "expired") return { label: "Expired", className: CHIP.expired };
+  const v = verdictOf(r);
+  return { label: v.label, className: CHIP[v.tone], note: v.note };
+}
 
 function Allowance({ signedIn, isMember, allowance, here }) {
   if (!signedIn) {
     return (
       <div className="rounded-2xl border border-slate-700/60 bg-slate-950/60 p-4">
         <p className="text-sm text-slate-300">
-          <strong className="text-white">Free with an account:</strong> {FREE_ID_REQUESTS} requests a month. Members ask as often as they need.
+          Sign in to send a request. Accounts include {FREE_ID_REQUESTS} a month; members have no limit.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Link to={`/auth?mode=login&next=${encodeURIComponent(here)}`} className="btn-saffron !py-2 text-sm">
-            Sign in to ask
+            Sign in
           </Link>
           <Link to={`/auth?mode=signup&next=${encodeURIComponent(here)}`} className="rounded-full px-4 py-2 text-sm font-medium text-slate-200 ring-1 ring-slate-600 hover:bg-slate-800">
-            Create a free account
+            Create an account
           </Link>
         </div>
       </div>
     );
   }
   if (isMember || !allowance) {
-    return <p className="text-sm text-slate-400">{isMember ? "Unlimited requests with your membership." : `${FREE_ID_REQUESTS} free requests a month.`}</p>;
+    return <p className="text-sm text-slate-400">{isMember ? "Unlimited requests with your membership." : `${FREE_ID_REQUESTS} requests a month with your account.`}</p>;
   }
   return (
-    <div>
-      <div className="flex gap-1" aria-hidden="true">
-        {Array.from({ length: allowance.limit }, (_, i) => (
-          <span key={i} className={`h-2 flex-1 rounded-full ${i < allowance.remaining ? "bg-emerald-400" : "bg-slate-700"}`} />
-        ))}
-      </div>
-      <p className="mt-2 text-sm text-slate-300">
-        <strong className="text-white">
-          {allowance.remaining} of {allowance.limit}
-        </strong>{" "}
-        free requests left this month.{" "}
-        <a href={`${MEMBERSHIP_URL}/membership-plans`} className="text-saffron-300 underline underline-offset-4 hover:text-white">
-          Unlimited with membership
-        </a>
-      </p>
-    </div>
+    <p className="text-sm text-slate-300">
+      {allowance.remaining === 1 ? "1 request" : `${allowance.remaining} requests`} left this month.{" "}
+      <a href={`${MEMBERSHIP_URL}/membership-plans`} className="text-saffron-300 underline underline-offset-4 hover:text-white">
+        Unlimited with membership
+      </a>
+    </p>
   );
 }
 
@@ -120,7 +146,7 @@ export default function CredentialRequester() {
   const { signedIn, isMember } = useMembership();
 
   const asked = params.get("type");
-  const [choice, setChoice] = useState(TYPES.some((t) => t.id === asked) ? asked : "doctor_id");
+  const [choice, setChoice] = useState(TYPES.some((t) => t.id === asked) ? asked : PRESETS[0].id);
   const [list, setList] = useState({ phase: "idle", requests: [], allowance: null });
   const [create, setCreate] = useState({ phase: "idle" });
   const [opening, setOpening] = useState(null);
@@ -194,30 +220,19 @@ export default function CredentialRequester() {
       </header>
 
       <div className="mx-auto max-w-4xl px-4 py-10">
-        <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-3 py-1 text-xs font-bold uppercase tracking-widest text-emerald-300">
-          <Wallet className="h-3.5 w-3.5" /> EBSI · free with an account
-        </div>
-        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Ask for a Doctor ID or an Engineer ID</h1>
-        <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-slate-300">
-          Send one link. The doctor or engineer opens it and shares the credential from their digital identity wallet. It arrives here, and you check its issuer and signature on EBSI.
-          No scanned certificates to chase.
+        <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-saffron-300">
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Partner verification with EBSI
         </p>
-
-        <ul className="mt-8 grid gap-3 sm:grid-cols-3">
-          {USES.map((use) => (
-            <li key={use.title} className="rounded-2xl border border-slate-800 bg-slate-900/60 p-4">
-              <use.Icon className="h-5 w-5 text-saffron-300" aria-hidden="true" />
-              <p className="mt-2 font-semibold text-white">{use.title}</p>
-              <p className="mt-1 text-sm leading-relaxed text-slate-400">{use.text}</p>
-            </li>
-          ))}
-        </ul>
+        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Verify a business partner from their EU wallet</h1>
+        <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-slate-300">
+          Send a supplier, agent or new hire one link. They share a credential from their digital wallet, and it arrives here already checked: signed by whoever issued it, with that issuer looked up on EBSI.
+        </p>
 
         <section aria-labelledby="ask-h" className="mt-8 rounded-3xl border border-slate-700/60 bg-slate-900/80 p-6 shadow-xl sm:p-8">
           <h2 id="ask-h" className="text-xl font-bold text-white">
-            What do you want to ask for?
+            What do you need them to prove?
           </h2>
-          <div className="mt-4 grid gap-3 sm:grid-cols-2">
+          <div className="mt-4 grid gap-3 sm:grid-cols-3">
             {PRESETS.map((preset) => {
               const { id, label, note } = preset;
               const active = choice === id;
@@ -227,24 +242,24 @@ export default function CredentialRequester() {
                   type="button"
                   aria-pressed={active}
                   onClick={() => setChoice(id)}
-                  className={`flex items-center gap-4 rounded-2xl p-4 text-left ring-1 transition ${
+                  className={`flex items-start gap-3 rounded-2xl p-4 text-left ring-1 transition ${
                     active ? "bg-blue-500/15 ring-2 ring-blue-400" : "bg-slate-950 ring-slate-700 hover:ring-slate-500"
                   }`}
                 >
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${active ? "bg-blue-500 text-white" : "bg-slate-800 text-slate-300"}`}>
-                    <preset.Icon className="h-6 w-6" aria-hidden="true" />
+                  <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl ${active ? "bg-blue-500 text-white" : "bg-slate-800 text-slate-300"}`}>
+                    <preset.Icon className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <span>
-                    <span className="block text-lg font-semibold text-white">{label}</span>
-                    <span className="block text-sm text-slate-400">{note}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block font-semibold text-white">{label}</span>
+                    <span className="block text-sm leading-snug text-slate-400">{note}</span>
                   </span>
-                  {active && <Check className="ml-auto h-5 w-5 text-blue-300" aria-hidden="true" />}
+                  {active && <Check className="h-5 w-5 shrink-0 text-blue-300" aria-hidden="true" />}
                 </button>
               );
             })}
           </div>
           <label className="mt-4 block text-xs font-semibold uppercase tracking-wider text-slate-400" htmlFor="other-type">
-            Or another credential ({OTHERS.length} more)
+            Or choose another credential
           </label>
           <div className="relative mt-2">
             <select
@@ -254,10 +269,14 @@ export default function CredentialRequester() {
               className="w-full cursor-pointer appearance-none rounded-2xl border border-slate-700 bg-slate-950 px-4 py-3 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50"
             >
               <option value="">Choose…</option>
-              {OTHERS.map((t) => (
-                <option key={t.id} value={t.id}>
-                  {t.name}
-                </option>
+              {OPTION_GROUPS.map((g) => (
+                <optgroup key={g.label} label={g.label}>
+                  {g.types.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.name}
+                    </option>
+                  ))}
+                </optgroup>
               ))}
             </select>
             <ChevronDown className="pointer-events-none absolute right-4 top-3.5 h-4 w-4 text-slate-500" aria-hidden="true" />
@@ -309,34 +328,38 @@ export default function CredentialRequester() {
               Your requests
             </h2>
             <ul className="mt-3 divide-y divide-slate-800 rounded-2xl border border-slate-800 bg-slate-900/60">
-              {list.requests.map((r) => (
-                <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate font-medium text-white">{r.name}</span>
-                    <span className="block text-xs text-slate-500">
-                      Sent {day(r.createdAt)}
-                      {r.status === "waiting" && ` · open until ${day(r.expiresAt)}`}
-                      {r.status === "received" && ` · received ${day(r.answeredAt)}`}
+              {list.requests.map((r) => {
+                const chip = statusChip(r);
+                return (
+                  <li key={r.id} className="flex flex-wrap items-center gap-3 px-4 py-3">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate font-medium text-white">{r.name}</span>
+                      <span className="block text-xs text-slate-500">
+                        Sent {day(r.createdAt)}
+                        {r.status === "waiting" && ` · open until ${day(r.expiresAt)}`}
+                        {r.status === "received" && ` · received ${day(r.answeredAt)}`}
+                      </span>
+                      {chip.note && <span className="mt-0.5 block text-xs text-slate-400">{chip.note}</span>}
                     </span>
-                  </span>
-                  <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${STATUS[r.status].className}`}>{STATUS[r.status].label}</span>
-                  {r.status === "received" && (
-                    <button onClick={() => open(r.id)} className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500">
-                      {opening === r.id ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                      Check it
-                      <ArrowRight className="h-4 w-4" />
+                    <span className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ring-1 ${chip.className}`}>{chip.label}</span>
+                    {r.status === "received" && (
+                      <button onClick={() => open(r.id)} className="inline-flex items-center gap-1.5 rounded-xl bg-emerald-600 px-3 py-1.5 text-sm font-semibold text-white hover:bg-emerald-500">
+                        {opening === r.id ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                        Open
+                        <ArrowRight className="h-4 w-4" />
+                      </button>
+                    )}
+                    {r.status === "waiting" && create.request?.id !== r.id && (
+                      <button onClick={() => setCreate({ phase: "done", request: r })} className="text-sm text-blue-300 underline underline-offset-4 hover:text-white">
+                        Show link
+                      </button>
+                    )}
+                    <button onClick={() => remove(r.id)} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-800 hover:text-slate-200" aria-label={`Delete the ${r.name} request`}>
+                      <Trash2 className="h-4 w-4" />
                     </button>
-                  )}
-                  {r.status === "waiting" && create.request?.id !== r.id && (
-                    <button onClick={() => setCreate({ phase: "done", request: r })} className="text-sm text-blue-300 underline underline-offset-4 hover:text-white">
-                      Show link
-                    </button>
-                  )}
-                  <button onClick={() => remove(r.id)} className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-800 hover:text-slate-200" aria-label={`Delete the ${r.name} request`}>
-                    <Trash2 className="h-4 w-4" />
-                  </button>
-                </li>
-              ))}
+                  </li>
+                );
+              })}
             </ul>
           </section>
         )}
