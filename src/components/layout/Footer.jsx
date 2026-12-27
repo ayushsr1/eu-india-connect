@@ -38,7 +38,7 @@ const FOOTER_SECTIONS = [
       { name: "Funding and tenders", path: "/misc/eu-funding-and-tenders" },
       { name: "Company lookup", path: "/tools/company-lookup" },
       { name: "Verify an attestation", path: "/verify" },
-      { name: "Advisers", path: "/consultants" },
+      { name: "Consultants and advisers", path: "/consultants" },
       { name: "Business chambers", path: "/chambers" },
     ],
   },

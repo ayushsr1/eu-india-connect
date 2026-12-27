@@ -285,7 +285,7 @@ export default function EUFundingTenders() {
               </li>
             </ul>
             <p className="meta mt-4">
-              Need a partner or an adviser for an application? <Link to="/consultants" className="link-u">Advisers</Link>
+              Need a partner or an adviser for an application? <Link to="/consultants" className="link-u">Consultants and advisers</Link>
             </p>
           </section>
         </aside>

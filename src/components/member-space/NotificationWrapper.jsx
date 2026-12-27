@@ -36,7 +36,7 @@ export default function NotificationWrapper({ children }) {
       else sessionStorage.removeItem("autofill_memberDid");
     }
     setActiveAlert(null);
-    navigate("/member-space/credential-verifier");
+    navigate("/tools/credential-check");
   };
 
   return (

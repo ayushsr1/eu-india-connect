@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { apiJson, getToken } from "../../utils/api";
 import IssuerStanding from "../ebsi/IssuerStanding";
 import EbsiNote from "../ebsi/EbsiNote";
@@ -24,7 +24,6 @@ import {
 
 export default function CredentialVerifier() {
   const navigate = useNavigate();
-  const inMemberSpace = useLocation().pathname.startsWith("/member-space");
   const signedIn = Boolean(getToken());
 
   const [autoFill] = useState(() => {
@@ -122,15 +121,15 @@ export default function CredentialVerifier() {
   // Helper utility to safely pull out subject details from VC or VP token responses
   const getSubjectDetails = () => {
     if (!result || !result.verified) return null;
-    const target = result.type === "vc" ? result.credential : (result.extractedVc || result.presentation);
+    const target = result.type === "vp" ? (result.extractedVc || result.presentation) : result.credential;
     if (!target) return null;
 
     const s = target.credentialSubject || target.verifiablePresentation?.verifiableCredential?.[0]?.credentialSubject;
     
     return {
-      firstName: s?.firstName || s?.gn || s?.name || (result.type === "vp" ? "Verifiable Presentation Envelope" : "Holder"),
-      lastName: s?.familyName || s?.fn || "",
-      dob: s?.dateOfBirth || s?.dob || null,
+      firstName: s?.firstName || s?.given_name || s?.gn || s?.name || s?.legal_name || (result.type === "vp" ? "Verifiable Presentation Envelope" : "Holder"),
+      lastName: s?.familyName || s?.family_name || s?.fn || "",
+      dob: s?.dateOfBirth || s?.birthdate || s?.birth_date || s?.dob || null,
       gender: s?.gender || null,
       personalIdentifier: s?.personalIdentifier || s?.id || null,
       institution: s?.in || "EBSI Network Ledger",
@@ -196,11 +195,11 @@ export default function CredentialVerifier() {
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
           <button
-            onClick={() => navigate(inMemberSpace ? "/member-space" : "/services")}
+            onClick={() => navigate("/services")}
             className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            {inMemberSpace ? "Back to Member Space" : "All services"}
+            All services
           </button>
 
           <div className="flex items-center gap-2">
@@ -226,11 +225,11 @@ export default function CredentialVerifier() {
             Check a digital credential
           </h1>
           <p className="mt-2 text-slate-400 max-w-xl">
-            Paste a verifiable credential or presentation (a JWT). We check its signature, its dates, and whether its issuer is on EBSI's list of trusted issuers.
+            Paste a verifiable credential or presentation: an EBSI JWT, or an SD-JWT from an EU Digital Identity wallet. We check its signature, its dates, and whether its issuer is on EBSI's list of trusted issuers.
           </p>
           <EbsiNote className="mt-3 text-slate-400" />
           <Link
-            to={inMemberSpace ? "/member-space/did-resolver" : "/tools/did-resolver"}
+            to="/tools/did-resolver"
             className="mt-3 inline-block text-sm font-medium text-blue-300 underline underline-offset-4 hover:text-white"
           >
             Look up an identifier (DID) instead
@@ -266,8 +265,8 @@ export default function CredentialVerifier() {
                 }}
                 className="w-full bg-slate-950 border border-slate-700 rounded-2xl px-4 py-3.5 text-sm text-slate-200 focus:outline-none focus:ring-2 focus:ring-blue-500/50 appearance-none cursor-pointer font-medium"
               >
-                <option value="vc">A credential (VC JWT)</option>
-                <option value="vp">A presentation from a wallet (VP JWT)</option>
+                <option value="vc">A credential (JWT or SD-JWT)</option>
+                <option value="vp">A presentation from a wallet (JWT or SD-JWT)</option>
               </select>
               <ChevronDown className="w-4 h-4 text-slate-500 absolute right-4 top-4.5 pointer-events-none" />
             </div>
@@ -342,7 +341,7 @@ export default function CredentialVerifier() {
                           The signature checks out
                         </h3>
                         <p className="text-xs text-emerald-200/80 font-mono">
-                          {result.type === "vp" ? "Presentation" : "Credential"} checked against EBSI
+                          {result.type === "sd-jwt" ? "SD-JWT credential: issuer signature and disclosures checked" : `${result.type === "vp" ? "Presentation" : "Credential"} checked against EBSI`}
                         </p>
                       </div>
                     </div>
@@ -387,7 +386,14 @@ export default function CredentialVerifier() {
                       <p id="issuer-h" className="mb-2 text-[11px] font-semibold uppercase tracking-wider text-slate-400">
                         Who issued it
                       </p>
-                      <IssuerStanding did={getIssuerDid()} lookupPath={inMemberSpace ? "/member-space/did-resolver" : "/tools/did-resolver"} />
+                      <IssuerStanding did={getIssuerDid()} lookupPath="/tools/did-resolver" />
+                      {result.type === "sd-jwt" && result.issuerKey !== "did" && (
+                        <p className="text-sm leading-relaxed text-slate-300">
+                          {result.issuerKey === "x509"
+                            ? `Signed with the issuer's certificate (${getIssuerDid()}). Certificate issuers are not listed on EBSI, so check the name yourself.`
+                            : `Signed with the keys ${getIssuerDid()} publishes on its website. Web issuers are not listed on EBSI, so check the name yourself.`}
+                        </p>
+                      )}
                     </section>
 
                     {/* Metadata Grid */}
@@ -408,7 +414,9 @@ export default function CredentialVerifier() {
                           <Building className="w-3.5 h-3.5 text-blue-400" /> Verification Protocol
                         </p>
                         <p className="text-sm text-white font-medium">
-                          {result.type === "vp" ? "Verifiable Presentation (VP)" : "Verifiable Credential (VC)"}
+                          {result.type === "sd-jwt"
+                            ? `SD-JWT${result.disclosed?.length ? ` · shared: ${result.disclosed.join(", ")}` : ""}`
+                            : result.type === "vp" ? "Verifiable Presentation (VP)" : "Verifiable Credential (VC)"}
                         </p>
                       </div>
 
@@ -446,6 +454,7 @@ export default function CredentialVerifier() {
                       )}
                     </div>
 
+                    {result.type !== "sd-jwt" && (
                     <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4">
                       <p className="text-sm font-semibold text-white">Signed attestation</p>
                       <p className="mt-1 text-xs text-slate-400">
@@ -473,7 +482,7 @@ export default function CredentialVerifier() {
                         </div>
                       ) : !signedIn ? (
                         <Link
-                          to={`/auth?mode=login&next=${encodeURIComponent(inMemberSpace ? "/member-space/credential-verifier" : "/tools/credential-check")}`}
+                          to={`/auth?mode=login&next=${encodeURIComponent("/tools/credential-check")}`}
                           className="mt-3 inline-block px-4 py-2 rounded-xl bg-white text-slate-900 text-sm font-semibold"
                         >
                           Sign in to create one
@@ -490,6 +499,7 @@ export default function CredentialVerifier() {
                       )}
                       {attest.phase === "error" && <p className="mt-2 text-xs text-red-300" role="alert">{attest.error}</p>}
                     </div>
+                    )}
 
                     {/* Raw JSON Debug View */}
                     {showRawJson && (

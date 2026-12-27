@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search,
   ArrowLeft,
@@ -22,7 +22,6 @@ export default function ResolveDidPage() {
 
 function ResolveDid({ initialDid }) {
   const navigate = useNavigate();
-  const inMemberSpace = useLocation().pathname.startsWith("/member-space");
   const [did, setDid] = useState(initialDid);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -76,11 +75,11 @@ function ResolveDid({ initialDid }) {
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between">
           <button
-            onClick={() => navigate(inMemberSpace ? "/member-space" : "/services")}
+            onClick={() => navigate("/services")}
             className="flex items-center gap-2 text-sm text-slate-400 hover:text-white transition-colors"
           >
             <ArrowLeft className="w-4 h-4" />
-            {inMemberSpace ? "Back to Member Space" : "All services"}
+            All services
           </button>
           <div className="flex items-center gap-2">
             <div className="w-7 h-7 rounded-lg bg-gradient-to-br from-blue-500 to-orange-500 flex items-center justify-center">
@@ -101,7 +100,7 @@ function ResolveDid({ initialDid }) {
           </p>
           <EbsiNote className="mt-3 text-slate-400" />
           <Link
-            to={inMemberSpace ? "/member-space/credential-verifier" : "/tools/credential-check"}
+            to="/tools/credential-check"
             className="mt-3 inline-block text-sm font-medium text-emerald-300 underline underline-offset-4 hover:text-white"
           >
             Check a digital credential instead
@@ -167,7 +166,7 @@ function ResolveDid({ initialDid }) {
                     </div>
                   </div>
                   <div className="space-y-5 p-6">
-                    <IssuerStanding did={result.didDocument?.didDocument?.id || did.trim()} lookupPath={inMemberSpace ? "/member-space/did-resolver" : "/tools/did-resolver"} />
+                    <IssuerStanding did={result.didDocument?.didDocument?.id || did.trim()} lookupPath="/tools/did-resolver" />
                     <details className="group">
                       <summary className="flex cursor-pointer items-center gap-2 text-sm font-medium text-slate-300 hover:text-white">
                         <FileJson className="h-4 w-4" aria-hidden="true" /> Technical record (DID document)

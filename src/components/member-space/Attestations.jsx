@@ -162,7 +162,7 @@ export default function Attestations() {
             <li className="grid gap-1 py-4 sm:grid-cols-[16rem_1fr_auto] sm:items-center sm:gap-6">
               <span className="text-[17px] font-semibold text-ink">EBSI credential</span>
               <span className="text-[15px] text-ink-700">Verify a credential or presentation on EBSI, then sign the result.</span>
-              <Link to="/member-space/credential-verifier" className="link-u text-[15px]">Credential verifier →</Link>
+              <Link to="/tools/credential-check" className="link-u text-[15px]">Credential verifier →</Link>
             </li>
           </ul>
         </section>

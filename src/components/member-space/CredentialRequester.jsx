@@ -1,35 +1,34 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BadgeCheck, Building2, Check, ChevronDown, Copy, FileSignature, Loader2, Lock, Mail, MessageCircle, ShieldCheck, Trash2 } from "lucide-react";
+import { ArrowLeft, ArrowRight, Building2, Check, ChevronDown, Copy, FileSignature, Loader2, Lock, Mail, MessageCircle, ShieldCheck, Trash2, Truck } from "lucide-react";
 import schemasData from "../../../api/ebsi/services/schemas.json";
-import { apiJson } from "../../utils/api";
-import { FREE_ID_REQUESTS, useMembership } from "../../utils/membership";
-import { MEMBERSHIP_URL } from "../../content/navigation";
-import { loadIntoVerifier, sharePath, verdictOf } from "../../utils/walletRequests";
+import { FREE_ID_REQUESTS, GUEST_ID_REQUESTS, useMembership } from "../../utils/membership";
+import { claimGuestRequests, getGuestPass, loadIntoVerifier, sharePath, startGuestPass, verdictOf, walletApi } from "../../utils/walletRequests";
 
 const TYPES = Object.entries(schemasData).map(([id, s]) => ({ id, name: s.name }));
 const PRESETS = [
   { id: "lpid", label: "Company identity", note: "The company's registered name and number", Icon: Building2 },
   { id: "power_of_attorney", label: "Authority to sign", note: "That this person may act for the company", Icon: FileSignature },
-  { id: "professional_id", label: "Professional licence", note: "A doctor's, engineer's or other professional's ID", Icon: BadgeCheck },
+  { id: "customs_clearance_poa", label: "Customs representative", note: "That this agent may clear goods for the company", Icon: Truck },
 ];
 
 // The rest of the list, grouped so a business finds its credential without reading all fifty.
 const GROUPS = [
   {
     label: "Company and trade",
-    ids: ["legal_entity_id", "organization_id", "verifiable_business_card", "importer_poa", "customs_clearance_poa", "vat_representation", "commercial_invoice", "euipo_trademark", "delegated_authorisation"],
+    ids: ["legal_entity_id", "organization_id", "verifiable_business_card", "importer_poa", "vat_representation", "commercial_invoice", "euipo_trademark", "delegated_authorisation"],
   },
   {
-    label: "People and professions",
+    label: "People and qualifications",
     ids: [
-      "doctor_id",
-      "engineer_id",
+      "professional_id",
       "certificate_professional_competence",
-      "medical_certifications",
       "professional_suitability",
       "training_certificate",
       "cpd_credentials",
+      "engineer_id",
+      "doctor_id",
+      "medical_certifications",
       "pid_natural_person",
       "natural_person_id",
       "europass_edc",
@@ -55,6 +54,7 @@ const CHIP = {
   expired: "bg-slate-500/15 text-slate-400 ring-slate-500/30",
   good: "bg-emerald-500/15 text-emerald-300 ring-emerald-400/30",
   bad: "bg-red-500/15 text-red-300 ring-red-400/30",
+  warn: "bg-amber-500/15 text-amber-300 ring-amber-400/30",
   plain: "bg-blue-500/15 text-blue-200 ring-blue-400/30",
 };
 
@@ -65,33 +65,42 @@ function statusChip(r) {
   return { label: v.label, className: CHIP[v.tone], note: v.note };
 }
 
-function Allowance({ signedIn, isMember, allowance, here }) {
-  if (!signedIn) {
+// One line on what the person can do next; a sign-up prompt only once a guest has used their requests.
+function Allowance({ signedIn, isMember, allowance, needsAccount, here }) {
+  if (isMember) return <p className="text-sm text-slate-400">Unlimited requests with your membership.</p>;
+  if (signedIn) {
+    if (!allowance) return <p className="text-sm text-slate-400">{FREE_ID_REQUESTS} requests a month with your account.</p>;
+    return (
+      <p className="text-sm text-slate-300">
+        {allowance.remaining === 1 ? "1 request" : `${allowance.remaining} requests`} left this month.{" "}
+        <Link to="/membership-plans" className="text-saffron-300 underline underline-offset-4 hover:text-white">
+          Unlimited with membership
+        </Link>
+      </p>
+    );
+  }
+  if (needsAccount) {
     return (
       <div className="rounded-2xl border border-slate-700/60 bg-slate-950/60 p-4">
-        <p className="text-sm text-slate-300">
-          Sign in to send a request. Accounts include {FREE_ID_REQUESTS} a month; members have no limit.
+        <p className="font-semibold text-white">Create a free account to send more</p>
+        <p className="mt-1 text-sm text-slate-300">
+          {FREE_ID_REQUESTS} requests a month, free. The requests you have already sent move into your account.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
-          <Link to={`/auth?mode=login&next=${encodeURIComponent(here)}`} className="btn-saffron !py-2 text-sm">
-            Sign in
+          <Link to={`/auth?mode=signup&next=${encodeURIComponent(here)}`} className="btn-saffron !py-2 text-sm">
+            Create a free account
           </Link>
-          <Link to={`/auth?mode=signup&next=${encodeURIComponent(here)}`} className="rounded-full px-4 py-2 text-sm font-medium text-slate-200 ring-1 ring-slate-600 hover:bg-slate-800">
-            Create an account
+          <Link to={`/auth?mode=login&next=${encodeURIComponent(here)}`} className="rounded-full px-4 py-2 text-sm font-medium text-slate-200 ring-1 ring-slate-600 hover:bg-slate-800">
+            Sign in
           </Link>
         </div>
       </div>
     );
   }
-  if (isMember || !allowance) {
-    return <p className="text-sm text-slate-400">{isMember ? "Unlimited requests with your membership." : `${FREE_ID_REQUESTS} requests a month with your account.`}</p>;
-  }
+  const left = allowance?.remaining ?? GUEST_ID_REQUESTS;
   return (
-    <p className="text-sm text-slate-300">
-      {allowance.remaining === 1 ? "1 request" : `${allowance.remaining} requests`} left this month.{" "}
-      <a href={`${MEMBERSHIP_URL}/membership-plans`} className="text-saffron-300 underline underline-offset-4 hover:text-white">
-        Unlimited with membership
-      </a>
+    <p className="text-sm text-slate-400">
+      {left === GUEST_ID_REQUESTS ? `No account needed for your first ${GUEST_ID_REQUESTS} requests.` : `${left} more without an account.`}
     </p>
   );
 }
@@ -142,7 +151,6 @@ export default function CredentialRequester() {
   const navigate = useNavigate();
   const location = useLocation();
   const [params] = useSearchParams();
-  const inMemberSpace = location.pathname.startsWith("/member-space");
   const { signedIn, isMember } = useMembership();
 
   const asked = params.get("type");
@@ -153,15 +161,17 @@ export default function CredentialRequester() {
 
   const load = useCallback(async () => {
     try {
-      const data = await apiJson("/api/wallet-requests", { auth: true });
+      const data = await walletApi("/api/wallet-requests");
       setList({ phase: "done", requests: data.requests, allowance: data.allowance });
     } catch (err) {
       setList((prev) => ({ ...prev, phase: "error", error: err.message }));
     }
   }, []);
 
+  // After signing up or in, requests made on this browser's guest pass join the account first.
   useEffect(() => {
-    if (signedIn) load();
+    if (signedIn) claimGuestRequests().then(load);
+    else if (getGuestPass()) load();
   }, [signedIn, load]);
 
   // Answers arrive from someone else's phone, so look again while a request is open.
@@ -175,11 +185,12 @@ export default function CredentialRequester() {
   async function submit() {
     setCreate({ phase: "loading" });
     try {
-      const data = await apiJson("/api/wallet-requests", { method: "POST", body: { type: choice }, auth: true });
+      if (!signedIn && !getGuestPass()) await startGuestPass();
+      const data = await walletApi("/api/wallet-requests", { method: "POST", body: { type: choice } });
       setCreate({ phase: "done", request: data.request });
       setList((prev) => ({ ...prev, requests: [data.request, ...prev.requests], allowance: data.allowance }));
     } catch (err) {
-      setCreate({ phase: "error", error: err.message, limited: err.status === 402 });
+      setCreate({ phase: "error", error: err.message, code: err.data?.code ?? null });
       if (err.data?.allowance) setList((prev) => ({ ...prev, allowance: err.data.allowance }));
     }
   }
@@ -188,7 +199,7 @@ export default function CredentialRequester() {
     setOpening(id);
     try {
       await loadIntoVerifier(id);
-      navigate(inMemberSpace ? "/member-space/credential-verifier" : "/tools/credential-check");
+      navigate("/tools/credential-check");
     } catch {
       setOpening(null);
     }
@@ -197,7 +208,7 @@ export default function CredentialRequester() {
   async function remove(id) {
     if (!window.confirm("Delete this request and anything received with it?")) return;
     try {
-      await apiJson(`/api/wallet-requests/${id}`, { method: "DELETE", auth: true });
+      await walletApi(`/api/wallet-requests/${id}`, { method: "DELETE" });
     } catch {
       // Already gone: refresh the list either way.
     }
@@ -206,14 +217,16 @@ export default function CredentialRequester() {
   }
 
   const chosen = TYPES.find((t) => t.id === choice);
-  const blocked = list.allowance && list.allowance.remaining <= 0 && !isMember;
+  const usedUp = !isMember && list.allowance && list.allowance.remaining <= 0;
+  const needsAccount = !signedIn && (usedUp || create.code === "guest-used" || create.code === "guest-limit");
+  const blocked = signedIn && usedUp;
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
       <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
-          <button onClick={() => navigate(inMemberSpace ? "/member-space" : "/")} className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> {inMemberSpace ? "Back to Member Space" : "Home"}
+          <button onClick={() => navigate(signedIn ? "/member-space" : "/services")} className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white">
+            <ArrowLeft className="h-4 w-4" /> {signedIn ? "Member space" : "All services"}
           </button>
           <span className="text-xs font-semibold text-slate-400">EU-India Connect</span>
         </div>
@@ -221,11 +234,11 @@ export default function CredentialRequester() {
 
       <div className="mx-auto max-w-4xl px-4 py-10">
         <p className="mb-4 flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-saffron-300">
-          <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Partner verification with EBSI
+          <ShieldCheck className="h-4 w-4" aria-hidden="true" /> Verification with EBSI
         </p>
-        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Verify a business partner from their EU wallet</h1>
+        <h1 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Check a new company or contact before you deal with them</h1>
         <p className="mt-3 max-w-2xl text-[17px] leading-relaxed text-slate-300">
-          Send a supplier, agent or new hire one link. They share a credential from their digital wallet, and it arrives here already checked: signed by whoever issued it, with that issuer looked up on EBSI.
+          A supplier, agent, buyer or candidate you have not worked with before? Send them one link. They share a credential from their EU digital wallet, and it arrives here already checked: signed by whoever issued it, with that issuer looked up on EBSI.
         </p>
 
         <section aria-labelledby="ask-h" className="mt-8 rounded-3xl border border-slate-700/60 bg-slate-900/80 p-6 shadow-xl sm:p-8">
@@ -283,8 +296,8 @@ export default function CredentialRequester() {
           </div>
 
           <div className="mt-6 border-t border-slate-800 pt-6">
-            <Allowance signedIn={signedIn} isMember={isMember} allowance={list.allowance} here={`${location.pathname}?type=${choice}`} />
-            {signedIn && (
+            <Allowance signedIn={signedIn} isMember={isMember} allowance={list.allowance} needsAccount={needsAccount} here={`${location.pathname}?type=${choice}`} />
+            {!needsAccount && (
               <button
                 type="button"
                 onClick={submit}
@@ -296,13 +309,13 @@ export default function CredentialRequester() {
                 {create.phase !== "loading" && !blocked && <ArrowRight className="h-4 w-4" />}
               </button>
             )}
-            {create.phase === "error" && (
+            {create.phase === "error" && !needsAccount && (
               <p className="mt-3 text-sm text-red-300">
                 {create.error}{" "}
-                {create.limited && (
-                  <a href={`${MEMBERSHIP_URL}/membership-plans`} className="font-semibold text-saffron-300 underline underline-offset-4">
+                {create.code === "account-used" && (
+                  <Link to="/membership-plans" className="font-semibold text-saffron-300 underline underline-offset-4">
                     See membership
-                  </a>
+                  </Link>
                 )}
               </p>
             )}
@@ -319,10 +332,11 @@ export default function CredentialRequester() {
           ))}
         </ol>
         <p className="mt-4 text-xs leading-relaxed text-slate-500">
-          The person needs the credential in a wallet that supports OpenID4VP and EBSI credentials. Answers are kept for 90 days, or until you delete them.
+          The person needs the credential in a wallet that supports OpenID4VP, such as an EBSI or EU Digital Identity wallet. Answers are kept for 90 days, or until you delete them.
+          {!signedIn && " Without an account, your requests are kept in this browser only."}
         </p>
 
-        {signedIn && list.requests.length > 0 && (
+        {list.requests.length > 0 && (
           <section aria-labelledby="mine-h" className="mt-10">
             <h2 id="mine-h" className="text-lg font-bold text-white">
               Your requests

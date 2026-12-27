@@ -150,4 +150,44 @@
     <loc>https://euindiaconnect.com/sitemap</loc>
   </url>
 
+  <url>
+    <loc>https://euindiaconnect.com/services</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/tools/credential-check</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/tools/id-request</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/tools/did-resolver</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/tools/document-timestamp</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/tools/ebsi-credentials</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/tools/markets</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/translate</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/verify</loc>
+  </url>
+
+  <url>
+    <loc>https://euindiaconnect.com/consultants/register</loc>
+  </url>
+
 </urlset>

@@ -3,10 +3,10 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import logo from "../../assets/images/Logo.webp";
 import SearchPalette from "../ui/SearchPalette";
 import { clearToken, getToken } from "../../utils/api";
-import { EXPLORE, HEADER_LINKS, MEMBERSHIP_URL, isExternal } from "../../content/navigation";
+import { EXPLORE, HEADER_LINKS, TOPICS, isExternal } from "../../content/navigation";
 import { ChevronDown, Menu, Search, X } from "lucide-react";
 
-const CLOSED = { path: "", explore: false, mobile: false, user: false };
+const CLOSED = { path: "", panel: "", mobile: false, user: false };
 
 function MenuLink({ link, className, children, ...rest }) {
   return isExternal(link.path) ? (
@@ -41,21 +41,44 @@ function ExplorePanel() {
           </div>
         ))}
       </div>
-      <p className="mt-6 border-t border-ink-100 px-3 pt-4 text-[13px] text-ink-500">
-        Looking for topics, analysis or policy?{" "}
-        <Link to="/sitemap" className="link-u font-medium text-ink-700">
-          See every page
-        </Link>
-      </p>
     </div>
   );
 }
+
+// The briefings: trade, talent, the strategic pillars, then analysis and policy.
+function TopicsPanel() {
+  return (
+    <div className="wrap py-8">
+      <div className="grid grid-cols-4 gap-6">
+        {TOPICS.map((group) => (
+          <div key={group.title}>
+            <p className="eyebrow mb-2 px-3">{group.title}</p>
+            <ul>
+              {group.links.map((link) => (
+                <li key={link.path}>
+                  <Link to={link.path} className="group block rounded-xl px-3 py-2 transition-colors hover:bg-eu-50">
+                    <span className="block text-[15px] font-semibold leading-tight text-ink group-hover:text-eu-700">{link.name}</span>
+                    {link.desc && <span className="mt-0.5 block text-[13px] leading-snug text-ink-500">{link.desc}</span>}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const PANELS = [
+  { id: "explore", label: "Explore", Panel: ExplorePanel },
+  { id: "topics", label: "Topics", Panel: TopicsPanel },
+];
 
 const navClass = ({ isActive }) =>
   `rounded-full px-4 py-2 text-[15px] font-medium transition ${isActive ? "text-eu-700" : "text-ink-700 hover:bg-ink-50 hover:text-ink"}`;
 
 export default function Navbar() {
-  const membershipUrl = MEMBERSHIP_URL;
   const { pathname } = useLocation();
 
   // Menu state is tagged with the page it was opened on, so navigating closes
@@ -69,11 +92,12 @@ export default function Navbar() {
       }),
     [pathname],
   );
-  const setExploreOpen = useCallback((v) => update((b) => ({ explore: typeof v === "function" ? v(b.explore) : v })), [update]);
+  const setPanel = useCallback((id) => update((b) => ({ panel: b.panel === id ? "" : id })), [update]);
+  const closePanel = useCallback(() => update(() => ({ panel: "" })), [update]);
   const setMobileOpen = useCallback((v) => update((b) => ({ mobile: typeof v === "function" ? v(b.mobile) : v })), [update]);
   const setUserMenuOpen = useCallback((v) => update((b) => ({ user: typeof v === "function" ? v(b.user) : v })), [update]);
   const open = ui.path === pathname ? ui : CLOSED;
-  const exploreOpen = open.explore;
+  const ActivePanel = PANELS.find((p) => p.id === open.panel)?.Panel;
   const mobileOpen = open.mobile;
   const userMenuOpen = open.user;
 
@@ -107,12 +131,12 @@ export default function Navbar() {
   // Click outside closes the contents panel and user menu.
   useEffect(() => {
     const onDown = (e) => {
-      if (headerRef.current && !headerRef.current.contains(e.target)) setExploreOpen(false);
+      if (headerRef.current && !headerRef.current.contains(e.target)) closePanel();
       if (userMenuRef.current && !userMenuRef.current.contains(e.target)) setUserMenuOpen(false);
     };
     document.addEventListener("mousedown", onDown);
     return () => document.removeEventListener("mousedown", onDown);
-  }, [setExploreOpen, setUserMenuOpen]);
+  }, [closePanel, setUserMenuOpen]);
 
   // Cmd/Ctrl+K or "/" opens search; Escape closes panels.
   useEffect(() => {
@@ -125,14 +149,14 @@ export default function Navbar() {
         e.preventDefault();
         setSearchOpen(true);
       } else if (e.key === "Escape") {
-        setExploreOpen(false);
+        closePanel();
         setMobileOpen(false);
         setUserMenuOpen(false);
       }
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [setExploreOpen, setMobileOpen, setUserMenuOpen]);
+  }, [closePanel, setMobileOpen, setUserMenuOpen]);
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? "hidden" : "";
@@ -163,17 +187,23 @@ export default function Navbar() {
           </Link>
 
           <nav className="hidden items-center gap-1 lg:flex" aria-label="Primary">
-            <button
-              onClick={() => setExploreOpen((v) => !v)}
-              aria-expanded={exploreOpen}
-              aria-controls="nav-panel"
-              className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition ${
-                exploreOpen ? "bg-ink-50 text-ink" : "text-ink-700 hover:bg-ink-50 hover:text-ink"
-              }`}
-            >
-              Explore
-              <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${exploreOpen ? "rotate-180" : ""}`} />
-            </button>
+            {PANELS.map(({ id, label }) => {
+              const isOpen = open.panel === id;
+              return (
+                <button
+                  key={id}
+                  onClick={() => setPanel(id)}
+                  aria-expanded={isOpen}
+                  aria-controls="nav-panel"
+                  className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition ${
+                    isOpen ? "bg-ink-50 text-ink" : "text-ink-700 hover:bg-ink-50 hover:text-ink"
+                  }`}
+                >
+                  {label}
+                  <ChevronDown size={14} aria-hidden="true" className={`transition-transform ${isOpen ? "rotate-180" : ""}`} />
+                </button>
+              );
+            })}
             {HEADER_LINKS.map((item) => (
               <NavLink key={item.path} to={item.path} className={navClass}>
                 {item.label}
@@ -200,9 +230,9 @@ export default function Navbar() {
                 <Link to="/auth?mode=login" className="hidden px-2 py-2 text-[15px] font-medium text-ink-700 transition hover:text-ink sm:inline-flex">
                   Sign in
                 </Link>
-                <a href={`${membershipUrl}/membership-plans`} className="btn-saffron hidden !px-5 !py-2.5 text-[14px] sm:inline-flex">
+                <Link to="/membership-plans" className="btn-saffron hidden !px-5 !py-2.5 text-[14px] sm:inline-flex">
                   Join
-                </a>
+                </Link>
               </>
             ) : (
               <div className="relative hidden sm:block" ref={userMenuRef}>
@@ -221,9 +251,9 @@ export default function Navbar() {
                       <p className="eyebrow">Signed in</p>
                       <p className="mt-1 truncate text-sm">{userEmail}</p>
                     </div>
-                    <a href={`${membershipUrl}/member-space`} className="block px-4 py-3 text-sm hover:bg-paper-2">
+                    <Link to="/member-space" className="block px-4 py-3 text-sm hover:bg-paper-2">
                       Member space →
-                    </a>
+                    </Link>
                     <Link to="/membership-plans" className="block px-4 py-3 text-sm hover:bg-paper-2">
                       Change plan
                     </Link>
@@ -253,9 +283,9 @@ export default function Navbar() {
           </div>
         </div>
 
-        {exploreOpen && (
+        {ActivePanel && (
           <div id="nav-panel" className="hidden border-t border-ink-200/70 bg-white shadow-xl animate-fade-in lg:block">
-            <ExplorePanel />
+            <ActivePanel />
           </div>
         )}
       </div>
@@ -289,6 +319,24 @@ export default function Navbar() {
               </div>
             ))}
 
+            <p className="eyebrow mb-2 border-t border-ink-100 pt-6">Topics</p>
+            <div className="mb-7 grid gap-x-6 gap-y-5 sm:grid-cols-2">
+              {TOPICS.map((group) => (
+                <div key={group.title}>
+                  <p className="text-[13px] font-semibold text-ink-500">{group.title}</p>
+                  <ul className="mt-1">
+                    {group.links.map((link) => (
+                      <li key={link.path}>
+                        <Link to={link.path} className="block py-1.5 text-[16px] text-ink hover:text-eu-700">
+                          {link.name}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+
             <div className="flex flex-wrap gap-x-6 gap-y-2 border-t border-ink-100 pt-5 text-[16px] font-medium">
               {HEADER_LINKS.map((item) => (
                 <Link key={item.path} to={item.path} className="text-ink-700 hover:text-eu-700">
@@ -307,18 +355,18 @@ export default function Navbar() {
             <div className="mt-8 flex flex-wrap gap-3">
               {isAuthenticated ? (
                 <>
-                  <a href={`${membershipUrl}/member-space`} className="btn-ink">
+                  <Link to="/member-space" className="btn-ink">
                     Member space
-                  </a>
+                  </Link>
                   <button onClick={logout} className="btn-line">
                     Log out
                   </button>
                 </>
               ) : (
                 <>
-                  <a href={`${membershipUrl}/membership-plans`} className="btn-saffron">
+                  <Link to="/membership-plans" className="btn-saffron">
                     Join
-                  </a>
+                  </Link>
                   <Link to="/auth?mode=login" className="btn-line">
                     Sign in
                   </Link>

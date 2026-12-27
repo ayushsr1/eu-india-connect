@@ -1,8 +1,6 @@
 import { Link } from "react-router-dom";
 import { ArrowRight, BadgeCheck, Sparkles, Users } from "lucide-react";
 
-const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
-
 export default function Services() {
   return (
     <section aria-label="Advisers and membership" className="pb-16 lg:pb-24">
@@ -36,13 +34,13 @@ export default function Services() {
           <p className="mt-4 max-w-lg text-[16px] leading-relaxed text-white/90">
             Members use the full tariff and HS code tools, trade datasets, business chamber introductions and the member portal. The first month is free.
           </p>
-          <a
-            href={`${MEMBERSHIP_URL}/membership-plans`}
+          <Link
+            to="/membership-plans"
             className="group mt-8 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-[14px] font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg"
           >
             See membership plans
             <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     </section>

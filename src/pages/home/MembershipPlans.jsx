@@ -36,7 +36,7 @@ const ROWS = [
     link: "/tools/fta-duty-lookup",
   },
   {
-    area: "Advisers",
+    area: "Consultants and advisers",
     free: "Every profile, with verification status and writing, and introductions to the adviser you choose, usually within two working days.",
     member: "Nothing is held back: advisers are free to find and contact.",
     link: "/consultants",

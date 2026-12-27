@@ -2,7 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Lock } from "lucide-react";
 import SEO from "../components/common/SEO";
 import { AUDIENCES, INDEPENDENCE_NOTE, SERVICES } from "../content/services";
-import { MEMBERSHIP_URL } from "../content/navigation";
 import { SERVICE_ICONS } from "../content/serviceIcons";
 
 // Every service in one list, with what everyone gets and what membership adds.
@@ -11,7 +10,7 @@ export default function Services() {
     <>
       <SEO
         title="Services | EU-India Connect"
-        description="Vetted advisers and partners, EU funding, partner verification with EBSI, EU translation, live stock markets, company checks and import duties."
+        description="Consultants and advisers, EU funding, verification of new companies and contacts with EBSI, EU translation, live stock markets, company checks and import duties."
         canonical="https://euindiaconnect.com/services"
       />
       <div className="wrap py-12 lg:py-16">
@@ -90,9 +89,9 @@ export default function Services() {
             <p className="mt-3 text-[16px] leading-relaxed text-ink-600">
               Members check companies without limit, see every year of a duty schedule and download full tables. The first month is free.
             </p>
-            <a href={`${MEMBERSHIP_URL}/membership-plans`} className="btn-line mt-5">
+            <Link to="/membership-plans" className="btn-line mt-5">
               See membership
-            </a>
+            </Link>
           </div>
         </div>
 

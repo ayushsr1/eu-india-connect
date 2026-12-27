@@ -1,11 +1,15 @@
 // Asking someone for a credential (company identity, authority to sign, a professional licence…) from
 // their digital identity wallet, with OpenID4VP: the wallet reads a request object, then posts its
 // presentation back (direct_post).
-//   POST   /api/wallet-requests              create a request link (signed in; free accounts get FREE_ALLOWANCE['wallet-request'] a month)
-//   GET    /api/wallet-requests              the signed-in user's requests and allowance
+//   POST   /api/wallet-requests/guest        a guest pass, to try requests without an account (GUEST_ALLOWANCE)
+//   POST   /api/wallet-requests              create a request link (account: FREE_ALLOWANCE['wallet-request'] a month; members unlimited)
+//   GET    /api/wallet-requests              the asker's requests and allowance
 //   GET    /api/wallet-requests/:id          one of them, with the presentation once it has arrived
 //   DELETE /api/wallet-requests/:id          delete it, with anything received
+//   POST   /api/wallet-requests/claim        after signing up: move a guest pass's requests into the account
 //   GET    /api/wallet-requests/:id/public   for the person asked: which credential, and whether it was sent
+// The asker is a signed-in account (Authorization: Bearer, owner = user id) or a guest pass
+// (Authorization: Guest, owner = g:<guest id>).
 // Every request has its own id, sent to the wallet as `state`, and its own nonce. The answer is stored
 // against that id, so it reaches only the account that created the request. Each answer is checked
 // against EBSI when it arrives (presentation-check.js): an answer that is not a valid presentation is
@@ -14,9 +18,20 @@
 
 import crypto from 'node:crypto';
 import { getDb } from './db.js';
-import { publicAllowance, readAllowance, spendAllowance } from './membership.js';
-import { checkPresentation } from './presentation-check.js';
+import {
+  issueGuestPass,
+  publicAllowance,
+  readAllowance,
+  releaseAllowance,
+  reserveAllowance,
+  readGuest,
+  readGuestAllowance,
+  readGuestPass,
+  readGuestPassAllowance,
+} from './membership.js';
+import { checkPresentation, formatOf, holderOf, nonceOf, presentationsIn } from './presentation-check.js';
 import schemas from '../ebsi/services/schemas.json' with { type: 'json' };
+import registry from '../../src/content/ebsiSchemas.json' with { type: 'json' };
 
 export const ANSWER_WITHIN_DAYS = 7;
 export const KEEP_DAYS = 90;
@@ -26,6 +41,62 @@ const DAY = 86400000;
 // The credential types a request can ask for, keyed as in schemas.json.
 export function credentialTypes() {
   return schemas;
+}
+
+const TSR = 'https://api-pilot.ebsi.eu/trusted-schemas-registry/v3/schemas';
+const ALGS = ['ES256', 'ES256K', 'ES384', 'EdDSA'];
+// SD-JWT type names EU wallets use for credentials EBSI lists under these schemas.
+const PID = ['urn:eudi:pid:1', 'urn:eu.europa.ec.eudi:pid:1'];
+const SD_JWT_TYPES = { pid_natural_person: PID, pid_nested: PID, natural_person_id: PID };
+const TYPES_BY_KEY = new Map(registry.schemas.filter((s) => s.requestable && s.types.length).map((s) => [s.requestable, s.types]));
+const KEY_BY_SCHEMA = new Map(Object.entries(schemas).map(([key, s]) => [s.schema_id, key]));
+const escape = (text) => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+// What a matching credential is called: its EBSI schema (bare id or registry URL) and SD-JWT types.
+export function expectedOf(schemaId) {
+  const key = KEY_BY_SCHEMA.get(schemaId);
+  return {
+    schemaId,
+    vcts: [`${TSR}/${schemaId}`, ...(SD_JWT_TYPES[key] ?? [])],
+    types: TYPES_BY_KEY.get(key) ?? ['VerifiableCredential'],
+  };
+}
+
+// Presentation Exchange (OpenID4VP up to draft 21, the EBSI conformance wallets).
+export function presentationDefinition(schemaId) {
+  const { vcts } = expectedOf(schemaId);
+  const sdJwt = { 'sd-jwt_alg_values': ALGS, 'kb-jwt_alg_values': ALGS };
+  return {
+    id: `euindiaconnect_${schemaId}_request`,
+    input_descriptors: [
+      {
+        id: 'ebsi_credential',
+        purpose: 'Share the credential you were asked for',
+        format: { jwt_vc_json: { alg: ALGS }, jwt_vc: { alg: ALGS }, 'vc+sd-jwt': sdJwt, 'dc+sd-jwt': sdJwt },
+        constraints: {
+          fields: [
+            {
+              path: ['$.vc.credentialSchema.id', '$.credentialSchema.id', '$.vc.credentialSchema[*].id', '$.credentialSchema[*].id', '$.vct'],
+              filter: { type: 'string', pattern: `(^|[/:])${escape(schemaId)}$|^(${vcts.map(escape).join('|')})$` },
+            },
+          ],
+        },
+      },
+    ],
+  };
+}
+
+// DCQL (OpenID4VP 1.0, which EBSI's own services now use): the EBSI JWT credential, or the same
+// credential as SD-JWT.
+export function dcqlQuery(schemaId) {
+  const { vcts, types } = expectedOf(schemaId);
+  return {
+    credentials: [
+      { id: 'ebsi_jwt', format: 'jwt_vc_json', meta: { type_values: [types] } },
+      { id: 'sd_jwt', format: 'dc+sd-jwt', meta: { vct_values: vcts } },
+    ],
+    credential_sets: [{ options: [['ebsi_jwt'], ['sd_jwt']] }],
+  };
 }
 
 const memory = new Map();
@@ -142,6 +213,23 @@ export async function listRequests(owner, limit = 30) {
   return rows.map(fromRow);
 }
 
+// After signing up: the requests made on a guest pass now belong to the account.
+export async function claimRequests(from, to) {
+  const sql = await db();
+  if (!sql) {
+    let moved = 0;
+    for (const row of memory.values()) {
+      if (row.owner === from) {
+        row.owner = String(to);
+        moved += 1;
+      }
+    }
+    return moved;
+  }
+  const rows = await sql`UPDATE wallet_requests SET owner = ${String(to)} WHERE owner = ${from} RETURNING id`;
+  return rows.length;
+}
+
 export async function deleteRequest(id, owner) {
   const request = await getRequest(id);
   if (!request || request.owner !== String(owner)) return false;
@@ -151,14 +239,18 @@ export async function deleteRequest(id, owner) {
   return true;
 }
 
-function jwtPayload(token) {
-  const parts = typeof token === 'string' ? token.split('.') : [];
-  if (parts.length !== 3) return null;
-  try {
-    return JSON.parse(Buffer.from(parts[1], 'base64url').toString('utf8'));
-  } catch {
-    return null;
-  }
+// The audiences a presentation for this site may name: the client_id the request object gave (the
+// origin), the response_uri, and the forms OpenID4VP 1.0 wallets prefix them with.
+export function audiencesOf(origin) {
+  const responseUri = `${origin}/api/ebsi/services/request-to-wallet`;
+  const host = (() => {
+    try {
+      return new URL(origin).host;
+    } catch {
+      return '';
+    }
+  })();
+  return [origin, `${origin}/`, responseUri, `redirect_uri:${responseUri}`, `origin:${origin}`, `x509_san_dns:${host}`];
 }
 
 // The wallet's answer, posted to the response_uri. `audience` is the client_id the request object
@@ -169,13 +261,17 @@ export async function answerRequest(state, vpToken, { audience, now = new Date()
   if (request.answeredAt) return { status: 409, error: 'This request has already been answered.' };
   if (statusOf(request, now.getTime()) === 'expired') return { status: 410, error: 'This request has expired. Ask for a new link.' };
 
-  const token = Array.isArray(vpToken) ? vpToken[0] : vpToken;
-  const payload = jwtPayload(token);
-  if (!payload) return { status: 400, error: 'Expected a presentation in JWT form.' };
-  if (payload.nonce !== request.nonce) return { status: 400, error: 'This presentation was not made for this request.' };
-  const holder = payload.iss || payload.sub || payload.vp?.holder || null;
+  const token = presentationsIn(vpToken)[0];
+  if (!formatOf(token)) return { status: 400, error: 'Expected a presentation as a JWT or an SD-JWT.' };
+  if (nonceOf(token) !== request.nonce) return { status: 400, error: 'This presentation was not made for this request.' };
+  const holder = holderOf(token);
 
-  const verdict = await check(token, audience);
+  const verdict = await check(token, audience, {
+    audiences: audience ? audiencesOf(audience) : undefined,
+    nonce: request.nonce,
+    schemaId: request.schemaId,
+    vcts: expectedOf(request.schemaId).vcts,
+  });
   if (verdict.outcome === 'refused') return { status: 400, error: `This presentation could not be verified: ${verdict.reason}` };
   const stored = JSON.stringify(verdict);
 
@@ -226,7 +322,9 @@ export function originOf(req) {
   return `${protocol}://${host}`;
 }
 
-// The OpenID4VP request object the wallet fetches through request_uri.
+// The OpenID4VP request object the wallet fetches through request_uri. It carries both query
+// languages: Presentation Exchange for wallets on earlier drafts (EBSI conformance), DCQL for
+// OpenID4VP 1.0 wallets; each kind of wallet ignores the parameter it does not know.
 export function requestObject(request, origin) {
   return {
     client_id: origin,
@@ -234,6 +332,7 @@ export function requestObject(request, origin) {
     response_mode: 'direct_post',
     response_uri: `${origin}/api/ebsi/services/request-to-wallet`,
     presentation_definition_uri: `${origin}/api/ebsi/definition?schema=${encodeURIComponent(request.schemaId)}`,
+    dcql_query: dcqlQuery(request.schemaId),
     state: request.id,
     nonce: request.nonce,
   };
@@ -258,7 +357,55 @@ function fail(res, err, message) {
   return res.status(500).json({ error: message });
 }
 
+// Who is asking: a guest pass (owner g:<id>) or a signed-in account (owner = user id).
+function asker(authenticateToken) {
+  return (req, res, next) => {
+    const guest = readGuest(req);
+    if (guest) {
+      req.guest = guest;
+      req.owner = `g:${guest.guestId}`;
+      return next();
+    }
+    return authenticateToken(req, res, () => {
+      req.owner = String(req.user.userId);
+      next();
+    });
+  };
+}
+
+const allowanceOf = (req) => (req.guest ? readGuestAllowance(req.guest, 'wallet-request') : readAllowance(req, 'wallet-request'));
+
 export function registerWalletRequestRoutes(app, { authenticateToken }) {
+  const ownerOnly = asker(authenticateToken);
+
+  app.post('/api/wallet-requests/guest', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store');
+    try {
+      const current = readGuest(req);
+      if (current) return res.json({ allowance: publicAllowance(await readGuestAllowance(current, 'wallet-request')) });
+      const pass = issueGuestPass();
+      if (!pass) return res.status(503).json({ error: 'Requests without an account are not available right now. Sign in instead.' });
+      const passes = await readGuestPassAllowance(req);
+      if (!(await reserveAllowance(passes))) {
+        return res.status(429).json({ error: 'Create a free account to send more requests.', code: 'guest-limit' });
+      }
+      const allowance = await readGuestAllowance({ guestId: pass.guestId }, 'wallet-request');
+      return res.status(201).json({ token: pass.token, allowance: publicAllowance(allowance) });
+    } catch (err) {
+      return fail(res, err, 'Could not start without an account.');
+    }
+  });
+
+  app.post('/api/wallet-requests/claim', authenticateToken, async (req, res) => {
+    const guest = readGuestPass(req.body?.guest);
+    if (!guest) return res.status(400).json({ error: 'No guest requests to move.' });
+    try {
+      return res.json({ moved: await claimRequests(`g:${guest.guestId}`, req.user.userId) });
+    } catch (err) {
+      return fail(res, err, 'Could not move your earlier requests.');
+    }
+  });
+
   app.get('/api/wallet-requests/:id/public', async (req, res) => {
     try {
       const request = await getRequest(req.params.id);
@@ -270,49 +417,58 @@ export function registerWalletRequestRoutes(app, { authenticateToken }) {
     }
   });
 
-  app.get('/api/wallet-requests', authenticateToken, async (req, res) => {
+  app.get('/api/wallet-requests', ownerOnly, async (req, res) => {
     res.setHeader('Cache-Control', 'private, no-store');
     try {
-      const [requests, allowance] = await Promise.all([listRequests(req.user.userId), readAllowance(req, 'wallet-request')]);
+      const [requests, allowance] = await Promise.all([listRequests(req.owner), allowanceOf(req)]);
       return res.json({ requests: requests.map((r) => ownerView(r)), allowance: publicAllowance(allowance) });
     } catch (err) {
       return fail(res, err, 'Could not list your requests.');
     }
   });
 
-  app.post('/api/wallet-requests', authenticateToken, async (req, res) => {
+  app.post('/api/wallet-requests', ownerOnly, async (req, res) => {
     const type = String(req.body?.type ?? '');
     if (!credentialTypes()[type]) return res.status(400).json({ error: 'Choose a credential to ask for.' });
     try {
-      const allowance = await readAllowance(req, 'wallet-request');
-      if (allowance.metered && allowance.remaining <= 0) {
+      const allowance = await allowanceOf(req);
+      const after = await reserveAllowance(allowance);
+      if (!after) {
         return res.status(402).json({
-          error: `You have used your ${allowance.limit} free requests this month.`,
-          allowance: publicAllowance(allowance),
+          error: req.guest
+            ? 'Create a free account to send more requests.'
+            : `You have used your ${allowance.limit} free requests this month.`,
+          code: req.guest ? 'guest-used' : 'account-used',
+          allowance: publicAllowance({ ...allowance, used: allowance.limit, remaining: 0 }),
         });
       }
-      const request = await createRequest({ owner: req.user.userId, type });
-      const after = await spendAllowance(allowance);
+      let request;
+      try {
+        request = await createRequest({ owner: req.owner, type });
+      } catch (err) {
+        await releaseAllowance(after);
+        throw err;
+      }
       return res.status(201).json({ request: ownerView(request), allowance: publicAllowance(after) });
     } catch (err) {
       return fail(res, err, 'Could not create the request.');
     }
   });
 
-  app.get('/api/wallet-requests/:id', authenticateToken, async (req, res) => {
+  app.get('/api/wallet-requests/:id', ownerOnly, async (req, res) => {
     res.setHeader('Cache-Control', 'private, no-store');
     try {
       const request = await getRequest(req.params.id);
-      if (!request || request.owner !== String(req.user.userId)) return res.status(404).json({ error: 'No such request.' });
+      if (!request || request.owner !== req.owner) return res.status(404).json({ error: 'No such request.' });
       return res.json({ request: ownerView(request, { withToken: true }) });
     } catch (err) {
       return fail(res, err, 'Could not read the request.');
     }
   });
 
-  app.delete('/api/wallet-requests/:id', authenticateToken, async (req, res) => {
+  app.delete('/api/wallet-requests/:id', ownerOnly, async (req, res) => {
     try {
-      const deleted = await deleteRequest(req.params.id, req.user.userId);
+      const deleted = await deleteRequest(req.params.id, req.owner);
       if (!deleted) return res.status(404).json({ error: 'No such request.' });
       return res.status(204).end();
     } catch (err) {

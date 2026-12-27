@@ -49,13 +49,15 @@ export function clearToken() {
 }
 
 // JSON request to the API. Throws an Error carrying the server's message on failure.
-export async function apiJson(path, { method = "GET", body, auth = false } = {}) {
+// `headers` adds to (or overrides) the defaults, e.g. a guest pass instead of the session token.
+export async function apiJson(path, { method = "GET", body, auth = false, headers: extra } = {}) {
   const headers = { Accept: "application/json" };
   if (body !== undefined) headers["Content-Type"] = "application/json";
   if (auth) {
     const token = getToken();
     if (token) headers.Authorization = `Bearer ${token}`;
   }
+  Object.assign(headers, extra);
 
   const res = await fetch(`${API_BASE}${path}`, {
     method,

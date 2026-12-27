@@ -1,11 +1,9 @@
-export const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
-
-// The header keeps to one menu ("Explore") and three plain links. The menu is grouped by
-// what visitors came to do, not by how the site is organised.
+// The header has two menus, "Explore" (grouped by what visitors came to do) and "Topics" (the
+// briefings, see TOPICS below), and three plain links.
 export const HEADER_LINKS = [
   { label: "Services", path: "/services" },
   { label: "News", path: "/news" },
-  { label: "Advisers", path: "/consultants" },
+  { label: "Consultants", path: "/consultants" },
 ];
 
 export const EXPLORE = [
@@ -24,14 +22,15 @@ export const EXPLORE = [
       { name: "Check a company", path: "/tools/company-lookup", desc: "Is it really registered? Ask the official registers" },
       { name: "Import duties", path: "/tools/fta-duty-lookup", desc: "Your rate under the agreement, today and when the cuts finish" },
       { name: "HS code finder", path: "/misc/hs-codes", desc: "Find the customs code for your product" },
-      { name: "Verify an attestation", path: "/verify", desc: "Check a document is genuine and not revoked" },
+      { name: "Check a new contact", path: "/tools/id-request", desc: "Ask a company or person you have not met to prove who they are" },
+      { name: "Document date check", path: "/tools/document-timestamp", desc: "Was this file on EBSI's ledger, unchanged, on a given date?" },
     ],
   },
   {
     title: "Get help",
     links: [
-      { name: "All services", path: "/services", desc: "Advisers, EBSI, translation, markets and more" },
-      { name: "Advisers", path: "/consultants", desc: "Consultants who work between the EU and India" },
+      { name: "All services", path: "/services", desc: "Consultants, EBSI checks, translation, markets and more" },
+      { name: "Consultants and advisers", path: "/consultants", desc: "Specialists who work between the EU and India" },
       { name: "Business chambers", path: "/chambers", desc: "European chambers and trade offices in India" },
       { name: "Membership", path: "/membership-plans", desc: "Unlimited checks and full downloads" },
       { name: "Contact us", path: "/contact-us", desc: "Write to the team" },
@@ -50,27 +49,27 @@ export const MENUS = [
       {
         title: "Trade & Economy",
         links: [
-          { name: "Overview", path: "/trade-and-economy/eu-india-trade" },
-          { name: "Investment", path: "/trade-and-economy/investment-flows" },
-          { name: "Market Access", path: "/trade-and-economy/market-access" },
+          { name: "Overview", path: "/trade-and-economy/eu-india-trade", desc: "The trade relationship and where the deal stands" },
+          { name: "Investment", path: "/trade-and-economy/investment-flows", desc: "Who invests where, and in which sectors" },
+          { name: "Market Access", path: "/trade-and-economy/market-access", desc: "Tariffs, standards and barriers to entry" },
         ],
       },
       {
         title: "Talent & Innovation",
         links: [
-          { name: "Talent & Mobility", path: "/talent-and-innovation/talent-and-mobility" },
-          { name: "Premium Career Corridor", path: "/talent-and-innovation/premium-career-corridor" },
-          { name: "Industrial Tech", path: "/talent-and-innovation/industrial-tech-innovation" },
+          { name: "Talent & Mobility", path: "/talent-and-innovation/talent-and-mobility", desc: "Visas, the Blue Card and skills recognition" },
+          { name: "Premium Career Corridor", path: "/talent-and-innovation/premium-career-corridor", desc: "Senior and technical roles across both markets" },
+          { name: "Industrial Tech", path: "/talent-and-innovation/industrial-tech-innovation", desc: "Joint R&D, manufacturing and start-ups" },
         ],
       },
       {
         title: "Strategic Pillars",
         links: [
-          { name: "Prosperity & Sustainability", path: "/pillars/sustainability" },
-          { name: "Technology & Innovation", path: "/pillars/tech" },
-          { name: "Security & Defence", path: "/pillars/security" },
-          { name: "Connectivity & Global", path: "/pillars/global" },
-          { name: "Enabling Factors", path: "/pillars/people" },
+          { name: "Prosperity & Sustainability", path: "/pillars/sustainability", desc: "Green steel, offshore wind and clean energy" },
+          { name: "Technology & Innovation", path: "/pillars/tech", desc: "AI, 6G, quantum and secure digital networks" },
+          { name: "Security & Defence", path: "/pillars/security", desc: "Cyber, maritime and critical minerals" },
+          { name: "Connectivity & Global", path: "/pillars/global", desc: "Trade corridors and supply chains" },
+          { name: "Enabling Factors", path: "/pillars/people", desc: "Migration, visas and academic exchange" },
         ],
       },
     ],
@@ -119,9 +118,11 @@ export const MENUS = [
           { name: "Funding & tenders", path: "/misc/eu-funding-and-tenders", desc: "European Commission calls and tenders" },
           { name: "Translate", path: "/translate", desc: "Translation through the Commission's eTranslation" },
           { name: "Live stock markets", path: "/tools/markets", desc: "Quotes and charts for listed companies in Europe and India" },
-          { name: "Verify a business partner", path: "/tools/id-request", desc: "Company identity, authority to sign or a professional licence, from their EU wallet" },
+          { name: "Check a new company or contact", path: "/tools/id-request", desc: "Ask them to prove their company identity, authority to sign or licence, from their EU wallet" },
           { name: "EBSI credential check", path: "/tools/credential-check", desc: "Check a digital credential on the European Blockchain Services Infrastructure" },
           { name: "EBSI identifier lookup", path: "/tools/did-resolver", desc: "Whether an identifier is a trusted issuer, and who accredited it" },
+          { name: "Document date check", path: "/tools/document-timestamp", desc: "Whether a file was timestamped on EBSI, and when" },
+          { name: "EBSI credential types", path: "/tools/ebsi-credentials", desc: "Every kind of credential registered on EBSI, by what it proves" },
           { name: "Verify an attestation", path: "/verify", desc: "Check that an attestation is genuine and not revoked" },
         ],
       },
@@ -130,12 +131,12 @@ export const MENUS = [
   {
     id: "network",
     label: "Network",
-    intro: "Advisers and chambers who work across the EU and India.",
+    intro: "Consultants, advisers and chambers who work across the EU and India.",
     groups: [
       {
         title: "People",
         links: [
-          { name: "Advisers", path: "/consultants", desc: "Filter by service, region and sector" },
+          { name: "Consultants and advisers", path: "/consultants", desc: "Filter by service, region and sector" },
           { name: "Business chambers", path: "/chambers", desc: "European chambers, trade offices and councils in India" },
         ],
       },
@@ -143,7 +144,7 @@ export const MENUS = [
         title: "Membership",
         links: [
           { name: "Membership plans", path: "/membership-plans", desc: "What membership includes and costs" },
-          { name: "Member portal", path: `${MEMBERSHIP_URL}/member-space`, desc: "Attestations, translation and dashboards" },
+          { name: "Member portal", path: "/member-space", desc: "Your requests, attestations and dashboards (sign-in)" },
         ],
       },
     ],
@@ -169,6 +170,21 @@ export const MENUS = [
           { name: "Sitemap", path: "/sitemap" },
         ],
       },
+    ],
+  },
+];
+
+// The briefings, for the header's "Topics" menu and the homepage: the topic groups above, then
+// analysis and policy.
+export const TOPICS = [
+  ...MENUS.find((m) => m.id === "topics").groups,
+  {
+    title: "Analysis & Policy",
+    links: [
+      { name: "Columns", path: "/columns", desc: "Signed analysis by consultants and council members" },
+      { name: "Policy briefs", path: "/framework-and-policy/policy-briefs", desc: "Regulation, investment and trade commitments" },
+      { name: "Strategic agenda", path: "/framework-and-policy/strategic-agenda", desc: "The partnership's frameworks and goals" },
+      { name: "Partnership timeline", path: "/framework-and-policy/partnership-timeline", desc: "From 1962 to the 2026 agreement" },
     ],
   },
 ];

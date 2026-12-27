@@ -54,7 +54,7 @@ function ClosingSoon({ state }) {
 }
 
 const ALSO = [
-  ["Verify a business partner", "/tools/id-request"],
+  ["Check a new company or contact", "/tools/id-request"],
   ["Find an adviser", "/consultants"],
   ["Live stock markets", "/tools/markets"],
 ];
@@ -81,7 +81,7 @@ export default function Start() {
             Europe and India are opening up. <span className="text-gradient italic">Start here.</span>
           </h1>
           <p className="reveal reveal-2 mt-5 max-w-xl text-[18px] leading-relaxed text-ink-600">
-            Duty rates under the trade deal, EU funding, company and partner checks, and translation, from official sources.
+            Duty rates under the trade deal, EU funding, checks on companies and contacts, and translation, from official sources.
           </p>
 
           <div className="reveal reveal-3">

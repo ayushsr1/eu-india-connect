@@ -3,7 +3,8 @@ import { API_BASE, clearToken, getToken, setToken } from "./api";
 
 export const FREE_CHECKS = 5;
 export const FREE_READS = 3;
-export const FREE_ID_REQUESTS = 3;
+export const FREE_ID_REQUESTS = 6;
+export const GUEST_ID_REQUESTS = 2;
 
 function decode(token) {
   try {

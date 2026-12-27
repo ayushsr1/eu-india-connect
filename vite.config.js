@@ -33,6 +33,16 @@ export default defineConfig(({ mode }) => {
         open: false,
       }),
       {
+        // Routes that are not prerendered fall back to this untouched shell; dist/index.html
+        // is later overwritten with the prerendered homepage.
+        name: 'spa-shell',
+        apply: 'build',
+        closeBundle() {
+          const index = path.resolve('dist/index.html');
+          if (fs.existsSync(index)) fs.copyFileSync(index, path.resolve('dist/shell.html'));
+        },
+      },
+      {
         name: 'api-middleware',
         configureServer(server) {
           server.middlewares.use(async (req, res, next) => {

@@ -1,50 +1,19 @@
+// The Presentation Exchange definition a wallet fetches (presentation_definition_uri) for one
+// credential type (?schema=<EBSI schema id>). See presentationDefinition in wallet-requests.js.
+
+import { presentationDefinition } from '../../_lib/wallet-requests.js';
+
 export default async function handler(req, res) {
-  // Allow all wallets to read this configuration layout dynamically
+  // Wallets read this from anywhere.
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, OPTIONS');
   res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
 
-  if (req.method === 'OPTIONS') {
-    return res.status(200).end();
+  if (req.method === 'OPTIONS') return res.status(200).end();
+
+  const schema = String(req.query?.schema ?? '');
+  if (!/^(z[1-9A-HJ-NP-Za-km-z]{20,60}|0x[0-9a-fA-F]{64})$/.test(schema)) {
+    return res.status(400).json({ error: "Missing or invalid 'schema' parameter. Example: ?schema=z5fqhFPcu..." });
   }
-
-  // 1. Grab the target schema dynamically from the URL parameter (?schema=...)
-  const { schema } = req.query;
-
-  if (!schema) {
-    return res.status(400).json({ 
-      error: "Missing required 'schema' parameter in URL. Example: ?schema=z5fqhFPcu..." 
-    });
-  }
-
-  // 2. Build the precise EBSI-compliant query on-the-fly using the dynamic parameter
-  const dynamicPresentationDefinition = {
-    "id": `euindiaconnect_${schema}_request`,
-    "input_descriptors": [
-      {
-        "id": "ebsi_dynamic_matched_service",
-        "purpose": "Verify your matching EBSI credential profile to link your account",
-        "format": {
-          "jwt_vc_json": { "alg": ["ES256"] }
-        },
-        "constraints": {
-          "fields": [
-            {
-              "path": [
-                "$.credentialSchema.id",
-                "$.vc.credentialSchema.id"
-              ],
-              "filter": {
-                "type": "string",
-                "const": schema // <--- This injects your schema dynamically!
-              }
-            }
-          ]
-        }
-      }
-    ]
-  };
-
-  // 3. Return the dynamically assembled JSON file back to the wallet app
-  return res.status(200).json(dynamicPresentationDefinition);
+  return res.status(200).json(presentationDefinition(schema));
 }

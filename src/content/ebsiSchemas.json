@@ -1,0 +1,1465 @@
+{
+ "fetchedAt": "2026-12-27",
+ "source": "https://api-pilot.ebsi.eu/trusted-schemas-registry/v3/schemas",
+ "total": 312,
+ "schemas": [
+  {
+   "title": "EBSI Verifiable Attestation",
+   "description": "The schema defines a generic structure for any EBSI-related Verifiable Credentials according to the Verifiable Credentials Data Model v2.0",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "zB5yLy7GXdZs1iaJ7wN2K5mhwZDTxjECM2fELYE73mu3E",
+   "versions": 14,
+   "requestable": "generic_attestation"
+  },
+  {
+   "title": "EBSI Verifiable Presentation",
+   "description": "The schema defines a generic structure for any EBSI-related Verifiable Presentation according to the Verifiable Credentials Data Model v2.0",
+   "category": "trust",
+   "fields": [],
+   "types": [
+    "VerifiablePresentation"
+   ],
+   "schemaId": "zHGvacACZRHpoRQr7Svf1hX2CqqXniSWTNXDmCAhrcPiy",
+   "versions": 4,
+   "requestable": "ebsi_vp_v11"
+  },
+  {
+   "title": "EBSI type extension for use of StatusList2021",
+   "description": "Defines revocation details for an issued Verifiable Credential",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "z7WxViWAEwg9G3fadmM1k9YTtMq9QLkGgGMie86JMWajZ",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "AccreditationPolicy",
+   "description": "Defines the Accreditation Policy under which the Verifiable Credential has been issued",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "zGov4ANWQ6CGwDt4P3k78uymkCM2y2tbapd7Jk3DPTeRn",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI type extension for use of IssuanceCertificate",
+   "description": "Defines accredited trust chain bindings for an issued Verifiable Credentials",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "z2yw1Mq2Cq4jN8B2bJ66cGcFEqjrJQUinxHAUjZTkVKjz",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "TrustFrameworkPolicy",
+   "description": "Defines Trust Framework Policy under which the Verifiable Credential has been issued",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "zHNA3DDeLjaF4WvBiStkNHriNUCvZw3AdnbzJkddTkDRs",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Verifiable Accreditation Record",
+   "description": "Schema of an EBSI Verifiable Accreditation",
+   "category": "trust",
+   "fields": [
+    "reservedAttributeId",
+    "accreditedFor"
+   ],
+   "types": [],
+   "schemaId": "zHXHLkJpZg4w9nt2GbEBbyE8uhkfirbmT3nF7mJ9kFnjv",
+   "versions": 8,
+   "requestable": "ebsi_accreditation"
+  },
+  {
+   "title": "EBSI Conformance Testing Qualification Credential",
+   "description": "The Credential defines that the Conformance Testing was passed and qualified",
+   "category": "trust",
+   "fields": [
+    "version"
+   ],
+   "types": [],
+   "schemaId": "zBGrPgAHGjg7xbCCDHsChdL8FQei4qArUEJ3e4MBzA4a7",
+   "versions": 6,
+   "requestable": null
+  },
+  {
+   "title": "ESSP Portable Document A1",
+   "description": "Schema for the PDA1",
+   "category": "work",
+   "fields": [
+    "section1",
+    "section2",
+    "section3",
+    "section4",
+    "section5",
+    "section6"
+   ],
+   "types": [],
+   "schemaId": "z7s3HhHogam7LRyCfrrbsnfegzTuH1XR1LCmVaSh8DrzU",
+   "versions": 7,
+   "requestable": "essp_pda1"
+  },
+  {
+   "title": "EUIPO - Certificate of Trade Mark Registration",
+   "description": "Schema of a certificate of trade mark registration",
+   "category": "company",
+   "fields": [
+    "registrationNumber",
+    "registrationDate",
+    "expirationDate",
+    "registrationAuthority",
+    "fileNumber",
+    "filingDate",
+    "exhibition",
+    "filingLanguage",
+    "priorityClaim",
+    "seniority",
+    "previousPublication",
+    "applicationPublicationDate",
+    "registrationPublicationDate",
+    "goodsAndServices",
+    "acquisition",
+    "disclaimer",
+    "figurativeElements",
+    "reproduction",
+    "reproductionNonStandard",
+    "collectiveOrCertificationMark",
+    "threeDimensionalMark",
+    "hologramMark",
+    "soundMark",
+    "olfactoryMark",
+    "colourMark",
+    "otherMark",
+    "tradeMarkDescription",
+    "cancellation",
+    "colourIndication",
+    "wordMark",
+    "figurativeMark",
+    "wordAndFigurativeMark",
+    "originalApplication",
+    "transformation",
+    "applicantNameAndAddress",
+    "representativeNameAndAddress"
+   ],
+   "types": [],
+   "schemaId": "zF4FN9zMwkHowbAVFSAzbPMmYauUCr8nn9Sg68gi9GMPP",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "MyAcademicId",
+   "description": "Schema of an MyAcademicId Verifiable Credential",
+   "category": "education",
+   "fields": [
+    "communityUserIdentifier",
+    "europeanStudentIdentifier",
+    "externalAffiliation",
+    "organization",
+    "displayName",
+    "givenName",
+    "familyName",
+    "emailAddress",
+    "entitlements",
+    "assurance"
+   ],
+   "types": [],
+   "schemaId": "zHAzGFtDHcX4y5MU3BfMERYRjcec5uKx1gShqWngtmGCa",
+   "versions": 6,
+   "requestable": "my_academic_id"
+  },
+  {
+   "title": "EBSI StatusList2021 Credential",
+   "description": "Schema of an EBSI StatusList2021 Verifiable Credential",
+   "category": "trust",
+   "fields": [
+    "type",
+    "statusPurpose",
+    "encodedList"
+   ],
+   "types": [],
+   "schemaId": "zrpwfYDBB5CcZweDGtFfvSb5xgMsFetkcCDGKPZAPwk4",
+   "versions": 7,
+   "requestable": "status_list_2021"
+  },
+  {
+   "title": "ESBI Education Verifiable Accreditation records",
+   "description": "ESBI Education Verifiable Accreditation record schema for educational contexts",
+   "category": "trust",
+   "fields": [
+    "authorizationClaims"
+   ],
+   "types": [],
+   "schemaId": "zk9zRVaib4jzJ33t5wDdQZMvGHx1qctx5CGGM9BQRVhf",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Natural Person Verifiable ID",
+   "description": "Schema of an EBSI Verifiable ID for a natural person participating in the educational use cases",
+   "category": "person",
+   "fields": [
+    "identifier",
+    "familyName",
+    "firstName",
+    "dateOfBirth",
+    "personalIdentifier",
+    "nameAndFamilyNameAtBirth",
+    "placeOfBirth",
+    "currentAddress",
+    "gender"
+   ],
+   "types": [],
+   "schemaId": "z7jttrJCchGVrYH3fQdz8XfxTGWZ3BJZnwuewVTc92c6Z",
+   "versions": 7,
+   "requestable": "natural_person_id"
+  },
+  {
+   "title": "EBSI Legal Entity Verifiable ID",
+   "description": "Schema of an EBSI Verifiable ID for a legal entity",
+   "category": "company",
+   "fields": [
+    "euid",
+    "legalPersonIdentifier",
+    "legalName",
+    "legalAddress",
+    "VATRegistration",
+    "taxReference",
+    "LEI",
+    "EORI",
+    "SEED",
+    "SIC",
+    "domainName"
+   ],
+   "types": [],
+   "schemaId": "zHdXGDA7EbC1mWvEYPQzq3cqm8kmQT94q3iNpEiURUX1h",
+   "versions": 20,
+   "requestable": "legal_entity_id"
+  },
+  {
+   "title": "EBSI Verifiable Authorisation Credential",
+   "description": "Schema of an EBSI Verifiable Authorisation Credential",
+   "category": "trust",
+   "fields": [
+    "access"
+   ],
+   "types": [],
+   "schemaId": "zD4QkTiwtyGvCtWozCFKivR7bZG9GTxgfSHvwyBbqQDr5",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Verifiable Authorisation",
+   "description": "Schema of an EBSI Verifiable Authorisation",
+   "category": "trust",
+   "fields": [
+    "familyName",
+    "firstName",
+    "dateOfBirth",
+    "personalIdentifier",
+    "nameAndFamilyNameAtBirth",
+    "placeOfBirth",
+    "currentAddress",
+    "gender"
+   ],
+   "types": [],
+   "schemaId": "zBE5cU4EGs5AABdrPRfMfGSZ63oMi6yet5gYTEKYmstAa",
+   "versions": 6,
+   "requestable": "verifiable_authorisation"
+  },
+  {
+   "title": "Authorisation Delegation",
+   "description": "Defines how to include a proof to issue a delegated authorisation",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "zDxwEY3CJCWB9Z19pztkGz2T7tkiCkfSwqsE3u5yCHCX7",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Verifiable Delegated Authorisation",
+   "description": "The schema defines a delegated Verifiable Authorisation",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "z8P38dXBKWzqeEvmwZv26P37i1U6aXGAZGkXfngMytZ5p",
+   "versions": 6,
+   "requestable": "delegated_authorisation"
+  },
+  {
+   "title": "Key Attestation",
+   "description": "Schema for key attestation",
+   "category": "trust",
+   "fields": [
+    "jwk",
+    "keyType",
+    "keyUsage",
+    "QCStatements"
+   ],
+   "types": [
+    "KeyAttestation2023"
+   ],
+   "schemaId": "zERbXacCq8uid6ztro5B2fmVK3WVr52zzLaa2eXR8DBq2",
+   "versions": 6,
+   "requestable": "key_attestation"
+  },
+  {
+   "title": "EUIPO - Certificate of Trade Mark Registration for IP Register",
+   "description": "Schema of a certificate of trade mark registration",
+   "category": "company",
+   "fields": [
+    "registrationNumber",
+    "registrationDate",
+    "expirationDate",
+    "applicationNumber",
+    "goodsAndServices",
+    "wordMark",
+    "status",
+    "officeCode",
+    "figurativeMark",
+    "applicantNameAndAddress",
+    "representativeNameAndAddress",
+    "markFeatureType"
+   ],
+   "types": [],
+   "schemaId": "z9AuFizQ5BVvgJ7MxYEexkDWXLBFGngRdH2fkEQfoNW6t",
+   "versions": 6,
+   "requestable": "euipo_trademark"
+  },
+  {
+   "title": "EBSI Verifiable Accredidation - Education Diploma credentialSubject schema",
+   "description": "Schema for additional properties on credentialSubject to describe educational use cases - VAccreditation",
+   "category": "trust",
+   "fields": [
+    "achieved",
+    "entitledTo",
+    "performed"
+   ],
+   "types": [],
+   "schemaId": "z6EoWU6KYRjy7mR9VuKecgsNAuBkYGF3H94PdqgcEdQtp",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "PID as W3C VC",
+   "description": "https://github.com/eu-digital-identity-wallet/eudi-doc-architecture-and-reference-framework",
+   "category": "person",
+   "fields": [],
+   "types": [],
+   "schemaId": "zAA8KEirx8ShGhNGa5U5ukFXgrSTwNBKZcQ2Fz7xWMVzm",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "PM2 Credential",
+   "description": "Schema of a PM2 Verifiable Credential",
+   "category": "work",
+   "fields": [
+    "givenName",
+    "familyName",
+    "emailAddress",
+    "courses",
+    "issuerName",
+    "credentialDescription",
+    "credentialId"
+   ],
+   "types": [
+    "PM2Credential"
+   ],
+   "schemaId": "zGhwcairPgzf6ML4gvGjkWdRbCeHSEw1i5vqfWb5rQr94",
+   "versions": 12,
+   "requestable": "pm2_credential"
+  },
+  {
+   "title": "Verifiable Employment Attestation",
+   "description": "Schema of Employment Attestations for a natural persons.",
+   "category": "work",
+   "fields": [
+    "familyName",
+    "firstName",
+    "startDate",
+    "occupationalCategory"
+   ],
+   "types": [],
+   "schemaId": "zFC9tKwvdywwbJzWfru4qWrAngAxp1JRGjNmoDVrCKKqB",
+   "versions": 6,
+   "requestable": null
+  },
+  {
+   "title": "Verifiable Work Certificate",
+   "description": "Schema of Work Certificate for a natural persons.",
+   "category": "work",
+   "fields": [
+    "familyName",
+    "firstName",
+    "startDate",
+    "endDate",
+    "listOfOccupations",
+    "socialBenefits"
+   ],
+   "types": [],
+   "schemaId": "zC2f8PnxpEfPM3khtUiEKMSLSJF52NkmqB4DZuhBwzXSf",
+   "versions": 6,
+   "requestable": null
+  },
+  {
+   "title": "HR.DS.3 Badge Credential",
+   "description": "Schema of a HR.DS.3 Badge Credential",
+   "category": "work",
+   "fields": [
+    "issuerName",
+    "givenName",
+    "familyName",
+    "emailAddress",
+    "photoURI",
+    "badgeStatus",
+    "badgeSituation",
+    "badgeInstitution",
+    "perID",
+    "badgeID",
+    "badgeFunction",
+    "xRayRequired"
+   ],
+   "types": [
+    "AccessBadge"
+   ],
+   "schemaId": "z7tXzSDWLY6r8V7Rwe6FPj66CYSJ2Enk74cDY6mjvoCec",
+   "versions": 8,
+   "requestable": "hr_ds_badge"
+  },
+  {
+   "title": "Commercial Invoice Credential",
+   "description": "The document recording a transaction between the seller and the buyer.",
+   "category": "company",
+   "fields": [
+    "billOfLadingNumber",
+    "buyer",
+    "comments",
+    "consignee",
+    "currencyOfSettlement",
+    "customerReferenceNumber",
+    "deductions",
+    "destinationCountry",
+    "discounts",
+    "freightCost",
+    "identifier",
+    "insuranceCost",
+    "invoiceDate",
+    "invoiceNumber",
+    "invoiceSubtotal",
+    "isProforma",
+    "itemsShipped",
+    "letterOfCreditNumber",
+    "originCountry",
+    "packageQuantity",
+    "portOfEntry",
+    "purchaseDate",
+    "purchaseOrderNumbers",
+    "seller",
+    "tax",
+    "termsOfDelivery",
+    "termsOfPayment",
+    "totalPaymentDue",
+    "totalWeight",
+    "type"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "CommercialInvoiceCredential"
+   ],
+   "schemaId": "z4bncdz36iYVZTRnWuQjQRsuvvvVieYVhfDQ4frM1nd2t",
+   "versions": 12,
+   "requestable": "commercial_invoice"
+  },
+  {
+   "title": "Verifiable Educational ID",
+   "description": "Schema of a Verifiable Educational ID for a natural person participating in the educational use cases",
+   "category": "education",
+   "fields": [
+    "identifier",
+    "schacPersonalUniqueCode",
+    "schacPersonalUniqueID",
+    "schacHomeOrganization",
+    "familyName",
+    "firstName",
+    "displayName",
+    "dateOfBirth",
+    "commonName",
+    "mail",
+    "eduPersonPrincipalName",
+    "eduPersonPrimaryAffiliation",
+    "eduPersonAffiliation",
+    "eduPersonScopedAffiliation",
+    "eduPersonAssurance",
+    "image"
+   ],
+   "types": [],
+   "schemaId": "zntLs3F3YQmHY2CVN9to14toMzkz3rDwGTAF8ERriQok",
+   "versions": 10,
+   "requestable": "educational_id"
+  },
+  {
+   "title": "EBSI Verifiable Trust Model",
+   "description": "Base schema to manage trust model",
+   "category": "trust",
+   "fields": [
+    "reservedAttributeId",
+    "permissionFor"
+   ],
+   "types": [
+    "VerifiableTrustModel"
+   ],
+   "schemaId": "z3hZCACZvpwLH1k8t9hq4XnpSpS2mbpD7UreZz7LFLkQG",
+   "versions": 6,
+   "requestable": "trust_model"
+  },
+  {
+   "title": "Attestation Policy",
+   "description": "Defines the Attestation Policy under which the Verifiable Credential has been issued",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "zwTFt3rYS78X1rSpqdoH7KuqhftS1sEEteQsNtjcH8mD",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "Europass EDC credential",
+   "description": "Schema for EDC credential based on ELM 3.2",
+   "category": "education",
+   "fields": [],
+   "types": [],
+   "schemaId": "zE2kwtYJnAsoeGDqXycjfaevgQPLFswG7espn7g1NuAPj",
+   "versions": 16,
+   "requestable": "europass_edc"
+  },
+  {
+   "title": "PID as W3C VC (VCDM 1.1)",
+   "description": "The schema defines a structure for W3C VC PID",
+   "category": "person",
+   "fields": [],
+   "types": [],
+   "schemaId": "zETjzC5EFJGGYvm1SnBqQhNQUSPSk9ZMUEofGh6VZgfx",
+   "versions": 4,
+   "requestable": null
+  },
+  {
+   "title": "Timestamp Token",
+   "description": "Defines structure for a Timestamp Token",
+   "category": "trust",
+   "fields": [
+    "version",
+    "policy",
+    "messageImprint",
+    "genTime",
+    "accuracy",
+    "ordering"
+   ],
+   "types": [],
+   "schemaId": "z6y2rdttQJt21z5bzs8Jv6b2Ev5gvwRYdG4SMm7Uj1skj",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Education Verifiable Accreditation records",
+   "description": "EBSI Education Verifiable Accreditation record schema for educational contexts",
+   "category": "trust",
+   "fields": [
+    "authorizationClaims"
+   ],
+   "types": [],
+   "schemaId": "zH8hXBEV1ZNQghxqHLykzpZutKBSgnXm6EyHAY7wz8bR1",
+   "versions": 5,
+   "requestable": "education_accreditation"
+  },
+  {
+   "title": "EBSI Verifiable Accreditation - Education Diploma credentialSubject schema",
+   "description": "Schema for additional properties on credentialSubject to describe educational use cases - VAccreditation",
+   "category": "trust",
+   "fields": [
+    "achieved",
+    "entitledTo",
+    "performed"
+   ],
+   "types": [],
+   "schemaId": "z5DC1DeqVy9sfveeNRMVCPTjSzgA1LLMbx4j1NUo7UTZp",
+   "versions": 5,
+   "requestable": null
+  },
+  {
+   "title": "electronic European Health Insurance Card (e)EHIC",
+   "description": "Data Type for the electronic European Health Insurance Card",
+   "category": "person",
+   "fields": [],
+   "types": [],
+   "schemaId": "z7D811mae4ZYmZvcxY4UJcjGvx7dvqLob4CMGUGLrrCcj",
+   "versions": 5,
+   "requestable": null
+  },
+  {
+   "title": "Verifiable AllianceID",
+   "description": "Schema of an EBSI Verifiable University Alliance ID for a natural person participating in the Alliance",
+   "category": "education",
+   "fields": [
+    "identifier"
+   ],
+   "types": [],
+   "schemaId": "z4AWwo2KkphRCzZsqpNeXo7c9cCkV2HXFpGLKZ11XGqJn",
+   "versions": 2,
+   "requestable": "alliance_id"
+  },
+  {
+   "title": "KVK registratie",
+   "description": "Schema voor een KVK registration voor een organisatie",
+   "category": "company",
+   "fields": [
+    "kvkNummer",
+    "naam",
+    "rechtsvorm",
+    "startdatum",
+    "einddatum"
+   ],
+   "types": [],
+   "schemaId": "zF9FAJCqGYsMNjbMGMze4RediPadorSwngG61X7ybYPyE",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "btw-id en ob-nummer",
+   "description": "btw-identificatienummer (btw-id) en omzetbelastingnummer (ob-nummer)",
+   "category": "company",
+   "fields": [
+    "naam",
+    "rsin",
+    "btw-id",
+    "ob-nummer"
+   ],
+   "types": [],
+   "schemaId": "zD3T9C4HZd9jqZ8tx9Jvqx2hTtRC9Do8pWbfdZs1riKUy",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "Woonplaatsverklaring",
+   "description": "verklaring waarin staat dat een belastingplichtige gevestigd is in Nederland",
+   "category": "company",
+   "fields": [
+    "naam",
+    "rsin",
+    "adres"
+   ],
+   "types": [],
+   "schemaId": "zG6qKu3EUYnSxWeZWiDJXCYY6QhHKdvsPeA5jkUuT2ej8",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "RSIN",
+   "description": "Schema voor een Rechtspersonen en Samenwerkingsverbanden Informatienummer (RSIN) van een organisatie",
+   "category": "company",
+   "fields": [
+    "rsin",
+    "naam"
+   ],
+   "types": [],
+   "schemaId": "zGBKFw6a3nA9FF4opiyZAUUXk78NrrMYU8k1GSG3cHunT",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "VAT Representation agreement",
+   "description": "A credential used to issue a VAT Representation agreement.",
+   "category": "company",
+   "fields": [
+    "startingDate",
+    "expirationDate",
+    "vatRepresentative",
+    "relatedResource",
+    "idCard",
+    "businessLicense",
+    "vat"
+   ],
+   "types": [],
+   "schemaId": "zGkAweyxgv8d9UVioBjBhfRxnwNeit6gk4MJTUJsxbdyx",
+   "versions": 2,
+   "requestable": "vat_representation"
+  },
+  {
+   "title": "Verifiable Business Card",
+   "description": "A digital, verifiable business card, issued as a Verifiable Credential. The Verifiable Business Card contains information about how to reach the subject, including submitting Verifiable Presentations.",
+   "category": "company",
+   "fields": [
+    "type",
+    "firstName",
+    "lastName",
+    "email",
+    "wechatId",
+    "phoneNumber",
+    "worksFor",
+    "jobTitle"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "VerifiableBusinessCard"
+   ],
+   "schemaId": "z7r3a5bmYY8Ji75EpKhmSWsFP3WiCa4ccV5haUH7cLZ7Y",
+   "versions": 2,
+   "requestable": "verifiable_business_card"
+  },
+  {
+   "title": "Importer",
+   "description": "A credential used to provide information of an importer in order to build a power of attorney (POA) typically includes various pieces of specific information that authenticate and authorize the importer in legal and business contexts.",
+   "category": "company",
+   "fields": [
+    "name",
+    "idCard",
+    "businessLicense",
+    "eori",
+    "vat",
+    "taxReturn",
+    "importRecords"
+   ],
+   "types": [],
+   "schemaId": "z5FrngEqyQ8rYkaPJeeVwtvGZ847QefL5wsmPbocRUMdV",
+   "versions": 2,
+   "requestable": "importer_poa"
+  },
+  {
+   "title": "Customs Clearance Representative",
+   "description": "Specialized Power of Attorney (PoA) schema for customs clearance in goods importation, tailored for corporate PoA use.",
+   "category": "company",
+   "fields": [
+    "startingDate",
+    "expirationDate",
+    "customsRepresentative",
+    "relatedResource",
+    "idCard",
+    "businessLicense",
+    "eori"
+   ],
+   "types": [],
+   "schemaId": "zBKWAxC4DG5ttrJJS3KjNKSbyvE4YCV8QRC2PRRNr9d6Q",
+   "versions": 2,
+   "requestable": "customs_clearance_poa"
+  },
+  {
+   "title": "Organization ID (ODI)",
+   "description": "Defines schema for an organization ID document",
+   "category": "company",
+   "fields": [
+    "legalName",
+    "legalForm",
+    "issuingAuthorityName",
+    "issuingCountry"
+   ],
+   "types": [],
+   "schemaId": "z6gJjiJGPTjW15PL3V9UC6wWLAjZ875PsrDaZTtHgGtqM",
+   "versions": 2,
+   "requestable": "organization_id"
+  },
+  {
+   "title": "Power-of-Attorney",
+   "description": "Legal document that allows one person (the principal) to appoint another person (the agent or attorney-in-fact) to act on their behalf in various matters.",
+   "category": "company",
+   "fields": [
+    "poaScope",
+    "poaType",
+    "familyName",
+    "firstName",
+    "dateOfBirth",
+    "placeOfBirth"
+   ],
+   "types": [],
+   "schemaId": "z3w5Cf1xF2HTKvYagGvNX3qSnHesii3yvF2EgHyJhRQta",
+   "versions": 2,
+   "requestable": "power_of_attorney"
+  },
+  {
+   "title": "EBSI Trusted Nodes List",
+   "description": "Schema of an EBSI Trusted Nodes List",
+   "category": "trust",
+   "fields": [
+    "environment",
+    "chainId",
+    "version",
+    "nodesTotal",
+    "nodes"
+   ],
+   "types": [
+    "TrustedNodesList"
+   ],
+   "schemaId": "zDK9pjQs3Tcq9MH3darHWy8XKAQX8ZVvQUBgcwwe4CXZP",
+   "versions": 3,
+   "requestable": "trusted_nodes_list"
+  },
+  {
+   "title": "Legal Person Identification Data (LPID)",
+   "description": "Data Type for the Legal Person Identification Data (LPID)",
+   "category": "company",
+   "fields": [],
+   "types": [],
+   "schemaId": "z2Gh7pLrakLFceD7ti1s1HWUzyJqeT1waetDwd1updxZa",
+   "versions": 3,
+   "requestable": "lpid"
+  },
+  {
+   "title": "Person Identification Data for the Natural Person",
+   "description": "Reference: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202402977",
+   "category": "person",
+   "fields": [
+    "family_name",
+    "given_name",
+    "birth_date",
+    "birth_place",
+    "nationality",
+    "resident_address",
+    "resident_country",
+    "resident_state",
+    "resident_city",
+    "resident_postal_code",
+    "resident_street",
+    "resident_house_number",
+    "personal_administrative_number",
+    "portrait",
+    "family_name_birth",
+    "given_name_birth",
+    "sex",
+    "email_address",
+    "mobile_phone_number",
+    "expiry_date",
+    "document_number",
+    "issuing_authority",
+    "issuing_country",
+    "issuing_jurisdiction",
+    "location_status"
+   ],
+   "types": [],
+   "schemaId": "zDYDhvmodg8Q3cA1mdZLAsKfDJYJXaVhxSrXzRVYVUnWs",
+   "versions": 7,
+   "requestable": "pid_natural_person"
+  },
+  {
+   "title": "Certificate Professional Competence",
+   "description": "Schema defining a verifiable credential that validates whether a registered physician has an up to date certificate of professional competence",
+   "category": "work",
+   "fields": [
+    "cip"
+   ],
+   "types": [],
+   "schemaId": "z5FNwwRNFxEvTjn4AGF3Jyc81SPWBABfyT247QN4jCBPg",
+   "versions": 2,
+   "requestable": "certificate_professional_competence"
+  },
+  {
+   "title": "Professional Medical Certifications",
+   "description": "Schema defining a verifiable credential associated with a registered physician",
+   "category": "work",
+   "fields": [
+    "medical_license_number",
+    "name",
+    "surname",
+    "medical_registration_status",
+    "medical_practice_authorization",
+    "medical_board",
+    "medical_specialties"
+   ],
+   "types": [],
+   "schemaId": "zJ2eNcbpr8bJquzoNGeE1hv1deCtpj6qEX51xboiMvQ1L",
+   "versions": 2,
+   "requestable": "medical_certifications"
+  },
+  {
+   "title": "Momentum Credential",
+   "description": "Defines the schema of the Momentum credential used for scoring Start Ups investability",
+   "category": "company",
+   "fields": [
+    "dataTimestamp",
+    "benchmarkTimestamp",
+    "legalName",
+    "VATRegistration",
+    "scoreTeamSize",
+    "scoreFoundersExperience",
+    "scoreDiversity",
+    "scoreOriginalInsight",
+    "scoreDirectorsBoard",
+    "scoreVelocity"
+   ],
+   "types": [],
+   "schemaId": "zGv6NdTRhFLVbRCLDhBNYTQHGPaCwMru3RZEpmem9Uped",
+   "versions": 2,
+   "requestable": "momentum_credential"
+  },
+  {
+   "title": "Person Identification Data (nested) for the Natural Person",
+   "description": "Reference: https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ:L_202402977",
+   "category": "person",
+   "fields": [
+    "personIdentificationData"
+   ],
+   "types": [],
+   "schemaId": "zCu4wiBdpar1HnWF2BzFRWRgU2kgu1fqy75BRkk8L3FNn",
+   "versions": 5,
+   "requestable": "pid_nested"
+  },
+  {
+   "title": "edufiable",
+   "description": "Schema defining a verifiable credential issued to a student upon successful course completion",
+   "category": "education",
+   "fields": [
+    "dateOfBirth",
+    "familyName",
+    "givenNames",
+    "diploma"
+   ],
+   "types": [],
+   "schemaId": "zHfR1gs3fwCZVq5Bm1h21Cqro1W2Z31SooArG8fMGbZCE",
+   "versions": 2,
+   "requestable": "edufiable"
+  },
+  {
+   "title": "European Health Insurance Card EHIC",
+   "description": "Data Type for the European Health Insurance Card",
+   "category": "person",
+   "fields": [
+    "identification",
+    "subject",
+    "birthInformation",
+    "businessDecision",
+    "uniqueNumber",
+    "competentInstitution"
+   ],
+   "types": [],
+   "schemaId": "zBqfQTWHdxajXMdw9a3PHjGWscK1CVKPtkrfprn7MqKgF",
+   "versions": 2,
+   "requestable": "ehic_card"
+  },
+  {
+   "title": "PDA1 Credential",
+   "description": "Data Type for the Portable Document A1 Document",
+   "category": "work",
+   "fields": [
+    "socialsecuritypin",
+    "gender",
+    "forename",
+    "familyname",
+    "surnameAtBirth",
+    "dateBirth",
+    "nationalities",
+    "placeOfBirth",
+    "stateOfResidence",
+    "stateOfStay",
+    "legislationInformation",
+    "employerInformation",
+    "employerAddress",
+    "noFixedPlaceOfWorkExists",
+    "placeOfWork",
+    "statusConfirmation",
+    "documentID",
+    "competentInstitution",
+    "institutionContact"
+   ],
+   "types": [],
+   "schemaId": "zCRTVTChABFqr9tV324BKncci4q7V1FzDK9A5XgmHFmiN",
+   "versions": 2,
+   "requestable": "pda1_document"
+  },
+  {
+   "title": "NOVA IMS Digital Credential",
+   "description": "Schema defining a verifiable credential issued by NOVA IMS representing a student's course enrolment details.",
+   "category": "education",
+   "fields": [
+    "firstName",
+    "familyName",
+    "courseName",
+    "specialization",
+    "startDate",
+    "endDate"
+   ],
+   "types": [],
+   "schemaId": "zDbkpiR1AXmj88VXBMcPdKvSWsMPnj7N4zzXz7wDMV4F6",
+   "versions": 2,
+   "requestable": "nova_ims_credential"
+  },
+  {
+   "title": "Continuous Professional Development",
+   "description": "Schema for Continuous Professional Development credentials",
+   "category": "work",
+   "fields": [
+    "givenName",
+    "familyName",
+    "documentNumber",
+    "professionalLevel"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "ContinuousProfessionalDevelopmentCredential"
+   ],
+   "schemaId": "z4xUmj3Am1E8YPQ52HWY9CJYrBK4FRfwH9XkzYH2icoWL",
+   "versions": 2,
+   "requestable": "cpd_credentials"
+  },
+  {
+   "title": "Doctor ID",
+   "description": "Schema for physicians identity credentials",
+   "category": "work",
+   "fields": [
+    "givenName",
+    "familyName",
+    "medicalBoard",
+    "personalAdministrativeNumber",
+    "legallyEntitled",
+    "medicalSpeciality"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "DoctorIdCredential"
+   ],
+   "schemaId": "z9u7fgZ7quje89V13cHcvNvAnhc47Qz4Eo8nyhwAUhQDj",
+   "versions": 2,
+   "requestable": "doctor_id"
+  },
+  {
+   "title": "Engineer ID",
+   "description": "Schema for engineers identity credentials",
+   "category": "work",
+   "fields": [
+    "givenName",
+    "familyName",
+    "professionalBody",
+    "personalAdministrativeNumber",
+    "legallyEntitled",
+    "engineeringSpeciality"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EngineerIdCredential"
+   ],
+   "schemaId": "zBsAxxzJoZcW5qegamwPYjuLEwtPbpmUdShK5dd9sRdoq",
+   "versions": 2,
+   "requestable": "engineer_id"
+  },
+  {
+   "title": "European Student Card Credential",
+   "description": "Schema for a European Student Card as a Verifiable Credential",
+   "category": "education",
+   "fields": [
+    "givenName",
+    "familyName",
+    "email",
+    "esi",
+    "escn",
+    "institutionPIC",
+    "academicLevel",
+    "cardType",
+    "status"
+   ],
+   "types": [],
+   "schemaId": "zDLcUTp35yBwacYrPK3vB2rgXnRzN1GoymfAryu5v2dGD",
+   "versions": 3,
+   "requestable": "student_card"
+  },
+  {
+   "title": "EBSI Medical Verifiable Accreditation training",
+   "description": "EBSI Medical Verifiable Accreditation training schema for accrediting continuous medical education programmes",
+   "category": "trust",
+   "fields": [
+    "authorizationClaims"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "ContinuousMedicalTrainingAccreditation"
+   ],
+   "schemaId": "zEvny9bjfep21rdFTR24GNi4s76VJqFuKcLKmXNqXTJtR",
+   "versions": 2,
+   "requestable": "medical_accreditation"
+  },
+  {
+   "title": "Professional ID",
+   "description": "Schema for professional identity credentials",
+   "category": "work",
+   "fields": [
+    "givenName",
+    "familyName",
+    "documentNumber",
+    "personalAdministrativeNumber",
+    "legallyEntitled",
+    "professionalSpeciality"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "ProfessionalIdCredential"
+   ],
+   "schemaId": "z5oTG5zr5S3FuwZzs8vv5v6kyFHxYabAoDHHixnspweWJ",
+   "versions": 2,
+   "requestable": "professional_id"
+  },
+  {
+   "title": "Professional Suitabilty",
+   "description": "Schema for professional suitabilty credentials for physicians",
+   "category": "work",
+   "fields": [
+    "givenName",
+    "familyName",
+    "legallyEntitled",
+    "medicalRegistration"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "ProfessionalSuitabilityCredential"
+   ],
+   "schemaId": "z76vzVqEqLdfAwAUkdYwcWVjNCddAS86cSRsyEr2aHGRe",
+   "versions": 2,
+   "requestable": "professional_suitability"
+  },
+  {
+   "title": "Professional Training Certificate",
+   "description": "Schema for professional and sectorial training certificates",
+   "category": "work",
+   "fields": [
+    "givenName",
+    "familyName",
+    "qualification"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "ProfessionalTrainingCredential"
+   ],
+   "schemaId": "z3ugT7ajQ2Hb92DRHPsX4LVjUau6qrAdgAjsopTrsQugL",
+   "versions": 3,
+   "requestable": "training_certificate"
+  },
+  {
+   "title": "European Higher Education Diploma Supplement",
+   "description": "Profile schema extending the base EDC-W3C-VC to define diploma supplement credentials in higher education.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanHigherEducationDiplomaSupplement"
+   ],
+   "schemaId": "zb138KuxC1i146r9aHZqH3X29AYboVhPqbosKj4zBB9U",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "European Higher Education Microcredential",
+   "description": "Profile schema extending the base EDC-W3C-VC to define microcredentials issued by higher education institutions in Europe.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanHigherEducationMicrocredential"
+   ],
+   "schemaId": "z7fJnf7gbGst1yGpKAFqdWHwXLQp7r4MhrBVVNkXRW8L",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "European Higher Education Proof of Enrolment",
+   "description": "Profile schema extending EDC-W3C-VC for verifiable credentials proving enrolment in higher education institutions.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanHigherEducationProofOfEnrolment"
+   ],
+   "schemaId": "zD7B2CsB5GLdgow8NtW2A8cUNXmVNBZiTVCjjjZFfMkSW",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "European Higher Education Transcript of Records",
+   "description": "Profile schema extending the base EDC-W3C-VC to define academic transcript credentials in higher education.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanHigherEducationTranscriptOfRecords"
+   ],
+   "schemaId": "z2YnVatyvh9UvjnBKHWtJNH3iZrD9dWR8r7pGBTFjJiVF",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "European Upper Secondary Education Certificate",
+   "description": "Profile schema extending the base EDC-W3C-VC to define upper secondary school-leaving certificate credentials.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanUpperSecondaryEducationCertificate"
+   ],
+   "schemaId": "zAvUAGScGgjHyvoApSZ2ZdMnGgf8j98XVgThZxDBKBgW9",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "European Upper Secondary Education Transcript of Records",
+   "description": "Profile schema extending the base EDC-W3C-VC to define transcript credentials for upper secondary education.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanUpperSecondaryEducationTranscriptOfRecords"
+   ],
+   "schemaId": "zDE4pcK8ZarNn46vSPtw7fpY9Pd8ohiPc64caYWqcpzHw",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "European Vocational Education and Training Microcredential",
+   "description": "Profile schema extending the base EDC-W3C-VC to define microcredentials issued by vocational education and training institutions in Europe.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanVocationalEducationTrainingMicrocredential"
+   ],
+   "schemaId": "zGQarPWajASnLPybUSyvam422AMnKeJ24bES4TeM6tm27",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "European Higher Education Diploma",
+   "description": "Profile schema extending the base EDC-W3C-VC to define higher education diplomas issued by recognised institutions in Europe.",
+   "category": "education",
+   "fields": [
+    "hasClaim"
+   ],
+   "types": [
+    "VerifiableCredential",
+    "VerifiableAttestation",
+    "EuropeanDigitalCredential",
+    "EuropeanHigherEducationDiploma"
+   ],
+   "schemaId": "z3VCcgbBJYfFUENx2FWvVs9xTb3cKdP28DXgxwPznt6yG",
+   "versions": 2,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Type Extension for use of AuthorisationDelegation",
+   "description": "Defines how to include a proof to issue a delegated authorisation",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "z6hWrGM9V9qXii1cag7TFunTqfRen2nrLkhXrARf9iLjr",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "Timestamp Token schema",
+   "description": "Defines structure for a Timestamp Token",
+   "category": "trust",
+   "fields": [
+    "version",
+    "policy",
+    "messageImprint",
+    "genTime",
+    "accuracy",
+    "ordering"
+   ],
+   "types": [],
+   "schemaId": "zBgHcVuKq6C5ibr7N3cq56Yyhc3BuV1nfqBgSH7T96rwS",
+   "versions": 1,
+   "requestable": "timestamp_token"
+  },
+  {
+   "title": "EBSI Type Extension for use of StatusList2021",
+   "description": "Defines revocation details for an issued Verifiable Credential",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "z6mC6Aqickrd1awoPhkrACuCSBcEQefbmVdSYKW6Pxw5s",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Type Extension for use of AccreditationPolicy",
+   "description": "Defines the Accreditation Policy under which the Verifiable Credential has been issued",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "zDj9AooAn2uearMS76PPjrn6M9KHssA5ShTg4eew3wxmK",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Type Extension for use of IssuanceCertificate",
+   "description": "Defines accredited trust chain bindings for an issued Verifiable Credentials",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "zDidyzBSNZV1jwjauh6CPYJL6cy6XWcHjbeMXQXmTzox8",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Type Extension for use of TrustFrameworkPolicy",
+   "description": "Defines Trust Framework Policy under which the Verifiable Credential has been issued",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "z9N82HndbmQe3wRSTcRsCX8zN7CJppJF1nqfk8tjTGewB",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "EBSI Type Extension for use of AttestationPolicy",
+   "description": "Defines the Attestation Policy under which the Verifiable Credential has been issued",
+   "category": "trust",
+   "fields": [],
+   "types": [],
+   "schemaId": "z6LZcdHUQ91uirxiuqKrYFzzc9X4uB3bUYXDEkwWeyZmr",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "Provisional Replacement Certificate (PRC) of the European Health Insurance Card (EHIC) Data Model",
+   "description": "",
+   "category": "person",
+   "fields": [],
+   "types": [],
+   "schemaId": "z5fqhFPcuBeYZHnUbibhmtxDdoPhv4husBnvX4g5g8CeG",
+   "versions": 1,
+   "requestable": "ehic_prc"
+  },
+  {
+   "title": "Bitstring Status List v1.0 BitstringStatusListCredential schema",
+   "description": "Schema of a BitstringStatusListCredential Verifiable Credential",
+   "category": "trust",
+   "fields": [
+    "type",
+    "statusPurpose",
+    "encodedList",
+    "ttl"
+   ],
+   "types": [],
+   "schemaId": "zCHqu1LLuCBgjLA5sGR7qCyUSAQR1iG3qcwmtUtxbo5pe",
+   "versions": 4,
+   "requestable": null
+  },
+  {
+   "title": "Horse Registry Credential",
+   "description": "Schema for a verifiable credential representing the registry and details of a horse.",
+   "category": "other",
+   "fields": [
+    "name",
+    "microchip",
+    "ueln",
+    "birthDate",
+    "sex",
+    "coatColor",
+    "breed",
+    "breeder",
+    "paternalLine",
+    "maternalLine"
+   ],
+   "types": [
+    "HorseRegistryCredential"
+   ],
+   "schemaId": "z3JMmXrayDMgti16nyQkXgfSUXNi7VQyVXeYQLXk12Rh3",
+   "versions": 1,
+   "requestable": "horse_registry"
+  },
+  {
+   "title": "Approved Concept",
+   "description": "Schema of an Approved Concept Verifiable Credential",
+   "category": "company",
+   "fields": [
+    "approvals",
+    "brandIpName",
+    "relatedProductIdentifiers"
+   ],
+   "types": [],
+   "schemaId": "zFcmTFAAesVqBuphf4hPAE36JsVGU16nE6wvAoPkZmC2D",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "License Grant",
+   "description": "Schema of a License Grant Verifiable Credential",
+   "category": "company",
+   "fields": [
+    "dealId",
+    "dealName",
+    "startDate",
+    "dealNumber",
+    "dealStatus",
+    "brandIpName",
+    "categoryList",
+    "licenseeName",
+    "licensorName",
+    "territoryList",
+    "dealLastUpdated",
+    "territorySummary",
+    "licenseExpirationDate"
+   ],
+   "types": [],
+   "schemaId": "z3hcXcZ99qDsVAxiRKKSjtRbS4M6tAtXgcNCkvMh4hZXz",
+   "versions": 1,
+   "requestable": null
+  },
+  {
+   "title": "Egas Moniz Digital Certification with ECTS",
+   "description": "Schema for Egas Moniz School of Health & Science educational credentials with ECTS credits, extending the EBSI Verifiable Attestation base schema.",
+   "category": "education",
+   "fields": [
+    "firstName",
+    "familyName",
+    "courseName",
+    "specialization",
+    "startDate",
+    "endDate",
+    "ectsCredits"
+   ],
+   "types": [],
+   "schemaId": "zJ9iDVmByruMBy6cZuQndV2CNd1Dz9JCSXV3e2uxX5vTG",
+   "versions": 1,
+   "requestable": null
+  }
+ ]
+}

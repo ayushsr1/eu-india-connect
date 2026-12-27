@@ -33,7 +33,7 @@ export const PERSONAS = {
         path: "/consultants",
         target: "adviser-filters",
         title: "Get help on the ground",
-        body: "Advisers who work in both markets. Filter by service, region and sector; each profile says what we have checked about them.",
+        body: "Consultants and advisers who work in both markets. Filter by service, region and sector; each profile says what we have checked about them.",
       },
     ],
   },

@@ -90,8 +90,8 @@ export default function ConsultantsDirectory() {
   return (
     <>
       <SEO
-        title="Consultants for the Europe–India corridor"
-        description="Find advisers who know both markets. Filter by service, region and sector, and see what has been verified before you make contact."
+        title="Consultants and advisers for the Europe–India corridor"
+        description="Find consultants and advisers who know both markets. Filter by service, region and sector, and see what has been verified before you make contact."
         canonical="https://euindiaconnect.com/consultants"
       />
 
@@ -100,7 +100,7 @@ export default function ConsultantsDirectory() {
           <div className="lg:col-span-8">
             <p className="eyebrow reveal">Directory · {consultants.length} listed</p>
             <h1 className="display reveal reveal-2 mt-5 text-[clamp(2.75rem,7vw,5.5rem)] text-ink">
-              Advisers who have worked <em className="text-saffron-600">both</em> sides.
+              Consultants and advisers who have worked <em className="text-saffron-600">both</em> sides.
             </h1>
           </div>
           <p className="reveal reveal-3 self-end text-[17px] leading-relaxed text-ink-700 lg:col-span-4">

@@ -1,4 +1,4 @@
-import { FREE_CHECKS, FREE_ID_REQUESTS } from "../utils/membership";
+import { FREE_CHECKS, FREE_ID_REQUESTS, GUEST_ID_REQUESTS } from "../utils/membership";
 
 // The core services, in one place. The homepage, the Services page, the header menu and
 // the site search all read from here, so each service is described once.
@@ -6,13 +6,13 @@ import { FREE_CHECKS, FREE_ID_REQUESTS } from "../utils/membership";
 export const SERVICES = [
   {
     id: "advisers",
-    name: "Vetted advisers and partners",
-    pitch: "Consultants and partners who work between the EU and India. Our editors review every profile before it is published.",
+    name: "Consultants and advisers",
+    pitch: "Consultants and advisers who work between the EU and India. Our editors review every profile before it is published.",
     free: "Browse every profile and ask for an introduction, usually answered within two working days.",
     more: null,
     path: "/consultants",
-    cta: "Find an adviser",
-    second: { label: "Join as a partner", path: "/consultants/register" },
+    cta: "Find a consultant",
+    second: { label: "List your practice", path: "/consultants/register" },
   },
   {
     id: "funding",
@@ -25,12 +25,12 @@ export const SERVICES = [
   },
   {
     id: "ebsi",
-    name: "Partner verification with EBSI",
-    pitch: "Ask a supplier, agent or new hire to prove who they are from their EU digital wallet, and see who vouches for it on EBSI, the trust network run by EU member states.",
-    free: `Check any credential and look up any EBSI identifier. With an account, send ${FREE_ID_REQUESTS} requests a month.`,
+    name: "Verification with EBSI",
+    pitch: "Before you deal with a company, agent or person you do not know, ask them to prove who they are from their EU digital wallet, and see who vouches for it on EBSI, the trust network run by EU member states.",
+    free: `Check any credential and look up any EBSI identifier. Send ${GUEST_ID_REQUESTS} requests without an account, then ${FREE_ID_REQUESTS} a month with a free one.`,
     more: "Unlimited requests.",
     path: "/tools/id-request",
-    cta: "Verify a partner",
+    cta: "Check a new contact",
     second: { label: "Check a credential you have", path: "/tools/credential-check" },
   },
   {

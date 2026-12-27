@@ -1,4 +1,8 @@
 User-agent: *
 Allow: /
+# Personal pages: a member's own dashboard and one-off links sent to a single person.
+Disallow: /member-space
+Disallow: /share-credential/
+Disallow: /api/
 
 Sitemap: https://euindiaconnect.com/sitemap.xml

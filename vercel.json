@@ -4,6 +4,18 @@
     "api/news.js": { "maxDuration": 300 }
   },
   "routes": [
+    {
+      "src": "/",
+      "has": [{ "type": "host", "value": "membership.euindiaconnect.com" }],
+      "status": 308,
+      "headers": { "Location": "https://euindiaconnect.com/member-space" }
+    },
+    {
+      "src": "/((?!api/|\\.well-known/).*)",
+      "has": [{ "type": "host", "value": "membership.euindiaconnect.com" }],
+      "status": 308,
+      "headers": { "Location": "https://euindiaconnect.com/$1" }
+    },
     { "src": "/api/cms", "dest": "/api/news.js" },
     { "src": "/api/news-refresh", "dest": "/api/news.js" },
     { "handle": "filesystem" },
@@ -20,7 +32,7 @@
     { "src": "/api/wallet-requests(/.*)?", "dest": "/api/auth/users-auth.js" },
     { "src": "/.well-known/did.json", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/auth/(.*)", "dest": "/api/auth/users-auth.js" },
-    { "src": "/.*", "dest": "/index.html" }
+    { "src": "/.*", "dest": "/shell.html" }
   ],
   "crons": [
     { "path": "/api/translation/cleanup", "schedule": "0 4 * * *" },

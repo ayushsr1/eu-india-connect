@@ -1,13 +1,13 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, BadgeCheck, Building2, FileSignature, Link2, ShieldCheck, Wallet } from "lucide-react";
+import { ArrowRight, Building2, FileSignature, Link2, ShieldCheck, Truck, Wallet } from "lucide-react";
 
 const REQUEST_PATH = "/tools/id-request";
 
-// What a business most often needs a partner to prove. Each opens the request page with that credential chosen.
+// What a business most often needs a new supplier, buyer or agent to prove. Each opens the request page with that credential chosen.
 const ASKS = [
   { id: "lpid", label: "Company identity", hint: "Registered name and number", Icon: Building2 },
   { id: "power_of_attorney", label: "Authority to sign", hint: "A power of attorney for the company", Icon: FileSignature },
-  { id: "professional_id", label: "Professional licence", hint: "Doctor, engineer or other profession", Icon: BadgeCheck },
+  { id: "customs_clearance_poa", label: "Customs representative", hint: "May clear goods for the company", Icon: Truck },
 ];
 
 const FLOW = [
@@ -16,7 +16,7 @@ const FLOW = [
   { Icon: ShieldCheck, text: "We check the issuer on EBSI" },
 ];
 
-// Partner verification across a whole row of the services grid: the business question, three answers, how it works.
+// Checking a company or contact you have not dealt with before, across a whole row of the services grid.
 export default function IdRequestCard() {
   return (
     <li className="group relative isolate overflow-hidden rounded-3xl bg-dark-mesh p-6 text-white shadow-xl ring-1 ring-white/10 transition duration-300 hover:shadow-2xl sm:col-span-2 sm:p-8 lg:col-span-3">
@@ -26,11 +26,11 @@ export default function IdRequestCard() {
         <div>
           <p className="flex items-center gap-2 text-[12px] font-semibold uppercase tracking-[0.12em] text-saffron-300">
             <ShieldCheck size={15} aria-hidden="true" />
-            Partner verification with EBSI
+            Verification with EBSI
           </p>
-          <h3 className="mt-4 text-balance text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold leading-snug">Know who you are dealing with before you sign.</h3>
+          <h3 className="mt-4 text-balance text-[clamp(1.4rem,2.4vw,1.9rem)] font-semibold leading-snug">Dealing with a company or person you have not met?</h3>
           <p className="mt-3 max-w-xl text-[15px] leading-relaxed text-white/75">
-            A scan of a certificate can be edited. A credential from an EU digital wallet carries its issuer's signature, and EBSI, the trust network run by EU member states, shows whether that issuer is accredited.
+            Ask them to prove it before you pay or sign. A scan can be edited; a credential from their EU digital wallet carries the issuer's signature, and EBSI, the trust network run by EU member states, shows whether that issuer is accredited.
           </p>
           <ol className="mt-6 flex flex-wrap items-center gap-x-2 gap-y-3 text-[13px] text-white/80">
             {FLOW.map((step, i) => (

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { setToken } from '../../utils/api';
+import SEO from '../../components/common/SEO';
 
 export default function Auth() {
   const location = useLocation();
@@ -46,8 +47,6 @@ export default function Auth() {
     setLoading(true);
 
     const API_BASE = import.meta.env.VITE_API_BASE_URL || (import.meta.env.DEV ? 'http://localhost:1337' : '');
-    const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL
-      || (import.meta.env.DEV ? 'http://localhost:5173' : 'https://membership.euindiaconnect.com');
 
     const endpoint = `${API_BASE}/api/auth/users-auth`;
 
@@ -88,7 +87,7 @@ export default function Auth() {
 
       setLoading(false);
 
-      window.location.href = nextPath || `${MEMBERSHIP_URL}/member-space`;
+      window.location.href = nextPath || '/member-space';
 
     } catch (err) {
       setLoading(false);
@@ -98,6 +97,7 @@ export default function Auth() {
 
   return (
     <div style={styles.outerContainer}>
+      <SEO title="Sign in" description="Sign in or create an EU-India Connect account." canonical="https://euindiaconnect.com/auth" noindex />
       <div style={styles.card}>
         <div style={styles.header}>
           <span style={styles.badge}>EU-INDIA CONNECT PORTAL</span>

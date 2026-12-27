@@ -235,7 +235,7 @@ export default function ConsultantProfile() {
       <header>
         <div className="wrap py-10 lg:py-14">
           <nav aria-label="Breadcrumb" className="eyebrow mb-8">
-            <Link to="/consultants" className="hover:text-ink">Advisers</Link> <span className="mx-1">/</span> Profile
+            <Link to="/consultants" className="hover:text-ink">Consultants and advisers</Link> <span className="mx-1">/</span> Profile
           </nav>
           <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
             <div className="flex flex-col gap-6 sm:flex-row sm:items-end lg:col-span-8">

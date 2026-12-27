@@ -1,4 +1,4 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Navigate, Routes, Route, useLocation } from "react-router-dom";
 import Layout from "./Layout";
 import Home from "./pages/Home";
 import { AuthProvider } from "../src/components/auth/AuthContext";
@@ -22,6 +22,8 @@ import NewsIndex from "./pages/news/NewsIndex";
 import CompanyLookup from "./pages/tools/CompanyLookup";
 import FtaDutyLookup from "./pages/tools/FtaDutyLookup";
 import Verify from "./pages/tools/Verify";
+import DocumentTimestamp from "./pages/tools/DocumentTimestamp";
+import EbsiCredentials from "./pages/tools/EbsiCredentials";
 import Attestations from "./components/member-space/Attestations";
 
 // Economic Integration
@@ -59,6 +61,12 @@ import NotificationWrapper from "./components/member-space/NotificationWrapper";
 import MarketDashboard from "./components/member-space/MarketDashboard";
 import Translate from "./components/member-space/Translate";
 
+// Tools that used to sit behind sign-in now live at public addresses; old links keep working.
+function MovedTo({ to }) {
+  const { search, hash } = useLocation();
+  return <Navigate to={`${to}${search}${hash}`} replace />;
+}
+
 export default function App() {
   return (
     <AuthProvider>
@@ -81,6 +89,8 @@ export default function App() {
           <Route path="/tools/did-resolver" element={<ResolveDid />} />
           <Route path="/tools/id-request" element={<CredentialRequester />} />
           <Route path="/tools/markets" element={<MarketDashboard />} />
+          <Route path="/tools/document-timestamp" element={<DocumentTimestamp />} />
+          <Route path="/tools/ebsi-credentials" element={<EbsiCredentials />} />
           <Route path="/services" element={<Services />} />
 
           {/* Economic Integration */}
@@ -112,59 +122,15 @@ export default function App() {
           <Route path="/auth" element={<Auth />} />
           <Route path="/membership-plans" element={<MembershipPlans />} />
           <Route path="/member-space" element={<ProtectedRoute><NotificationWrapper><MemberSpace /></NotificationWrapper></ProtectedRoute>} />
-          {/* Main Verifier Page */}
-          <Route 
-            path="/member-space/credential-verifier" 
-            element={
-              <ProtectedRoute>
-                <NotificationWrapper>
-                  <CredentialVerifier />
-                </NotificationWrapper>
-              </ProtectedRoute>
-            } 
-          />
+          <Route path="/member-space/credential-verifier" element={<MovedTo to="/tools/credential-check" />} />
+          <Route path="/member-space/request-credential" element={<MovedTo to="/tools/id-request" />} />
+          <Route path="/member-space/did-resolver" element={<MovedTo to="/tools/did-resolver" />} />
+          <Route path="/member-space/market-dashboard" element={<MovedTo to="/tools/markets" />} />
+          <Route path="/member-space/translate" element={<MovedTo to="/translate" />} />
 
           {/* The person asked opens this without an account; older links used the member-space path. */}
           <Route path="/share-credential/:sessionId" element={<VerifySession />} />
           <Route path="/member-space/candidate-screen/verify-session/:sessionId" element={<VerifySession />} />
-
-          {/* Validation Sub-Page */}
-          <Route 
-            path="/member-space/request-credential" 
-            element={
-              <ProtectedRoute>
-                <NotificationWrapper>
-                  <CredentialRequester />
-                </NotificationWrapper>
-              </ProtectedRoute>
-            } 
-          />
-
-          {/* Resolution Sub-Page */}
-          <Route 
-            path="/member-space/did-resolver" 
-            element={
-              <ProtectedRoute>
-                <NotificationWrapper>
-                  <ResolveDid />
-                </NotificationWrapper>
-              </ProtectedRoute>
-            } 
-          />
-
-          {/* Market Dashboard (Paid Members) */}
-          <Route 
-            path="/member-space/market-dashboard" 
-            element={
-              <ProtectedRoute>
-                <NotificationWrapper>
-                  <MarketDashboard />
-                </NotificationWrapper>
-              </ProtectedRoute>
-            } 
-          />
-
-          <Route path="/member-space/translate" element={<Translate />} />
           <Route path="/member-space/attestations" element={<ProtectedRoute><Attestations /></ProtectedRoute>} />
           <Route path="/verify" element={<Verify />} />
           <Route path="/verify/:id" element={<Verify />} />

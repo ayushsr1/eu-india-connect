@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ArrowRight, Building2, CalendarClock, Languages, Percent, ShieldCheck } from "lucide-react";
+import { ArrowRight, Building2, CalendarClock, ChevronRight, Languages, Percent, ShieldCheck } from "lucide-react";
 import { VAT_COUNTRIES } from "../../../components/consultants/vatCountries";
 
 const VAT_CODES = new Set(VAT_COUNTRIES.map(([code]) => code));
@@ -70,11 +70,11 @@ const ACTIONS = [
   },
 ];
 
-// What a business most often needs a partner to prove, asked for from their EU wallet.
+// What a business most often needs a new supplier, buyer or agent to prove, asked for from their EU wallet.
 const ID_ASKS = [
   ["Company identity", "lpid"],
   ["Authority to sign", "power_of_attorney"],
-  ["Professional licence", "professional_id"],
+  ["Customs representative", "customs_clearance_poa"],
 ];
 
 const DUTY_EXAMPLES = [
@@ -98,6 +98,36 @@ function useReducedMotion() {
   return reduced;
 }
 
+// Where the tab strip is scrolled to, so a track under it can show that more tabs sit to the right.
+// Measured on resize (of the strip or any tab, e.g. when fonts load) and on scroll.
+function useStripScroll(ref) {
+  const [state, setState] = useState({ over: false, start: 0, size: 1, end: true });
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    const measure = () => {
+      const { scrollLeft, scrollWidth, clientWidth } = el;
+      const over = scrollWidth > clientWidth + 1;
+      const next = {
+        over,
+        start: over ? scrollLeft / scrollWidth : 0,
+        size: over ? clientWidth / scrollWidth : 1,
+        end: !over || scrollLeft + clientWidth >= scrollWidth - 2,
+      };
+      setState((prev) => (prev.over === next.over && prev.end === next.end && Math.abs(prev.start - next.start) < 0.005 && Math.abs(prev.size - next.size) < 0.005 ? prev : next));
+    };
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    for (const tab of el.children) ro.observe(tab);
+    el.addEventListener("scroll", measure, { passive: true });
+    return () => {
+      ro.disconnect();
+      el.removeEventListener("scroll", measure);
+    };
+  }, [ref]);
+  return state;
+}
+
 // One box for the five things visitors come to do. Whatever is typed goes straight into the tool.
 export default function ActionBar() {
   const navigate = useNavigate();
@@ -108,6 +138,9 @@ export default function ActionBar() {
   const [tick, setTick] = useState(0);
   const reduced = useReducedMotion();
   const tabs = useRef({});
+  const strip = useRef(null);
+  const scroll = useStripScroll(strip);
+  const peeked = useRef(false);
 
   const action = ACTIONS.find((a) => a.id === active);
   const hints = action.hint(dir);
@@ -119,10 +152,35 @@ export default function ActionBar() {
     return () => clearInterval(id);
   }, [cycling]);
 
+  // When the tabs do not all fit, slide them once to show there are more, then back.
+  useEffect(() => {
+    const el = strip.current;
+    if (!scroll.over || reduced || peeked.current || !el) return undefined;
+    const out = setTimeout(() => {
+      peeked.current = true;
+      if (el.scrollLeft === 0) el.scrollTo({ left: 64, behavior: "smooth" });
+    }, 1200);
+    const back = setTimeout(() => {
+      if (el.scrollLeft <= 64) el.scrollTo({ left: 0, behavior: "smooth" });
+    }, 2000);
+    return () => {
+      clearTimeout(out);
+      clearTimeout(back);
+    };
+  }, [scroll.over, reduced]);
+
   const choose = (id, focus) => {
     setActive(id);
     setTick(0);
-    if (focus) tabs.current[id]?.focus();
+    peeked.current = true;
+    const tab = tabs.current[id];
+    if (focus) tab?.focus();
+    tab?.scrollIntoView({ block: "nearest", inline: "nearest", behavior: reduced ? "auto" : "smooth" });
+  };
+
+  const scrollTabs = () => {
+    peeked.current = true;
+    strip.current?.scrollBy({ left: strip.current.clientWidth * 0.6, behavior: reduced ? "auto" : "smooth" });
   };
 
   const onTabKey = (e) => {
@@ -143,33 +201,56 @@ export default function ActionBar() {
   const placeholder = action.verb === "Try" ? `Try “${hint}”` : `${action.verb} ${hint}`;
 
   return (
-    <div className="relative mt-8 max-w-xl">
+    <div className="relative mt-8 max-w-xl sm:max-w-[39rem]">
       <div aria-hidden="true" className="animate-glow pointer-events-none absolute -inset-1.5 rounded-[2.1rem] bg-brand opacity-40 blur-xl" />
       <div className="relative rounded-[1.9rem] bg-white p-2 shadow-2xl ring-1 ring-ink-200/80">
-        <div role="tablist" aria-label="What do you want to do?" className="scrollbar-hide flex gap-1 overflow-x-auto p-1" onKeyDown={onTabKey}>
-          {ACTIONS.map((a) => {
-            const TabIcon = a.icon;
-            const on = a.id === active;
-            return (
+        <div className="relative">
+          <div ref={strip} role="tablist" aria-label="What do you want to do?" className="scrollbar-hide flex gap-1 overflow-x-auto p-1" onKeyDown={onTabKey}>
+            {ACTIONS.map((a) => {
+              const TabIcon = a.icon;
+              const on = a.id === active;
+              return (
+                <button
+                  key={a.id}
+                  ref={(el) => (tabs.current[a.id] = el)}
+                  type="button"
+                  role="tab"
+                  id={`act-tab-${a.id}`}
+                  aria-selected={on}
+                  aria-controls="act-panel"
+                  tabIndex={on ? 0 : -1}
+                  onClick={() => choose(a.id)}
+                  className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-semibold transition ${
+                    on ? "bg-ink text-white shadow-md" : "text-ink-600 hover:bg-ink-50 hover:text-ink"
+                  }`}
+                >
+                  <TabIcon size={15} aria-hidden="true" />
+                  {a.label}
+                </button>
+              );
+            })}
+          </div>
+          {scroll.over && !scroll.end && (
+            <div className="pointer-events-none absolute bottom-2 right-0 top-0 flex w-16 items-center justify-end bg-gradient-to-l from-white via-white/90 to-transparent pr-1">
               <button
-                key={a.id}
-                ref={(el) => (tabs.current[a.id] = el)}
                 type="button"
-                role="tab"
-                id={`act-tab-${a.id}`}
-                aria-selected={on}
-                aria-controls="act-panel"
-                tabIndex={on ? 0 : -1}
-                onClick={() => choose(a.id)}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full px-3.5 py-2 text-[14px] font-semibold transition ${
-                  on ? "bg-ink text-white shadow-md" : "text-ink-600 hover:bg-ink-50 hover:text-ink"
-                }`}
+                tabIndex={-1}
+                onClick={scrollTabs}
+                aria-label="Show more options"
+                className="pointer-events-auto grid h-8 w-8 place-items-center rounded-full bg-white text-ink shadow-md ring-1 ring-ink-200 transition hover:bg-ink-50"
               >
-                <TabIcon size={15} aria-hidden="true" />
-                {a.label}
+                <ChevronRight size={16} aria-hidden="true" />
               </button>
-            );
-          })}
+            </div>
+          )}
+          {scroll.over && (
+            <div aria-hidden="true" className="mx-3 mb-1 h-[3px] overflow-hidden rounded-full bg-ink-100">
+              <div
+                className="h-full rounded-full bg-saffron-500 transition-transform duration-150"
+                style={{ width: `${scroll.size * 100}%`, transform: `translateX(${(scroll.start / scroll.size) * 100}%)` }}
+              />
+            </div>
+          )}
         </div>
 
         <form id="act-panel" role="tabpanel" aria-labelledby={`act-tab-${active}`} onSubmit={submit} className="p-1">
@@ -228,7 +309,7 @@ export default function ActionBar() {
             {active === "translate" && <span className="text-[13px] text-ink-600">The European Commission’s eTranslation service. No account needed.</span>}
             {active === "ebsi" && (
               <>
-                <span className="text-[13px] text-ink-600">Ask a partner to prove</span>
+                <span className="text-[13px] text-ink-600">Ask a new contact to prove</span>
                 {ID_ASKS.map(([label, type]) => (
                   <Link key={type} to={`/tools/id-request?type=${type}`} className="chip-soft hover:border-eu-200 hover:bg-eu-50 hover:text-eu-700">
                     {label}

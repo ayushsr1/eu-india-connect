@@ -21,7 +21,7 @@ export default function MemberSpace() {
         "14-endpoint institutional financial aggregator with real-time WebSocket price streams, SEC audits & macro data.",
       icon: BarChart3,
       color: "from-amber-500 to-orange-600",
-      path: "/member-space/market-dashboard",
+      path: "/tools/markets",
       badge: "PAID MEMBER PRO 🌟",
     },
     {
@@ -31,7 +31,7 @@ export default function MemberSpace() {
         "Request Credentials for EU citizens and residents",
       icon: ShieldCheck,
       color: "from-blue-500 to-indigo-600",
-      path: "/member-space/request-credential",
+      path: "/tools/id-request",
       badge: "Available",
     },
     {
@@ -41,7 +41,7 @@ export default function MemberSpace() {
         "Resolve any did:ebsi identifier and fetch its DID Document from the EBSI network.",
       icon: Search,
       color: "from-emerald-500 to-teal-600",
-      path: "/member-space/did-resolver",
+      path: "/tools/did-resolver",
       badge: "Available",
     },
     {
@@ -51,7 +51,7 @@ export default function MemberSpace() {
         "Paste a Verifiable Credential JWT and instantly verify its authenticity on the EBSI network.",
       icon: FileKey,
       color: "from-violet-500 to-purple-600",
-      path: "/member-space/credential-verifier",
+      path: "/tools/credential-check",
       badge: "Available",
     },
     {
@@ -71,7 +71,7 @@ export default function MemberSpace() {
         "Translate English text into multiple European languages.",
       icon: Languages,
       color: "from-cyan-500 to-blue-600",
-      path: "/member-space/translate",
+      path: "/translate",
       badge: "Available",
     },
   ];

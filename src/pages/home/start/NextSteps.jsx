@@ -2,8 +2,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Check, Lock } from "lucide-react";
 import { FREE_CHECKS, useMembership } from "../../../utils/membership";
 
-const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
-
 const EVERYONE = [
   "Every EU funding call, with search",
   "Every adviser profile and introductions",
@@ -59,10 +57,10 @@ export default function NextSteps() {
           {!membership.isMember && (
             <Panel title="Membership" intro="For teams that use the platform every week. The first month is free." items={MEMBER} tone="dark" locked>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
-                <a href={`${MEMBERSHIP_URL}/membership-plans`} className="btn-saffron">
+                <Link to="/membership-plans" className="btn-saffron">
                   See what members get
                   <ArrowRight size={16} aria-hidden="true" />
-                </a>
+                </Link>
                 <Link to="/contact-us" className="text-[14px] font-medium text-white/85 underline underline-offset-4 hover:text-white">
                   Public body or institution? Write to us
                 </Link>

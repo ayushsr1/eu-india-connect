@@ -91,3 +91,38 @@ test("the person asked sees the credential name, never the answer; other account
   });
   assert.equal(bad.status, 400);
 });
+
+test("a guest pass can send requests without an account; signing up moves them into the account", async (t) => {
+  const secret = process.env.JWT_SECRET;
+  process.env.JWT_SECRET = "test-secret";
+  const app = express();
+  app.use(express.json());
+  const authenticateToken = (req, res, next) => (req.headers["x-user"] ? ((req.user = { userId: req.headers["x-user"] }), next()) : res.status(401).end());
+  registerWalletRequestRoutes(app, { authenticateToken });
+  const server = await new Promise((resolve) => {
+    const s = app.listen(0, () => resolve(s));
+  });
+  t.after(() => {
+    server.close();
+    process.env.JWT_SECRET = secret;
+  });
+  const url = `http://127.0.0.1:${server.address().port}`;
+  const call = (path, { method = "GET", headers = {}, body } = {}) =>
+    fetch(`${url}${path}`, { method, headers: { "Content-Type": "application/json", ...headers }, body: body && JSON.stringify(body) });
+
+  const pass = await call("/api/wallet-requests/guest", { method: "POST" });
+  assert.equal(pass.status, 201);
+  const { token } = await pass.json();
+  const guest = { Authorization: `Guest ${token}` };
+
+  assert.equal((await call("/api/wallet-requests", { method: "POST", headers: guest, body: { type: "lpid" } })).status, 201);
+  assert.equal((await (await call("/api/wallet-requests", { headers: guest })).json()).requests.length, 1);
+  assert.equal((await call("/api/wallet-requests", { headers: { Authorization: `Guest ${token}x` } })).status, 401, "a forged pass is not a guest");
+  assert.equal((await (await call("/api/wallet-requests", { headers: { "x-user": "21" } })).json()).requests.length, 0);
+
+  const claimed = await call("/api/wallet-requests/claim", { method: "POST", headers: { "x-user": "21" }, body: { guest: token } });
+  assert.deepEqual(await claimed.json(), { moved: 1 });
+  assert.equal((await (await call("/api/wallet-requests", { headers: { "x-user": "21" } })).json()).requests.length, 1);
+  assert.equal((await (await call("/api/wallet-requests", { headers: guest })).json()).requests.length, 0);
+  assert.equal((await call("/api/wallet-requests/claim", { method: "POST", headers: { "x-user": "21" }, body: { guest: "nonsense" } })).status, 400);
+});

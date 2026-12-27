@@ -23,6 +23,7 @@ import tenderAlertsHandler, { runAlerts as runTenderAlerts } from '../_handlers/
 import cmsHandler from '../_handlers/cms.js';
 import newsRefreshHandler from '../_handlers/news-refresh.js';
 import ebsiIssuerHandler from '../_handlers/ebsi-issuer.js';
+import ebsiTimestampHandler from '../_handlers/ebsi-timestamp.js';
 import { registerPublicAttestationRoutes, registerAttestationRoutes, isAdmin } from '../_lib/attest-routes.js';
 import { ensureMembershipSchema, membershipOf, PLANS, TRIAL_DAYS } from '../_lib/membership.js';
 import { registerPaymentRoutes } from '../_lib/payments.js';
@@ -219,6 +220,7 @@ app.post('/api/auth/users-auth', async (req, res) => {
 // EBSI SERVICES & OTHER HANDLERS
 app.all('/api/ebsi/resolveDid', resolveDidHandler);
 app.get('/api/ebsi/issuer', ebsiIssuerHandler);
+app.get('/api/ebsi/timestamp', ebsiTimestampHandler);
 app.all(['/api/ebsi/verify', '/api/ebsi/verify-jwt', '/api/ebsi/verify-credential', '/api/ebsi/verify-presentation'], verifyJwtHandler);
 app.all(['/api/ebsi/services/definition', '/api/ebsi/definition', '/api/ebsi/services/definitions'], definitionsHandler);
 app.all(['/api/ebsi/services/request-object', '/api/ebsi/request-object'], requestObjectHandler);
