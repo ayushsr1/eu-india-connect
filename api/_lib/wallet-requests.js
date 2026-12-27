@@ -10,20 +10,18 @@
 // Uses Postgres (Neon) when DATABASE_URL is set; local development without one falls back to memory.
 
 import crypto from 'node:crypto';
-import fs from 'node:fs';
 import { getDb } from './db.js';
 import { publicAllowance, readAllowance, spendAllowance } from './membership.js';
+import schemas from '../ebsi/services/schemas.json' with { type: 'json' };
 
 export const ANSWER_WITHIN_DAYS = 7;
 export const KEEP_DAYS = 90;
 const ID_RE = /^[A-Za-z0-9_-]{16,40}$/;
 const DAY = 86400000;
 
-let types;
 // The credential types a request can ask for, keyed as in schemas.json.
 export function credentialTypes() {
-  types ??= JSON.parse(fs.readFileSync(new URL('../ebsi/services/schemas.json', import.meta.url), 'utf8'));
-  return types;
+  return schemas;
 }
 
 const memory = new Map();

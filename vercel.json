@@ -1,6 +1,6 @@
 {
   "functions": {
-    "api/auth/users-auth.js": { "maxDuration": 60, "includeFiles": "api/ebsi/services/schemas.json" },
+    "api/auth/users-auth.js": { "maxDuration": 60 },
     "api/news.js": { "maxDuration": 300 }
   },
   "routes": [
