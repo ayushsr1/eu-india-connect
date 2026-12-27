@@ -79,6 +79,7 @@ export default function App() {
           <Route path="/tools/fta-duty-lookup" element={<FtaDutyLookup />} />
           <Route path="/tools/credential-check" element={<CredentialVerifier />} />
           <Route path="/tools/did-resolver" element={<ResolveDid />} />
+          <Route path="/tools/id-request" element={<CredentialRequester />} />
           <Route path="/tools/markets" element={<MarketDashboard />} />
           <Route path="/services" element={<Services />} />
 
@@ -123,16 +124,9 @@ export default function App() {
             } 
           />
 
-          <Route 
-            path="/member-space/candidate-screen/verify-session/:sessionId" 
-            element={
-              <ProtectedRoute>
-                <NotificationWrapper>
-                  <VerifySession />
-                </NotificationWrapper>
-              </ProtectedRoute>
-            } 
-          />
+          {/* The person asked opens this without an account; older links used the member-space path. */}
+          <Route path="/share-credential/:sessionId" element={<VerifySession />} />
+          <Route path="/member-space/candidate-screen/verify-session/:sessionId" element={<VerifySession />} />
 
           {/* Validation Sub-Page */}
           <Route 

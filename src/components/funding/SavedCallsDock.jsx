@@ -6,7 +6,7 @@ import { downloadCalendar, useSavedCalls } from "../../utils/savedCalls";
 import { shortDay } from "../../utils/deadlines";
 import { useMembership } from "../../utils/membership";
 
-const HIDDEN_ON = ["/auth", "/member-space"];
+const HIDDEN_ON = ["/auth", "/member-space", "/share-credential"];
 
 // Saved EU funding calls, docked bottom-left on every page once the visitor saves one.
 export default function SavedCallsDock({ cookieBannerActive }) {

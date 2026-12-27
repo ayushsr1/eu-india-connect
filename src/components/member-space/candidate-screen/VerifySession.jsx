@@ -1,164 +1,135 @@
-import { useEffect, useMemo, useState, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "react-router-dom";
 import QRCode from "qrcode";
-import { ShieldCheck, QrCode, Smartphone, ExternalLink, Copy, Check } from "lucide-react";
-import schemasData from "../../../../api/ebsi/services/schemas.json";
+import { CircleCheck, Clock, Loader2, QrCode, ShieldCheck, Smartphone } from "lucide-react";
+import { API_BASE } from "../../../utils/api";
 
+async function readStatus(id) {
+  try {
+    const res = await fetch(`${API_BASE}/api/wallet-requests/${encodeURIComponent(id)}/public`);
+    if (res.status === 404) return { phase: "invalid" };
+    if (!res.ok) return null;
+    const data = await res.json();
+    return { phase: data.status, name: data.name, expiresAt: data.expiresAt };
+  } catch {
+    return null;
+  }
+}
+
+// The page a request link opens, for the person asked: share one credential from their wallet.
 export default function VerifySession() {
-  const { sessionId } = useParams(); // Dynamic URL path parameter
+  const { sessionId } = useParams();
   const canvasRef = useRef(null);
-
-  const [copied, setCopied] = useState(false);
-
-  const { schemaId, serviceName, error } = useMemo(() => {
-    try {
-      if (!sessionId) throw new Error("Missing session ID parameter");
-
-      // 1. Direct key match from schemas.json
-      if (schemasData[sessionId]) {
-        return {
-          schemaId: schemasData[sessionId].schema_id,
-          serviceName: schemasData[sessionId].name,
-          error: false,
-        };
-      }
-
-      // 2. Base64 payload decoding fallback
-      let base64 = sessionId.replace(/-/g, "+").replace(/_/g, "/");
-      while (base64.length % 4) base64 += "=";
-      
-      const parsedData = JSON.parse(atob(base64));
-      
-      if (!parsedData.s) throw new Error("Invalid Session Metadata Payload Context");
-      
-      return {
-        schemaId: parsedData.s,
-        serviceName: parsedData.n || "EBSI Verifiable Credential",
-        error: false,
-      };
-    } catch (e) {
-      console.error("Path processing structural decoding mismatch error:", e);
-      return { schemaId: "", serviceName: "", error: true };
-    }
-  }, [sessionId]);
-
-  const sameDeviceUrl = schemaId
-    ? "openid4vp://" +
-      `?client_id=${encodeURIComponent(window.location.origin + "/callback-page")}` +
-      `&response_type=vp_token` +
-      `&response_mode=fragment` +
-      `&presentation_definition_uri=${encodeURIComponent(window.location.origin + "/api/ebsi/definition?schema=" + schemaId)}`
-    : "";
+  const [state, setState] = useState({ phase: "loading" });
 
   useEffect(() => {
-    if (!schemaId) return;
+    let live = true;
+    readStatus(sessionId).then((next) => live && setState((prev) => next ?? (prev.phase === "loading" ? { phase: "error" } : prev)));
+    return () => {
+      live = false;
+    };
+  }, [sessionId]);
 
-    const baseDomain = window.location.origin;
+  // Sharing happens in the wallet app; this page notices when it is done.
+  const waiting = state.phase === "waiting";
+  useEffect(() => {
+    if (!waiting) return undefined;
+    let live = true;
+    const timer = setInterval(() => {
+      if (!document.hidden) readStatus(sessionId).then((next) => live && next && setState(next));
+    }, 5000);
+    return () => {
+      live = false;
+      clearInterval(timer);
+    };
+  }, [waiting, sessionId]);
 
-    // 2. Cross-Device Flow [3.2]: Minimal matrix footprint using RFC9101 Request Object query configurations
-    const crossDevicePayload = "openid4vp://" +
-      `?client_id=${encodeURIComponent(baseDomain)}` +
-      `&request_uri=${encodeURIComponent(baseDomain + "/api/ebsi/request-object?schema=" + schemaId)}`;
+  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const walletUrl =
+    "openid4vp://" +
+    `?client_id=${encodeURIComponent(origin)}` +
+    `&request_uri=${encodeURIComponent(`${origin}/api/ebsi/request-object?request=${encodeURIComponent(sessionId)}`)}`;
 
-    if (canvasRef.current) {
-      QRCode.toCanvas(
-        canvasRef.current,
-        crossDevicePayload,
-        {
-          width: 240,
-          margin: 2,
-          color: { dark: "#f8fafc", light: "#020617" }
-        },
-        (err) => {
-          if (err) console.error("QR Rendering Loop Exception:", err);
-        }
-      );
-    }
-  }, [schemaId]);
-
-  const copySameDeviceLink = async () => {
-    try {
-      await navigator.clipboard.writeText(sameDeviceUrl);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch (err) {
-      console.error("Clipboard pipeline blocked:", err);
-    }
-  };
-
-  if (error) {
-    return (
-      <div className="min-h-screen bg-slate-950 flex items-center justify-center text-red-400 font-mono text-sm px-4 text-center">
-        ❌ Error: Invalid, expired, or structural session token identification.
-      </div>
-    );
-  }
+  useEffect(() => {
+    if (!waiting || !canvasRef.current) return;
+    QRCode.toCanvas(canvasRef.current, walletUrl, { width: 220, margin: 1, color: { dark: "#0B1220", light: "#FFFFFF" } }, () => {});
+  }, [waiting, walletUrl]);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 flex items-center justify-center p-4">
-      <div className="max-w-4xl w-full bg-slate-900/80 border border-slate-700/60 rounded-3xl p-6 sm:p-8 shadow-2xl">
-        
-        {/* Verification Status Header Title */}
-        <div className="flex items-center gap-3.5 border-b border-slate-800 pb-5 mb-6">
-          <div className="p-2.5 bg-blue-500/10 border border-blue-500/20 rounded-xl">
-            <ShieldCheck className="w-5 h-5 text-blue-400" />
-          </div>
-          <div>
-            <h1 className="text-lg font-bold text-white">Identity Gateway Authentication</h1>
-            <p className="text-xs text-blue-400 font-mono mt-0.5">{serviceName}</p>
-          </div>
-        </div>
+    <div className="min-h-[70vh] bg-paper-2 py-12">
+      <div className="wrap max-w-3xl">
+        <div className="rounded-3xl bg-white p-6 shadow-card ring-1 ring-ink-200/70 sm:p-10">
+          {state.phase === "loading" && (
+            <p className="flex items-center gap-2 text-ink-600">
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" /> Opening the request…
+            </p>
+          )}
 
-        <p className="text-sm text-slate-300 mb-6 leading-relaxed">
-          Please authorize transmission logs of your verifiable credential records to link authentication layers securely with <span className="text-blue-400 font-semibold">euindiaconnect.com</span>.
-        </p>
-
-        {/* Dynamic Presentation Layout Framework Split Channel Tunnels */}
-        <div className="space-y-6">
-
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
-            
-            {/* FLOW 1: Same-Device Handheld Direct Link Option [3.1] */}
-            <div className="p-5 bg-slate-950 border border-slate-800/80 rounded-2xl flex flex-col justify-between">
-              <div>
-                <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
-                  <Smartphone className="w-4 h-4 text-blue-400" /> Option A: Direct Open Link
-                </div>
-                <p className="text-xs text-slate-400 mb-4 leading-normal">
-                  If you are running a compatible wallet app natively on this handheld device, launch it directly:
-                </p>
-              </div>
-
-              <div className="space-y-3">
-                <a
-                  href={sameDeviceUrl}
-                  className="w-full flex items-center justify-center gap-2 px-5 py-3.5 bg-gradient-to-r from-blue-600 to-blue-500 hover:from-blue-500 hover:to-blue-400 text-white font-semibold rounded-xl transition-all text-sm shadow-md text-center"
-                >
-                  <ExternalLink className="w-4 h-4" /> Open Identity Wallet App
-                </a>
-                <button
-                  onClick={copySameDeviceLink}
-                  className="w-full flex items-center justify-center gap-2 px-4 py-2.5 bg-slate-900 border border-slate-800 hover:border-slate-700 text-xs text-slate-400 rounded-xl font-mono transition-all"
-                >
-                  {copied ? <span className="text-emerald-400">✔ String Copied!</span> : "Copy OpenID Intent String"}
-                </button>
-              </div>
-            </div>
-
-            {/* FLOW 2: Cross-Device Desktop Monitor Scanning Option [3.2] */}
-            <div className="p-5 bg-slate-950 border border-slate-800/80 rounded-2xl flex flex-col items-center text-center justify-center">
-              <div className="flex items-center gap-2 text-xs font-semibold text-slate-400 uppercase tracking-wider mb-3">
-                <QrCode className="w-4 h-4 text-orange-400" /> Option B: Scan Matrix Code
-              </div>
-              <div className="p-3 bg-slate-950 border border-slate-800 rounded-2xl mb-3">
-                <canvas ref={canvasRef}></canvas>
-              </div>
-              <p className="text-[11px] text-slate-500 max-w-xs leading-normal">
-                Scan using a separate physical camera client to link profiles over the public internet network securely.
+          {(state.phase === "invalid" || state.phase === "error") && (
+            <>
+              <h1 className="display text-[28px] text-ink">{state.phase === "invalid" ? "This link is not valid" : "This request could not be opened"}</h1>
+              <p className="mt-3 text-[17px] text-ink-600">
+                {state.phase === "invalid"
+                  ? "It may be mistyped or out of date. Ask the person who sent it for a new link."
+                  : "Please try again in a minute."}
               </p>
-            </div>
+            </>
+          )}
 
-          </div>        
+          {state.phase === "expired" && (
+            <>
+              <h1 className="display text-[28px] text-ink">This request has expired</h1>
+              <p className="mt-3 text-[17px] text-ink-600">Ask the person who sent it for a new link.</p>
+            </>
+          )}
+
+          {state.phase === "received" && (
+            <div className="text-center">
+              <CircleCheck className="mx-auto h-14 w-14 text-verified" aria-hidden="true" />
+              <h1 className="display mt-4 text-[30px] text-ink">Sent</h1>
+              <p className="mt-2 text-[17px] text-ink-600">Your {state.name} has been shared with the person who asked. You can close this page.</p>
+            </div>
+          )}
+
+          {waiting && (
+            <>
+              <p className="eyebrow">A request sent through EU–India Connect</p>
+              <h1 className="display mt-3 text-[clamp(1.8rem,3.4vw,2.4rem)] text-ink">Share your {state.name}</h1>
+              <p className="mt-3 text-[17px] leading-relaxed text-ink-600">
+                Someone has asked you to share this credential from your digital identity wallet. Only they receive it, and nothing is shared until you approve it in your
+                wallet.
+              </p>
+
+              <div className="mt-8 grid gap-5 md:grid-cols-2">
+                <div className="flex flex-col rounded-2xl bg-paper-2 p-5 ring-1 ring-ink-200/70">
+                  <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink-500">
+                    <Smartphone className="h-4 w-4" aria-hidden="true" /> On this phone
+                  </p>
+                  <p className="mt-2 text-[15px] text-ink-600">If your wallet app is on this device, open it directly.</p>
+                  <a href={walletUrl} className="btn-ink mt-auto justify-center pt-3">
+                    Open my wallet
+                  </a>
+                </div>
+                <div className="flex flex-col items-center rounded-2xl bg-paper-2 p-5 text-center ring-1 ring-ink-200/70">
+                  <p className="flex items-center gap-2 text-[13px] font-semibold uppercase tracking-[0.1em] text-ink-500">
+                    <QrCode className="h-4 w-4" aria-hidden="true" /> On a computer
+                  </p>
+                  <canvas ref={canvasRef} className="mt-3 rounded-xl" aria-label="QR code to scan with your wallet app" role="img" />
+                  <p className="mt-2 text-[14px] text-ink-500">Scan it with your wallet app.</p>
+                </div>
+              </div>
+
+              <p className="mt-6 flex items-center gap-2 text-[15px] text-ink-600" role="status">
+                <Clock className="h-4 w-4 text-saffron-600" aria-hidden="true" />
+                Waiting for your wallet. This page updates by itself.
+              </p>
+              <p className="mt-4 flex gap-2 border-t border-rule pt-4 text-[13px] leading-relaxed text-ink-500">
+                <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0 text-verified" aria-hidden="true" />
+                Works with wallets that support OpenID4VP and EBSI credentials. The link can be used once, until{" "}
+                {new Date(state.expiresAt).toLocaleDateString("en-GB", { day: "numeric", month: "long" })}.
+              </p>
+            </>
+          )}
         </div>
       </div>
     </div>

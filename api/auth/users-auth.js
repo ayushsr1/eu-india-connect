@@ -26,6 +26,7 @@ import { registerPublicAttestationRoutes, registerAttestationRoutes, isAdmin } f
 import { ensureMembershipSchema, membershipOf, PLANS, TRIAL_DAYS } from '../_lib/membership.js';
 import { registerPaymentRoutes } from '../_lib/payments.js';
 import { registerPartnerRoutes } from '../_lib/partner-routes.js';
+import { registerWalletRequestRoutes } from '../_lib/wallet-requests.js';
 
 const app = express();
 const JWT_SECRET = process.env.JWT_SECRET;
@@ -59,6 +60,8 @@ app.use(express.json({
     if (req.url?.startsWith('/api/payments/webhook')) req.rawBody = buf.toString('utf8');
   },
 }));
+// Wallets post their presentations form-encoded (OpenID4VP direct_post).
+app.use(express.urlencoded({ extended: false }));
 
 // Market data mapping. Keep the internal path as a compatibility alias.
 app.all(['/api/market-data', '/api/_handlers/market-data'], marketDataHandler);
@@ -146,6 +149,7 @@ app.post('/api/auth/membership', authenticateToken, async (req, res) => {
 registerAttestationRoutes(app, { authenticateToken });
 registerPaymentRoutes(app, { authenticateToken, generateToken, publicUser });
 registerPartnerRoutes(app, { authenticateToken });
+registerWalletRequestRoutes(app, { authenticateToken });
 
 // CONSOLIDATED USER AUTHENTICATION
 app.post('/api/auth/users-auth', async (req, res) => {

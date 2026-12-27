@@ -1,65 +1,41 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { Bell, ArrowRight, X } from "lucide-react";
+import { API_BASE, getToken } from "../../utils/api";
 
 export default function NotificationWrapper({ children }) {
   const navigate = useNavigate();
   const [activeAlert, setActiveAlert] = useState(null);
 
   useEffect(() => {
-    // Poll our in-memory notification checker API every 3 seconds
+    // A wallet answers from someone else's phone; ask now and then whether one of our requests has an answer.
     const interval = setInterval(async () => {
+      const token = getToken();
+      if (!token || document.hidden) return;
       try {
-        let res = await fetch("/api/ebsi/services/get-notification");
-        const contentType = res.headers.get("content-type") || "";
-        
-        if (import.meta.env.DEV && !contentType.includes("application/json")) {
-          // Dev only: fall back to the local backend on port 1337 if the dev proxy doesn't handle it
-          try {
-            res = await fetch("http://localhost:1337/api/ebsi/services/get-notification");
-          } catch {
-            return;
-          }
-        }
-
-        if (!res.ok) return;
-
-        const text = await res.text();
-        if (!text || text.trim().startsWith("<")) return;
-
-        const data = JSON.parse(text);
-
-        if (data.hasNewNotification) {
-          setActiveAlert(data.notification);
-        }
+        const res = await fetch(`${API_BASE}/api/ebsi/services/get-notification`, { headers: { Authorization: `Bearer ${token}` } });
+        if (!res.ok || !(res.headers.get("content-type") || "").includes("application/json")) return;
+        const data = await res.json();
+        if (data.hasNewNotification) setActiveAlert(data.notification);
       } catch {
-        // Silent catch for background notification poll
+        // Try again at the next tick.
       }
-    }, 3000);
+    }, 10000);
 
     return () => clearInterval(interval);
   }, []);
 
   const routeToVerifierHub = () => {
     if (!activeAlert) return;
-    
-    // Save tokens inside sessionStorage right before routing
-    if (activeAlert.extractedData) {
-      if (activeAlert.extractedData.type) {
-        sessionStorage.setItem("autofill_type", activeAlert.extractedData.type);
-      }
-      if (activeAlert.extractedData.vpJwt) {
-        sessionStorage.setItem("autofill_vpJwt", activeAlert.extractedData.vpJwt);
-      }
-      if (activeAlert.extractedData.memberDid) {
-        sessionStorage.setItem("autofill_memberDid", activeAlert.extractedData.memberDid);
-      }
+    const { vpJwt, memberDid } = activeAlert.extractedData ?? {};
+    if (vpJwt) {
+      sessionStorage.setItem("autofill_type", "vp");
+      sessionStorage.setItem("autofill_vpJwt", vpJwt);
+      if (memberDid) sessionStorage.setItem("autofill_memberDid", memberDid);
+      else sessionStorage.removeItem("autofill_memberDid");
     }
-    
-    setActiveAlert(null); // Clear active alert state parameters
-    
-    // Seamless navigation straight to verifier page
-    navigate("/member-space/credential-verifier"); 
+    setActiveAlert(null);
+    navigate("/member-space/credential-verifier");
   };
 
   return (
@@ -73,9 +49,8 @@ export default function NotificationWrapper({ children }) {
                 <Bell className="w-5 h-5 animate-bounce" />
               </div>
               <div>
-                <h4 className="text-sm font-bold text-white">EUDI Wallet Action Detected!</h4>
-                <p className="text-xs text-slate-400 mt-0.5 font-mono">Status: {activeAlert.status}</p>
-                <p className="text-xs text-slate-500 mt-2 leading-relaxed">A candidate has successfully responded to your tracking request payload parameters.</p>
+                <h4 className="text-sm font-bold text-white">{activeAlert.credential} received</h4>
+                <p className="text-xs text-slate-400 mt-2 leading-relaxed">The person you asked has shared it from their wallet. Check its issuer and signature on EBSI.</p>
               </div>
             </div>
             <button onClick={() => setActiveAlert(null)} className="text-slate-500 hover:text-slate-300"><X className="w-4 h-4" /></button>
@@ -85,7 +60,7 @@ export default function NotificationWrapper({ children }) {
             onClick={routeToVerifierHub}
             className="mt-4 w-full flex items-center justify-center gap-1.5 px-4 py-2.5 bg-blue-600 hover:bg-blue-500 text-xs font-bold text-white rounded-xl transition-all"
           >
-            Load into Verifier Hub <ArrowRight className="w-3.5 h-3.5" />
+            Check it now <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
       )}

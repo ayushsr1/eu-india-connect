@@ -12,7 +12,7 @@ import { getDb } from './db.js';
 
 export const TRIAL_DAYS = 30;
 export const PLANS = ['academic', 'professional', 'corporate'];
-export const FREE_ALLOWANCE = { 'company-check': 5 };
+export const FREE_ALLOWANCE = { 'company-check': 5, 'wallet-request': 3 };
 
 let schemaReady = false;
 

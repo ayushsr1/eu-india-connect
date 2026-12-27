@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Bookmark, Check } from "lucide-react";
 import { AUDIENCES, SERVICES } from "../../../content/services";
 import ServiceCard from "./ServiceCard";
+import IdRequestCard from "./IdRequestCard";
 import { useClosingCalls } from "../../../utils/closingCalls";
 import { LIVE_WITHIN, clock, daysLeft, spoken, useTimeLeft } from "../../../utils/deadlines";
 import { useSavedCalls } from "../../../utils/savedCalls";
@@ -188,17 +189,18 @@ export default function Services() {
             Everything you need to work across both markets. <span className="text-gradient italic">Free to start.</span>
           </h2>
           <p className="mt-4 text-[17px] leading-relaxed text-ink-600">
-            Advisers, funding, verification, translation, markets, company checks and import duties. No card, and most of it needs no account.
+            Advisers, funding, verification, wallet ID requests, translation, markets, company checks and import duties. No card, and most of it needs no account.
           </p>
         </div>
 
-        <ul className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+        <ul className="mt-10 grid gap-5 sm:grid-cols-2 sm:grid-flow-row-dense lg:grid-cols-3">
           <ServiceCard service={byId.funding} tone="dark" className="sm:col-span-2">
             <FundingLive />
           </ServiceCard>
           <ServiceCard service={byId.duties} tone="warm">
             <DutyLive />
           </ServiceCard>
+          <IdRequestCard />
           <ServiceCard service={byId.company}>
             <CompanyLive />
           </ServiceCard>

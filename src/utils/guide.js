@@ -8,7 +8,7 @@ const TOUR_KEY = "eic-guide-tour";
 const OPEN_EVENT = "eic-guide-open";
 
 // Pages where an unprompted welcome would get in the way of what the visitor came to do.
-const QUIET_PATHS = [/^\/auth/, /^\/verify/, /^\/member-space/];
+const QUIET_PATHS = [/^\/auth/, /^\/verify/, /^\/member-space/, /^\/share-credential/];
 const BOT_UA = /bot|crawl|spider|slurp|lighthouse|headless|preview/i;
 
 const read = (store, key) => {
