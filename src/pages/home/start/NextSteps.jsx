@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowRight, Check } from "lucide-react";
+import { ArrowRight, Check, Lock } from "lucide-react";
 import { FREE_CHECKS, useMembership } from "../../../utils/membership";
 
 const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://membership.euindiaconnect.com";
@@ -16,18 +16,18 @@ const MEMBER = [
   "Unlimited company checks, each with a signed record",
   "Duty rates for every year, quota tables, CSV downloads",
   "Full trade-data tables and every column and brief",
-  "The first month free",
 ];
 
-function Panel({ title, intro, items, children, tone }) {
+function Panel({ title, intro, items, children, tone, locked = false }) {
+  const Icon = locked ? Lock : Check;
   return (
     <div className={`flex flex-col rounded-3xl border p-7 sm:p-8 ${tone === "dark" ? "border-transparent bg-dark-mesh text-white" : "border-ink-200/70 bg-white shadow-card"}`}>
       <h3 className="font-display text-[28px] leading-[1.1]">{title}</h3>
       <p className={`mt-3 max-w-md text-[16px] leading-relaxed ${tone === "dark" ? "text-white/80" : "text-ink-600"}`}>{intro}</p>
       <ul className="mt-5 space-y-2.5">
         {items.map((item) => (
-          <li key={item} className="flex items-start gap-2.5 text-[15px] leading-snug">
-            <Check size={18} className={`mt-0.5 shrink-0 ${tone === "dark" ? "text-saffron-300" : "text-verified"}`} aria-hidden="true" />
+          <li key={item} className={`flex items-start gap-2.5 text-[15px] leading-snug ${locked ? "text-white/70" : ""}`}>
+            <Icon size={locked ? 16 : 18} className={`mt-0.5 shrink-0 ${tone === "dark" ? "text-saffron-300" : "text-verified"}`} aria-hidden="true" />
             {item}
           </li>
         ))}
@@ -57,7 +57,7 @@ export default function NextSteps() {
           </Panel>
 
           {!membership.isMember && (
-            <Panel title="Membership" intro="For teams that use the platform every week." items={MEMBER} tone="dark">
+            <Panel title="Membership" intro="For teams that use the platform every week. The first month is free." items={MEMBER} tone="dark" locked>
               <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
                 <a href={`${MEMBERSHIP_URL}/membership-plans`} className="btn-saffron">
                   See what members get

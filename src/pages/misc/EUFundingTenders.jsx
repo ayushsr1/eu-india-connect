@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
+import { Bookmark } from "lucide-react";
 import SEO from "../../components/common/SEO";
+import LiveCountdown from "../../components/funding/LiveCountdown";
+import SaveCallButton from "../../components/funding/SaveCallButton";
 import { apiJson } from "../../utils/api";
 import { useMembership } from "../../utils/membership";
 
@@ -9,19 +12,16 @@ const WINDOWS = [30, 60, 90];
 
 const fmtDate = (iso) => new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
 const fmtTime = (iso) => new Date(iso).toLocaleString("en-GB", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-// Whole calendar days in UTC, matching the date shown next to it.
-const utcDay = (ms) => Math.floor(ms / 86400000);
-const daysLeft = (iso) => Math.max(0, utcDay(new Date(iso).getTime()) - utcDay(Date.now()));
 
 function CallRow({ call }) {
-  const left = daysLeft(call.deadline);
   return (
-    <li className="grid gap-x-6 gap-y-1 border-b border-rule py-5 sm:grid-cols-[9rem_1fr]">
-      <div>
-        <p className="text-[15px] font-medium tabular text-ink">{fmtDate(call.deadline)}</p>
-        <p className={`font-mono text-[11px] uppercase tracking-wider ${left <= 7 ? "text-saffron-700" : "text-ink-500"}`}>
-          {left === 0 ? "Closes today" : `${left} ${left === 1 ? "day" : "days"} left`}
-        </p>
+    <li className="grid gap-x-6 gap-y-1 border-b border-rule py-5 sm:grid-cols-[9rem_1fr_auto]">
+      <div className="flex items-start justify-between gap-3">
+        <div>
+          <p className="text-[15px] font-medium tabular text-ink">{fmtDate(call.deadline)}</p>
+          <LiveCountdown iso={call.deadline} variant="plain" className="font-mono text-[12px]" />
+        </div>
+        <SaveCallButton call={call} className="sm:hidden" />
       </div>
       <div className="min-w-0">
         <a href={call.url} target="_blank" rel="noopener noreferrer" className="font-display text-[20px] leading-snug text-ink hover:text-eu">
@@ -34,6 +34,7 @@ function CallRow({ call }) {
         </p>
         <p className="mt-0.5 font-mono text-[11px] text-ink-500">{call.id}</p>
       </div>
+      <SaveCallButton call={call} className="hidden sm:grid" />
     </li>
   );
 }
@@ -143,8 +144,9 @@ function Alerts({ membership, defaultQuery }) {
 
 export default function EUFundingTenders() {
   const membership = useMembership();
-  const [input, setInput] = useState("");
-  const [query, setQuery] = useState({ q: "", days: 30 });
+  const [params, setParams] = useSearchParams();
+  const [input, setInput] = useState(() => params.get("q") || "");
+  const [query, setQuery] = useState(() => ({ q: (params.get("q") || "").trim(), days: 30 }));
   const [result, setResult] = useState({ phase: "loading" });
 
   useEffect(() => {
@@ -172,7 +174,9 @@ export default function EUFundingTenders() {
 
   const submit = (e) => {
     e.preventDefault();
-    search({ q: input.trim() });
+    const q = input.trim();
+    setParams(q ? { q } : {}, { replace: true });
+    search({ q });
   };
 
   const matching = query.q ? ` matching “${query.q}”` : "";
@@ -241,6 +245,12 @@ export default function EUFundingTenders() {
                   </p>
                 )}
                 {!result.complete && <p className="meta pb-3">Showing the first {result.calls.length} by deadline.</p>}
+                {result.calls.length > 0 && (
+                  <p className="flex items-center gap-2 pb-3 text-[14px] text-ink-600">
+                    <Bookmark size={14} className="shrink-0 text-saffron-600" aria-hidden="true" />
+                    Save a call to keep its deadline in view as you browse, and add it to your calendar.
+                  </p>
+                )}
 
                 <ul className="border-t border-rule">
                   {result.calls.map((call) => (

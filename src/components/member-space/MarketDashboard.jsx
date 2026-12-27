@@ -13,6 +13,21 @@ function readMarketDashboardSelection() {
   return { country: 'IN', ticker: '' };
 }
 
+// ?country=DE (from the homepage) opens that market; otherwise the last one viewed.
+function readInitialSelection() {
+  try {
+    const country = (new URLSearchParams(window.location.search).get('country') || '').toUpperCase();
+    const saved = readMarketDashboardSelection();
+    if (['IN', 'DE', 'FR', 'GB', 'US', 'CH'].includes(country) && country !== saved.country) {
+      saveMarketDashboardSelection(country, '');
+      return { country, ticker: '' };
+    }
+    return saved;
+  } catch {
+    return readMarketDashboardSelection();
+  }
+}
+
 function saveMarketDashboardSelection(country, ticker) {
   try {
     window.localStorage.setItem(MARKET_DASHBOARD_SELECTION_KEY, JSON.stringify({ country, ticker }));
@@ -45,7 +60,7 @@ const formatMarketSession = (session, isMarketOpen) => {
 };
 
 export default function DynamicMarketDashboard() {
-  const [savedSelection] = useState(readMarketDashboardSelection);
+  const [savedSelection] = useState(readInitialSelection);
   const [selectedCountry, setSelectedCountry] = useState(savedSelection.country);
   const [availableCompanies, setAvailableCompanies] = useState([]);
   const [selectedTicker, setSelectedTicker] = useState(savedSelection.ticker);

@@ -4,6 +4,7 @@ import Navbar from "./components/layout/Navbar";
 import Footer from "./components/layout/Footer";
 import CookieConsent from "./components/common/CookieConsent";
 import Chatbot from "./components/Chatbot";
+import SavedCallsDock from "./components/funding/SavedCallsDock";
 import { trackPageView } from "./content/analytics";
 
 export default function Layout() {
@@ -61,6 +62,7 @@ export default function Layout() {
       <main id="main-content" className="flex-1 w-full">
         <Outlet />
       </main>
+      <SavedCallsDock cookieBannerActive={cookieBannerActive} />
       <Chatbot cookieBannerActive={cookieBannerActive} />
       <Footer />
     </div>

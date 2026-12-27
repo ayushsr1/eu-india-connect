@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import {
   Languages,
   Loader2,
@@ -51,7 +52,9 @@ const LANGUAGE_GROUPS = [
 const LANGUAGE_OPTIONS = LANGUAGE_GROUPS.flatMap((g) => g.langs);
 
 export default function Translate() {
-  const [text, setText] = useState('');
+  // ?text= (from the homepage box) fills the text to translate.
+  const [params] = useSearchParams();
+  const [text, setText] = useState(() => (params.get('text') || '').slice(0, 5000));
   const [sourceLang] = useState('EN');
   const [targetLangs, setTargetLangs] = useState(['FR']);
   const [langSearch, setLangSearch] = useState('');

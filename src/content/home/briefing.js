@@ -52,7 +52,7 @@ export const AUDIENCES = [
     label: "European company",
     hook: "Build for India’s scale",
     pitch:
-      "A market of 1.4 billion people, cost-competitive engineering talent and tariff cuts now written into a signed agreement. The window to set up before your competitors is now.",
+      "A market of 1.4 billion people, cost-competitive engineering talent and tariff cuts now written into a signed agreement.",
     facts: [
       { value: "$136bn", label: "EU–India bilateral trade in 2024–25", source: "Government of India" },
       { value: bn(last.exports), label: `EU goods exports to India in ${last.year}`, source: "Eurostat" },

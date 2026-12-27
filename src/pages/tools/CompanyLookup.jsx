@@ -1,4 +1,6 @@
+import { useSearchParams } from "react-router-dom";
 import SEO from "../../components/common/SEO";
+import { VAT_COUNTRIES } from "../../components/consultants/vatCountries";
 import CompanyCheck from "../../components/consultants/CompanyCheck";
 
 const SOURCES = [
@@ -6,7 +8,16 @@ const SOURCES = [
   ["GLEIF", "Global register of legal entity identifiers (LEI). Confirms the legal name, jurisdiction and whether the registration is current."],
 ];
 
+const COUNTRIES = new Set(VAT_COUNTRIES.map(([code]) => code));
+
 export default function CompanyLookup() {
+  // ?country=IE&vat=6388047V or ?lei=… fill the form; with a country and number, or an LEI, it runs at once.
+  const [params] = useSearchParams();
+  const country = COUNTRIES.has(params.get("country")) ? params.get("country") : "";
+  const vat = (params.get("vat") || "").slice(0, 20);
+  const lei = (params.get("lei") || "").slice(0, 20);
+  const autoRun = Boolean((country && vat) || lei.length === 20);
+
   return (
     <>
       <SEO
@@ -23,7 +34,13 @@ export default function CompanyLookup() {
 
         <div className="mt-10 grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7" data-guide="company-check">
-            <CompanyCheck />
+            <CompanyCheck
+              key={`${country}|${vat}|${lei}`}
+              defaultCountry={country || "NL"}
+              defaultVat={vat}
+              defaultLei={lei}
+              autoRun={autoRun}
+            />
           </div>
           <aside className="lg:col-span-5">
             <h2 className="border-t-2 border-ink pt-4 text-[13px] font-semibold uppercase tracking-[0.08em] text-ink-500">Sources</h2>

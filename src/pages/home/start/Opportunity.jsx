@@ -11,14 +11,14 @@ const FIGURES = [
   { value: "95%+", label: "Of goods exports set for tariff cuts or removal under the agreement", source: "PIB, 4 September 2026" },
 ];
 
-// Three sourced numbers that say the window is open, and that others are already using it.
+// Three sourced numbers on the size of EU–India trade and what the agreement opens up.
 export default function Opportunity() {
   return (
     <section aria-labelledby="opp-h" className="bg-dark-mesh py-14 text-white lg:py-20">
       <div className="wrap">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <h2 id="opp-h" className="display max-w-2xl text-[clamp(1.9rem,3vw,2.6rem)] !leading-[1.1]">
-            The window is open. <span className="text-saffron-300">Your competitors already know it.</span>
+            EU–India trade, <span className="text-saffron-300">in three numbers.</span>
           </h2>
           <Link to="/fta-2026" className="inline-flex items-center gap-2 text-[15px] font-semibold text-white/90 hover:text-white">
             What the agreement changes

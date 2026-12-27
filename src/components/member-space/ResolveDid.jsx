@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { Link, useLocation, useNavigate } from "react-router-dom";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search,
   ArrowLeft,
@@ -13,12 +13,16 @@ import {
 export default function ResolveDid() {
   const navigate = useNavigate();
   const inMemberSpace = useLocation().pathname.startsWith("/member-space");
-  const [did, setDid] = useState("");
+  // ?did= (from the homepage box) fills the field and resolves once.
+  const [params] = useSearchParams();
+  const [initialDid] = useState(() => (params.get("did") || "").trim().slice(0, 500));
+  const [did, setDid] = useState(initialDid);
   const [result, setResult] = useState(null);
   const [loading, setLoading] = useState(false);
 
-  async function handleResolve() {
-    if (!did.trim()) return;
+  async function handleResolve(value = did) {
+    const target = value.trim();
+    if (!target) return;
     setLoading(true);
     setResult(null);
 
@@ -26,7 +30,7 @@ export default function ResolveDid() {
       let response = await fetch("/api/ebsi/resolveDid", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ did: did.trim() }),
+        body: JSON.stringify({ did: target }),
       });
 
       const contentType = response.headers.get("content-type") || "";
@@ -35,7 +39,7 @@ export default function ResolveDid() {
           response = await fetch("http://localhost:1337/api/ebsi/resolveDid", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ did: did.trim() }),
+            body: JSON.stringify({ did: target }),
           });
         } catch {
           // ignore
@@ -51,6 +55,13 @@ export default function ResolveDid() {
       setLoading(false);
     }
   }
+
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (!initialDid || autoRan.current) return;
+    autoRan.current = true;
+    handleResolve(initialDid);
+  });
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
@@ -116,7 +127,7 @@ export default function ResolveDid() {
           </div>
 
           <button
-            onClick={handleResolve}
+            onClick={() => handleResolve()}
             disabled={!did.trim() || loading}
             className="flex items-center justify-center gap-2 px-6 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 disabled:from-slate-700 disabled:to-slate-700 disabled:cursor-not-allowed text-white font-semibold rounded-2xl transition-all"
           >

@@ -3,7 +3,7 @@ export const MEMBERSHIP_URL = import.meta.env.VITE_MEMBERSHIP_URL || "https://me
 // The header keeps to one menu ("Explore") and three plain links. The menu is grouped by
 // what visitors came to do, not by how the site is organised.
 export const HEADER_LINKS = [
-  { label: "Services", path: "/services" },
+  { label: "Services", path: "/services", badge: "Free" },
   { label: "News", path: "/news" },
   { label: "Advisers", path: "/consultants" },
 ];

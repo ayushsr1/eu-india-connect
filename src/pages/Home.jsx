@@ -8,8 +8,8 @@ import Opportunity from "./home/start/Opportunity";
 import WhatsNew from "./home/start/WhatsNew";
 import NextSteps from "./home/start/NextSteps";
 
-// The homepage, top to bottom: the opportunity and what to do now (with deadlines that
-// will not wait), the core services free to start, why the site can be trusted, the numbers,
+// The homepage, top to bottom: one box to start any service, the next funding deadlines,
+// the core services free to start, why the site can be trusted, the numbers,
 // the news, and what is free against what membership adds.
 // The older sections (ticker, briefing, slideshow, key figures, latest work, events,
 // data tools, services, about) are still in ./home/institutional but no longer shown here.

@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { apiJson } from "../../utils/api";
 import { useMembership, FREE_CHECKS } from "../../utils/membership";
+import { rememberAllowance } from "../../utils/freeChecks";
 import { VAT_COUNTRIES } from "./vatCountries";
 
 const VIES_COPY = {
@@ -50,7 +51,7 @@ function Glyph({ tone }) {
   return <span className={`${base} border border-rule text-ink-400`} aria-hidden="true">·</span>;
 }
 
-export default function CompanyCheck({ defaultCountry = "NL", defaultVat = "", defaultLei = "", className = "" }) {
+export default function CompanyCheck({ defaultCountry = "NL", defaultVat = "", defaultLei = "", autoRun = false, className = "" }) {
   const [country, setCountry] = useState(defaultCountry);
   const [vat, setVat] = useState(defaultVat);
   const [lei, setLei] = useState(defaultLei);
@@ -88,12 +89,22 @@ export default function CompanyCheck({ defaultCountry = "NL", defaultVat = "", d
 
     try {
       const json = await apiJson(`/api/company-check?${params}`, { auth: true });
+      rememberAllowance(json.allowance);
       setLastQuery({ country, vat: vat.trim(), lei: lei.trim() });
       setState({ phase: "done", data: json, error: "" });
     } catch (err) {
+      rememberAllowance(err.data?.allowance);
       setState({ phase: err.status === 402 ? "spent" : "error", data: err.data ?? null, error: err.message || "The check could not be completed." });
     }
   };
+
+  // Arriving with a number already entered (from the homepage), the check runs once by itself.
+  const autoRan = useRef(false);
+  useEffect(() => {
+    if (!autoRun || autoRan.current) return;
+    autoRan.current = true;
+    run();
+  });
 
   const asked = { vies: Boolean(vat.trim()), gleif: Boolean(lei.trim()) };
 

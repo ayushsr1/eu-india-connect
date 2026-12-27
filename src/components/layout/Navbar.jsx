@@ -177,6 +177,10 @@ export default function Navbar() {
             {HEADER_LINKS.map((item) => (
               <NavLink key={item.path} to={item.path} className={navClass}>
                 {item.label}
+                {item.badge && " "}
+                {item.badge && (
+                  <span className="ml-0.5 rounded-full bg-verified px-1.5 py-0.5 align-[2px] text-[10px] font-bold uppercase tracking-[0.08em] text-white">{item.badge}</span>
+                )}
               </NavLink>
             ))}
           </nav>
@@ -289,6 +293,10 @@ export default function Navbar() {
               {HEADER_LINKS.map((item) => (
                 <Link key={item.path} to={item.path} className="text-ink-700 hover:text-eu-700">
                   {item.label}
+                  {item.badge && " "}
+                  {item.badge && (
+                    <span className="ml-0.5 rounded-full bg-verified px-1.5 py-0.5 align-[2px] text-[10px] font-bold uppercase tracking-[0.08em] text-white">{item.badge}</span>
+                  )}
                 </Link>
               ))}
               <Link to="/sitemap" className="text-ink-700 hover:text-eu-700">
