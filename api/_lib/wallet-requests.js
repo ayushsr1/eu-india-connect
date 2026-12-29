@@ -30,7 +30,7 @@ import {
   readGuestPassAllowance,
 } from './membership.js';
 import { checkPresentation, formatOf, holderOf, nonceOf, presentationsIn } from './presentation-check.js';
-import schemas from '../ebsi/services/schemas.json' with { type: 'json' };
+import schemas from '../_ebsi/services/schemas.json' with { type: 'json' };
 import registry from '../../src/content/ebsiSchemas.json' with { type: 'json' };
 
 export const ANSWER_WITHIN_DAYS = 7;

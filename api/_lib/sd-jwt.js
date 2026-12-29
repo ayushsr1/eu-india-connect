@@ -14,7 +14,7 @@
 
 import crypto from 'node:crypto';
 import { compactVerify, decodeProtectedHeader, importJWK } from 'jose';
-import { resolveDid } from '../ebsi/resolveDid.js';
+import { resolveDid } from '../_ebsi/resolveDid.js';
 
 const ALGORITHMS = ['ES256', 'ES384', 'ES512', 'ES256K', 'EdDSA', 'RS256', 'PS256'];
 const HASHES = { 'sha-256': 'sha256', 'sha-384': 'sha384', 'sha-512': 'sha512' };

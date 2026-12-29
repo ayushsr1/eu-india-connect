@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Building2, Check, ChevronDown, Copy, FileSignature, Loader2, Lock, Mail, MessageCircle, ShieldCheck, Trash2, Truck } from "lucide-react";
-import schemasData from "../../../api/ebsi/services/schemas.json";
+import schemasData from "../../../api/_ebsi/services/schemas.json";
 import { FREE_ID_REQUESTS, GUEST_ID_REQUESTS, useMembership } from "../../utils/membership";
 import { claimGuestRequests, getGuestPass, loadIntoVerifier, sharePath, startGuestPass, verdictOf, walletApi } from "../../utils/walletRequests";
 

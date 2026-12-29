@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import handler from "../ebsi/resolveDid.js";
+import handler from "../_ebsi/resolveDid.js";
 
 function response() {
   return {

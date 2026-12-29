@@ -3,7 +3,7 @@
 // Reads the public pilot registry (no token needed) and keeps answers for a few minutes.
 
 import { getMem, setMem } from '../_lib/cache.js';
-import schemas from '../ebsi/services/schemas.json' with { type: 'json' };
+import schemas from '../_ebsi/services/schemas.json' with { type: 'json' };
 
 const TIR = 'https://api-pilot.ebsi.eu/trusted-issuers-registry/v5/issuers';
 const TIMEOUT_MS = 8000;

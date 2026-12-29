@@ -8,7 +8,7 @@
     "build": "node scripts/fetch-eu-data.js && node scripts/sync-notion.js && vite build && node scripts/prerender.js",
     "preview": "vite preview",
     "auth:dev": "nodemon --exec \"node --env-file=.env.local\" api/auth/users-auth.js",
-    "ebsi:dev": "node api/ebsi/resolveDid.js"
+    "ebsi:dev": "node api/_ebsi/resolveDid.js"
   },
   "dependencies": {
     "@europeum-ebsi/ebsi-did-resolver": "^0.0.3",

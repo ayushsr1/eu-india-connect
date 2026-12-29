@@ -11,7 +11,7 @@ import { fileURLToPath } from "node:url";
 
 const TSR = "https://api-pilot.ebsi.eu/trusted-schemas-registry/v3/schemas";
 const OUT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../src/content/ebsiSchemas.json");
-const REQUESTABLE = JSON.parse(fs.readFileSync(path.join(path.dirname(OUT), "../../api/ebsi/services/schemas.json"), "utf8"));
+const REQUESTABLE = JSON.parse(fs.readFileSync(path.join(path.dirname(OUT), "../../api/_ebsi/services/schemas.json"), "utf8"));
 const run = promisify(execFile);
 
 async function getJson(url) {

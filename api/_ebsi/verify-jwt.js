@@ -1,4 +1,4 @@
-// api/ebsi/verify.js
+// api/_ebsi/verify-jwt.js
 // Checks a pasted credential or presentation: EBSI JWTs (VCDM 1.1 and 2.0) and SD-JWT credentials.
 
 import { verifyCredentialJwt as verifyVc11 } from "@europeum-ebsi/verifiable-credential/vcdm11.js";

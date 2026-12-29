@@ -7,14 +7,14 @@ import cors from 'cors';
 import { getDb } from '../_lib/db.js'
 
 // EBSI & API Route Handlers
-import resolveDidHandler from '../ebsi/resolveDid.js';
-import verifyJwtHandler from '../ebsi/verify-jwt.js';
-import definitionsHandler from '../ebsi/services/definitions.js';
-import requestObjectHandler from '../ebsi/services/request-object.js';
-import requestToWalletHandler from '../ebsi/services/request-to-wallet.js';
+import resolveDidHandler from '../_ebsi/resolveDid.js';
+import verifyJwtHandler from '../_ebsi/verify-jwt.js';
+import definitionsHandler from '../_ebsi/services/definitions.js';
+import requestObjectHandler from '../_ebsi/services/request-object.js';
+import requestToWalletHandler from '../_ebsi/services/request-to-wallet.js';
 import chatHandler from '../chat.js';
-import leadHandler from '../lead.js';
-import getNotificationHandler from '../ebsi/services/get-notification.js';
+import leadHandler from '../_handlers/lead.js';
+import getNotificationHandler from '../_ebsi/services/get-notification.js';
 import marketDataHandler from '../_handlers/market-data.js';
 import metricsHandler from '../_handlers/metrics.js';
 import companyCheckHandler from '../_handlers/company-check.js';
