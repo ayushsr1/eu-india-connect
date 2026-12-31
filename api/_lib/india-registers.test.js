@@ -70,10 +70,11 @@ test("GSTN answers keep business fields only", async () => {
   });
 });
 
-test("register errors map to not_found or unavailable", async () => {
+test("register errors map to not_found, not_connected or unavailable", async () => {
   assert.deepEqual(await checkGstn("09AAACO4007A1Z3", { env, fetchImpl: respond(404, { error: "record_not_found" }) }), { status: "not_found" });
   assert.deepEqual(await checkGstn("09AAACO4007A1Z3", { env, fetchImpl: respond(200, { error: "record_not_found" }) }), { status: "not_found" });
-  assert.deepEqual(await checkDgft("AAACO4007A", { env, fetchImpl: respond(403, { error: "invalid_authorization" }) }), { status: "unavailable" });
+  // A refused key (subscription pending, IP not whitelisted) is a set-up gap, not an outage.
+  assert.deepEqual(await checkDgft("AAACO4007A", { env, fetchImpl: respond(403, { error: "invalid_authorization" }) }), { status: "not_connected" });
   assert.deepEqual(await checkDgft("AAACO4007A", { env, fetchImpl: respond(503, {}) }), { status: "unavailable" });
 });
 

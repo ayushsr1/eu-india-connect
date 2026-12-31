@@ -66,9 +66,13 @@ async function ask(register, path, { env, fetchImpl }) {
     });
     // A well-formed number the register rejects is not a registered number.
     if (response.status === 404 || response.status === 400) return { status: 'not_found' };
+    // A refusal is our set-up (key, pending subscription, IP whitelist), not the register being down,
+    // so the page offers the official search instead of "try again shortly".
     if (response.status === 401 || response.status === 403) {
-      console.error(`API Setu refused the ${register} request (${response.status}): check the API key, the subscription and any IP whitelist.`);
-      return { status: 'unavailable' };
+      const body = await response.json().catch(() => null);
+      const reason = [body?.error, body?.errorDescription ?? body?.message].filter(Boolean).join(': ').slice(0, 200);
+      console.error(`API Setu refused the ${register} request (${response.status}${reason ? `, ${reason}` : ''}): check the API key, the subscription and the IP whitelist.`);
+      return { status: 'not_connected' };
     }
     if (!response.ok) return { status: 'unavailable' };
     const json = await response.json();
