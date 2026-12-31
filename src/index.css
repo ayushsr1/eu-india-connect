@@ -210,13 +210,14 @@ body {
   animation: float 6s ease-in-out infinite;
 }
 
-@keyframes rise {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: translateY(0); }
+/* No fade-in: headings must be visible in the first paint, which is when Google times the main content (LCP). */
+@keyframes reveal-rise {
+  from { transform: translateY(10px); }
+  to { transform: translateY(0); }
 }
 
 .reveal {
-  animation: rise 0.7s cubic-bezier(.2,.7,.2,1) both;
+  animation: reveal-rise 0.7s cubic-bezier(.2,.7,.2,1) both;
 }
 
 /* soft breathing halo behind the homepage action bar */
