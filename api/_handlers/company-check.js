@@ -1,10 +1,12 @@
-// Verifies a company against two free public registers:
+// Verifies a company against public registers:
 //   - EU VIES (VAT validity, name, address)
 //   - GLEIF (legal entity identifier: legal name, jurisdiction, registration status)
-// Called server-side because VIES does not allow browser (CORS) access.
+//   - India's GSTN (GSTIN) and DGFT (importer-exporter code), through API Setu; see india-registers.js
+// Called server-side because VIES does not allow browser (CORS) access and API Setu needs our key.
 // Non-members get FREE_ALLOWANCE['company-check'] lookups a month; members are not metered.
 
 import { readAllowance, spendAllowance, publicAllowance } from '../_lib/membership.js';
+import { GSTIN_RE, IEC_RE, gstinChecksumOk, checkGstn, checkDgft, indiaRegistersConnected } from '../_lib/india-registers.js';
 
 const VIES_BASE = 'https://ec.europa.eu/taxation_customs/vies/rest-api/ms';
 const GLEIF_BASE = 'https://api.gleif.org/api/v1/lei-records';
@@ -72,21 +74,28 @@ export function parseCompanyQuery(query = {}) {
   const country = String(query.country ?? '').trim().toUpperCase();
   const vat = String(query.vat ?? '').replace(/[\s.-]/g, '').toUpperCase();
   const lei = String(query.lei ?? '').trim().toUpperCase();
+  const gstin = String(query.gstin ?? '').replace(/\s/g, '').toUpperCase();
+  const iec = String(query.iec ?? '').replace(/\s/g, '').toUpperCase();
 
-  if (!vat && !lei) return { error: 'Provide a VAT number (with country) and/or an LEI' };
+  if (!vat && !lei && !gstin && !iec) return { error: 'Provide a VAT number (with country), an LEI, a GSTIN or an IEC' };
   if (vat && (!COUNTRY_RE.test(country) || !VAT_RE.test(vat))) {
     return { error: 'A valid two-letter country code and VAT number are required' };
   }
   if (lei && !LEI_RE.test(lei)) return { error: 'An LEI is 20 letters and digits' };
-  return { country: vat ? country : null, vat: vat || null, lei: lei || null };
+  if (gstin && !GSTIN_RE.test(gstin)) return { error: 'A GSTIN is 15 characters, starting with two digits' };
+  if (gstin && !gstinChecksumOk(gstin)) return { error: 'This GSTIN fails its check digit. Check it for a typo.' };
+  if (iec && !IEC_RE.test(iec)) return { error: 'An IEC is 10 letters and digits' };
+  return { country: vat ? country : null, vat: vat || null, lei: lei || null, gstin: gstin || null, iec: iec || null };
 }
 
-export async function lookupCompany({ country, vat, lei }) {
-  const [vies, gleif] = await Promise.all([
+export async function lookupCompany({ country, vat, lei, gstin = null, iec = null }) {
+  const [vies, gleif, gstn, dgft] = await Promise.all([
     vat ? checkVies(country, vat) : null,
     lei ? checkGleif(lei) : null,
+    gstin ? checkGstn(gstin) : null,
+    iec ? checkDgft(iec) : null,
   ]);
-  return { vies, gleif };
+  return { vies, gleif, gstn, dgft };
 }
 
 export default async function handler(req, res) {
@@ -96,6 +105,13 @@ export default async function handler(req, res) {
 
   // Express provides req.query; Vite's dev middleware does not, so fall back to the URL.
   const query = req.query ?? Object.fromEntries(new URL(req.url ?? '/', 'http://localhost').searchParams);
+
+  // Which registers this deployment can ask, so the page only offers what works.
+  if (query.registers !== undefined) {
+    res.setHeader('Cache-Control', 'public, max-age=300');
+    return res.status(200).json({ india: indiaRegistersConnected() });
+  }
+
   const parsed = parseCompanyQuery(query);
   if (parsed.error) return res.status(400).json({ error: parsed.error });
 
@@ -110,10 +126,10 @@ export default async function handler(req, res) {
     });
   }
 
-  const { vies, gleif } = await lookupCompany(parsed);
+  const registers = await lookupCompany(parsed);
 
   // A check only counts when the registers answered.
-  const outage = [vies, gleif].some((r) => r?.status === 'unavailable');
+  const outage = Object.values(registers).some((r) => r?.status === 'unavailable' || r?.status === 'not_connected');
   const after = outage ? allowance : await spendAllowance(allowance);
-  return res.status(200).json({ vies, gleif, allowance: publicAllowance(after) });
+  return res.status(200).json({ ...registers, allowance: publicAllowance(after) });
 }

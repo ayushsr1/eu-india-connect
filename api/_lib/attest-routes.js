@@ -171,11 +171,13 @@ export function registerAttestationRoutes(app, { authenticateToken }) {
     }
     const parsed = parseCompanyQuery(req.body ?? {});
     if (parsed.error) return res.status(400).json({ error: parsed.error });
+    // Indian register answers are shown live but not stored, so signed records cover EU registers only.
+    if (!parsed.vat && !parsed.lei) return res.status(400).json({ error: 'Signed records cover EU registers: enter a VAT number or an LEI.' });
     try {
       if (!(await withinLimit(req, res))) return undefined;
 
       // Look the company up again here; never sign results sent by the browser.
-      const { vies, gleif } = await lookupCompany(parsed);
+      const { vies, gleif } = await lookupCompany({ country: parsed.country, vat: parsed.vat, lei: parsed.lei });
       if ([vies, gleif].some((r) => r?.status === 'unavailable')) {
         return res.status(503).json({ error: 'A register did not answer, so nothing was signed. Try again shortly.' });
       }

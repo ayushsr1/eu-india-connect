@@ -6,11 +6,13 @@ import { VAT_COUNTRIES } from "../../../components/consultants/vatCountries";
 const VAT_CODES = new Set(VAT_COUNTRIES.map(([code]) => code));
 const enc = encodeURIComponent;
 
-// "IE 6388047V", "ie6388047v" or an LEI, to the company lookup with the fields filled in.
+// "IE 6388047V", "ie6388047v", an LEI, a GSTIN or an IEC, to the company lookup with the fields filled in.
 function companyPath(value) {
   const s = value.replace(/[\s.-]/g, "").toUpperCase();
   if (!s) return "/tools/company-lookup";
   if (/^[A-Z0-9]{18}\d{2}$/.test(s)) return `/tools/company-lookup?lei=${s}`;
+  if (/^\d{2}[A-Z]{5}\d{4}[A-Z][A-Z0-9]{3}$/.test(s)) return `/tools/company-lookup?gstin=${s}`;
+  if (/^[A-Z]{5}\d{4}[A-Z]$/.test(s)) return `/tools/company-lookup?iec=${s}`;
   const m = s.match(/^([A-Z]{2})([0-9A-Z+*]{2,14})$/);
   const country = m && (m[1] === "GR" ? "EL" : m[1]);
   if (country && VAT_CODES.has(country)) return `/tools/company-lookup?country=${country}&vat=${enc(m[2])}`;
