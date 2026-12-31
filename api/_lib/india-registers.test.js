@@ -3,7 +3,7 @@ import test from "node:test";
 import { gstinChecksumOk, checkGstn, checkDgft } from "./india-registers.js";
 import { parseCompanyQuery } from "../_handlers/company-check.js";
 
-const env = { APISETU_CLIENT_ID: "com.example", APISETU_API_KEY: "test-key" };
+const env = { APISETU_CLIENT_ID: "com.example", APISETU_API_KEY: "test-key", APISETU_DGFT_ENABLED: "1" };
 
 const respond = (status, body) => async (url, options) => {
   respond.calls.push({ url: String(url), headers: options.headers });
@@ -21,7 +21,7 @@ test("GSTIN check digit catches typos", () => {
   });
 });
 
-test("without API Setu keys the registers report not_connected and nothing is sent", async () => {
+test("without API Setu keys, or DGFT's own approval, nothing is sent", async () => {
   let calls = 0;
   const fetchImpl = async () => {
     calls += 1;
@@ -29,6 +29,7 @@ test("without API Setu keys the registers report not_connected and nothing is se
   };
   assert.deepEqual(await checkGstn("09AAACO4007A1Z3", { env: {}, fetchImpl }), { status: "not_connected" });
   assert.deepEqual(await checkDgft("AAACO4007A", { env: {}, fetchImpl }), { status: "not_connected" });
+  assert.deepEqual(await checkDgft("AAACO4007A", { env: { ...env, APISETU_DGFT_ENABLED: "" }, fetchImpl }), { status: "not_connected" });
   assert.equal(calls, 0);
 });
 

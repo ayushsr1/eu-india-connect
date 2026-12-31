@@ -2,7 +2,8 @@
 //   GSTN  GST taxpayer register, looked up by GSTIN
 //   DGFT  importer-exporter register, looked up by IEC
 // Needs APISETU_CLIENT_ID and APISETU_API_KEY (from the API Setu partner portal); without them every
-// lookup answers 'not_connected'. APISETU_BASE_URL can point at a relay with a fixed Indian IP if the
+// lookup answers 'not_connected'. DGFT only grants access against its own permission letter, so it also
+// needs APISETU_DGFT_ENABLED=1 once that subscription is approved. APISETU_BASE_URL can point at a relay with a fixed Indian IP if the
 // API key is restricted to whitelisted addresses.
 // Answers are passed straight to the caller and never stored. Only business-level fields are kept:
 // PAN, contact details, directors' names and map coordinates are dropped here.
@@ -104,6 +105,7 @@ export async function checkGstn(gstin, { env = process.env, fetchImpl = fetch } 
 }
 
 export async function checkDgft(iec, { env = process.env, fetchImpl = fetch } = {}) {
+  if (!/^(1|true|yes)$/i.test(env.APISETU_DGFT_ENABLED?.trim() ?? '')) return { status: 'not_connected' };
   const { json, status } = await ask('DGFT', `/dgft/v3/iec/${encodeURIComponent(iec)}`, { env, fetchImpl });
   if (!json) return { status };
   const legalName = clean(json.entityName);
