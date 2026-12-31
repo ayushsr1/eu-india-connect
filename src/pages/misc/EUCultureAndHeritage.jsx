@@ -87,7 +87,7 @@ export default function EUCultureAndHeritage() {
 
   return (
     <div className="min-h-screen bg-[#fafafa] pb-32">
-      <SEO title="EU Culture & Heritage Explorer" description="Explore thousands of digitized artworks, manuscripts & artifacts from European museums via Europeana API." canonical="https://euindiaconnect.com/culture-heritage" />
+      <SEO title="EU Culture & Heritage Explorer" description="Explore thousands of digitized artworks, manuscripts & artifacts from European museums via Europeana API." canonical="https://euindiaconnect.com/misc/european-culture-and-heritage" />
       <div className="max-w-7xl mx-auto space-y-10 px-4 sm:px-6 lg:px-8">
         <div className="text-center space-y-4 pt-16 md:pt-24">
           <h1 className="text-4xl md:text-6xl font-black tracking-tighter text-gray-900">EU Culture & <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-orange-500">Heritage</span></h1>

@@ -8,6 +8,7 @@ import PrivacyPolicy from "./pages/PrivacyPolicy";
 import Legal from "./pages/Legal";
 import Rules from "./pages/Rules";
 import Sitemap from "./pages/Sitemap";
+import NotFound from "./pages/NotFound";
 import Services from "./pages/Services";
 import FTA2026 from "./pages/home/Fta2026";
 import TradeDataInsights from "./pages/home/TradeData";
@@ -146,6 +147,9 @@ export default function App() {
           <Route path="/legal" element={<Legal />} />
           <Route path="/rules" element={<Rules />} />
           <Route path="/sitemap" element={<Sitemap />} />
+
+          <Route path="/talent-and-innovation/people-to-people" element={<MovedTo to="/talent-and-innovation/premium-career-corridor" />} />
+          <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>
       </BrowserRouter>

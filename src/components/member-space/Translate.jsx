@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
+import SEO from '../common/SEO';
 import { useSearchParams } from 'react-router-dom';
 import {
   Languages,
@@ -212,6 +213,11 @@ export default function Translate() {
 
   return (
     <div className="max-w-5xl mx-auto p-6 space-y-6">
+      <SEO
+        title="Translate business text"
+        description="Translate business text between English and European languages, from French and German to Polish and Finnish."
+        canonical="https://euindiaconnect.com/translate"
+      />
       {/* ── Header ── */}
       <div className="flex items-center space-x-3 border-b pb-5 border-slate-200">
         <div className="p-2 rounded-xl bg-blue-600/10 border border-blue-200">

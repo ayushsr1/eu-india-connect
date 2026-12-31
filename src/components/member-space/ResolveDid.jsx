@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import SEO from "../common/SEO";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import {
   Search,
@@ -17,7 +18,16 @@ import EbsiNote from "../ebsi/EbsiNote";
 export default function ResolveDidPage() {
   const [params] = useSearchParams();
   const did = (params.get("did") || "").trim().slice(0, 500);
-  return <ResolveDid key={did} initialDid={did} />;
+  return (
+    <>
+      <SEO
+        title="Look up an identifier (DID)"
+        description="Resolve an EBSI decentralised identifier (DID) and see whether the organisation behind it is a trusted issuer."
+        canonical="https://euindiaconnect.com/tools/did-resolver"
+      />
+      <ResolveDid key={did} initialDid={did} />
+    </>
+  );
 }
 
 function ResolveDid({ initialDid }) {

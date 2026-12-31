@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
+import SEO from '../common/SEO';
 
 const MARKET_DASHBOARD_SELECTION_KEY = 'euIndiaMarketDashboardSelection';
 
@@ -212,7 +213,12 @@ export default function DynamicMarketDashboard() {
 
   return (
     <div className="dashboard-controls" style={{ padding: '20px', background: '#f5f7fb', borderRadius: '8px' }}>
-      <h2>🇪🇺 🇮🇳 EU-India Trade Corridor Dashboard</h2>
+      <SEO
+        title="EU–India market dashboard"
+        description="Share prices and company fundamentals for listed companies in India, Germany, France, the UK, the US and Switzerland."
+        canonical="https://euindiaconnect.com/tools/markets"
+      />
+      <h1>🇪🇺 🇮🇳 EU-India Trade Corridor Dashboard</h1>
 
       {/* Controls */}
       <div style={{ display: 'flex', gap: '20px', marginBottom: '20px', flexWrap: 'wrap' }}>

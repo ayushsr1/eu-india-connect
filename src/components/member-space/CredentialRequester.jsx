@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import SEO from "../common/SEO";
 import { Link, useLocation, useNavigate, useSearchParams } from "react-router-dom";
 import { ArrowLeft, ArrowRight, Building2, Check, ChevronDown, Copy, FileSignature, Loader2, Lock, Mail, MessageCircle, ShieldCheck, Trash2, Truck } from "lucide-react";
 import schemasData from "../../../api/_ebsi/services/schemas.json";
@@ -223,6 +224,11 @@ export default function CredentialRequester() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
+      <SEO
+        title="Check a new company or contact"
+        description="Ask a company or contact you don't know yet to share a verified credential from their EU digital wallet before you deal with them."
+        canonical="https://euindiaconnect.com/tools/id-request"
+      />
       <header className="sticky top-0 z-50 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md">
         <div className="mx-auto flex h-14 max-w-4xl items-center justify-between px-4">
           <button onClick={() => navigate(signedIn ? "/member-space" : "/services")} className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white">

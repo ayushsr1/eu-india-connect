@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import SEO from "../common/SEO";
 import { Link, useNavigate } from "react-router-dom";
 import { apiJson, getToken } from "../../utils/api";
 import IssuerStanding from "../ebsi/IssuerStanding";
@@ -191,6 +192,11 @@ export default function CredentialVerifier() {
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
+      <SEO
+        title="Check a digital credential"
+        description="Verify an EBSI credential or an EU Digital Identity wallet presentation: its signature, its dates and whether the issuer is trusted."
+        canonical="https://euindiaconnect.com/tools/credential-check"
+      />
       {/* Top Bar Navigation */}
       <header className="border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50">
         <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between">
