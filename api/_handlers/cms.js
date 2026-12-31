@@ -1,11 +1,17 @@
 // Read-only proxy for published Strapi content (profiles and columns). News comes from the site's own database.
-// Public role reads are enough, so no token is sent. Responses are cached at the edge
-// so a sleeping Strapi instance does not slow the site down.
+// Public role reads are enough, so no token is sent. Responses are cached at the edge, and the
+// last good answer is saved so a sleeping Strapi instance never leaves the site empty.
 
 import { waitUntil } from '@vercel/functions';
 import { listNews, PERIOD_DAYS, claimJobAttempt } from '../_lib/news.js';
+import { getDb, ensureTable } from '../_lib/db.js';
 
 const TIMEOUT_MS = 20000;
+// Strapi on Render's free plan sleeps after 15 idle minutes and takes about a minute to wake.
+// Meanwhile it answers 429/5xx or holds the request open.
+const QUICK_MS = 4000;
+const RETRY_DELAYS_MS = [3000, 7000, 15000, 20000];
+const WAKING_STATUSES = new Set([429, 502, 503, 504]);
 
 const baseUrl = () => process.env.STRAPI_URL?.replace(/\/+$/, '') || null;
 
@@ -23,6 +29,87 @@ async function strapiGet(path) {
     throw err;
   }
   return res.json();
+}
+
+const delay = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const isWaking = (err) => (err.status ? WAKING_STATUSES.has(err.status) : err.name === 'TimeoutError');
+
+async function loadWhileWaking(load, retryDelays) {
+  for (let attempt = 0; ; attempt++) {
+    try {
+      return await load();
+    } catch (err) {
+      if (!isWaking(err) || attempt >= retryDelays.length) throw err;
+      await delay(retryDelays[attempt]);
+    }
+  }
+}
+
+// Last good answer per request, kept in memory and in Postgres. These rows are never expired
+// by age: an old copy is still better than an empty page while Strapi wakes up.
+const saved = new Map();
+
+async function readSaved(key) {
+  let best = saved.get(key) ?? null;
+  try {
+    const sql = await getDb();
+    if (sql) {
+      await ensureTable(sql);
+      const rows = await sql`SELECT data FROM api_cache WHERE key = ${key} LIMIT 1`;
+      const raw = rows[0]?.data;
+      const row = typeof raw === 'string' ? JSON.parse(raw) : raw;
+      if (row && (!best || Date.parse(row.savedAt) > Date.parse(best.savedAt))) best = row;
+    }
+  } catch (err) {
+    console.warn('CMS saved copy read failed:', err.message);
+  }
+  return best;
+}
+
+async function writeSaved(key, data) {
+  if (data === null) saved.delete(key);
+  else saved.set(key, { data, savedAt: new Date().toISOString() });
+  try {
+    const sql = await getDb();
+    if (!sql) return;
+    await ensureTable(sql);
+    if (data === null) {
+      await sql`DELETE FROM api_cache WHERE key = ${key}`;
+    } else {
+      await sql`
+        INSERT INTO api_cache (key, data, created_at) VALUES (${key}, ${JSON.stringify(saved.get(key))}, NOW())
+        ON CONFLICT (key) DO UPDATE SET data = EXCLUDED.data, created_at = NOW()
+      `;
+    }
+  } catch (err) {
+    console.warn('CMS saved copy write failed:', err.message);
+  }
+}
+
+// Fresh content when Strapi answers quickly. Otherwise the saved copy at once, while the
+// wake-up carries on in the background and refreshes the copy for the next visitor.
+// With nothing saved yet, the visitor waits for Strapi to wake.
+export async function cmsContent(key, load, { quickMs = QUICK_MS, retryDelays = RETRY_DELAYS_MS } = {}) {
+  const fresh = loadWhileWaking(load, retryDelays).then(
+    (data) => ({ data }),
+    (error) => ({ error })
+  );
+  waitUntil(fresh.then((r) => (r.error ? undefined : writeSaved(key, r.data))));
+
+  let timer;
+  const quick = await Promise.race([fresh, new Promise((resolve) => (timer = setTimeout(resolve, quickMs, null)))]);
+  clearTimeout(timer);
+  if (quick && !quick.error) return { data: quick.data };
+
+  const copy = await readSaved(key);
+  if (copy) {
+    console.warn(`CMS slow or asleep, serving the copy saved ${copy.savedAt}:`, quick?.error?.message ?? 'no answer yet');
+    return { data: copy.data, stale: true };
+  }
+
+  const result = await fresh;
+  if (result.error) throw result.error;
+  return { data: result.data };
 }
 
 const PROFILE_POPULATE = [
@@ -153,42 +240,54 @@ export default async function handler(req, res) {
 
   if (!baseUrl()) return res.status(503).json({ error: 'CMS not configured' });
 
-  try {
-    let data;
-    switch (type) {
-      case 'profiles': {
+  let key;
+  let load;
+  switch (type) {
+    case 'profiles':
+      key = 'cms:v1:profiles';
+      load = async () => {
         const json = await strapiGet(`profiles?${PROFILE_POPULATE}&sort=name:asc&pagination[pageSize]=100`);
-        data = (json.data ?? []).map(cleanProfile);
-        break;
-      }
-      case 'profile': {
-        if (!slug) return res.status(400).json({ error: 'slug is required' });
+        return (json.data ?? []).map(cleanProfile);
+      };
+      break;
+    case 'profile':
+      if (!slug) return res.status(400).json({ error: 'slug is required' });
+      key = `cms:v1:profile:${slug}`;
+      load = async () => {
         const json = await strapiGet(`profiles?${PROFILE_POPULATE}&filters[slug][$eq]=${enc(slug)}`);
-        data = cleanProfile(json.data?.[0]);
-        break;
-      }
-      case 'columns': {
-        const author = url.searchParams.get('author');
-        const limit = clampLimit(url.searchParams.get('limit'), 24, 100);
-        const filter = author ? `&filters[profile][slug][$eq]=${enc(author)}` : '';
+        return cleanProfile(json.data?.[0]);
+      };
+      break;
+    case 'columns': {
+      const author = url.searchParams.get('author');
+      const limit = clampLimit(url.searchParams.get('limit'), 24, 100);
+      const filter = author ? `&filters[profile][slug][$eq]=${enc(author)}` : '';
+      key = `cms:v1:columns:${author ?? ''}:${limit}`;
+      load = async () => {
         const json = await strapiGet(
           `articles?${COLUMN_LIST_POPULATE}${filter}&sort=publishedAt:desc&pagination[pageSize]=${limit}`
         );
-        data = (json.data ?? []).map((a) => cleanColumn(a));
-        break;
-      }
-      case 'column': {
-        if (!slug) return res.status(400).json({ error: 'slug is required' });
-        const json = await strapiGet(`articles?${COLUMN_FULL_POPULATE}&filters[slug][$eq]=${enc(slug)}`);
-        data = cleanColumn(json.data?.[0], true);
-        break;
-      }
-      default:
-        return res.status(400).json({ error: 'Unknown type' });
+        return (json.data ?? []).map((a) => cleanColumn(a));
+      };
+      break;
     }
+    case 'column':
+      if (!slug) return res.status(400).json({ error: 'slug is required' });
+      key = `cms:v1:column:${slug}`;
+      load = async () => {
+        const json = await strapiGet(`articles?${COLUMN_FULL_POPULATE}&filters[slug][$eq]=${enc(slug)}`);
+        return cleanColumn(json.data?.[0], true);
+      };
+      break;
+    default:
+      return res.status(400).json({ error: 'Unknown type' });
+  }
 
+  try {
+    const { data, stale } = await cmsContent(key, load);
     if (data === null) return res.status(404).json({ error: 'Not found' });
-    res.setHeader('Cache-Control', 'public, s-maxage=300, stale-while-revalidate=86400');
+    // A saved copy is re-checked soon so fresh content replaces it once Strapi is awake.
+    res.setHeader('Cache-Control', stale ? 'public, s-maxage=60' : 'public, s-maxage=300, stale-while-revalidate=86400');
     return res.status(200).json({ data });
   } catch (error) {
     console.error('CMS proxy error:', error.message);

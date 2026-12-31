@@ -69,9 +69,12 @@ export async function cleanupExpired() {
   if (!sql) return;
   try {
     await ensureTable(sql);
+    // Tenders keep a 14-day fallback and CMS rows are a last good copy, so neither expires after a day.
     await sql`
       DELETE FROM api_cache
       WHERE created_at < NOW() - INTERVAL '1 day'
+        AND key NOT LIKE 'cms:%'
+        AND (key NOT LIKE 'tenders:%' OR created_at < NOW() - INTERVAL '14 days')
     `;
   } catch (e) {
     console.warn('Cache cleanup failed:', e.message);
