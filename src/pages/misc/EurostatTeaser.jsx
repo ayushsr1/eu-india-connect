@@ -5,8 +5,8 @@ export default function EurostatTeaser() {
   return (
     <div className="max-w-4xl mx-auto my-12 p-8 rounded-[2.5rem] bg-gradient-to-br from-slate-950 via-slate-900 to-blue-950 border border-white/10 shadow-2xl relative overflow-hidden">
       <SEO
-        title="Eurostat Live Pulse: EU Economic & Trade Intelligence 2026"
-        description="Access real-time EU economic data, inflation rates, labor markets, industrial production, and trade statistics straight from the official European Statistical Monitor."
+        title="EU Economic Data from Eurostat"
+        description="EU inflation, unemployment and green-energy share at a glance, with a direct link to Eurostat's live European Statistical Monitor."
         canonical="https://euindiaconnect.com/misc/eu-stats"
       />
       
@@ -21,9 +21,9 @@ export default function EurostatTeaser() {
           <span className="text-xs text-slate-400 font-mono">Updated Daily • No Login Required</span>
         </div>
 
-        <h3 className="text-2xl md:text-3xl font-bold text-white tracking-tight mb-3">
+        <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight mb-3">
           European Economic & Trade Intelligence
-        </h3>
+        </h1>
         <p className="text-slate-300 text-sm max-w-xl mb-8 leading-relaxed">
           Get real-time snapshots of EU inflation, industrial production, labor markets, and trade flows directly from the official European Statistical Monitor.
         </p>

@@ -1,14 +1,14 @@
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/common/SEO";
 import { Scale } from "lucide-react";
 
 export default function Rules() {
   return (
     <>
-      <Helmet>
-        <title>Community Rules | EU-India Connect</title>
-        <meta name="description" content="Community guidelines and rules for engaging with EU-India Connect." />
-        <link rel="canonical" href="https://euindiaconnect.com/rules" />
-      </Helmet>
+      <SEO
+        title="Community Rules"
+        description="Community rules for EU-India Connect: respectful discussion, accurate information, professional conduct, no spam, and how the rules are enforced."
+        canonical="https://euindiaconnect.com/rules"
+      />
 
       <div className="w-full bg-slate-50/50 dark:bg-slate-950 py-16 md:py-24 min-h-screen">
         <div className="container mx-auto px-4 max-w-4xl">

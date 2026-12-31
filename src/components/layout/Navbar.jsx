@@ -97,7 +97,6 @@ export default function Navbar() {
   const setMobileOpen = useCallback((v) => update((b) => ({ mobile: typeof v === "function" ? v(b.mobile) : v })), [update]);
   const setUserMenuOpen = useCallback((v) => update((b) => ({ user: typeof v === "function" ? v(b.user) : v })), [update]);
   const open = ui.path === pathname ? ui : CLOSED;
-  const ActivePanel = PANELS.find((p) => p.id === open.panel)?.Panel;
   const mobileOpen = open.mobile;
   const userMenuOpen = open.user;
 
@@ -194,7 +193,7 @@ export default function Navbar() {
                   key={id}
                   onClick={() => setPanel(id)}
                   aria-expanded={isOpen}
-                  aria-controls="nav-panel"
+                  aria-controls={`nav-panel-${id}`}
                   className={`flex items-center gap-1.5 rounded-full px-4 py-2 text-[15px] font-medium transition ${
                     isOpen ? "bg-ink-50 text-ink" : "text-ink-700 hover:bg-ink-50 hover:text-ink"
                   }`}
@@ -283,11 +282,14 @@ export default function Navbar() {
           </div>
         </div>
 
-        {ActivePanel && (
-          <div id="nav-panel" className="hidden border-t border-ink-200/70 bg-white shadow-xl animate-fade-in lg:block">
-            <ActivePanel />
-          </div>
-        )}
+        {/* Both panels stay in the HTML while closed so crawlers see every topic and tool link. */}
+        <div className={open.panel ? "hidden border-t border-ink-200/70 bg-white shadow-xl animate-fade-in lg:block" : "hidden"}>
+          {PANELS.map((p) => (
+            <div key={p.id} id={`nav-panel-${p.id}`} hidden={open.panel !== p.id}>
+              <p.Panel />
+            </div>
+          ))}
+        </div>
       </div>
 
       {/* Mobile menu */}

@@ -47,7 +47,7 @@ export default function HSCodeFinder() {
   return (
     <div className="max-w-5xl mx-auto p-4 md:p-6">
       <SEO
-              title="EU-India HS Code Finder 2026 | CN8 & HS6 for FTA Trade"
+              title="EU-India HS Code Finder: CN8 & HS6 Codes"
               description="Search 15,000+ EU CN 2026 codes & India HS6 codes. Instant CN8 to HS6 converter for EU-India FTA 2026. Basmati, pharma, auto parts, textiles."
               canonical="https://euindiaconnect.com/misc/hs-codes"
             >

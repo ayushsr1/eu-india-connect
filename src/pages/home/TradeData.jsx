@@ -112,9 +112,9 @@ export default function TradeDataInsights({ includeSeo = true }) {
               <Lightbulb className="w-4 h-4" />
               Did You Know?
             </div>
-            <h2 id="trade-facts-title" className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
+            <h1 id="trade-facts-title" className="text-4xl md:text-6xl font-black text-white mb-8 tracking-tighter">
               Bilateral <span className="aura-text">Pillars & Milestones</span>
-            </h2>
+            </h1>
             <p className="text-lg md:text-xl text-slate00 max-w-3xl mx-auto font-medium leading-relaxed opacity-80">
               Discover the game-changing components, institutions, and business successes driving the historic EU-India strategic partnership.
             </p>

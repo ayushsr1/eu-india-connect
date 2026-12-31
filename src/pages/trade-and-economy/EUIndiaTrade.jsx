@@ -12,7 +12,7 @@ export default function EUIndiaTrade() {
     <>
 
       <SEO
-        title="EU-India Trade Data, Policy & Market Intelligence"
+        title="EU-India Trade: Data, Policy & Markets"
         description="Explore EU-India trade relations: FTA post-negotiation updates, market entry guidelines, and a complete directory of European chambers of commerce in India"
         canonical="https://euindiaconnect.com/trade-and-economy/eu-india-trade"
       />

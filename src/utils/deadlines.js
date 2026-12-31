@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { BUILD_TIME, useHydrated } from "./hydration";
 
 const MINUTE = 60 * 1000;
 const DAY = 24 * 60 * MINUTE;
@@ -25,10 +26,12 @@ function subscribe(fn) {
 }
 
 // The current time, refreshed once a minute so "today" and "tomorrow" turn over at midnight.
+// Prerendered pages hydrate with the build time, then switch to the visitor's clock.
 export function useNow() {
+  const hydrated = useHydrated();
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => subscribe(setNow), []);
-  return now;
+  return hydrated ? now : BUILD_TIME;
 }
 
 const utcDay = (ms) => Math.floor(ms / DAY);

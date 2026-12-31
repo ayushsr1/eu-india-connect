@@ -21,7 +21,7 @@ export default function FTA2026() {
     <>
     <SEO
       title="Historic FTA 2026"
-      description="Explore the historic free trade agreement of 2026 between the EU and India. Access official releases, tariff schedules, sustainability commitments, and downloads."
+      description="Explore the 2026 EU–India free trade agreement: official releases, tariff schedules, sustainability commitments and downloads."
       canonical="https://euindiaconnect.com/fta-2026"
       ogType="article"
     />

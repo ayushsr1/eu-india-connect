@@ -90,7 +90,7 @@ export default function ConsultantsDirectory() {
   return (
     <>
       <SEO
-        title="Consultants and advisers for the Europe–India corridor"
+        title="EU–India Consultants and Advisers"
         description="Find consultants and advisers who know both markets. Filter by service, region and sector, and see what has been verified before you make contact."
         canonical="https://euindiaconnect.com/consultants"
       />

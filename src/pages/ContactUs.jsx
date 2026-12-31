@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/common/SEO";
 
 export default function ContactUs() {
   const [formData, setFormData] = useState({
@@ -54,26 +54,11 @@ export default function ContactUs() {
 
   return (
     <>
-      <Helmet>
-        <title>Contact EU–India Connect | Partnerships & Inquiries</title>
-
-        <meta
-          name="description"
-          content="Contact EU–India Connect for research collaboration, institutional partnerships, media inquiries, and policy engagement opportunities."
-        />
-
-        <link
-          rel="canonical"
-          href="https://euindiaconnect.com/contact-us"
-        />
-
-        {/* Optional but good */}
-        <meta property="og:title" content="Contact EU–India Connect" />
-        <meta
-          property="og:description"
-          content="Reach out for partnerships, research collaboration, and policy engagement."
-        />
-      </Helmet>
+      <SEO
+        title="Contact Us: Partnerships & Inquiries"
+        description="Contact EU–India Connect for research collaboration, institutional partnerships, media inquiries, and policy engagement opportunities."
+        canonical="https://euindiaconnect.com/contact-us"
+      />
       
       <div className="flex flex-col w-full overflow-hidden">
         {/* HERO */}

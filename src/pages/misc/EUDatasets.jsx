@@ -1,10 +1,26 @@
 import { useState, useEffect, useMemo, useRef } from 'react';
 import { Search, ExternalLink, Database, Calendar, Building2, ChevronLeft, ChevronRight } from 'lucide-react';
 import SEO from "../../../src/components/common/SEO"
+// Refreshed from data.europa.eu at build time by scripts/fetch-eu-data.js, so the list is part of the page's HTML.
+import EU_DATASETS from '../../content/euDatasets.json';
+
+const data = { datasets: [], total: 0, fetchedAt: '', ...EU_DATASETS };
+
+// Fixed locale and time zone, so the date reads the same in the built page and in every visitor's browser.
+// Many dataset dates carry no time zone ("2014-02-14T00:00:00"), which browsers read in the visitor's own
+// zone, so for those only the calendar date written in the string is used.
+const formatDate = (value, withTime = false) => {
+  const day = !withTime && /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value));
+  return (day ? new Date(Date.UTC(+day[1], day[2] - 1, +day[3])) : new Date(value)).toLocaleString('en-GB', {
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+    ...(withTime ? { hour: '2-digit', minute: '2-digit', timeZoneName: 'short' } : {}),
+    timeZone: 'UTC',
+  });
+};
 
 export default function EUDatasets() {
-  const [data, setData] = useState({ datasets: [], total: 0, fetchedAt: '' });
-  const [loading, setLoading] = useState(true);
   const [q, setQ] = useState('');
   const [pubFilter, setPubFilter] = useState('All');
   const [active, setActive] = useState(null);
@@ -13,38 +29,11 @@ export default function EUDatasets() {
   const [page, setPage] = useState(1);
   const itemsPerPage = 6;
 
-  useEffect(() => {
-    const load = async () => {
-      try {
-        const res = await fetch('content/euDatasets.json');
-        if (!res.ok) {
-          const r2 = await fetch('content/euDatasets.json');
-          const j2 = await r2.json();
-          setData(j2);
-        } else {
-          const json = await res.json();
-          setData(json);
-        }
-      } catch (e) {
-        console.error(e);
-        try {
-          const mod = await import('../../content/euDatasets.json');
-          setData(mod.default || mod);
-        } catch (e) {
-          console.error('Failed to load dataset via import fallback:', e);
-        }
-      } finally {
-        setLoading(false);
-      }
-    };
-    load();
-  }, []);
-
   const publishers = useMemo(() => {
     const m = {};
     data.datasets.forEach(d => { m[d.publisher] = (m[d.publisher] || 0) + 1; });
     return Object.entries(m).sort((a,b)=>b[1]-a[1]);
-  }, [data]);
+  }, []);
 
   // Reset page to 1 whenever search query or publisher filter changes
   const handleSearchChange = (val) => {
@@ -63,7 +52,7 @@ export default function EUDatasets() {
       const matchPub = pubFilter === 'All' || d.publisher === pubFilter;
       return matchQ && matchPub;
     });
-  }, [data.datasets, q, pubFilter]);
+  }, [q, pubFilter]);
 
   // Pagination calculation
   const totalPages = Math.ceil(filtered.length / itemsPerPage) || 1;
@@ -84,14 +73,12 @@ export default function EUDatasets() {
     gridRef.current?.scrollIntoView({ behavior: 'smooth' });
   }, [pubFilter, q]);
 
-  if (loading) return <div className="p-20 text-center font-mono text-sm">Loading EU-India trade datasets from eudata.json...</div>;
-
   return (
     <div className="min-h-screen bg-[#f8fafc] dark:bg-slate-950">
       {/* Top bar */}
       <SEO
-        title="EU-India Trade & FTA Impact Dashboard 2026 | Economic Insights"
-        description="Analyze the definitive partnership in global trade, green innovation, and long-term economic security with official EU datasets and strategic insights."
+        title="EU Open Data on EU-India Trade"
+        description="Search official EU open datasets on EU-India trade from data.europa.eu and filter them by publisher, with links to each source."
         canonical="https://euindiaconnect.com/misc/eu-datasets"
       >
       </SEO>
@@ -100,7 +87,7 @@ export default function EUDatasets() {
           <div className="flex flex-wrap gap-4 justify-between items-center">
             <div>
               <h1 className="text-xl font-bold flex items-center gap-2"><Database className="w-5 h-5 text-blue-600"/> EU-India Trade Datasets</h1>
-              <p className="text-xs text-slate-500 mt-1">Showing <b className="text-slate-900">{filtered.length}</b> of <b className="text-blue-600">{data.total}</b> datasets • Fetched {data.fetchedAt? new Date(data.fetchedAt).toLocaleString() : ''} • Source: data.europa.eu</p>
+              <p className="text-xs text-slate-500 mt-1">Showing <b className="text-slate-900">{filtered.length}</b> of <b className="text-blue-600">{data.total}</b> datasets • Fetched {data.fetchedAt ? formatDate(data.fetchedAt, true) : ''} • Source: data.europa.eu</p>
             </div>
             <div className="relative w-full md:w-1/2">
               <input value={q} onChange={e=>handleSearchChange(e.target.value)} placeholder="Search Comext, Extra-EU, India, HS6, tariff..." className="w-full pl-11 pr-4 py-2.5 rounded-full bg-slate-50 border text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"/>
@@ -152,7 +139,7 @@ export default function EUDatasets() {
                 <p className="text-xs text-slate-600 leading-relaxed line-clamp-3 mt-2">{ds.description}</p>
 
                 <div className="mt-4 flex items-center justify-between text-xs text-slate-400 border-t pt-3">
-                  <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/>{new Date(ds.modified || ds.pubDate).toLocaleDateString()}</span>
+                  <span className="flex items-center gap-1"><Calendar className="w-3 h-3"/>{formatDate(ds.modified || ds.pubDate)}</span>
                   <span className="font-mono truncate max-w-xs">{ds.id.slice(0,18)}...</span>
                 </div>
 

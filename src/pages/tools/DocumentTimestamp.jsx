@@ -130,8 +130,8 @@ export default function DocumentTimestamp() {
   return (
     <>
       <SEO
-        title="Check when a document was timestamped on EBSI | EU-India Connect"
-        description="Prove a contract, invoice or certificate existed, unchanged, on a given date. Check its fingerprint against EBSI's timestamp ledger; the file never leaves your browser."
+        title="Check a Document’s EBSI Timestamp"
+        description="Prove a contract, invoice or certificate existed, unchanged, on a given date by checking its fingerprint on EBSI. The file never leaves your browser."
         canonical="https://euindiaconnect.com/tools/document-timestamp"
       />
       <div className="wrap py-12 lg:py-16">

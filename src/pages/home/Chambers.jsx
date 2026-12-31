@@ -438,19 +438,19 @@ const resources = [
     title: "Applied Tariffs Database",
     description: "Search by HS code for duties and taxes applicable to your products",
     icon: <BookOpen className="w-5 h-5" />,
-    link: "#"
+    link: "https://trade.ec.europa.eu/access-to-markets/en/home"
   },
   {
     title: "SPS Database",
     description: "Sanitary and Phytosanitary export requirements for India",
     icon: <FileText className="w-5 h-5" />,
-    link: "#"
+    link: "https://trade.ec.europa.eu/access-to-markets/en/content/sanitary-and-phytosanitary-measures"
   },
   {
     title: "Statistical Database",
     description: "EU-India trade flows by HS code or product description",
     icon: <FileText className="w-5 h-5" />,
-    link: ""
+    link: "https://trade.ec.europa.eu/access-to-markets/en/statistics"
   },
   {
     title: "EU Trade Portal",
@@ -462,7 +462,7 @@ const resources = [
     title: "Complaints Register",
     description: "Notify difficulties faced on the Indian market",
     icon: <FileText className="w-5 h-5" />,
-    link: "#"
+    link: "https://trade.ec.europa.eu/access-to-markets/en/content/single-entry-point"
   }
 ];
 
@@ -701,6 +701,7 @@ export default function BusinessChambersNetwork() {
               <a
                 key={idx}
                 href={resource.link}
+                {...(resource.link.startsWith("https://trade.ec.europa.eu") && { target: "_blank", rel: "noopener noreferrer" })}
                 className="group flex items-start gap-4 p-5 bg-white border border-slate-200 rounded-2xl hover:border-blue-500/20 hover:shadow-md transition-all duration-300"
               >
                 <div className="text-blue-600 p-2 bg-blue-50 border border-blue-100 rounded-lg group-hover:scale-110 transition-transform duration-300">

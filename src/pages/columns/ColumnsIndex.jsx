@@ -37,7 +37,7 @@ export default function ColumnsIndex() {
   return (
     <>
       <SEO
-        title="Columns"
+        title="Columns and Analysis"
         description="Signed columns and analysis from the advisers and honorary council members of EU-India Connect."
         canonical="https://euindiaconnect.com/columns"
       />

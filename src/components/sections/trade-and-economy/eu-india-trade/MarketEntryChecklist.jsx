@@ -136,10 +136,12 @@ export default function MarketEntryChecklist() {
             const isDone = completedSteps.has(idx);
             const c = COLOR_MAP[s.color];
             return (
-              <button
+              // A div, not a button: the step's own "mark as done" button sits inside, and a button
+              // inside a button is invalid HTML that browsers split apart.
+              <div
                 key={s.step}
                 onClick={() => setActiveStep(idx)}
-                className={`w-full text-left flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
+                className={`w-full flex items-center gap-4 px-5 py-4 rounded-2xl border transition-all duration-200 cursor-pointer ${
                   isActive
                     ? `bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-700 shadow-lg ring-2 ${c.ring}`
                     : "bg-slate-50 dark:bg-slate-900/50 border-slate-100 dark:border-slate-800 hover:bg-white dark:hover:bg-slate-900 hover:border-slate-200 dark:hover:border-slate-700"
@@ -147,6 +149,7 @@ export default function MarketEntryChecklist() {
               >
                 {/* Step Number / Check */}
                 <button
+                  type="button"
                   onClick={(e) => toggleComplete(idx, e)}
                   className={`shrink-0 w-9 h-9 rounded-full flex items-center justify-center text-sm font-extrabold transition-all duration-200 ${
                     isDone
@@ -160,27 +163,29 @@ export default function MarketEntryChecklist() {
                   {isDone ? <CheckCircle2 size={16} /> : s.step}
                 </button>
 
-                {/* Label */}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded ${c.badge}`}>
-                      {s.phase}
-                    </span>
-                    {isDone && (
-                      <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
-                        ✓ Done
+                <button type="button" aria-pressed={isActive} className="flex min-w-0 flex-1 items-center gap-4 text-left">
+                  {/* Label */}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded ${c.badge}`}>
+                        {s.phase}
                       </span>
-                    )}
+                      {isDone && (
+                        <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800">
+                          ✓ Done
+                        </span>
+                      )}
+                    </div>
+                    <p className={`text-sm font-bold mt-1 leading-tight truncate ${isActive ? "text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300"}`}>
+                      {s.title}
+                    </p>
                   </div>
-                  <p className={`text-sm font-bold mt-1 leading-tight truncate ${isActive ? "text-slate-900 dark:text-white" : "text-slate-700 dark:text-slate-300"}`}>
-                    {s.title}
-                  </p>
-                </div>
 
-                {isActive && (
-                  <ArrowRight size={16} className="shrink-0 text-slate-400 dark:text-slate-500" />
-                )}
-              </button>
+                  {isActive && (
+                    <ArrowRight size={16} className="shrink-0 text-slate-400 dark:text-slate-500" />
+                  )}
+                </button>
+              </div>
             );
           })}
         </div>

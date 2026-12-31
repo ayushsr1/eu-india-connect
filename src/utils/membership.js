@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { API_BASE, clearToken, getToken, setToken } from "./api";
+import { useHydrated } from "./hydration";
 
 export const FREE_CHECKS = 5;
 export const FREE_READS = 3;
@@ -64,7 +65,10 @@ export function applyToken(token) {
   window.dispatchEvent(new Event(MEMBERSHIP_EVENT));
 }
 
+// Prerendered pages are built signed out, so they hydrate as signed out and switch to the visitor's
+// membership straight after.
 export function useMembership() {
+  const hydrated = useHydrated();
   const [membership, setMembership] = useState(readMembership);
   useEffect(() => {
     let live = true;
@@ -76,7 +80,7 @@ export function useMembership() {
       window.removeEventListener(MEMBERSHIP_EVENT, update);
     };
   }, []);
-  return membership;
+  return hydrated ? membership : NOBODY;
 }
 
 export const fmtDay = (iso) =>

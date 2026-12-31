@@ -237,7 +237,7 @@ export default function FtaDutyLookup() {
     <>
       <SEO
         title="EU–India FTA duty lookup | EU-India Connect"
-        description="Look up any product in the EU and Indian tariff schedules of the EU–India trade agreement as negotiated: base rate, staging category, and the rate in each year after entry into force."
+        description="Look up any product in the EU–India trade agreement’s tariff schedules: base rate, staging category and the duty in each year after entry into force."
         canonical="https://euindiaconnect.com/tools/fta-duty-lookup"
       />
       <div className="wrap py-12 lg:py-16">

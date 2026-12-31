@@ -25,7 +25,7 @@ export default function Home() {
     <>
       <SEO
         title="Europe–India Trade, Policy & Innovation"
-        description="One place for EU–India business: import duties under the trade deal, EU funding, checks on new companies and contacts, consultants and advisers, EU translation and live stock markets, from official sources."
+        description="One place for EU–India business: import duties under the trade deal, EU funding, company checks, consultants and advisers, translation and live markets."
         canonical="https://euindiaconnect.com/"
       />
 

@@ -13,6 +13,30 @@ const DIST_DIR = path.join(__dirname, "../dist");
 const SITEMAP_PATH = path.join(__dirname, "../public/sitemap.xml");
 const APP_SHELL = fs.readFileSync(path.join(DIST_DIR, "index.html"), "utf-8");
 
+// renderToString puts the page's own <title>, <meta> and <link> tags (from <SEO>/<Helmet>) at the
+// very start of its output; they belong in <head>.
+const LEADING_HEAD_TAG = /^(?:<title\b[^>]*>[^<]*<\/title>|<(?:meta|link|base)\b[^>]*>)/;
+
+function buildPage(markup) {
+  let head = "";
+  let body = markup;
+  for (let match = LEADING_HEAD_TAG.exec(body); match; match = LEADING_HEAD_TAG.exec(body)) {
+    head += match[0];
+    body = body.slice(match[0].length);
+  }
+  const shell = head.includes("<title") ? APP_SHELL.replace(/<title\b[^>]*>[^<]*<\/title>\s*/, "") : APP_SHELL;
+  // Replacer functions, so "$" sequences in page text are not treated as replacement patterns.
+  return shell
+    .replace("</head>", () => `${head}\n</head>`)
+    .replace('<div id="root"></div>', () => `<div id="root">${body}</div>`);
+}
+
+function writePage(route, html) {
+  const targetFile = route === "/" ? path.join(DIST_DIR, "index.html") : path.join(DIST_DIR, route, "index.html");
+  fs.mkdirSync(path.dirname(targetFile), { recursive: true });
+  fs.writeFileSync(targetFile, html, "utf-8");
+}
+
 // 1. Get all routes from sitemap.xml
 function getRoutes() {
   if (!fs.existsSync(SITEMAP_PATH)) {
@@ -116,36 +140,40 @@ async function prerender() {
     await page.setViewport({ width: 1200, height: 800 });
 
     try {
-      // Lets client code skip visitor-only UI (the welcome guide) in the static snapshot.
+      // Only the app's own files are needed to render; ads, LinkedIn and analytics would only slow this down.
+      await page.setRequestInterception(true);
+      page.on("request", (req) => {
+        const url = req.url();
+        if (url.startsWith(`http://localhost:${PORT}/`) || url.startsWith("data:") || url.startsWith("blob:")) req.continue();
+        else req.abort();
+      });
+      page.on("pageerror", (err) => console.warn(`⚠️ ${route}: ${err.message}`));
+
+      // Tells src/main.jsx to server-render the page into window.__PRERENDER_HTML__ instead of mounting it.
       await page.evaluateOnNewDocument(() => {
         window.__PRERENDER__ = true;
       });
-      // Wait for document and module scripts, not a completely idle network.
       await page.goto(`http://localhost:${PORT}${route}`, {
         waitUntil: "domcontentloaded",
         timeout: 15000,
       });
-
-      // Minimal safe buffer for hydration/rendering
-      await new Promise((r) => setTimeout(r, 100));
-
-      const html = await page.evaluate(() => {
-        document.querySelectorAll("title").forEach((title) => {
-          if (title.textContent === "EU India Connect") {
-            title.remove();
-          }
-        });
-        return document.documentElement.outerHTML;
+      await page.waitForFunction(() => window.__PRERENDER_HTML__ !== undefined || window.__PRERENDER_ERROR__ !== undefined, {
+        timeout: 15000,
       });
 
-      let targetFile = route === "/" ? path.join(DIST_DIR, "index.html") : path.join(DIST_DIR, route, "index.html");
-      fs.mkdirSync(path.dirname(targetFile), { recursive: true });
+      const { markup, error } = await page.evaluate(() => ({
+        markup: window.__PRERENDER_HTML__,
+        error: window.__PRERENDER_ERROR__,
+      }));
+      if (error) throw new Error(error);
 
-      const outputHtml = html.startsWith("<!DOCTYPE") ? html : `<!DOCTYPE html>\n${html}`;
-      fs.writeFileSync(targetFile, outputHtml, "utf-8");
-      console.log(`✅ Saved prerendered page to: ${targetFile}`);
+      writePage(route, buildPage(markup));
+      console.log(`✅ Prerendered ${route}`);
     } catch (err) {
-      console.error(`❌ Failed to prerender ${route}:`, err.message);
+      // Still serve the route (rendered in the browser) rather than letting it fall through to the 404 page.
+      writePage(route, APP_SHELL);
+      console.error(`❌ Failed to prerender ${route}, wrote the app shell instead:`, err.message);
+      failures.push(route);
     } finally {
       await page.close();
     }
@@ -153,10 +181,12 @@ async function prerender() {
 
   // Run routes in parallel batches of 5 to avoid overloading memory
   const CONCURRENCY_LIMIT = 5;
+  const failures = [];
   for (let i = 0; i < routes.length; i += CONCURRENCY_LIMIT) {
     const batch = routes.slice(i, i + CONCURRENCY_LIMIT);
     await Promise.all(batch.map((route) => processRoute(route)));
   }
+  if (failures.length) console.error(`❌ ${failures.length} of ${routes.length} routes were not prerendered:`, failures);
 
   await browser.close();
   server.close(() => {

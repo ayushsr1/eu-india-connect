@@ -32,7 +32,7 @@ export default function PrivacyPolicy() {
             </h1>
             
             <p className="text-xs md:text-sm text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-widest">
-              Effective Date: {new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}
+              Last updated: 12 December 2026
             </p>
           </header>
 

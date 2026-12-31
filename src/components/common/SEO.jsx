@@ -20,7 +20,7 @@ export default function SEO({
 
   const pageUrl =
     canonical ||
-    `https://euindiaconnect.com${typeof window !== "undefined" ? window.location.pathname : ""}`;
+    `https://euindiaconnect.com${typeof window !== "undefined" ? window.location.pathname.replace(/\/+$/, "") || "/" : ""}`;
 
   if (import.meta.env.DEV) {
     if (!description) console.warn(`SEO: Missing description for "${pageTitle}"`);
@@ -42,8 +42,8 @@ export default function SEO({
       <meta property="og:url" content={pageUrl} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:image" content={ogImage} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
+      <meta property="og:image:width" content="1774" />
+      <meta property="og:image:height" content="887" />
       <meta property="og:image:type" content="image/webp" />
 
       {/* 🐦 Twitter Card Engines */}

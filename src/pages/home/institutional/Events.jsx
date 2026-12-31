@@ -1,11 +1,13 @@
 import { events } from "../../../content/home/home";
+import { useNow } from "../../../utils/deadlines";
 import SectionHead from "./SectionHead";
 
 const fmt = (iso) => new Date(`${iso}T00:00:00Z`);
 
 export default function Events() {
+  const now = useNow();
   if (!events.length) return null;
-  const today = new Date().toISOString().slice(0, 10);
+  const today = new Date(now).toISOString().slice(0, 10);
   const upcoming = events.filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const list = (upcoming.length ? upcoming : [...events].sort((a, b) => b.date.localeCompare(a.date))).slice(0, 4);
 

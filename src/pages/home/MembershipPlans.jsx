@@ -157,7 +157,7 @@ export default function MembershipPlans() {
   return (
     <>
       <SEO
-        title="Membership"
+        title="Membership Plans"
         description="What EU-India Connect members get: unlimited company checks, every column and full trade tables. First month free."
         canonical="https://euindiaconnect.com/membership-plans"
       />

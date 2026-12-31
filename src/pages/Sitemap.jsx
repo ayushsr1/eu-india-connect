@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import SEO from "../components/common/SEO";
 import { Link } from "react-router-dom";
 import { MENUS, isExternal } from "../content/navigation";
 
@@ -39,11 +39,11 @@ function PageLink({ link }) {
 export default function Sitemap() {
   return (
     <>
-      <Helmet>
-        <title>Sitemap | EU-India Connect</title>
-        <meta name="description" content="Every page on EU-India Connect, grouped as in the main menu." />
-        <link rel="canonical" href="https://euindiaconnect.com/sitemap" />
-      </Helmet>
+      <SEO
+        title="Sitemap: All Pages"
+        description="Every page on EU-India Connect, grouped as in the main menu: topics, analysis, data and tools, and the network of people and membership."
+        canonical="https://euindiaconnect.com/sitemap"
+      />
 
       <div className="wrap py-12 lg:py-16">
         <p className="kicker">About</p>

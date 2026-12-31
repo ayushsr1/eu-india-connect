@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import SEO from "../../components/common/SEO";
 import { apiJson, getToken } from "../../utils/api";
+import { useHydrated } from "../../utils/hydration";
 import { EU_REGIONS, INDIA_REGIONS } from "../../content/consultants/consultants";
 import {
   LIMITS,
@@ -104,7 +105,10 @@ function Notice({ title, children }) {
 }
 
 export default function PartnerRegistration() {
-  const [phase, setPhase] = useState(() => (getToken() ? "checking" : "signed-out"));
+  const hydrated = useHydrated();
+  const [phaseState, setPhase] = useState(() => (getToken() ? "checking" : "signed-out"));
+  // The page is prerendered signed out; a signed-in visitor's state shows once it has hydrated.
+  const phase = hydrated ? phaseState : "signed-out";
   const [registration, setRegistration] = useState(null);
   const [form, setForm] = useState(initialForm);
   const [errors, setErrors] = useState({});

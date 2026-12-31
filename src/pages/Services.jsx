@@ -9,8 +9,8 @@ export default function Services() {
   return (
     <>
       <SEO
-        title="Services | EU-India Connect"
-        description="Consultants and advisers, EU funding, verification of new companies and contacts with EBSI, EU translation, live stock markets, company checks and import duties."
+        title="Services for EU–India Business"
+        description="Consultants and advisers, EU funding, EBSI checks on new companies and contacts, EU translation, live stock markets, company checks and import duties."
         canonical="https://euindiaconnect.com/services"
       />
       <div className="wrap py-12 lg:py-16">

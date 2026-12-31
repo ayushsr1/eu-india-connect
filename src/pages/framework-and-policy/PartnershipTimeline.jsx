@@ -208,7 +208,7 @@ export default function FullPartnershipTimeline() {
   return (
     <>
       <SEO
-        title="EU-India Bilateral Partnership Timeline & Key Milestones"
+        title="EU-India Partnership Timeline"
         description="Track the historical timeline of EU-India relations. From 1962 diplomatic origins and 2004 strategic updates to the landmark 2026 Free Trade Agreement"
         canonical="https://euindiaconnect.com/framework-and-policy/partnership-timeline"
       />

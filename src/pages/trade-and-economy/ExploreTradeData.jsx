@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { goodsTradeSeries as decadeData, goodsTradeSource } from '../../content/trade-and-economy/eu-india-trade/goodsTradeSeries';
-import { Helmet } from 'react-helmet-async';
+import SEO from '../../components/common/SEO';
 import MemberGate from '../../components/membership/MemberGate';
 import { useMembership } from '../../utils/membership';
 import { 
@@ -195,17 +195,11 @@ export default function ExploreTradeData() {
 
   return (
     <>
-      <Helmet>
-        <title>Explore Trade Data | EU-India Connect</title>
-        <meta
-          name="description"
-          content="Official trade report dashboard between European Union and India. Interactive data representations including imports, exports, and commodity statistics."
-        />
-        <link
-          rel="canonical"
-          href="https://euindiaconnect.com/explore-trade-data"
-        />
-      </Helmet>
+      <SEO
+        title="Explore Trade Data"
+        description="Official trade report dashboard between European Union and India. Interactive data representations including imports, exports, and commodity statistics."
+        canonical="https://euindiaconnect.com/explore-trade-data"
+      />
 
       <div className="py-12 sm:py-20 text-slate-900 dark:text-white">
         {/* Hero Header */}
@@ -375,14 +369,14 @@ export default function ExploreTradeData() {
                       {activeData.map((d, index) => (
                         <tr key={index} className="hover:bg-slate-100/50 dark:hover:bg-white/[0.02] transition-colors">
                           <td className="p-3.5 text-center font-extrabold text-slate-900 dark:text-white bg-slate-100/20 dark:bg-slate-950/20 text-sm sm:text-base">{d.year}</td>
-                          <td className="p-3.5 text-right font-extrabold text-slate-900 dark:text-slate-100 text-sm sm:text-base">€{d.imports.toLocaleString()}</td>
+                          <td className="p-3.5 text-right font-extrabold text-slate-900 dark:text-slate-100 text-sm sm:text-base">€{d.imports.toLocaleString("en-GB")}</td>
                           <td className={`p-3.5 text-right font-extrabold text-sm sm:text-base ${d.impGrowth === null ? 'text-slate-400' : d.impGrowth >= 0 ? 'text-emerald-600 dark:text-emerald-500' : 'text-rose-600 dark:text-rose-500'}`}>
                             {d.impGrowth === null ? '—' : `${d.impGrowth}%`}
                           </td>
                           <td className={`p-3.5 text-right font-black text-sm sm:text-base ${d.balance >= 0 ? 'text-emerald-600 dark:text-emerald-400' : 'text-orange-600 dark:text-orange-500'}`}>
-                            €{d.balance.toLocaleString()}
+                            €{d.balance.toLocaleString("en-GB")}
                           </td>
-                          <td className="p-3.5 text-right font-black text-slate-900 dark:text-white bg-slate-100/20 dark:bg-slate-950/20 text-sm sm:text-base">€{d.total.toLocaleString()}</td>
+                          <td className="p-3.5 text-right font-black text-slate-900 dark:text-white bg-slate-100/20 dark:bg-slate-950/20 text-sm sm:text-base">€{d.total.toLocaleString("en-GB")}</td>
                         </tr>
                       ))}
                     </tbody>
@@ -455,7 +449,7 @@ export default function ExploreTradeData() {
                             <div className="w-full sm:w-[140px] text-center sm:text-right font-black text-xs sm:text-sm text-primary flex sm:flex-col justify-between sm:justify-end sm:items-end">
                               <span className="sm:hidden text-[9px] text-slate-400 dark:text-slate-500 font-extrabold uppercase tracking-wider">Imports</span>
                               <div className="flex flex-col items-center sm:items-end">
-                                <span>€{item.impVal.toLocaleString()} M</span>
+                                <span>€{item.impVal.toLocaleString("en-GB")} M</span>
                                 <span className="text-[10px] font-bold text-primary/70 dark:text-primary/80">({item.impPct}%)</span>
                               </div>
                             </div>
@@ -475,7 +469,7 @@ export default function ExploreTradeData() {
                               <span className="sm:hidden text-[9px] text-slate-400 dark:text-slate-500 font-extrabold uppercase tracking-wider">Exports</span>
                               {item.expVal > 0 ? (
                                 <div className="flex flex-col items-center sm:items-start">
-                                  <span>€{item.expVal.toLocaleString()} M</span>
+                                  <span>€{item.expVal.toLocaleString("en-GB")} M</span>
                                   <span className="text-[10px] font-bold text-secondary/70 dark:text-secondary/80">({item.expPct}%)</span>
                                 </div>
                               ) : (
@@ -520,7 +514,7 @@ export default function ExploreTradeData() {
                             <div className="w-full sm:w-[140px] text-center sm:text-right font-black text-xs sm:text-sm text-primary flex sm:flex-col justify-between sm:justify-end sm:items-end">
                               <span className="sm:hidden text-[9px] text-slate-400 dark:text-slate-500 font-extrabold uppercase tracking-wider">Imports</span>
                               <div className="flex flex-col items-center sm:items-end">
-                                <span>€{item.impVal.toLocaleString()} M</span>
+                                <span>€{item.impVal.toLocaleString("en-GB")} M</span>
                                 <span className="text-[10px] font-bold text-primary/70 dark:text-primary/80">({item.impPct}%)</span>
                               </div>
                             </div>
@@ -540,7 +534,7 @@ export default function ExploreTradeData() {
                               <span className="sm:hidden text-[9px] text-slate-400 dark:text-slate-500 font-extrabold uppercase tracking-wider">Exports</span>
                               {item.expVal > 0 ? (
                                 <div className="flex flex-col items-center sm:items-start">
-                                  <span>€{item.expVal.toLocaleString()} M</span>
+                                  <span>€{item.expVal.toLocaleString("en-GB")} M</span>
                                   <span className="text-[10px] font-bold text-secondary/70 dark:text-secondary/80">({item.expPct}%)</span>
                                 </div>
                               ) : (
@@ -586,7 +580,7 @@ export default function ExploreTradeData() {
                             </div>
                           </div>
                           <div className="text-sm sm:text-base font-black text-primary tracking-tight">
-                            €{item.val.toLocaleString()} M
+                            €{item.val.toLocaleString("en-GB")} M
                           </div>
                         </div>
                       ))}
@@ -615,7 +609,7 @@ export default function ExploreTradeData() {
                             </div>
                           </div>
                           <div className="text-sm sm:text-base font-black text-secondary tracking-tight">
-                            €{item.val.toLocaleString()} M
+                            €{item.val.toLocaleString("en-GB")} M
                           </div>
                         </div>
                       ))}
@@ -649,7 +643,7 @@ export default function ExploreTradeData() {
                             </div>
                           </div>
                           <div className="text-xs font-black text-primary font-mono">
-                            €{item.val.toLocaleString()} M
+                            €{item.val.toLocaleString("en-GB")} M
                           </div>
                         </div>
                       ))}
@@ -678,7 +672,7 @@ export default function ExploreTradeData() {
                             </div>
                           </div>
                           <div className="text-sm sm:text-base font-black text-secondary tracking-tight">
-                            €{item.val.toLocaleString()} M
+                            €{item.val.toLocaleString("en-GB")} M
                           </div>
                         </div>
                       ))}

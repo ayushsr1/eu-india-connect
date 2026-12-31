@@ -4,7 +4,7 @@ export const pillarConfig = {
     title: "Sustainability & Green Transition Corridor",
     subtitle: "Sweden • Denmark • Finland Gateway",
     metaTitle: "Sustainability Corridor | EU-India Connect",
-    metaDesc: "Explore the green strategic partnership between the EU and India. Access initiatives in green steel, offshore wind, LeadIT 3.0, clean energy policies, and regulatory tools.",
+    metaDesc: "The EU–India green partnership: initiatives in green steel, offshore wind, LeadIT 3.0, clean energy policy and regulatory tools.",
     theme: {
       accent: "emerald",
       colorClass: "from-emerald-500 to-teal-600",
@@ -178,7 +178,7 @@ export const pillarConfig = {
     title: "Technology & Trusted Connectivity Corridor",
     subtitle: "AI • 6G • Quantum • Secure Networks",
     metaTitle: "Technology Corridor | EU-India Connect",
-    metaDesc: "Discover the high-tech collaboration between Europe and India. Explore projects in Artificial Intelligence, 6G development, quantum computing, and secure digital architecture.",
+    metaDesc: "High-tech collaboration between Europe and India: projects in artificial intelligence, 6G, quantum computing and secure digital architecture.",
     theme: {
       accent: "cyan",
       colorClass: "from-cyan-500 to-blue-600",
@@ -512,7 +512,7 @@ export const pillarConfig = {
     title: "People-to-People & Mobility Corridor",
     subtitle: "Talent Mobility • Academic Exchange • Visa Simplification",
     metaTitle: "People & Mobility | EU-India Connect",
-    metaDesc: "Learn about the simplified migration processes, visa updates, transit exemptions, and academic exchange programs driving talent mobility between the EU and India.",
+    metaDesc: "Simplified migration processes, visa updates, transit exemptions and academic exchange programmes driving talent mobility between the EU and India.",
     theme: {
       accent: "fuchsia",
       colorClass: "from-fuchsia-500 to-pink-600",

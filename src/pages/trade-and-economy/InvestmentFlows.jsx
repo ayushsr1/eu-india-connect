@@ -9,11 +9,12 @@ export default function InvestmentFlows() {
   return (
     <>
       <SEO
-        title="EU-India Foreign Direct Investment (FDI) & Capital Flows"
+        title="EU-India FDI & Investment Flows"
         description="Track EU investment stock in India, cumulative FDI inflows, top investing EU member states, and key growth sectors under the Free Trade Agreement"
         canonical="https://euindiaconnect.com/trade-and-economy/investment-flows"
       />
       <main className="w-full bg-surface dark:bg-slate-950">
+        <h1 className="sr-only">EU–India Investment Flows and FDI</h1>
         
         {/* Overview */}
         <section id="overview" className="section border-b border-border">

@@ -13,7 +13,7 @@ export default function MarketAccess() {
   return (
     <>
       <SEO
-        title="EU-India Market Access, Trade Barriers & Regulations"
+        title="EU-India Market Access & Trade Barriers"
         description="Navigate import tariffs, compliance standards, and regulatory barriers in India. Access cross-border market entry frameworks for EU enterprise."
         canonical="https://euindiaconnect.com/trade-and-economy/market-access"        
       />

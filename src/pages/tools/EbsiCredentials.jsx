@@ -52,13 +52,13 @@ export default function EbsiCredentials() {
   const words = useMemo(() => query.toLowerCase().split(/\s+/).filter(Boolean), [query]);
   const found = registry.schemas.filter((s) => matches(s, words));
   const plumbing = found.filter((s) => s.category === "trust");
-  const fetched = new Date(registry.fetchedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
+  const fetched = new Date(registry.fetchedAt).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
   return (
     <>
       <SEO
         title="Credentials you can check with EBSI | EU-India Connect"
-        description="The credential types registered on EBSI, the EU's blockchain for verifiable documents: company identity, powers of attorney, professional licences, diplomas and more."
+        description="Credential types registered on EBSI, the EU’s blockchain for verifiable documents: company identity, powers of attorney, professional licences and diplomas."
         canonical="https://euindiaconnect.com/tools/ebsi-credentials"
       />
       <div className="wrap py-12 lg:py-16">

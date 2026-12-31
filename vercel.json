@@ -16,6 +16,14 @@
       "status": 308,
       "headers": { "Location": "https://euindiaconnect.com/$1" }
     },
+    { "src": "/((?!api/)[A-Za-z0-9_-].*)/", "status": 308, "headers": { "Location": "/$1" } },
+    { "src": "/About-Us", "caseSensitive": true, "status": 308, "headers": { "Location": "/about-us" } },
+    { "src": "/talent-and-innovation/people-to-people", "status": 308, "headers": { "Location": "/talent-and-innovation/premium-career-corridor" } },
+    { "src": "/member-space/credential-verifier", "status": 308, "headers": { "Location": "/tools/credential-check" } },
+    { "src": "/member-space/request-credential", "status": 308, "headers": { "Location": "/tools/id-request" } },
+    { "src": "/member-space/did-resolver", "status": 308, "headers": { "Location": "/tools/did-resolver" } },
+    { "src": "/member-space/market-dashboard", "status": 308, "headers": { "Location": "/tools/markets" } },
+    { "src": "/member-space/translate", "status": 308, "headers": { "Location": "/translate" } },
     { "src": "/api/cms", "dest": "/api/news.js" },
     { "src": "/api/news-refresh", "dest": "/api/news.js" },
     { "handle": "filesystem" },
@@ -33,7 +41,12 @@
     { "src": "/api/lead", "dest": "/api/auth/users-auth.js" },
     { "src": "/.well-known/did.json", "dest": "/api/auth/users-auth.js" },
     { "src": "/api/auth/(.*)", "dest": "/api/auth/users-auth.js" },
-    { "src": "/.*", "dest": "/shell.html" }
+    { "src": "/(consultants|columns)/[^/]+", "dest": "/shell.html" },
+    { "src": "/verify/[^/]+", "dest": "/shell.html", "headers": { "X-Robots-Tag": "noindex" } },
+    { "src": "/share-credential/[^/]+", "dest": "/shell.html", "headers": { "X-Robots-Tag": "noindex" } },
+    { "src": "/member-space(/.*)?", "dest": "/shell.html", "headers": { "X-Robots-Tag": "noindex" } },
+    { "src": "/auth", "dest": "/shell.html", "headers": { "X-Robots-Tag": "noindex" } },
+    { "src": "/.*", "status": 404, "dest": "/shell.html" }
   ],
   "crons": [
     { "path": "/api/translation/cleanup", "schedule": "0 4 * * *" },

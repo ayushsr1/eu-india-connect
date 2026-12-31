@@ -6,7 +6,7 @@ export default function Legal() {
     <>
       <SEO
         title="Legal Notice | EU-India Connect"
-        description = "Legal and regulatory information for EU-India Connect."
+        description="Legal notice for EU-India Connect: disclaimer, intellectual property, third-party data and API attribution, liability limits and commercial use."
         canonical ="https://euindiaconnect.com/legal"
         />
            

@@ -9,7 +9,7 @@ export default function PremiumCareerCorridor() {
   return (
     <>
       <SEO
-        title="EU-India Premium Career Corridor & Executive Placement"
+        title="EU-India Premium Career Corridor"
         description="Access elite executive pathways for EU-India talent. Navigate GCC expansions, high-ticket technical placement, and cross-border corporate leadership roles"
         canonical="https://euindiaconnect.com/talent-and-innovation/premium-career-corridor"      
       />

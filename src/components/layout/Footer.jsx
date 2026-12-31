@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { useState, useEffect, useRef } from "react";
 import { Facebook, Linkedin, Youtube, Mail, Instagram } from "lucide-react";
+import { BUILD_TIME, useHydrated } from "../../utils/hydration";
 
 const XIcon = ({ size = 18, className = "" }) => (
   <svg xmlns="http://www.w3.org/2000/svg" width={size} height={size} viewBox="0 0 24 24" fill="currentColor" className={className}>
@@ -58,48 +59,46 @@ const FOOTER_SECTIONS = [
 const SOCIAL =
   "grid place-items-center h-10 w-10 rounded-full bg-white/[0.06] text-white/70 ring-1 ring-white/10 transition hover:-translate-y-0.5 hover:bg-saffron hover:text-white hover:ring-saffron";
 
+// LinkedIn's widget script is large and only needed at the bottom of the page, so it is loaded once,
+// the first time a follow button scrolls near the viewport.
+let linkedInScript = null;
+function loadLinkedIn() {
+  if (!linkedInScript) {
+    linkedInScript = document.createElement("script");
+    linkedInScript.src = "https://platform.linkedin.com/in.js";
+    linkedInScript.async = true;
+    linkedInScript.text = "lang: en_US";
+    document.head.appendChild(linkedInScript);
+  }
+}
+
 // LinkedIn Follow Company component
 function LinkedInFollowButton({ companyId }) {
   const containerRef = useRef(null);
 
   useEffect(() => {
-    let script = document.querySelector('script[src="https://platform.linkedin.com/in.js"]');
-    
-    const initializeWidget = () => {
-      if (window.IN && window.IN.parse) {
-        window.IN.parse(containerRef.current);
-      }
+    const el = containerRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    let timer;
+    let tries = 0;
+    // in.js finishes setting itself up after it loads; try for up to ten seconds.
+    const parse = () => {
+      if (window.IN?.parse) window.IN.parse(el);
+      else if (++tries < 20) timer = setTimeout(parse, 500);
     };
-
-    if (!script) {
-      script = document.createElement("script");
-      script.src = "https://platform.linkedin.com/in.js";
-      script.type = "text/javascript";
-      script.async = true;
-      script.defer = true;
-      script.text = "lang: en_US";
-      script.onload = initializeWidget;
-      document.head.appendChild(script);
-    } else {
-      if (window.IN) {
-        initializeWidget();
-      } else {
-        script.addEventListener("load", initializeWidget);
-      }
-    }
-
-    const intervalId = setInterval(() => {
-      if (window.IN && window.IN.parse) {
-        window.IN.parse(containerRef.current);
-        clearInterval(intervalId);
-      }
-    }, 1000);
-
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        observer.disconnect();
+        loadLinkedIn();
+        parse();
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(el);
     return () => {
-      clearInterval(intervalId);
-      if (script) {
-        script.removeEventListener("load", initializeWidget);
-      }
+      observer.disconnect();
+      clearTimeout(timer);
     };
   }, [companyId]);
 
@@ -111,6 +110,9 @@ function LinkedInFollowButton({ companyId }) {
 }
 
 export default function Footer() {
+  const hydrated = useHydrated();
+  // The prerendered page carries the build year; the visitor's clock takes over after hydration.
+  const year = hydrated ? new Date().getFullYear() : new Date(BUILD_TIME).getUTCFullYear();
   const [email, setEmail] = useState("");
   const [status, setStatus] = useState("idle");
   const [message, setMessage] = useState("");
@@ -269,7 +271,7 @@ export default function Footer() {
       {/* Bottom Bar */}
       <div className="border-t border-white/10 relative z-10">
         <div className="wrap py-6 text-xs flex flex-col md:flex-row justify-between items-center gap-4 text-white/50">
-          <p>© {new Date().getFullYear()} EU–India Connect. Operated by DIALEKTIKA. All rights reserved.</p>
+          <p>© {year} EU–India Connect. Operated by DIALEKTIKA. All rights reserved.</p>
           <Link to="/sitemap" className="hover:text-white">
             Sitemap
           </Link>

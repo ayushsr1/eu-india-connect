@@ -13,7 +13,7 @@ export default function StrategicAgenda() {
   return (
     <>
       <SEO
-        title="EU-India Strategic Agenda, Policy Frameworks & Roadmap"
+        title="EU-India Strategic Agenda & Roadmap"
         description="Analyze the bilateral EU-India Strategic Partnership, multi-sector policy frameworks, geopolitical alignments, and long-term economic cooperation goals"
         canonical="https://euindiaconnect.com/framework-and-policy/strategic-agenda"
       />

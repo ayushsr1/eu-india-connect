@@ -5,6 +5,7 @@ import { useMembership, fmtDay, FREE_CHECKS } from "../../../utils/membership";
 import { goodsTradeSeries } from "../../../content/trade-and-economy/eu-india-trade/goodsTradeSeries";
 import { VAT_COUNTRIES } from "../../../components/consultants/vatCountries";
 import { openGuide } from "../../../utils/guide";
+import { useHydrated } from "../../../utils/hydration";
 import { ArrowRight, Building2, CalendarClock, ShieldCheck, TrendingUp } from "lucide-react";
 
 const TONES = {
@@ -195,6 +196,7 @@ function MembershipLine({ membership }) {
 
 export default function Opening() {
   const membership = useMembership();
+  const hydrated = useHydrated();
   const [calls, setCalls] = useState({ phase: "loading" });
 
   useEffect(() => {
@@ -221,7 +223,8 @@ export default function Opening() {
             <span className="h-1.5 w-1.5 rounded-full bg-saffron" aria-hidden="true" />
             Official EU and Indian sources, in plain language
           </p>
-          <p className="meta hidden md:block">{today()}</p>
+          {/* The visitor's own date, so it is left out of the prerendered page. */}
+          <p className="meta hidden md:block">{hydrated ? today() : null}</p>
         </div>
 
         <div className="mt-8 grid items-center gap-12 lg:grid-cols-12">

@@ -10,9 +10,9 @@ export default function TradeOverview() {
           <span className="text-xs font-mono uppercase tracking-wider text-primary">
             Key Indicators
           </span>
-          <h2 className="text-3xl font-bold text-slate-900 mt-2">
+          <h1 className="text-3xl font-bold text-slate-900 mt-2">
             EU–India Economic Snapshot
-          </h2>
+          </h1>
           <p className="text-slate-500 mt-2 max-w-xl mx-auto">
             Latest data on trade, investment, and economic cooperation
           </p>

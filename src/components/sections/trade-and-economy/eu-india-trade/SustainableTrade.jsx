@@ -17,9 +17,8 @@ const DOT = {
 };
 
 export default function SustainableTrade() {
-  const [activeIndex, setActiveIndex] = useState(() =>
-    typeof window !== "undefined" && window.innerWidth < 1024 ? -1 : 0
-  );
+  // The first card starts open everywhere, so the prerendered page and every screen size agree.
+  const [activeIndex, setActiveIndex] = useState(0);
 
   const activeItem = sustainableTrade[activeIndex] || sustainableTrade[0];
   const ActiveIcon = ICON_MAP[activeItem?.tag] || Leaf;

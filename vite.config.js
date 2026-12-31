@@ -14,7 +14,9 @@ export default defineConfig(({ mode }) => {
 
   return {
     // ⚡ CLEANED: Removed front-facing token leaking definitions since Yahoo is server-side 
-    define: {},
+    define: {
+      __BUILD_TIME__: JSON.stringify(Date.now()),
+    },
     server: {
       watch: {
         // 🛡️ CRUCIAL FIX FOR FLICKERING: Ignored cache mechanisms so data updates never force browser reloads

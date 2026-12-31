@@ -12,24 +12,30 @@ import "@fontsource/ibm-plex-mono/500.css";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 
+const app = (
+  <StrictMode>
+    <HelmetProvider>
+      <App />
+    </HelmetProvider>
+  </StrictMode>
+);
+
 const container = document.getElementById('root');
 
-if (container.hasChildNodes()) {
-  hydrateRoot(
-    container,
-    <StrictMode>
-      <HelmetProvider>
-          <App />
-      </HelmetProvider>
-    </StrictMode>
-  );
+if (window.__PRERENDER__) {
+  // Build-time snapshot (scripts/prerender.js): server-rendered markup is exactly what hydrateRoot
+  // expects on a visitor's first render, and it leaves out effects, browser storage and third-party
+  // scripts. The server renderer is loaded only here, so visitors never download it.
+  import('react-dom/server')
+    .then(({ renderToString }) => {
+      window.__PRERENDER_HTML__ = renderToString(app);
+    })
+    .catch((err) => {
+      window.__PRERENDER_ERROR__ = String(err?.stack || err);
+    });
+} else if (container.hasChildNodes()) {
+  hydrateRoot(container, app);
 } else {
-  createRoot(container).render(
-    <StrictMode>
-      <HelmetProvider>
-          <App />
-      </HelmetProvider>
-    </StrictMode>
-  );
+  createRoot(container).render(app);
 }
 
